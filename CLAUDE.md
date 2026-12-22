@@ -1541,6 +1541,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   iron, a deep hood, a torn cloak); tiers the **same steps as the sword** (Base plain; Tier I the leather's runes glow cold white; Tier II black smoke off the cloak; Legendary the edges glow);
   bonuses **Voice** (5 / 10 / 15 / 20% less damage like every set; Tier I shouts recharge 10% faster, Tier II each sword kill takes 3 s off the shout instead of 2, Legendary shouts recharge 25%
   faster); **the face shows** under the hood. Order: front, back and side pictures (ElevenLabs, made by me) for his approval, then the model, then a turntable on a man and a woman, then in game.
+  From the four pictures (references/doomcaller/armor_front/side/back/woman.png; Dec 22, 10:23, "1. Keep. 2. B 3. A"): the design **approved**; the leather a **truer black like
+  the sword** (not the pictures' worn brown); the small metal charms hanging off the belt **removed**.
 - **Coating the sickle, the cast (Dec 21, 22:55):** the arm sweep posed in code "feels clunky and not smooth" - his pick **A, Skyrim's own self-cast** with a
   one-handed weapon out (mlh/mrh_self*, as Oakflesh is cast): the free hand charges and releases, and on the release the coat lights the blade guard to tip.
   Movement::PoseCoatSweep goes.
