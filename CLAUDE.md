@@ -1422,6 +1422,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   braid read as straight stripes), opening out over 15 units from the ball; motes of the six colours along each piece; while it pours, the
   six colours' motes drawn in from round the ball to where the beam leaves (PSYS_cast_in_*, psysgraft `attract`: spherical gravity); held
   beams' particle systems started and always drawn (HBeamLay). Reel sent ("Catalyst Wand beam round 2.mp4"); install set alch_dec21.zip.
+  Round 2 (18:35): "going in the right direction but make the beam strands look like magic not just a solid color string" - his picks
+  **Flowing energy inside, Hot core with soft edges, Flicker and pulse**, colours **Blend where they cross**. Built (af76b2a1): each poison
+  a soft-edged shell (falloff) of its own Skyrim magic tile flowing up the beam and swirling round it (gradf_<poison>: the tile's dark half
+  clear, so wisps not a tube), a thin hot thread down its middle (grad_hot_<poison>: its colour a quarter of the way to white), each
+  flickering on its own beat (0.23-0.43 s) and thicker/thinner along it (`lump`), the core dimmer; all additive, so crossings mix.
+  Reel "Catalyst Wand beam round 3.mp4"; install set alch_dec21.zip (updated).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
