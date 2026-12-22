@@ -1476,6 +1476,18 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   From wand_cast.mp4 (21:47): **"PERFECT the carian wand is 100% done now."** The storm's release sound now plays on every shot, not every other. Fireball's hand now Skyrim's own
   (magic\fireball01handeffects.nif); its bolt and burst, Ice Lance and Chain Lightning were Skyrim's already. Arcane Missiles and Void
   Rift: asked.
+- **Battle-mage's last looks; the Stormvoice (Dec 21, ~22:00-22:20, his picks):** the Spectral Javelin **Keep all of it**, but "Change the hit burst to look
+  more spectral/ghostly and not as many particles as shown in the preview". Arcane Missiles **Arcane serpents** (thin ribbons of energy weaving through the
+  air to each zombie); Void Rift **Torn reality** (a jagged crack in the air, dark inside with stars, its edges burning, debris pulled in, then it snaps
+  shut), **Black and violet**. (22:03) "I also want to replace the spellsword class with another class I think having a class that uses a greatsword and
+  shout magic could be pretty cool": the **Stormvoice** - signature **Rising Voice** (every sword kill shortens your shout cooldown); shouts on **Skyrim's
+  shout button** (one at a time, each its own cooldown); the wonder the **Dragon Slayer, carried over**; the Spellbound Rapier and the six touch spells
+  **Remove them completely** (when the Stormvoice is built); its class greatsword the **Word-Wall Blade** (ancient grey stone and iron, runes carved down the
+  blade) from his ElevenLabs picture (my prompt given: front, back, side, bare). The shouts: "original shouts that aren't in base Skyrim", "Something that
+  feels like Skyrim and bo3 zombies and isn't in base Skyrim and easy to make in Skyrim" - in so far **Raven Storm** (ghostly ravens each diving at a
+  different zombie) and **Long Cut** (the next heavy swing throws a giant ghost blade through everything). Four still to pick, offered last: Giant's Club,
+  Mammoth Charge, Axe Storm, Spear Rain (my four), Skull Hunter, Sabre Pounce, Shield Wall, Ghost Longship. Not picked (two batches): Tomb Chill, Grave Bell,
+  Dead Man's Word, Circling Steel, Word of Passage, Sovngarde's Judgment, Crypt Call, Grave Runes, Giant's Step, Wisp's Veil, Blood Toll, Bone Harvest.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
