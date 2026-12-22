@@ -8,7 +8,7 @@ from doommoves import COLD, PALE, WHITE, WISP, tube, f2
 from PIL import Image
 ROOT = K.ROOT; W = K.W; MESH = ROOT / 'assets/fx/Meshes/CurseOfAlduin/fx'; TEX = ROOT / 'assets/fx/Textures/CurseOfAlduin/fx'; P_ = 'textures\\CurseOfAlduin\\fx\\'; ODD = []
 # (Dec 22, his game: by day Skyrim lights these far brighter than the clips did - each darker, its colour drawn back toward the cold black he approved)
-DAY = {'feather': 1.0, 'raven_top': 1.0, 'raven_front': 1.0, 'maw_fang': .62, 'maw_gum': .62}; GREY = {'thorn': .85, 'maw_rock': .75, 'maw_fang': .45, 'maw_pit': .5, 'feather': .6}
+DAY = {'feather': 1.0, 'raven_top': 1.0, 'raven_front': 1.0, 'maw_fang': .62, 'maw_gum': .62}; GREY = {'thorn': .95, 'maw_rock': .75, 'maw_fang': .72, 'maw_pit': .5, 'feather': .6}
 def dds(n, size=None, cut=False):
     from assets import write_dds_mips
     a = cv2.imread(str(W / f'{n}_d.png'), -1); y = a[..., :3].astype(np.float32); a[..., :3] = y + (y.mean(2, keepdims=True) - y) * GREY.get(n, 0); b = cv2.imread(str(W / f'{n}_n.png'))
@@ -30,7 +30,7 @@ def thorns():
     for k, c in enumerate(D.CL):
         L, nodes, o = [], [], np.array([c[0][0][0], D.TY[k], 0]); r = []
         for j, (p, HH, R, lx, ly, dl, sd) in enumerate(c):
-            ax = np.array([lx, ly, 1.]); ax /= np.linalg.norm(ax); Rm = rot([-ax[1], ax[0], 1e-6], np.arccos(ax[2])); (V, N, U, T), E = K.thorn(sd, HH, R); q = p - o; nodes.append((f'T{j}', 'FX', *([0, 0, 0]))); lit(L, f'Thorn{j}', 'thorn', (.115, .122, .145), V @ Rm.T + q, N @ Rm.T, U, T, f'T{j}', spec=1.4, gloss=60)
+            ax = np.array([lx, ly, 1.]); ax /= np.linalg.norm(ax); Rm = rot([-ax[1], ax[0], 1e-6], np.arccos(ax[2])); (V, N, U, T), E = K.thorn(sd, HH, R); q = p - o; nodes.append((f'T{j}', 'FX', *([0, 0, 0]))); lit(L, f'Thorn{j}', 'thorn', (.115, .122, .145), V @ Rm.T + q, N @ Rm.T, U, T, f'T{j}', spec=.32, gloss=60)
             for nm, tx, cl, sc, w0, w1, a0 in (('Rg', WHITE, PALE, .95, .10, .34, .22), ('Rs', WISP, COLD, .7, .8, 2.6, .30)):
                 L.append(f'shape {nm}{j} tex={tx} color={f2(cl)},1 scale={sc} blend=add falloff=1 parent=T{j}')
                 for e in E[:2 if nm == 'Rg' else 1]: Q = np.array([e[0] + (e[1] - e[0]) * .4, *e[1:]]); z = np.clip(Q[:, 2] / HH, 0, 1); tube(L, Q @ Rm.T + q, (w0 + (w1 - w0) * z) * (1 - .7 * (z > .99)), np.clip((z - a0) / (1 - a0), 0, 1) ** 1.3, lambda i, u: (u * .8, z[i] * 2), 6)
@@ -41,9 +41,9 @@ def thorns():
 
 def maw():
     L, nodes = [], [('Lip', 'FX', 0, 0, 0), ('Pit', 'FX', 0, 0, 0)]
-    for (V, N, U, T), nm, ti in zip(K.maw_body(), ('maw_rock', 'maw_gum', 'maw_pit'), ((.25, .245, .26), (.34, .25, .25), (.30, .36, .48))): lit(L, nm, nm, ti, V, N, U, T, 'Pit' if nm == 'maw_pit' else 'Lip', spec=.9)
+    for (V, N, U, T), nm, ti in zip(K.maw_body(), ('maw_rock', 'maw_gum', 'maw_pit'), ((.25, .245, .26), (.34, .25, .25), (.30, .36, .48))): lit(L, nm, nm, ti, V, N, U, T, 'Pit' if nm == 'maw_pit' else 'Lip', spec=.16)
     fg = K.maw_fangs(); H.append('\tstruct Fang { float a, r, z, lean; };'); q = []
-    for i, (a, rr, z, ln_, R, lean, bend) in enumerate(fg): nodes.append((f'F{i}', 'Lip', 0, 0, 0)); lit(L, f'Fang{i}', 'maw_fang', (.62, .53, .43), *K.fang(ln_, R, bend, i), parent=f'F{i}', spec=1.0, k=1.5); q.append('{ %.4ff, %.2ff, %.2ff, %.3ff }' % (a, rr, z, lean))
+    for i, (a, rr, z, ln_, R, lean, bend) in enumerate(fg): nodes.append((f'F{i}', 'Lip', 0, 0, 0)); lit(L, f'Fang{i}', 'maw_fang', (.62, .53, .43), *K.fang(ln_, R, bend, i), parent=f'F{i}', spec=.38, k=1.5); q.append('{ %.4ff, %.2ff, %.2ff, %.3ff }' % (a, rr, z, lean))
     write('maw_body', L, nodes); H.append(f'\tinline constexpr Fang kFangs[{len(q)}] = {{ ' + ', '.join(q) + ' };'); H.append(f'\tinline constexpr float kMawLip = {K.LIP:.1f}f, kMawHigh = {K.HGT:.1f}f;')
 
 
