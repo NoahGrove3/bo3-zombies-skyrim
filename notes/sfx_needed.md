@@ -57,3 +57,5 @@ src/CurseTrials.inl (trial pieces), src/Eggs.cpp (egg pieces) and src/Gun.cpp (t
   on the last, wrong_fizzle on a wrong one, chain_break, ring_tick / ring_complete (the Binding), spine_fall (a spine shard appearing).
 
 (Dec 21, approved 23:20) Arcane serpents (cast, flight, bite), Void Rift (cast, tear, pull loop, snap) and the Javelin's strike: made (assets/sound/v2/27_Dec21, tools/voidsounds.py), wired in src/MageFx.inl.
+
+(Dec 22, approved with their clips) the Doomcaller's sword (Afterimage, Long Cut, Doom) and six shouts: made (assets/sound/v2/28_Dec22, tools/doomsounds.py, shoutsounds.py), wired in src/DoomFx.inl.

@@ -1543,6 +1543,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   faster); **the face shows** under the hood. Order: front, back and side pictures (ElevenLabs, made by me) for his approval, then the model, then a turntable on a man and a woman, then in game.
   From the four pictures (references/doomcaller/armor_front/side/back/woman.png; Dec 22, 10:23, "1. Keep. 2. B 3. A"): the design **approved**; the leather a **truer black like
   the sword** (not the pictures' worn brown); the small metal charms hanging off the belt **removed**.
+  (11:59) "2 after the armor is done install the whole class and replace anything spellsword that was old." Built and **installed with the game closed** (Dec 22, 13:19): the armour (tools/doomarmour.py:
+  cuirass with hood, cloak and legs in one, gauntlets, boots; no RaceMenu body sliders), the class in the Spellsword's place with its record ids kept (internal keys still read spellsword / touch_flame..gale =
+  Creeping Dark, Black Wings, Raven Storm, Nightfall, Maw, Shadow Twin; the sword is the 'madness' record, "Word-Wall Blade"), src/DoomShouts.inl (rules), src/DoomFx.inl (looks, the clips' own timings),
+  tools/doomexport.py (thorns, Maw, raven, wings as lit jointed NIFs; src/DoomShapes.h). The shouts are lesser powers on the shout button, their own cooldowns shown on the shout meter. Shares of a zombie's
+  health kept exactly on every night. The Dragon Slayer's quest (The Forging) had asked for kills with each touch: now 5 with each of the six shouts (my call, for him to overrule); Spellbinder's Draught now
+  makes shouts hit 25% harder (my call). The Rapier, touches, imbue looks and old set moved to Data\_to_delete\spellsword_dec22. **Nothing of it seen in game yet.**
 - **Coating the sickle, the cast (Dec 21, 22:55):** the arm sweep posed in code "feels clunky and not smooth" - his pick **A, Skyrim's own self-cast** with a
   one-handed weapon out (mlh/mrh_self*, as Oakflesh is cast): the free hand charges and releases, and on the release the coat lights the blade guard to tip.
   Movement::PoseCoatSweep goes.

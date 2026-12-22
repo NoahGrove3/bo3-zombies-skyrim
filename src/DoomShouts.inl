@@ -40,8 +40,8 @@ int ShoutTier(int a_k)
 	const int i = sp ? Arcana::IndexOf(sp) : -1;
 	return i >= 0 ? std::clamp(Arcana::Ups(i), 0, 3) : 0;
 }
-// a share of one of the dead's health, as he set it, on the scale every spell keeps (it falls gently behind the later nights until the next tier)
-float ShoutPow(int a_t) { return TierPace(a_t) * (0.7f + 0.3f * Arcana::Power()); }
+// (his numbers are shares of a zombie's health, kept exactly on every night; Spellbinder's Draught a quarter more)
+float ShoutPow(int) { return Perks::BladeSpellMult(); }
 // (The Forging, the Dragon Slayer's quest: which shout struck one last)
 struct ShoutMark { int k; std::chrono::steady_clock::time_point at; };
 std::unordered_map<RE::FormID, ShoutMark> g_shoutOn;
@@ -316,7 +316,7 @@ void ShadowCut(const RE::NiPoint3& a_o, const RE::NiPoint3& a_fwd, const RE::NiM
 		if (!f->IsDead()) Gun::Knock(f, 0.35f);
 	}
 }
-void DoomSwing(bool a_power, int a_t, float a_pw)
+void DoomSwing(bool a_power, int a_t, float)
 {
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	if (g_doom.twin > 0) Gun::DoomTwinSwing(a_power, [half = 0.5f * DoomHit(p) * (a_power ? 1.8f : 1.0f)](const RE::NiPoint3& o, const RE::NiPoint3& f, const RE::NiMatrix3& r) { ShadowCut(o, f, r, half, true); });
@@ -331,7 +331,7 @@ void DoomSwing(bool a_power, int a_t, float a_pw)
 	const auto now = std::chrono::steady_clock::now();
 	if (now - last < std::chrono::milliseconds(5000)) return;
 	last = now;
-	Gun::DoomLongCut([share = 0.5f * a_pw](const RE::NiPoint3& o, const RE::NiPoint3& fwd) {
+	Gun::DoomLongCut([share = 0.5f](const RE::NiPoint3& o, const RE::NiPoint3& fwd) {
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		auto* w = p->GetEquippedObject(false);
 		int n = 0;
