@@ -1,0 +1,765 @@
+// (Noah, Dec 22, 01:36 "Those moves are approved", 08:52 "I approve all of it really well done") the Doomcaller's sword moves and six shouts as he
+// approved them: how every piece stands, moves, grows and dies is the clips' own (tools/doommoves.py, tools/doomshouts.py), number for number; the
+// solid pieces are tools/doomexport.py's. What they do to the dead is src/DoomShouts.inl. Included by Gun.cpp after MageFx.inl.
+#include "DoomShapes.h"
+
+namespace
+{
+	constexpr float kPi = 3.14159265f;
+	float Sm(float u) { u = std::clamp(u, 0.0f, 1.0f); return u * u * (3.0f - 2.0f * u); }
+	RE::NiMatrix3 Cols(const RE::NiPoint3& x, const RE::NiPoint3& y, const RE::NiPoint3& z)
+	{
+		RE::NiMatrix3 m;
+		m.entry[0][0] = x.x, m.entry[1][0] = x.y, m.entry[2][0] = x.z, m.entry[0][1] = y.x, m.entry[1][1] = y.y, m.entry[2][1] = y.z, m.entry[0][2] = z.x, m.entry[1][2] = z.y, m.entry[2][2] = z.z;
+		return m;
+	}
+	// a blade held out along an axis, its edge leading one way
+	RE::NiMatrix3 PoseR(RE::NiPoint3 a_axis, RE::NiPoint3 a_lead)
+	{
+		a_axis.Unitize();
+		RE::NiPoint3 l = a_lead - a_axis * a_lead.Dot(a_axis);
+		l.Unitize();
+		return Cols(l, a_axis, l.Cross(a_axis));
+	}
+	// where a scene stands: its own right, ahead and up, and its middle
+	struct Stand { RE::NiPoint3 o; RE::NiMatrix3 r; RE::NiPoint3 At(const RE::NiPoint3& a) const { return o + r * a; } };
+	Stand Before(const RE::NiPoint3& a_at, RE::NiPoint3 a_fwd) { a_fwd.z = 0; if (a_fwd.Length() < 0.01f) a_fwd = { 0, 1, 0 }; return { a_at, Spellcraft::Facing(a_fwd) }; }
+	Stand You(float a_ahead)
+	{
+		auto*       p = RE::PlayerCharacter::GetSingleton();
+		const float z = p->GetAngleZ();
+		const RE::NiPoint3 f{ std::sin(z), std::cos(z), 0.0f };
+		return Before(p->GetPosition() + f * a_ahead, f);
+	}
+	bool FirstPerson() { auto* c = RE::PlayerCamera::GetSingleton(); return c && c->IsInFirstPerson(); }
+
+	// one model of a scene. A model of light alone is hung on the cell's own scene (placed as a reference such a one never drew, Dec 4), a solid one is
+	// placed (hung, a lit one never drew, Dec 13); its light can be turned down, its nodes stood where the scene wants them
+	struct Piece
+	{
+		WorldFx                                                fx;
+		Spellcraft::Fx                                         own;
+		std::unordered_map<RE::BSEffectShaderMaterial*, float> base;
+		std::unordered_map<std::string, RE::NiPoint3>          rest;
+		bool                                                   solid = false, started = false;
+		Piece() = default;
+		Piece(const char* a_n, bool a_solid) : solid(a_solid)
+		{
+			if (solid) { fx = WorldFx(VoidFx(a_n)); return; }
+			own = Spellcraft::Fx{ Spellcraft::LoadPath(VoidFx(a_n)) };
+			if (!own.obj) { logger::warn("doom: {} is missing", a_n); return; }
+			RE::BSVisit::TraverseScenegraphGeometries(own.obj.get(), [](RE::BSGeometry* g) {   // (its own materials: two of them fade apart)
+				auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
+				auto* m = ep ? static_cast<RE::BSEffectShaderMaterial*>(ep->material) : nullptr;
+				if (!m) return RE::BSVisit::BSVisitControl::kContinue;
+				if (auto* nm = static_cast<RE::BSEffectShaderMaterial*>(m->Create())) {
+					nm->CopyMembers(m);
+					ep->SetMaterial(nm, true);
+					nm->~BSEffectShaderMaterial();
+					RE::free(nm);
+				}
+				return RE::BSVisit::BSVisitControl::kContinue;
+			});
+		}
+		RE::NiAVObject* Root() const { return solid ? fx.Obj() : own.obj.get(); }
+		RE::NiAVObject* Node(const std::string& a_n)
+		{
+			auto* o = Root();
+			auto* n = o ? o->GetObjectByName(a_n) : nullptr;
+			if (n) rest.try_emplace(a_n, n->local.translate);
+			return n;
+		}
+		RE::NiPoint3 Rest(const std::string& a_n) { return Node(a_n) ? rest[a_n] : RE::NiPoint3{}; }
+		void Set(const std::string& a_n, const RE::NiPoint3& a_at, const RE::NiMatrix3& a_r, float a_s)
+		{
+			if (auto* n = Node(a_n)) n->local.translate = a_at, n->local.rotate = a_r, n->local.scale = std::max(0.001f, a_s);
+		}
+		void Light(float k)
+		{
+			auto* o = Root();
+			if (!o) return;
+			RE::BSVisit::TraverseScenegraphGeometries(o, [&](RE::BSGeometry* geo) {
+				if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(geo->GetGeometryRuntimeData().shaderProperty.get()))
+					if (auto* m = static_cast<RE::BSEffectShaderMaterial*>(ep->material)) {
+						auto [it, fresh] = base.try_emplace(m, m->baseColorScale);
+						m->baseColorScale = it->second * std::max(0.0f, k);
+					}
+				return RE::BSVisit::BSVisitControl::kContinue;
+			});
+		}
+		void Place(const RE::NiPoint3& a_at, const RE::NiMatrix3& a_r, float a_s)
+		{
+			if (solid) fx.Place(a_at, a_r, std::max(0.001f, a_s));
+			else if (own.obj) {
+				if (!own.obj->parent) own.Attach(SceneFor(a_at));
+				own.Place(a_at, a_r, std::max(0.001f, a_s));
+			}
+			if (!started && Root()) {   // (its smoke begins now, and is always drawn: Dec 21)
+				started = true;
+				StartFromNow(Root());
+				RE::BSVisit::TraverseScenegraphObjects(Root(), [](RE::NiAVObject* x) {
+					if (netimmerse_cast<RE::NiParticleSystem*>(x)) x->GetFlags().set(RE::NiAVObject::Flag::kAlwaysDraw);
+					return RE::BSVisit::BSVisitControl::kContinue;
+				});
+			}
+		}
+		void Pour(bool a_on)   // (its smoke let go or stopped; what is in the air lives out its life)
+		{
+			if (auto* o = Root()) RE::BSVisit::TraverseScenegraphObjects(o, [&](RE::NiAVObject* x) {
+				if (netimmerse_cast<RE::NiParticleSystem*>(x)) for (auto* c = x->GetControllers(); c; c = c->next.get())
+					if (auto* rt = c->GetRTTI(); rt && std::string_view(rt->GetName()).find("Emitter") != std::string_view::npos) { if (a_on) c->Start(0.0f); else c->Stop(); }
+				return RE::BSVisit::BSVisitControl::kContinue;
+			});
+		}
+		void Gone() { fx.Detach(), own.Detach(); }
+	};
+	struct Show
+	{
+		std::vector<Piece>              p;
+		float                           t = 0;
+		std::function<bool(Show&, float)> run;   // (false: over)
+		std::unordered_set<int>         done;
+		bool At(int a_k, float a_when) { return t >= a_when && done.insert(a_k).second; }
+	};
+	std::vector<std::unique_ptr<Show>> g_shows;
+	void Begin(float a_t0, std::vector<Piece> a_p, std::function<bool(Show&, float)> a_run)
+	{
+		if (g_shows.size() > 14) return;
+		auto s = std::make_unique<Show>();
+		s->t = a_t0, s->p = std::move(a_p), s->run = std::move(a_run);
+		g_shows.push_back(std::move(s));
+	}
+	std::vector<Piece> Pieces() { return {}; }
+	template <class... A> std::vector<Piece> Pieces(A&&... a) { std::vector<Piece> v; v.reserve(sizeof...(a)); (v.push_back(std::forward<A>(a)), ...); return v; }
+
+	// one model grown from a size to another over its life, at a share of its light (the clips' grown())
+	void Burst(const char* a_n, const RE::NiPoint3& a_at, const RE::NiMatrix3& a_r, float a_from, float a_to, float a_life, float a_light)
+	{
+		GrowTurned(VoidFx(a_n), a_at, a_r, a_to, a_life, a_light, a_from);
+	}
+	void Smoke(const char* a_n, const RE::NiPoint3& a_at, float a_scale, float a_life, const RE::NiPoint3& a_dir = { 0, 1, 0 }) { PsysFxAt(VoidFx(a_n), a_at, a_scale, 0.0f, a_life, a_dir); }
+	RE::NiMatrix3 Yaw(float a) { return AboutAxis({ 0, 0, 1 }, a); }
+	RE::NiPoint3 Floor(const RE::NiPoint3& a_at) { RE::NiPoint3 g; return GroundUnder(a_at + RE::NiPoint3{ 0, 0, 90.0f }, 420.0f, g) ? g : a_at; }
+
+	// ---- the sword's own cut, as the shadow makes it
+	const float kTau = 0.34907f;   // (20 degrees)
+	const RE::NiPoint3 kSide{ std::cos(kTau), 0.0f, std::sin(kTau) }, kFwd{ 0, 1, 0 }, kSwp{ 6.0f, 9.0f, 87.0f };
+	float CutAngle(float t)
+	{
+		if (t < 0.30f) return 0.62f + 0.78f * Sm(t / 0.30f);
+		if (t < 0.50f) { const float u = (t - 0.30f) / 0.20f; return 1.40f - 2.85f * (u * u * (1.9f - 0.9f * u)); }
+		return -1.45f - 0.12f * Sm((t - 0.50f) / 0.2f);
+	}
+	void CutPose(const Stand& w, Piece& a_pc, float a_phi, float a_reach, float a_scale)
+	{
+		const RE::NiPoint3 ax = kFwd * std::cos(a_phi) + kSide * std::sin(a_phi);
+		a_pc.Place(w.At(kSwp + ax * a_reach), w.r * PoseR(ax, kFwd * std::sin(a_phi) - kSide * std::cos(a_phi)), a_scale);
+	}
+	// the cut it leaves in the air: opened length by length as the blade passes, then broken into shards that turn and go to smoke
+	void WakePose(const Stand& w, Piece& a_pc, const RE::NiPoint3& a_off, float a_scale, float f, float cl)
+	{
+		constexpr int NW = 16;
+		for (int k = 0; k < NW; ++k) {
+			const float q = (k + 0.5f) / NW, a = std::clamp((f - q) * NW * 0.8f + 0.8f, 0.0f, 1.0f), c = std::clamp(cl * 1.6f - 0.6f * static_cast<float>((k * 7) % 5) / 5.0f, 0.0f, 1.0f);
+			const std::string nm = fmt::format("S{}", k);
+			const RE::NiPoint3 n = a_pc.Rest(nm);
+			RE::NiPoint3 d = n;
+			if (d.Length() > 0.01f) d.Unitize();
+			a_pc.Set(nm, n + d * (26.0f * c) + RE::NiPoint3{ 0, 0, 5.0f * std::sin(k * 4.0f) * c }, AboutAxis({ std::sin(k * 2.1f), std::cos(k * 1.3f), std::sin(k * 3.7f + 1.0f) }, 1.5f * c * (1 + k % 3)), a * std::pow(1.0f - c, 0.8f));
+		}
+		a_pc.Light(std::pow(1.0f - cl, 1.2f));
+		a_pc.Place(w.At(kSwp + a_off), w.r * Cols(kSide, kFwd, kSide.Cross(kFwd)), a_scale);
+	}
+	void ShadeBite(RE::Actor* a_f, const RE::NiMatrix3& a_r, float a_light)
+	{
+		const RE::NiPoint3 c = FoeCentre(a_f);
+		Burst("shade_hit", c, a_r, 0.55f, 1.10f, 0.24f, a_light);
+		Smoke("shade_smoke", c, 0.9f, 1.8f);
+		FlashLight(gen::kLightGhost, c + RE::NiPoint3{ 0, 0, 20.0f }, 0.24f, 0.8f, 0.0f);
+	}
+}
+
+// ---- Tier I, Afterimage: half a second behind you, your sword's shadow makes the same cut
+void DoomAfterimage(std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, const RE::NiMatrix3&)> a_hit)
+{
+	constexpr float LAG = 0.50f, HIT = 0.405f, k = 1.32f;
+	Begin(0.0f, Pieces(Piece("shade_blade", false), Piece("shade_wake", false)), [a_hit](Show& s, float) {
+		const Stand w = You(20.0f);
+		const float ts = s.t - LAG;
+		if (ts < 0.08f) return true;
+		const float a = std::clamp((ts - 0.08f) / 0.10f, 0.0f, 1.0f), b = std::clamp((0.70f - ts) / 0.12f, 0.0f, 1.0f);
+		if (s.At(1, 0.24f + LAG)) Sfx(gen::Sound::sx_shade_swing, nullptr, 0.95f, 0.05f);
+		if (b > 0) CutPose(w, s.p[0], CutAngle(ts), 25.0f * k, k * std::max(0.02f, a * b)), s.p[0].Light(a * b);
+		else if (s.At(2, 0)) s.p[0].Gone();
+		const float cl = std::clamp((ts - 0.52f) / 0.40f, 0.0f, 1.0f), f = std::clamp((1.22f - CutAngle(ts)) / 2.5f, 0.0f, 1.0f);
+		if (ts > 0.30f && cl < 1) WakePose(w, s.p[1], {}, 1.0f, f, cl);
+		for (int i = 0; i < 5; ++i) if (f > 0.1f + 0.2f * i && s.At(10 + i, 0)) {   // (the smoke the cut leaves)
+			const float an = 1.22f - 2.5f * (0.1f + 0.2f * i);
+			Smoke("shade_trail", w.At(kSwp + kSide * (std::sin(an) * 108.0f) + kFwd * (std::cos(an) * 108.0f)), 1.0f, 1.6f, w.r * (kFwd * std::cos(an) + kSide * std::sin(an)));
+		}
+		if (s.At(3, HIT + LAG) && a_hit) a_hit(w.o, w.r * kFwd, w.r);
+		return cl < 1.0f;
+	});
+}
+void DoomBite(RE::Actor* a_f, const RE::NiMatrix3& a_r, bool a_first)
+{
+	ShadeBite(a_f, a_r, 1.0f);
+	const RE::NiPoint3 c = FoeCentre(a_f);
+	Sfx(gen::Sound::sx_shade_cut, &c, a_first ? 1.0f : 0.6f, 0.06f);
+	if (a_first) Shake(0.45f, c, 0.25f);
+}
+
+// ---- Tier II, Long Cut: a blade of shadow nine metres long gathers over your shoulder, hangs, and comes down through everything ahead
+void DoomLongCut(std::function<void(const RE::NiPoint3&, const RE::NiPoint3&)> a_slam)
+{
+	constexpr float T1 = 0.79f;
+	const Stand w = You(0.0f);
+	auto fall = [](float t) { if (t < 0.62f) return 1.46f + 0.20f * Sm(t / 0.62f); const float u = std::clamp((t - 0.62f) / 0.17f, 0.0f, 1.0f); return 1.66f - 1.675f * std::pow(u, 2.1f); };
+	Begin(0.15f, Pieces(Piece("long_blade", false), Piece("long_split", false)), [w, fall, a_slam](Show& s, float) {
+		constexpr int NB = 12, NC = 12;
+		const float t = s.t, a = t - T1, ang = fall(t), form = Sm((t - 0.22f) / 0.36f), cr = std::clamp((a - 0.42f) / 0.55f, 0.0f, 1.0f), dn = std::clamp((t - 0.62f) / 0.17f, 0.0f, 1.0f);
+		if (s.At(1, 0.20f)) Sfx(gen::Sound::sx_long_fall, nullptr, 1.0f);
+		if (form > 0 && cr < 1) {
+			const RE::NiPoint3 ax{ 0, std::cos(ang), std::sin(ang) }, lead{ 0, std::sin(ang), -std::cos(ang) };
+			const RE::NiPoint3 piv = RE::NiPoint3{ 0, 130, 60 } * (1 - dn) + RE::NiPoint3{ 0, 40, 16 } * dn + RE::NiPoint3{ 0, 0, a > 0 ? 1.3f * std::sin(a * 90) * std::exp(-a * 14) : 0.0f };
+			for (int k = 0; k < NB; ++k) {
+				const float q = (k + 0.5f) / NB, g = std::clamp(form * 1.5f - q * 0.5f, 0.0f, 1.0f), d = std::clamp(cr * 1.8f - 0.8f * (1 - q) - 0.15f * ((k * 5) % 3), 0.0f, 1.0f);
+				const std::string nm = fmt::format("B{}", k);
+				s.p[0].Set(nm, s.p[0].Rest(nm) + RE::NiPoint3{ std::sin(k * 2.7f) * 26 * d, 0, std::cos(k * 1.9f) * 20 * d }, AboutAxis({ std::sin(k * 2.1f), 0.4f, std::cos(k * 1.7f) }, 0.8f * d), std::sqrt(g) * std::pow(1 - d, 0.8f));
+			}
+			s.p[0].Light(form * (1 - cr) * (1 + (a > 0 ? 1.2f * std::exp(-a * 7) : 0.0f)));
+			s.p[0].Place(w.At(piv), w.r * PoseR(ax, lead), 1.0f);
+			if (a > 0.40f && s.At(2, 0)) s.p[0].Pour(false);
+		} else if (cr >= 1 && s.At(3, 0)) s.p[0].Gone();
+		if (s.At(4, T1)) {
+			Sfx(gen::Sound::sx_long_slam, nullptr, 1.0f);
+			Shake(0.9f, w.o, 0.55f);
+			Smoke("long_dust", w.At({ 0, 40, 0 }), 0.8f, 2.8f, w.r * kFwd);
+			for (auto [y, v] : { std::pair{ 170.0f, 300.0f }, { 360.0f, 340.0f }, { 560.0f, 300.0f } }) ThrowStones(Floor(w.At({ 0, y, 0 })), v, 1.0f);
+			for (auto [y, z] : { std::pair{ 230.0f, 1.0f }, { 520.0f, 0.8f } }) Burst("long_hit", Floor(w.At({ 0, y, 0 })) + RE::NiPoint3{ 0, 0, 20 }, w.r * Yaw(y), 0.45f * z, 1.2f * z, 0.22f, 1.0f), FlashLight(gen::kLightGhost, w.At({ 0, y - 40, 60 }), 0.5f, 1.8f, 0.2f);
+			if (a_slam) a_slam(w.o, w.r * kFwd);
+		}
+		if (s.At(5, T1 + 0.46f)) Smoke("long_crumble", w.At({ 0, 40, 0 }), 0.8f, 2.6f, w.r * kFwd);
+		if (a >= 0) {
+			const float e = std::clamp(a / 0.13f, 0.0f, 1.0f), cl = std::clamp((a - 1.45f) / 0.55f, 0.0f, 1.0f);
+			for (int k = 0; k < NC; ++k) {
+				const float q = static_cast<float>(k) / NC;
+				const std::string nm = fmt::format("C{}", k);
+				s.p[1].Set(nm, s.p[1].Rest(nm) - RE::NiPoint3{ 0, 0, 4.0f * std::clamp(cl * 1.5f - 0.5f * q, 0.0f, 1.0f) }, RE::NiMatrix3{}, std::max(0.002f, std::clamp((e - q) * NC * 0.8f, 0.0f, 1.0f)));
+			}
+			s.p[1].Light((1.25f * std::exp(-a * 2.2f) + 0.5f) * (1 - cl));
+			// (laid along the ground: tipped to the slope between your feet and its far end)
+			const RE::NiPoint3 a0 = Floor(w.At({ 0, 60, 0 })), a1 = Floor(w.At({ 0, 600, 0 }));
+			s.p[1].Place(a0 + RE::NiPoint3{ 0, 0, 2.0f }, Spellcraft::Facing(a1 - a0), 1.0f);
+			return cl < 1.0f;
+		}
+		return true;
+	});
+}
+
+// ---- Legendary, Doom: the sword woken - lightning crawling on the blade, smoke pouring off it - for as long as it stays so
+namespace { std::array<Piece, 2> g_doomWake; bool g_doomOn = false; float g_doomT = 0; }
+void DoomAwake(bool a_on)
+{
+	if (a_on == g_doomOn) return;
+	g_doomOn = a_on, g_doomT = 0;
+	if (a_on) {
+		for (auto& p : g_doomWake) p = Piece("doom_wake", false);
+		Sfx(gen::Sound::sx_doom_toll, nullptr, 1.0f);
+		auto* pl = RE::PlayerCharacter::GetSingleton();
+		if (auto* root = pl->Get3D(FirstPerson())) if (auto* n = root->GetObjectByName("WEAPON")) Smoke("doom_burst", FirstPerson() ? ViewmodelToWorld(n->world.translate) : n->world.translate, 0.8f, 2.0f, { n->world.rotate.entry[0][1], n->world.rotate.entry[1][1], n->world.rotate.entry[2][1] });
+		Shake(0.45f, pl->GetPosition(), 0.4f);
+	} else {
+		for (auto& p : g_doomWake) p.Gone(), p = Piece{};
+		Audio::LoopStop(0x444F4F4Dull, 300);
+	}
+}
+void TickDoomWake(float a_delta)
+{
+	if (!g_doomOn) return;
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p || !p->Is3DLoaded()) return;
+	g_doomT += a_delta;
+	const bool out = p->AsActorState()->IsWeaponDrawn() && Classes::SwordClass(p->GetEquippedObject(false)) == 3;
+	const float fl = std::exp(-g_doomT * 2.6f) * (0.8f + 0.2f * std::sin(g_doomT * 40));
+	for (int v = 0; v < 2; ++v) {
+		auto& pc = g_doomWake[v];
+		auto* root = p->Get3D(v == 1);
+		auto* wn = root ? root->GetObjectByName("WEAPON") : nullptr;
+		auto* node = wn ? wn->AsNode() : nullptr;
+		if (!pc.own.obj) continue;
+		if (!out || !node) { pc.own.Detach(); continue; }
+		if (pc.own.obj->parent != node) { pc.own.Attach(node), pc.own.obj->local = RE::NiTransform{}, StartFromNow(pc.own.obj.get()); }
+		RE::BSVisit::TraverseScenegraphObjects(pc.own.obj.get(), [](RE::NiAVObject* x) { if (netimmerse_cast<RE::NiParticleSystem*>(x)) x->GetFlags().set(RE::NiAVObject::Flag::kAlwaysDraw); return RE::BSVisit::BSVisitControl::kContinue; });
+		pc.Light(std::min(1.0f, g_doomT * 6) * (0.6f + 0.7f * fl));
+	}
+	if (out && g_doomT > 0.5f) { if (!Audio::Looping(0x444F4F4Dull)) Audio::LoopAt(0x444F4F4Dull, gen::Sound::sx_doom_loop, p->GetPosition(), 0.4f); Audio::LoopMove(0x444F4F4Dull, p->GetPosition()); }
+	else Audio::LoopStop(0x444F4F4Dull, 300);
+}
+
+// ---- Creeping Dark: black stone thorns tearing up out of the ground, one stand after another, straight ahead
+void DoomThorns(const RE::NiPoint3& a_from, const RE::NiPoint3& a_fwd, int a_n, float a_hold, std::function<void(int, const RE::NiPoint3&)> a_rise)
+{
+	constexpr float T0 = 0.55f;
+	const Stand w = Before(a_from, a_fwd);
+	const int n = std::clamp(a_n, 1, 15);
+	std::vector<Piece> pc;
+	std::vector<RE::NiPoint3> at;
+	for (int k = 0; k < n; ++k) {
+		const RE::NiPoint3 g = Floor(w.At({ doom::kThornAt[k][0], doom::kThornAt[k][1], 0 }));
+		if (k && std::abs(g.z - at.back().z) > 110.0f) break;   // (a wall or a drop: the line ends there)
+		pc.emplace_back(fmt::format("thorn_c{}", k).c_str(), true), at.push_back(g);
+	}
+	Sfx(gen::Sound::sx_sh_thorns, nullptr, 1.0f);
+	Begin(T0 - 0.05f, std::move(pc), [w, n, at, a_hold, a_rise](Show& s, float) {
+		bool live = false;
+		for (int k = 0; k < static_cast<int>(at.size()); ++k) {
+			const float born = T0 + 0.045f + k * 0.034f, a = s.t - born;
+			if (a <= 0) { live = true; continue; }
+			if (s.At(100 + k, 0)) {
+				Smoke("thorn_dust", at[k], 0.8f, 2.0f);
+				Shake(0.30f * (1.0f - k / 26.0f), at[k], 0.18f);
+				if (k % 4 == 0) ThrowStones(at[k], 250.0f + 14.0f * k, 1.0f);
+				if (k % 3 == 0) FlashLight(gen::kLightGhost, at[k] + RE::NiPoint3{ 0, 0, 70.0f }, 0.35f, 0.8f, 0.1f);
+				const auto m = g_grows.size();
+				SplitGround("thorn_crack", at[k], 1.0f, 0.07f, a_hold, 0.45f);
+				if (g_grows.size() == m + 1) g_grows.back().light0 = 0.10f;
+				if (a_rise) a_rise(k, at[k]);
+			}
+			const float end = a_hold + 0.025f * (n - k), dn = std::clamp((a - end) / 0.45f, 0.0f, 1.0f);
+			if (dn > 0 && s.At(200 + k, 0)) Smoke("thorn_fall", at[k], 0.8f, 2.0f);
+			for (int j = 0; j < 6; ++j) {
+				const auto& th = doom::kThorns[k][j];
+				const float b = a - th.dl, u = std::clamp(b / 0.075f, 0.0f, 1.0f);
+				const float up = std::pow(u, 0.6f) + 0.10f * std::sin(std::clamp((b - 0.05f) / 0.16f, 0.0f, 1.0f) * kPi) - dn * dn * 1.25f;
+				s.p[k].Set(fmt::format("T{}", j), RE::NiPoint3{ th.ax, th.ay, th.az } * (-th.h * 1.02f * (1.0f - up)), RE::NiMatrix3{}, b <= 0 || dn >= 1 ? 0.001f : 1.0f);
+			}
+			if (dn < 1) s.p[k].Place(at[k], w.r, 1.0f), live = true;
+			else if (s.At(300 + k, 0)) s.p[k].Gone();
+		}
+		return live;
+	});
+}
+void DoomThornBite(RE::Actor* a_f) { Burst("shade_hit", FoeCentre(a_f), Yaw(Rnd(0, 6.28f)), 0.4f, 1.0f, 0.2f, 0.55f); }
+
+// ---- Black Wings: great wings of black feathers open behind you, beat once, and you are through them
+void DoomWings(float a_dist, std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, const RE::NiPoint3&)> a_pass, std::function<void()> a_end)
+{
+	constexpr float T0 = 0.60f, T1 = 0.94f, kGo = 0.38f;
+	const Stand w = You(0.0f);
+	const RE::NiPoint3 fwd = w.r * kFwd;
+	// (how far the world lets you: never into a wall, felt for at the knee and the chest)
+	float dist = a_dist;
+	for (const float z : { 45.0f, 95.0f }) { const RE::NiPoint3 a = w.o + RE::NiPoint3{ 0, 0, z }; dist = std::min(dist, Spellcraft::WorldHit(a, a + fwd * (a_dist + 45.0f)) * (a_dist + 45.0f) - 45.0f); }
+	dist = std::max(0.0f, dist);
+	Sfx(gen::Sound::sx_sh_wings, nullptr, 1.0f);
+	struct Go { float y = 0; float z = 0; bool set = false; };
+	auto go = std::make_shared<Go>();
+	Begin(0.38f, Pieces(Piece("wing_R", true), Piece("wing_L", true), Piece("wing_shedR", false), Piece("wing_shedL", false)), [w, fwd, dist, a_pass, a_end, go](Show& s, float) {
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		const float t = s.t, y = dist * Sm(std::pow(std::clamp((t - T0) / kGo, 0.0f, 1.0f), 0.85f));
+		if (!go->set) go->z = p->GetPosition().z, go->set = true;
+		if (s.At(1, T0)) {
+			Smoke("wing_burst", p->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f } - fwd * 10.0f, FirstPerson() ? 0.4f : 0.8f, 2.0f, fwd);
+			Shake(0.27f, p->GetPosition(), 0.3f);
+			ThrowStones(w.o, 190.0f, 1.0f);
+		}
+		if (y > go->y + 0.5f) {
+			const RE::NiPoint3 from = w.o + fwd * go->y;
+			RE::NiPoint3 to = w.o + fwd * y, g;
+			if (GroundUnder({ to.x, to.y, go->z + 40.0f }, 160.0f, g) && g.z < go->z + 75.0f) go->z = std::max(g.z, go->z - 40.0f);   // (over a rise, down a step)
+			to.z = go->z + 2.0f;
+			p->SetPosition(to, true);
+			if (a_pass) a_pass({ from.x, from.y, to.z }, to, fwd);
+			go->y = y;
+		}
+		if (s.At(2, T1 + 0.10f) && a_end) a_end();
+		if (s.At(3, T1 + 0.24f)) Smoke("wing_burst", p->GetPosition() + RE::NiPoint3{ 0, 0, 84.0f } - fwd * 26.0f, FirstPerson() ? 0.22f : 0.45f, 2.0f, fwd), s.p[2].Pour(false), s.p[3].Pour(false);
+		const float op = Sm((t - 0.22f) / 0.24f) * (1 - Sm((t - T1 - 0.22f) / 0.28f)), dash = std::exp(-std::pow((t - T0 - 0.17f) / 0.16f, 2.0f));
+		float a = -0.75f + 0.35f * Sm((t - 0.22f) / 0.2f) - 0.55f * std::exp(-std::pow((t - T0 + 0.04f) / 0.07f, 2.0f)) + 1.5f * Sm((t - T0) / 0.12f) * (1 - Sm((t - T0 - 0.14f) / 0.22f));
+		const bool fp = FirstPerson();
+		if (fp) a = a * 0.60f + 0.70f;
+		const float yaw = p->GetAngleZ();
+		const Stand me = Before(p->GetPosition(), { std::sin(yaw), std::cos(yaw), 0 });
+		if (op > 0.02f) {
+			auto sw = [&](float q) { return a * (0.55f + 0.45f * q) - 0.55f * q * q * (a + 0.4f) * (t > T0 ? 1.0f : 0.3f) + 0.05f * std::sin(t * 9 - q * 4) - (1 - op) * 0.9f * q; };
+			for (int side = 0; side < 2; ++side) {
+				const float sg = side == 0 ? 1.0f : -1.0f;
+				float was = 0;
+				for (int i = 0; i < doom::kWingParts; ++i) {
+					const float an = sw((i + 0.5f) / doom::kWingParts);
+					const std::string nm = fmt::format("W{}", i);
+					s.p[side].Set(nm, s.p[side].Rest(nm), Yaw(sg * (an - was)), 1.0f);
+					was = an;
+				}
+				const float k = (fp ? 0.62f : 0.86f) * (0.35f + 0.65f * op);
+				s.p[side].Place(me.At({ sg * (fp ? 30.0f : 5.0f), fp ? 26.0f : -13.0f, 92.0f - 10.0f * dash - (fp ? 14.0f : 0.0f) }), me.r, k);
+				if (!fp || op > 0.25f) s.p[2 + side].Place(me.At({ 0, fp ? -40.0f : -10.0f, 96 }), me.r * Yaw(sg * a * 0.8f), 1.0f);
+			}
+		} else if (t > T1) for (int side = 0; side < 2; ++side) if (s.At(4 + side, 0)) s.p[side].Gone();
+		return t < T1 + 1.6f;
+	});
+}
+void DoomWingBite(RE::Actor* a_f, float a_side)
+{
+	const RE::NiPoint3 c = FoeCentre(a_f);
+	Burst("wing_hit", c, Yaw(a_side * 0.3f - RE::PlayerCharacter::GetSingleton()->GetAngleZ()), 0.5f, 1.0f, 0.22f, 1.0f);
+	Smoke("raven_burst", c, 0.7f, 2.0f);
+	FlashLight(gen::kLightGhost, c, 0.22f, 0.8f, 0.0f);
+	Sfx(gen::Sound::sx_sh_wingcut, &c, 0.65f, 0.06f);
+	Shake(0.27f, c, 0.2f);
+}
+
+// ---- Raven Storm: black ravens out of the smoke at your mouth, up and round, each down on its own one
+namespace
+{
+	// a natural cubic through its points (the clips' own paths)
+	struct Spline
+	{
+		std::vector<float>        u;
+		std::vector<RE::NiPoint3> p, m;
+		Spline(std::vector<float> a_u, std::vector<RE::NiPoint3> a_p) : u(std::move(a_u)), p(std::move(a_p)), m(p.size())
+		{
+			const int n = static_cast<int>(p.size());
+			std::vector<float> c(n, 0.0f);
+			for (int i = 1; i < n - 1; ++i) {
+				const float h0 = u[i] - u[i - 1], h1 = u[i + 1] - u[i], q = 2 * (h0 + h1) - h0 * c[i - 1];
+				c[i] = h1 / q;
+				m[i] = (((p[i + 1] - p[i]) * (1 / h1) - (p[i] - p[i - 1]) * (1 / h0)) * 6.0f - m[i - 1] * h0) * (1 / q);
+			}
+			for (int i = n - 2; i > 0; --i) m[i] = m[i] - m[i + 1] * c[i];
+		}
+		RE::NiPoint3 At(float x, int d) const
+		{
+			int i = 0;
+			while (i + 2 < static_cast<int>(u.size()) && x > u[i + 1]) ++i;
+			const float h = u[i + 1] - u[i], a = (u[i + 1] - x) / h, b = (x - u[i]) / h;
+			if (d == 0) return p[i] * a + p[i + 1] * b + (m[i] * (a * a * a - a) + m[i + 1] * (b * b * b - b)) * (h * h / 6);
+			if (d == 1) return (p[i + 1] - p[i]) * (1 / h) + (m[i + 1] * (3 * b * b - 1) - m[i] * (3 * a * a - 1)) * (h / 6);
+			return m[i] * a + m[i + 1] * b;
+		}
+	};
+	struct Bird { RE::ActorHandle on; RE::NiPoint3 aim, from; float t0 = 0, T = 1; bool again = false, done = false; };
+}
+void DoomRavens(const std::vector<RE::ActorHandle>& a_on, std::function<RE::ActorHandle(RE::Actor*, bool)> a_strike)
+{
+	constexpr float T0 = 0.50f;
+	const Stand w = You(0.0f);
+	auto birds = std::make_shared<std::vector<Bird>>();
+	std::vector<Piece> pc;
+	for (int k = 0; k < static_cast<int>(a_on.size()); ++k) {
+		Bird b{ a_on[k] };
+		b.t0 = T0 + 0.035f * k, b.T = 1.35f + 0.05f * (k % 5) + 0.03f * k;
+		auto f = a_on[k].get();
+		b.aim = f ? FoeCentre(f.get()) : w.At({ Rnd(-300, 300), Rnd(500, 900), 40 });
+		birds->push_back(b);
+		pc.emplace_back("raven_bird", true), pc.emplace_back("raven_trail", false);
+	}
+	Sfx(gen::Sound::sx_sh_flock, nullptr, 1.0f);
+	Smoke("wing_burst", w.At({ 0, 70, 100 }), 0.42f, 2.0f, w.r * kFwd);
+	Shake(0.2f, w.o, 0.3f);
+	Begin(T0 - 0.02f, std::move(pc), [w, birds, a_strike](Show& s, float) {
+		const RE::NiMatrix3 inv = w.r.Transpose();
+		bool live = false;
+		for (int k = 0; k < static_cast<int>(birds->size()); ++k) {
+			auto& b = (*birds)[k];
+			if (b.done) { if (s.t < b.t0 + b.T + 1.2f) live = true; else if (s.At(500 + k, 0)) s.p[2 * k + 1].Gone(); continue; }
+			live = true;
+			const float u = (s.t - b.t0) / b.T;
+			if (u <= 0) continue;
+			auto f = b.on.get();
+			if (f && !f->IsDisabled()) b.aim = FoeCentre(f.get());
+			const RE::NiPoint3 e = inv * (b.aim - w.o);
+			std::vector<RE::NiPoint3> P;
+			std::vector<float> U;
+			if (!b.again) {
+				const RE::NiPoint3 q{ 0, 44, 108 };
+				const float sd = (k % 2 ? -1.0f : 1.0f) * (1 + 0.35f * (k / 2)), h = e.z + 108.0f + 22.0f * (k % 4);
+				P = { q, q + RE::NiPoint3{ sd * 46, 60, 30 }, q + RE::NiPoint3{ sd * 120, 170, 96.0f + (8 * k) % 30 }, { e.x * 0.6f + sd * 70, e.y * 0.72f, h + 40 }, { e.x + sd * 16, e.y - 60, h - 6 }, e };
+				U = { 0, 0.14f, 0.36f, 0.64f, 0.84f, 1.0f };
+			} else {
+				const RE::NiPoint3 q = inv * (b.from - w.o);
+				P = { q, q + RE::NiPoint3{ 40, 90, 90 }, (q + e) * 0.5f + RE::NiPoint3{ 20, 60, 170 }, e };
+				U = { 0, 0.25f, 0.62f, 1.0f };
+			}
+			const Spline cs(U, P);
+			if (u < 1) {
+				const RE::NiPoint3 q = cs.At(u, 0), ac = cs.At(u, 2);
+				RE::NiPoint3 v = cs.At(u, 1);
+				v.Unitize();
+				RE::NiPoint3 sid = v.Cross({ 0, 0, 1 });
+				if (sid.Length() < 0.01f) sid = { 1, 0, 0 };
+				sid.Unitize();
+				const float bank = std::clamp(ac.Dot(sid) / 900.0f, -1.0f, 1.0f);
+				const RE::NiPoint3 up = sid.Cross(v), xr = sid * std::cos(bank) - up * std::sin(bank);
+				const RE::NiMatrix3 R = w.r * Cols(xr, v, xr.Cross(v));
+				const float dive = Sm((u - 0.74f) / 0.12f), fl = 0.72f * std::sin(s.t * 15 + k * 1.9f) * (1 - 0.8f * dive) + 0.12f + 0.25f * dive, a2 = fl * 0.75f - 0.075f * std::cos(fl * 2), fold = 0.85f * dive;
+				auto& pc = s.p[2 * k];
+				for (const float sg : { 1.0f, -1.0f }) {
+					const char* c = sg > 0 ? "R" : "L";
+					pc.Set(std::string("In") + c, pc.Rest(std::string("In") + c), AboutAxis({ 0, 1, 0 }, -sg * fl), 1.0f);
+					pc.Set(std::string("Out") + c, pc.Rest(std::string("Out") + c), AboutAxis({ 0, 1, 0 }, -sg * a2) * Yaw(-sg * 0.95f * fold), 1.0f);
+				}
+				const RE::NiPoint3 at = w.At(q);
+				pc.Place(at, R, b.again ? 0.92f : 0.50f + 0.42f * Sm(u * 5));
+				s.p[2 * k + 1].Place(w.At(q - v * 14.0f), R, 1.0f);
+				continue;
+			}
+			// (it is in)
+			const RE::NiPoint3 at = b.aim;
+			Burst("raven_hit", at, Yaw(k * 0.7f), 0.45f, 0.85f, 0.22f, 1.0f);
+			Smoke("raven_burst", at, 0.9f, 2.0f);
+			if (k % 2 == 0) FlashLight(gen::kLightGhost, at, 0.22f, 0.9f, 0.0f);
+			Sfx(gen::Sound::sx_sh_dive, &at, 0.7f, 0.05f);
+			Shake(0.15f, at, 0.2f);
+			RE::ActorHandle next = a_strike ? a_strike(f.get(), b.again) : RE::ActorHandle{};
+			if (next && !b.again) b.on = next, b.from = at, b.t0 = s.t + 0.02f, b.T = 0.95f, b.again = true;   // (The flock returns)
+			else b.done = true, s.p[2 * k].Gone(), s.p[2 * k + 1].Pour(false), b.t0 = s.t, b.T = 0;
+		}
+		return live;
+	});
+}
+
+// ---- a body turned to living shadow: its own shape, solid black, a cold light along its outline (Shadow Twin, Nightfall)
+namespace
+{
+	struct Shaded { RE::NiPointer<RE::BSGeometry> g; RE::BSLightingShaderMaterialBase* was; };
+	std::unordered_map<RE::FormID, std::vector<Shaded>> g_shaded;
+}
+void ShadeBody(RE::Actor* a_a, bool a_on)
+{
+	if (!a_a) return;
+	auto& had = g_shaded[a_a->GetFormID()];
+	if (!a_on) {
+		for (auto& s : had) {
+			auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(s.g->GetGeometryRuntimeData().shaderProperty.get());
+			if (lp && s.was) lp->SetMaterial(s.was, true);
+			if (s.was) s.was->~BSLightingShaderMaterialBase(), RE::free(s.was);
+		}
+		g_shaded.erase(a_a->GetFormID());
+		static auto* rim = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kShadeRim, gen::kPlugin);
+		if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([a_a](RE::ShaderReferenceEffect* e) {
+			if (e && e->effectData == rim && e->target.get().get() == a_a) e->finished = true;
+			return RE::BSContainer::ForEachResult::kContinue;
+		});
+		return;
+	}
+	static RE::NiPointer<RE::NiTexture> black;
+	if (!black) RE::BSShaderManager::GetTexture("textures\\CurseOfAlduin\\fx\\shade_black.dds", true, black, false);
+	if (!black) return;
+	int n = 0;
+	for (const bool first : { false, true }) {
+		auto* root = first && !a_a->IsPlayerRef() ? nullptr : a_a->Get3D(first);
+		if (!root) continue;
+		RE::BSVisit::TraverseScenegraphGeometries(root, [&](RE::BSGeometry* g) {
+			auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
+			auto* m = lp ? static_cast<RE::BSLightingShaderMaterialBase*>(lp->material) : nullptr;
+			if (!m || m->diffuseTexture.get() == black.get() || g->GetAppCulled()) return RE::BSVisit::BSVisitControl::kContinue;
+			for (auto& s : had) if (s.g.get() == g) return RE::BSVisit::BSVisitControl::kContinue;
+			auto* keep = static_cast<RE::BSLightingShaderMaterialBase*>(m->Create());
+			auto* nm = static_cast<RE::BSLightingShaderMaterialBase*>(m->Create());
+			if (!keep || !nm) return RE::BSVisit::BSVisitControl::kContinue;
+			keep->CopyMembers(m), nm->CopyMembers(m);
+			nm->diffuseTexture = RE::NiPointer<RE::NiSourceTexture>(static_cast<RE::NiSourceTexture*>(black.get()));
+			nm->specularColor = { 0.55f, 0.72f, 0.95f }, nm->specularColorScale = 0.35f;
+			lp->SetMaterial(nm, true);
+			nm->~BSLightingShaderMaterialBase();
+			RE::free(nm);
+			had.push_back({ RE::NiPointer<RE::BSGeometry>(g), keep });
+			++n;
+			return RE::BSVisit::BSVisitControl::kContinue;
+		});
+	}
+	logger::info("doom: {} turned to shadow ({} shapes)", a_a->GetName(), n);
+	if (auto* rim = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kShadeRim, gen::kPlugin)) a_a->ApplyEffectShader(rim, 20.0f);
+}
+
+// ---- Nightfall: the dark drawn in round you, your body gone to shadow, smoke coming off it as you walk
+void DoomNight(std::function<bool()> a_on)
+{
+	constexpr float T0 = 0.50f, TH = T0 + 0.85f;
+	Sfx(gen::Sound::sx_sh_night, nullptr, 1.0f);
+	Begin(T0 - 0.05f, Pieces(Piece("night_gather", false), Piece("night_shed", false), Piece("twin_shed", false)), [a_on](Show& s, float) {
+		auto*        p = RE::PlayerCharacter::GetSingleton();
+		const float  a = s.t - T0;
+		const RE::NiPoint3 at = p->GetPosition();
+		const bool   on = a_on(), fp = FirstPerson();
+		if (a < 1.1f) s.p[0].Place(at, RE::NiMatrix3{}, 1.0f);
+		if (s.At(1, T0 + 0.95f)) s.p[0].Pour(false);
+		if (s.At(2, T0 + 2.6f)) s.p[0].Gone();
+		if (s.At(3, T0 + 0.45f)) ShadeBody(p, true);
+		if (s.t > TH) for (int i : { 1, 2 }) {
+			if (fp || !on) { if (s.p[i].own.obj && s.p[i].own.obj->parent) s.p[i].Gone(); }
+			else s.p[i].Place(at + RE::NiPoint3{ 0, 0, 4 }, RE::NiMatrix3{}, 1.0f);
+		}
+		Hud::Shade(on ? Sm((a - 0.15f) / 0.7f) : 0.0f);
+		if (!on && s.t > T0 + 0.5f) { ShadeBody(p, false), Hud::Shade(0.0f); return false; }
+		return true;
+	});
+}
+void DoomAmbush(RE::Actor* a_f, bool a_deep)
+{
+	const RE::NiPoint3 c = FoeCentre(a_f);
+	const float        k = FirstPerson() ? 0.4f : 0.8f;
+	Sfx(gen::Sound::sx_sh_ambush, &c, a_deep ? 1.0f : 0.6f);
+	Shake(a_deep ? 0.9f : 0.4f, c, 0.5f);
+	Smoke("ambush_burst", c, a_deep ? k : k * 0.6f, 2.0f);
+	Smoke("wing_burst", RE::PlayerCharacter::GetSingleton()->GetPosition() + RE::NiPoint3{ 0, 0, 60.0f }, FirstPerson() ? 0.12f : 0.4f, 2.0f);
+	Burst("shade_hit", c, Yaw(-RE::PlayerCharacter::GetSingleton()->GetAngleZ()), 0.5f, FirstPerson() ? 0.85f : 1.15f, 0.28f, 0.9f);
+	FlashLight(gen::kLightGhost, c, 0.4f, a_deep ? 2.2f : 1.0f, 0.0f);
+	if (a_deep) ThrowStones(Floor(a_f->GetPosition()), 210.0f, 1.0f);
+}
+
+// ---- Maw: a mouth of black stone and fangs opens in the ground, draws them in, swallows them, and bites shut
+void DoomMaw(const RE::NiPoint3& a_at, float a_size, float a_open, bool a_hungry, std::shared_ptr<std::vector<float>> a_gulps, std::function<void(float)> a_tick, std::function<void()> a_bite)
+{
+	constexpr float T0 = 0.55f, TU = T0 + 0.08f;
+	const float TB = TU + a_open;
+	Sfx(gen::Sound::sx_sh_maw_rise, &a_at, 1.0f);
+	const float yaw = Rnd(0, 6.28f);
+	Begin(TU - 0.10f, Pieces(Piece("maw_body", true), Piece("maw_crack", false), Piece("maw_breath", false)), [=](Show& s, float) {
+		const float t = s.t, a = t - TU, k0 = a_size;
+		if (s.At(1, TU - 0.02f)) {
+			Shake(0.45f, a_at, 0.6f);
+			Smoke("maw_dust", a_at, 0.9f * k0, 2.6f);
+			for (int i = 0; i < 4; ++i) ThrowStones(a_at + RE::NiPoint3{ std::cos(i * kPi / 2), std::sin(i * kPi / 2), 0 } * (doom::kMawLip * k0 * 0.9f), 210.0f, 1.0f);
+			FlashLight(gen::kLightGhost, a_at + RE::NiPoint3{ 0, 0, 60.0f * k0 }, 0.3f, 1.4f, a_open);
+		}
+		if (a_tick) a_tick(a);
+		for (int i = 0; i < static_cast<int>(a_gulps->size()); ++i) if (s.At(100 + i, 0)) Sfx(gen::Sound::sx_sh_maw_gulp, &a_at, 0.7f, 0.06f), Shake(0.12f, a_at, 0.15f);
+		if (s.At(2, TB)) Sfx(gen::Sound::sx_sh_maw_bite, &a_at, 1.0f), Shake(0.85f, a_at, 0.55f), (a_bite ? a_bite() : void());
+		if (s.At(3, TB + 0.06f)) {
+			Smoke(a_hungry ? "maw_blast" : "maw_dust", a_at, a_hungry ? 0.9f * k0 : 0.45f * k0, 2.8f);
+			if (a_hungry) for (int i = 0; i < 2; ++i) ThrowStones(a_at + RE::NiPoint3{ 0, 0, 40.0f }, 420.0f, 1.1f);
+			FlashLight(gen::kLightGhost, a_at + RE::NiPoint3{ 0, 0, 90.0f }, 0.45f, a_hungry ? 2.8f : 1.6f, 0.0f);
+		}
+		if (s.At(4, TB + 0.75f)) Smoke("maw_dust", a_at, 0.45f * k0, 2.2f);
+		s.p[1].Light((0.20f * std::exp(-std::max(a, 0.0f) * 1.4f) + 0.06f) * (1 - Sm((t - TB - 0.7f) / 0.6f)));
+		s.p[1].Place(a_at + RE::NiPoint3{ 0, 0, 1.5f }, RE::NiMatrix3{}, std::min(1.0f, (a + 0.10f) * 7) * k0);
+		if (t > TU + 0.4f && t < TB) s.p[2].Place(a_at, RE::NiMatrix3{}, k0);
+		else if (t >= TB && s.At(5, 0)) s.p[2].Pour(false);
+		const float sink = Sm((t - TB - 0.55f) / 0.65f);
+		if (a > 0 && sink < 1) {
+			const float up = Sm(a / 0.42f) + 0.06f * std::sin(std::clamp((a - 0.34f) / 0.3f, 0.0f, 1.0f) * kPi), sn = std::clamp((t - TB + 0.07f) / 0.07f, 0.0f, 1.0f), op = Sm((a - 0.22f) / 0.40f);
+			float br = 0.012f * std::sin(t * 5.2f);
+			for (float g : *a_gulps) br += 0.03f * std::exp(-std::pow((a - g) / 0.09f, 2.0f));
+			const float z = -(doom::kMawHigh + 80) * (1 - up) - (doom::kMawHigh + 110) * sink;
+			auto& m = s.p[0];
+			m.Set("Lip", { 0, 0, z }, RE::NiMatrix3{}, (1 + br) * (1 - 0.12f * sn));
+			m.Set("Pit", { 0, 0, std::min(0.0f, z) }, RE::NiMatrix3{}, 1.0f);
+			for (int i = 0; i < static_cast<int>(std::size(doom::kFangs)); ++i) {
+				const auto& f = doom::kFangs[i];
+				const bool  big = i < 11;
+				const float lean = f.lean + (big ? 1.35f : 0.5f) * (1 - op) + (big ? 0.50f : 0.3f) * sn - (big ? 0.10f : 0.0f) * op * (1 - sn) + 0.035f * std::sin(t * 7 + i), c = std::cos(f.a), n = std::sin(f.a);
+				RE::NiMatrix3 Rz;
+				Rz.entry[0][0] = -c, Rz.entry[0][1] = n, Rz.entry[1][0] = -n, Rz.entry[1][1] = -c;
+				m.Set(fmt::format("F{}", i), { c * f.r * (1 - 0.34f * sn), n * f.r * (1 - 0.34f * sn), f.z }, Rz * AboutAxis({ 0, 1, 0 }, lean), 1.0f);
+			}
+			m.Place(a_at, Yaw(yaw), k0);
+		} else if (sink >= 1 && s.At(6, 0)) s.p[0].Gone();
+		return t < TB + 2.6f;
+	});
+}
+
+// ---- Shadow Twin: your whole shadow stands up beside you and fights as you do
+namespace { RE::ObjectRefHandle g_twin; }
+RE::Actor* DoomTwin() { auto r = g_twin.get(); auto* a = r ? r->As<RE::Actor>() : nullptr; return a && !a->IsDisabled() ? a : nullptr; }
+void DoomTwinStand(std::function<bool()> a_on)
+{
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p || DoomTwin()) return;
+	const RE::NiPoint3 kOff{ -84.0f, 30.0f, 0.0f };
+	const Stand w = You(0.0f);
+	auto r = p->PlaceObjectAtMe(p->GetActorBase(), false);
+	auto* a = r ? r->As<RE::Actor>() : nullptr;
+	if (!a) { logger::warn("doom: the twin could not be raised"); return; }
+	g_twin = a->GetHandle();
+	a->SetActivationBlocked(true);
+	a->SetPosition(w.At(kOff), true);
+	Sfx(gen::Sound::sx_sh_twin, nullptr, 1.0f);
+	Shake(0.18f, w.o, 0.4f);
+	ThrowStones(Floor(w.At(kOff)), 150.0f, 1.0f);
+	Begin(0.0f, Pieces(Piece("twin_rise", false), Piece("twin_shed", false)), [a_on, kOff](Show& s, float) {
+		auto* t = DoomTwin();
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		const bool on = a_on() && t && p && !p->IsDead();
+		if (!on) {
+			if (t) Smoke("wing_burst", t->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f }, 0.7f, 2.0f), g_shaded.erase(t->GetFormID()), Director::PurgeLater(t);
+			g_twin = {};
+			return false;
+		}
+		const Stand w = You(0.0f);
+		RE::NiPoint3 at = w.At(kOff);
+		if (Spellcraft::WorldHit(p->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }, at + RE::NiPoint3{ 0, 0, 80.0f }) < 1.0f) at = w.At({ 0, -40, 0 });   // (a wall on that side: it stands at your back)
+		RE::NiPoint3 g = at;
+		if (GroundUnder(at + RE::NiPoint3{ 0, 0, 40.0f }, 150.0f, g)) at.z = g.z;
+		const float up = Sm(s.t / 1.0f);
+		at.z -= 134.0f * (1 - up);
+		if (t->Is3DLoaded()) {
+			if (s.At(1, 0.0f)) {
+				if (auto* em = RE::ActorEquipManager::GetSingleton()) {   // (what you wear and hold)
+					for (auto& [item, e] : p->GetInventory([](RE::TESBoundObject& o) { return o.IsArmor() || o.IsWeapon(); })) if (item && e.second && e.second->IsWorn()) {
+						t->AddObjectToContainer(item, nullptr, 1, nullptr);
+						em->EquipObject(t, item, nullptr, 1, nullptr, false, true, false, true);
+					}
+				}
+				// (no blow touches it, and its own harm nothing - its blows are ours: src/DoomShouts.inl)
+				if (auto* f = RE::IFormFactory::GetConcreteFormFactoryByType<RE::Script>()) if (auto* sc = f->Create()) { sc->SetCommand("setghost 1"); sc->CompileAndRun(t); delete sc; }
+				t->AsActorValueOwner()->SetActorValue(RE::ActorValue::kAttackDamageMult, 0.0f);
+			}
+			static float again = 0;
+			if (again -= 0.016f; again <= 0) again = 0.25f, ShadeBody(t, true);   // (each new piece as it is put on)
+			t->SetAlpha(s.t < 0.15f ? 0.0f : 1.0f);
+			if (p->AsActorState()->IsWeaponDrawn() != t->AsActorState()->IsWeaponDrawn()) if (static float dw = 0; (dw += 0.016f) > 0.6f) dw = 0, t->DrawWeaponMagicHands(p->AsActorState()->IsWeaponDrawn());
+			// (it walks and turns as you do)
+			for (const char* v : { "Speed", "SpeedSampled", "Direction", "SpeedDamped" }) if (float f = 0; p->GetGraphVariableFloat(v, f)) t->SetGraphVariableFloat(v, f);
+			if (float sp = 0; p->GetGraphVariableFloat("Speed", sp)) if (static bool mv = false; (sp > 20.0f) != mv) mv = sp > 20.0f, t->NotifyAnimationGraph(mv ? "moveStart" : "moveStop");
+			t->SetPosition(at, true);
+			t->SetHeading(p->GetAngleZ());
+		}
+		if (s.t < 1.0f) s.p[0].Place(Floor(w.At(kOff)), RE::NiMatrix3{}, 1.0f);
+		if (s.At(2, 0.9f)) s.p[0].Pour(false);
+		if (s.t > 0.5f) s.p[1].Place(at, RE::NiMatrix3{}, 1.0f);
+		return true;
+	});
+}
+// your swing, made again by the twin a breath later; a_hit where its blade passes
+void DoomTwinSwing(bool a_power, std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, const RE::NiMatrix3&)> a_hit)
+{
+	auto* t = DoomTwin();
+	if (!t) return;
+	Tasks::Later(0.16f, [a_power] { if (auto* x = DoomTwin()) x->NotifyAnimationGraph(a_power ? "attackPowerStartInPlace" : "attackStart"); });
+	Begin(0.0f, Pieces(Piece("shade_wake", false)), [a_power, a_hit](Show& s, float) {
+		auto* x = DoomTwin();
+		if (!x) return false;
+		const float ts = s.t - 0.16f - (a_power ? 0.25f : 0.0f), z = x->GetAngleZ();
+		const Stand w = Before(x->GetPosition(), { std::sin(z), std::cos(z), 0 });
+		if (s.At(1, ts >= 0.24f ? 0.0f : 9e9f)) Sfx(gen::Sound::sx_shade_swing, nullptr, 0.8f, 0.05f);
+		const float cl = std::clamp((ts - 0.50f) / 0.36f, 0.0f, 1.0f), f = std::clamp((1.22f - CutAngle(ts)) / 2.5f, 0.0f, 1.0f);
+		if (ts > 0.30f && cl < 1) WakePose(w, s.p[0], RE::NiPoint3{ -3, -3, -3 }, 0.92f, f, cl);
+		if (ts >= 0.405f && s.At(2, 0) && a_hit) a_hit(w.o, w.r * kFwd, w.r);
+		return cl < 1.0f;
+	});
+}
+
+void DoomCloak(bool a_on)
+{
+	static Piece pc;
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	const bool show = a_on && p && p->Is3DLoaded() && !FirstPerson() && !p->IsDead();
+	if (!show) { if (pc.own.obj) pc.Gone(), pc = Piece{}; return; }
+	if (!pc.own.obj) pc = Piece("cloak_smoke", false);
+	const float z = p->GetAngleZ();
+	pc.Place(p->GetPosition(), Before({}, { std::sin(z), std::cos(z), 0 }).r, p->GetScale());
+}
+
+void TickDoom(float a_delta)
+{
+	for (std::size_t i = 0; i < g_shows.size(); ++i) {   // (one may begin another as it runs)
+		auto* s = g_shows[i].get();
+		s->t += a_delta;
+		if (!s->run(*s, a_delta)) { for (auto& p : s->p) p.Gone(); s->run = nullptr; }
+	}
+	std::erase_if(g_shows, [](const auto& s) { return !s->run; });
+	TickDoomWake(a_delta);
+}

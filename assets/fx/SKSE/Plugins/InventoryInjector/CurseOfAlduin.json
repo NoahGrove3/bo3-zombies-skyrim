@@ -214,22 +214,6 @@
         "formType": "Weapon",
         "formId": {
           "anyOf": [
-            "CurseOfAlduin.esp|D1E"
-          ]
-        }
-      },
-      "assign": {
-        "subTypeDisplay": "Rapier",
-        "iconSource": "CurseOfAlduin/weaponicons.swf",
-        "iconLabel": "rapier",
-        "iconColor": "#e8e8e8"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
             "CurseOfAlduin.esp|EE9"
           ]
         }
@@ -974,86 +958,6 @@
       "assign": {
         "iconSource": "CurseOfAlduin/weaponicons.swf",
         "iconLabel": "scythe_t3",
-        "iconColor": "#ffc94a"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|D1E"
-          ]
-        },
-        "keywords": {
-          "anyOf": [
-            "COA_Tier0"
-          ]
-        }
-      },
-      "assign": {
-        "iconSource": "CurseOfAlduin/weaponicons.swf",
-        "iconLabel": "rapier_t0",
-        "iconColor": "#b8b8b8"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|D1E"
-          ]
-        },
-        "keywords": {
-          "anyOf": [
-            "COA_Tier1"
-          ]
-        }
-      },
-      "assign": {
-        "iconSource": "CurseOfAlduin/weaponicons.swf",
-        "iconLabel": "rapier_t1",
-        "iconColor": "#7cdc6a"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|D1E"
-          ]
-        },
-        "keywords": {
-          "anyOf": [
-            "COA_Tier2"
-          ]
-        }
-      },
-      "assign": {
-        "iconSource": "CurseOfAlduin/weaponicons.swf",
-        "iconLabel": "rapier_t2",
-        "iconColor": "#6aa8ff"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|D1E"
-          ]
-        },
-        "keywords": {
-          "anyOf": [
-            "COA_Tier3"
-          ]
-        }
-      },
-      "assign": {
-        "iconSource": "CurseOfAlduin/weaponicons.swf",
-        "iconLabel": "rapier_t3",
         "iconColor": "#ffc94a"
       }
     },

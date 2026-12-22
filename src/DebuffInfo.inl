@@ -89,12 +89,6 @@ std::vector<DebuffLine> DebuffsOfItem(RE::TESForm* a_f)
 		else out.push_back({ Gun::kDebuffAcid, 5.0f });
 		return out;
 	}
-	if (a_f->IsWeapon() && Classes::SwordClass(a_f) == 3) {   // (the Spellbound Rapier: the touch in the other hand)
-		static constexpr DebuffLine kEl[6] = { { Gun::kDebuffFire, 4.0f }, { Gun::kDebuffFrost, 10.0f }, { Gun::kDebuffShock, 1.5f }, { Gun::kDebuffFire, 4.0f }, { Gun::kDebuffWeak, 5.0f }, { Gun::kDebuffFrost, 3.0f } };   // (Dec 20: Sun burns, Gale slows)
-		const int e = Classes::SpellswordElement();
-		if (e >= 0 && e < 6 && kEl[e].kind >= 0) out.push_back(kEl[e]);
-		return out;
-	}
 	for (const auto& s : kDebuffSources)
 		if (nm.find(s.name) != std::string_view::npos) {
 			for (int i = 0; i < s.n; ++i) out.push_back(s.lines[i]);

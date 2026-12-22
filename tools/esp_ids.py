@@ -93,19 +93,15 @@ DEST_SPELLS = [
 VIS_MISSILES = {'baneslash': ('CurseOfAlduin\\fx\\bane_emberslash.nif', 2600.0, 600.0)}
 # (Dec 18, 18:20, his: "the casting hand, when held on the palm animations, need to look like Skyrim magic, like the other spells" - the
 # touches' hands back on Skyrim's own hand art; tools/touchfx.py's <elem>_hand.nif not used)
+# (Dec 22, Noah: "I want to make the greatsword class a dark magic user with 6 different dark magic shouts") the Doomcaller's six shouts in the
+# touches' places (their record ids kept, so the keys are too): lesser powers on the shout button, their cooldowns ours (src/DoomShouts.inl)
 SWORD_SPELLS = [
-    ('flame', 'Flame Touch', 'Strike with the palm: a burst of fire 2 m before you. Burning for 4 s. Held with a blade in the other hand, the blade burns the dead it cuts. Legendary: the burst reaches 3 m and sets the ground alight.', 1, 22, 'fire',
-     'magic\\fireball01handeffects.nif', '', -1),
-    ('frost', 'Frost Touch', 'Strike with the palm: a burst of frost 2 m before you. Slowed for 10 s. Held with a blade, the blade slows the dead it cuts. Legendary: the slowed freeze solid for 2 s.', 1, 22, 'frost',
-     'magic\\frosthandfx01.nif', '', 2),
-    ('shock', 'Shock Touch', 'Strike with the palm: a burst of lightning 2 m before you that arcs to one more. Held with a blade, the blade shocks the dead it cuts. Legendary: arcs to three.', 1, 24, 'shock',
-     'magic\\shockhandeffects.nif', '', 4),
-    ('sun', 'Sun Touch', 'Strike with the palm: a burst of sunlight 2 m before you that sears the undead for half again as much. Held with a blade, the blade sears the dead it cuts. Legendary: each strike heals you a little.', 1, 26, 'sun',
-     'magic\\fxlightspellhandeffects.nif', '', 6),
-    ('arcane', 'Arcane Touch', 'Strike with the palm: a burst of arcane force 2 m before you. Weakened: the dead take more damage for 5 s. Held with a blade, the blade weakens the dead it cuts. Legendary: each strike gives magicka back.', 1, 24, 'arcane',
-     'magic\\absorbbluehandfx01.nif', '', 8),
-    ('gale', 'Gale Touch', 'Strike with the palm: a blast of wind 2 m before you that hurls the dead back. Held with a blade, the blade knocks the dead it cuts. Legendary: hurled twice as far.', 1, 24, 'wind',
-     'CurseOfAlduin\\fx\\gale_hand.nif', '', 9),   # (Dec 16, his pick "Build it as previewed": air swirling round the palm - tools/galefx.py)
+    ('flame', 'Creeping Dark', 'Black stone thorns tear up through the ground in a line 8 m ahead (14 m at Legendary): half a zombie\'s health to each they catch, all of it at Legendary. 15 s, down to 10. Legendary - Impaled: whatever survives is pinned on them for 3 s.', 1, 0, 'dark', 'effects\\fxemptyobject.nif', '', -1),
+    ('frost', 'Black Wings', 'Wings of black feathers carry you 8 m straight through the dead (12 m at Legendary). Nothing can hurt you on the way; each one passed loses 40% of a zombie\'s health, 80% at Legendary. 12 s, down to 8. Legendary - Second flight: fly again within 3 s.', 1, 0, 'dark', 'effects\\fxemptyobject.nif', '', 2),
+    ('shock', 'Raven Storm', 'Five black ravens (ten at Legendary) each dive at a zombie of their own: half its health, all of it at Legendary. 20 s, down to 14. Legendary - The flock returns: a raven that kills dives at one more.', 1, 0, 'dark', 'effects\\fxemptyobject.nif', '', 4),
+    ('sun', 'Nightfall', 'You turn to shadow for 5 s (8 at Legendary) and the dead lose you, until you strike. 40 s, down to 28. Legendary - From the dark: that first hit strikes four times as hard.', 1, 0, 'dark', 'effects\\fxemptyobject.nif', '', 6),
+    ('arcane', 'Maw', 'A mouth of stone and fangs opens in the ground where you look, 3 m wide (5 at Legendary). It drags the dead in for 4 s and swallows 4 whole (8 at Legendary); bosses lose a tenth of their health, a fifth at Legendary. 45 s, down to 32. Legendary - Still hungry: it closes in a blast, half a zombie\'s health within 6 m.', 1, 0, 'dark', 'effects\\fxemptyobject.nif', '', 8),
+    ('gale', 'Shadow Twin', 'Your whole shadow stands up beside you for 10 s (15 at Legendary) and copies every swing you make at half your hit. 60 s, down to 42. Legendary - Twin\'s voice: it repeats your next shout.', 1, 0, 'dark', 'effects\\fxemptyobject.nif', '', 9),
 ]
 
 # (Noah, Dec 15: "add ... the necromancer's 6 undead summons" - his Dec 13 picks: Spectral wolves, Draugr, Ghost warrior, Wrathman,
@@ -167,6 +163,7 @@ def assign(S=None, write=False):
     wanted += [('NPC_', f'necro_{a[0]}_{t}') for a in NECRO_SUMMONS if a[4][0] for t in range(4)]
     wanted += [(k, 'vis_' + v) for v in VIS_MISSILES for k in ('PROJ', 'MGEF', 'SPEL')] + [('PROJ', 'beam_catalyst'), ('PROJ', 'beam_arcane')]   # (Dec 15, "Library + real spells": seen by every player)
     wanted += [(k, 'pact_' + a) for a in PACT for k in ('MGEF', 'SPEL')]   # (Dec 15: Bound Pact's gifts)
+    wanted += [('EFSH', 'shaderim')]   # (Dec 22: a living shadow's cold outline)
     wanted += [('PROJ', 'castbolt'), ('PROJ', 'castheld')]   # (Dec 11, 12:07: the tap spells' modelless aimed carrier - the throw animation)
     wanted += [('PROJ', 'sunbeam_beam')]
     wanted += [('EFSH', 'deathmark')]   # (Dec 13: the Necromancer's Death Mark, a thin dark-violet film)   # (Dec 12, his pick: the Sunbeam pours Auriel's sun beam)
@@ -322,7 +319,7 @@ def dressing(S):
     # (Noah, Nov 28: "all the models for our weapons to be made from us so we can drop those mods") our class weapons
     # (tools/classweapons.py): each its first-person STAT, the item menu's view and the hands'
     for n in CLASS_WEAPONS:
-        records[('STAT', '1st_cw_' + n)] = {'model': 'CurseOfAlduin\\classweap\\' + n + '.nif', 'color': '', 'radius': 0}
+        records[('STAT', '1st_cw_' + n)] = {'model': 'CurseOfAlduin\\classweap\\' + {'rapier': 'doomblade'}.get(n, n) + '.nif', 'color': '', 'radius': 0}   # (Dec 22: the Doomcaller's sword in the Rapier's place)
     records[('STAT', 'tablet_beacon')] = {'model': 'DLC01\\Effects\\DLC1WayshrineLightBeam01.nif', 'color': '', 'radius': 0}
     records[('STAT', 'tablet_mask')] = {'model': 'Armor\\DragonPriestHelms\\dragonhelm_ultra_go.nif', 'color': '', 'radius': 0}
     # (Dec 19, the egg pieces approved Dec 17-19) each Easter-egg piece its own model, set out in place of the old relic

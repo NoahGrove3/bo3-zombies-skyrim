@@ -1229,6 +1229,7 @@ namespace coa
 		bool g_devCalm = false;
 		std::unordered_set<RE::FormID> g_devShown;   // (foeshow's: never crumbled by day - they stand to be photographed)
 		bool g_devShowing = false;                   // (foeshow raising one: any kind, a cloak and all)
+		std::atomic<bool> g_lostYou{ false };   // (Nightfall: the dead don't know where you are)
 		void Vanish(RE::Actor* a);   // (below)
 		// (Noah, Dec 2: his Sounds tab) each boss, mini-boss and word-dragon arrives with its own sound
 		std::optional<gen::Sound> ArriveOf(int a_row)
@@ -2877,6 +2878,7 @@ namespace coa
 					s.straggler = true;
 					a->AsActorValueOwner()->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kTemporary, RE::ActorValue::kSpeedMult, 20.0f);
 				}
+				if (g_lostYou.load()) continue;   // (Nightfall)
 				if (auto t = a->GetActorRuntimeData().currentCombatTarget.get(); !t || t.get() != a_player) {
 					a->StopCombat();
 					SafeCombat(a, a_player);
@@ -4249,6 +4251,11 @@ namespace coa
 					logger::info("night: {} {} ({:.0f} away) - risen again near you", gen::kEnemies[s.enemy].id, wedged ? "wedged in stone beside you" : pinned ? "caught on something" : "not getting closer", dist);
 					continue;
 				}
+				if (g_lostYou.load()) {   // (Dec 22, Nightfall: they lose you - no target, looking about, until you strike or it runs out)
+					if (auto lt = a->GetActorRuntimeData().currentCombatTarget.get(); a->IsInCombat() && (!lt || lt.get() == a_player)) a->StopCombat();
+					s.stall = 0, s.still = 0, s.stuck = 0, s.idleNear = 0, s.lastDist = -1;
+					continue;
+				}
 				// Not closing in while still out of reach: it lost track of the player, so re-target from scratch.
 				const bool closing = s.lastDist < 0 || dist < s.lastDist - 30.0f || dist < 350.0f || (gen::kEnemies[s.enemy].kind == 2 && dist < 2600.0f);  // casters hold their range
 				s.lastDist = dist;
@@ -4293,6 +4300,11 @@ namespace coa
 
 	namespace Director
 	{
+		void LoseYou(bool a_on)
+		{
+			if (g_lostYou.exchange(a_on) == a_on || !a_on) return;
+			for (auto& s : g_alive) if (auto a = s.handle.get(); a && !a->IsDead() && !IsBoss(a.get())) a->StopCombat();
+		}
 		void PurgeLater(RE::Actor* a_a)
 		{
 			if (!a_a) return;

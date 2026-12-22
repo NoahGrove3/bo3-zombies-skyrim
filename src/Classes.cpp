@@ -125,7 +125,7 @@ namespace coa::Classes
 			if (!p || !sp) return;
 			Arcana::Give(a_index, false);
 			if (auto* em = RE::ActorEquipManager::GetSingleton()) {
-				em->EquipSpell(p, sp, RE::TESForm::LookupByID<RE::BGSEquipSlot>(a_left ? 0x13F43 : 0x13F42));
+				em->EquipSpell(p, sp, RE::TESForm::LookupByID<RE::BGSEquipSlot>(sp->GetSpellType() == RE::MagicSystem::SpellType::kLesserPower ? 0x25BEE : a_left ? 0x13F43 : 0x13F42));   // (Dec 22: a shout on the shout button)
 			}
 		}
 
@@ -676,9 +676,10 @@ namespace coa::Classes
 		}
 		if (auto* pc = RE::PlayerCharacter::GetSingleton(); a_dying && !a_bySummon && (a_killer == pc || !a_killer)) GreatbladeKill(a_dying);
 		if (auto* pc = RE::PlayerCharacter::GetSingleton(); a_dying && !a_bySummon && (a_killer == pc || !a_killer)) RaiseFallen(a_dying);   // (Dec 18: Raise the fallen)   // (Dec 13 on film: our own blows' kills come with no killer - "died to nobody - paid as your kill" - and never counted)
+		if (a_dying && !a_bySummon) ShoutKill(a_dying);   // (Dec 22: a Doomcaller shout's kill)
 		Picks::FireAsh(a_dying);   // (his fire death: to ash)
 		if (a_dying && !a_bySummon) {
-			if (auto it = g_lastHit.find(a_dying->GetFormID()); it != g_lastHit.end()) MovesKill(a_dying, RE::TESForm::LookupByID(it->second));
+			if (auto it = g_lastHit.find(a_dying->GetFormID()); it != g_lastHit.end()) { auto* by = RE::TESForm::LookupByID(it->second); MovesKill(a_dying, by), DoomKill(by); }   // (DoomKill: Rising Voice, Doom)
 			else if (auto* pc = RE::PlayerCharacter::GetSingleton(); pc && a_killer == pc) {   // (the wand's motes and beam strike by no blow of their own)
 				if (auto* eq = pc->GetEquippedObject(false); eq && SwordClass(eq) == 1) MovesKill(a_dying, eq);
 			}
@@ -1089,26 +1090,6 @@ namespace coa::Classes
 				}
 			}
 		}
-		// (Noah: "the Spellsword should only have touch spells") a breath spell carried from before goes back, and the first
-		// rung of a touch you don't carry takes its place
-		if (g_class.load() == coffer::kSpellsword && p->Is3DLoaded()) {
-			for (int i : Arcana::Carried()) {
-				if (Arcana::Rollable(i)) continue;
-				std::array<bool, coffer::kLadders> have{};
-				for (int c : Arcana::Carried()) have[coffer::kSpells[c].ladder] = true;
-				int pick = -1;
-				for (int j = 0; j < static_cast<int>(coffer::kSpells.size()) && pick < 0; ++j) {
-					const auto& sj = coffer::kSpells[j];
-					if (sj.cls == coffer::kSpellsword && sj.rung == 1 && Arcana::Rollable(j) && !have[sj.ladder] && Arcana::Spell(j)) pick = j;
-				}
-				const std::string was(Arcana::Name(i));
-				if (pick >= 0) Arcana::Replace(i, pick);
-				else Arcana::Forget(i);
-				Hud::Banner("The Spellsword's spells are touches: " + was + " went back to the altar" + (pick >= 0 ? " - " + std::string(Arcana::Name(pick)) + " in its place" : std::string()), 5.0f);
-				logger::info("classes: {} (a breath) given back{}", was, pick >= 0 ? fmt::format(" for {}", Arcana::Name(pick)) : std::string());
-				break;
-			}
-		}
 		// (the Summoner review) the three dragons' fall mid-session turns the Horn of the Spectral Wyrm Legendary at once, not at the next load
 		// (the story audit: tuned while the co-save loaded, perhaps before the game's globals were back) checked every second
 		if (static int was = -1; static_cast<int>(AfterSovngarde()) != was) {
@@ -1324,7 +1305,7 @@ namespace coa::Classes
 		}
 		// (the class audit: the Spellsword's blade, single-target, trailed every other class) its blade a half again; a
 		// two-handed wonder's slower swing made up for
-		if (Get() == 3 && a_w && a_w == SpellswordBlade()) share *= 1.5f * (Kit::ArmourTier(3) >= 3 ? 1.15f : 1.0f);  // (its set's Tier III: 15% more)
+		if (Get() == 3 && a_w && a_w == SpellswordBlade()) share *= 1.35f;   // (the Doomcaller's greatsword: a slower swing made up for)
 		else if (Get() == 3 && gear >= 0 && a_w && a_w->IsTwoHandedSword()) share *= 1.6f;
 		return share;
 	}
@@ -1918,7 +1899,7 @@ namespace coa::Classes
 		Gun::JavelinLoose([]() { JavThrow(); });
 	}
 
-	namespace { void MaceHit(RE::PlayerCharacter* a_p, RE::Actor* a_target, bool a_power); void DraugrHit(RE::Actor* a_target); void SwordImbueHit(RE::Actor* a_target, const RE::TESForm* a_src, bool a_power); }
+	namespace { void MaceHit(RE::PlayerCharacter* a_p, RE::Actor* a_target, bool a_power); void DraugrHit(RE::Actor* a_target); void NightStrike(RE::Actor* a_f, float a_hit); void DoomKill(RE::TESForm* a_src); void ShoutKill(RE::Actor* a_dying); }
 	bool LastBlow(RE::FormID a_foe, RE::FormID& a_src, bool& a_power, float a_within)
 	{
 		const auto it = g_blow.find(a_foe);
@@ -1946,7 +1927,7 @@ namespace coa::Classes
 		if (!Director::IsFoe(a_target) || a_target->IsDead()) return;
 		if (!src) return;
 		DraugrHit(a_target);   // (Draugr's Breath: the frozen shatter at the next blow)
-		SwordImbueHit(a_target, src, a_power);   // (Dec 15: the Spellsword's imbued blade)
+		if (auto* nw = src->As<RE::TESObjectWEAP>(); nw && Get() == 3) NightStrike(a_target, BladeShare(nw) * (a_power ? 1.8f : 1.0f));   // (Dec 22, Nightfall: the first blow out of the dark)
 		if (auto* sl = Slayer(); sl && src == sl) SlayerHit(a_target, a_power);   // (Dec 20: the Golden Fire on every blow; twice on dragons)
 		MovesHit(a_target, src, a_power);   // (the class weapons' own Light moves on contact: Radiant Strike, Spellthrust)
 		(void)&MutagenStrike;   // (Dec 10: the wonder is the Shadowflame Scythe - its moves on its swings, ClassMoves.inl ReaperSwing)
@@ -3116,7 +3097,7 @@ namespace coa::Classes
 			logger::info("classes: {} spare Carian Wand(s) taken away - one wand at a time", n - 1);
 		}
 	}
-	namespace { bool AlchCast(RE::FormID a_spell); bool DestCast(RE::FormID a_spell); bool SwordCast(RE::FormID a_spell); bool NecroCast(RE::FormID a_spell); }   // (src/AlchSpells.inl, src/DestSpells.inl)
+	namespace { bool AlchCast(RE::FormID a_spell); bool DestCast(RE::FormID a_spell); bool ShoutCast(RE::FormID a_spell); bool NecroCast(RE::FormID a_spell); }   // (src/AlchSpells.inl, src/DestSpells.inl)
 	bool OnCast(RE::FormID a_spell)
 	{
 		if (g_wandEchoArmed && a_spell == g_wandEcho && std::chrono::steady_clock::now() - g_wandEchoAt < std::chrono::milliseconds(150)) {
@@ -3127,7 +3108,7 @@ namespace coa::Classes
 		if (const int k = ArcaneKind(a_spell); k >= 0 && k < 3) { ArcaneCast(k, a_spell); return true; }
 		if (AlchCast(a_spell)) return true;   // (Dec 9: the Alchemist's six spells - src/AlchSpells.inl)
 		if (DestCast(a_spell)) return true;   // (Dec 11: the Battle-mage's six spells - src/DestSpells.inl)
-		if (SwordCast(a_spell)) return true;   // (Dec 15: the Spellsword's six touches - src/SwordSpells.inl)
+		if (ShoutCast(a_spell)) return true;   // (Dec 22: the Doomcaller's six shouts - src/DoomShouts.inl)
 		if (NecroCast(a_spell)) return true;   // (Dec 15: the Necromancer's six undead - src/NecroSummons.inl)
 		if (ThrowFlask(a_spell)) return true;
 		if (CarianBlade() && CarianBlade()->formEnchanting && a_spell == CarianBlade()->formEnchanting->GetFormID()) return true;   // (its bolts: TickWand, while held)
@@ -3778,19 +3759,20 @@ namespace coa::Classes
 			if (changed) logger::info("classes: the {} takes the Necromancer's scythe", a_w->GetName());
 			return changed;
 		}
-		const Src* src = c == 0 ? &kQStaff : c == 3 ? &kRapier : nullptr;
-		if (!src) return false;
-		// (Noah, 2026-11-24: "One per tier") Base Steel, Tier I Ebony, Tier II Daedric, Tier III Dragonbone - and Ascended keeps it
-		// (Noah, Nov 27 workshop: one model per class weapon at every tier - the Ebony quarterstaff, the Daedric rapier)
-		// (Noah, Nov 28: our own models) the Ebony quarterstaff and the Daedric rapier ours now - Animated Armoury's quarterstaff
-		// moveset and sounds lent while it is installed; without it the staff swings as a greatsword, the rapier as a sword
-		const int i = c == 0 ? 1 : 2;
-		(void)a_tier;
-		auto* f = Lookup(src->id[i], src->plugin);
-		auto* s = f ? f->As<RE::TESObjectWEAP>() : nullptr;
-		const bool changed = c == 0 ? OurLook(a_w, "CurseOfAlduin\\classweap\\staff.nif", gen::kCwFirstStaff, s, RE::WEAPON_TYPE::kTwoHandSword, true)
-		                            : OurLook(a_w, "CurseOfAlduin\\classweap\\rapier.nif", gen::kCwFirstRapier, s, RE::WEAPON_TYPE::kOneHandSword, false);
-		if (changed) logger::info("classes: the {} takes our own {}", a_w->GetName(), c == 0 ? "Ebony quarterstaff" : "Daedric rapier");
+		(void)kRapier;
+		// (Noah, Dec 22: the Doomcaller's sword, "the level of quality I've been looking for") one model at every tier (tools/doomsword.py), swung as a
+		// greatsword with the Iron Greatsword's sounds
+		if (c != 3) return false;
+		const bool changed = OurLook(a_w, "CurseOfAlduin\\classweap\\doomblade.nif", gen::kCwFirstRapier, nullptr, RE::WEAPON_TYPE::kTwoHandSword, true);
+		if (auto* both = RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F45)) a_w->SetEquipSlot(both);
+		a_w->weaponData.reach = 1.3f, a_w->weaponData.speed = 0.85f;
+		for (const std::uint32_t k : { 0x01E711u, 0x06D932u, 0x06D930u, 0x01E716u, 0x01E714u, 0x01E713u }) if (auto* kw = RE::TESForm::LookupByID<RE::BGSKeyword>(k); kw && a_w->HasKeyword(kw)) a_w->RemoveKeyword(kw);
+		if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x06D931); k && !a_w->HasKeyword(k)) a_w->AddKeyword(k);   // WeapTypeGreatsword
+		if (auto* ref = RE::TESForm::LookupByID<RE::TESObjectWEAP>(0x0001359D); ref && ref->weaponData.animationType == RE::WEAPON_TYPE::kTwoHandSword) {   // (the Iron Greatsword's sounds)
+			a_w->attackSound = ref->attackSound, a_w->attackSound2D = ref->attackSound2D, a_w->attackFailSound = ref->attackFailSound;
+			a_w->equipSound = ref->equipSound, a_w->unequipSound = ref->unequipSound, a_w->impactDataSet = ref->impactDataSet;
+		}
+		if (changed) logger::info("classes: the {} takes the Doomcaller's sword", a_w->GetName());
 		return changed;
 	}
 	// (Animated Armoury's whips swing their own chain by a variable its script sets on equipping - ours carry no script, so
@@ -3825,7 +3807,7 @@ namespace coa::Classes
 #include "Flasks.inl"
 #include "AlchSpells.inl"
 #include "DestSpells.inl"   // (Dec 11: the Battle-mage's six spells)
-#include "SwordSpells.inl"   // (Dec 15: the Spellsword's six touches)
+#include "DoomShouts.inl"   // (Dec 22: the Doomcaller's six shouts and its sword)
 #include "NecroSummons.inl"   // (Dec 15: the Necromancer's six undead)
 		// (Dec 9, the new bottles: tools/flaskvessels.py) the thrown one at its tier, tumbling end over end; the Flask Lock Pistol's its own
 		std::string FlaskModel(int a_el, int a_tier)
@@ -4332,28 +4314,13 @@ namespace coa::Classes
 	}
 	namespace
 	{
-		// the element on the Spellsword's blade: the spell in the other hand (or the Spellsword spell it last carried)
-		int SpellswordElement()
-		{
-			int i = Arcana::Hands()[0];
-			if (i < 0) i = BladeSpell();
-			return i >= 0 ? Arcana::ElementOf(i) : -1;
-		}
 		int LookKey(int a_cls)   // its row in gen::kBladeViz (tools/esp_ids.py BLADE_VIZ)
 		{
 			switch (a_cls) {
 			case 0: return 2;
 			case 1: return 1;
 			case 2: return 0;
-			case 3:
-				switch (SpellswordElement()) {
-				case coffer::kFire: return 4;
-				case coffer::kFrost: return 5;
-				case coffer::kShock: return 6;
-				case coffer::kSun: return 7;
-				case coffer::kBlood: case coffer::kArcane: return 8;   // (Blood made Arcane: its look the blue-white one)
-				default: return 3;
-				}
+			case 3: return 3;   // (the Doomcaller's sword carries its own look: tools/doomlook.py)
 			}
 			return -1;
 		}
@@ -4514,10 +4481,10 @@ namespace coa::Classes
 				{ "Tier I - Hooking Slash: each light blow that lands coats the dead in acid - a strong burn for 5 s, renewed by every hit.",
 				  "Tier II - Acid Ball: a light swing throws a glob of acid where you look; it bursts on what it strikes, a quarter of a zombie's health and the acid's burn to all within 5 m (every 2 s).",
 				  "Legendary - Acid Shockwave: a heavy blow sends a ring of acid out 5 m round you - half a zombie's health and the burn to each (every 5 s)." } },
-			{ "Spellbound Rapier", "The Spellsword's own rapier. Hold any spell in your other hand and the blade wears its element; with none it is plain steel.",
-				{ "Tier I - Spellthrust: a spell that flies leaves the blade with every light swing (its magicka); any other bursts on what you cut.",
-				  "Tier II - Elemental Wave: your heavy attack throws a wave of the held element through a line 10 m ahead.",
-				  "Tier III - Spell Aegis: block, and your element shields you from blows in front; at the 4th it bursts outward over the dead round you (6 s to form again)." } },
+			{ "Word-Wall Blade", "The Doomcaller's greatsword: black stone in a dark iron frame, the old words cut down its blade. Every kill with it takes 2 s off the shout you are waiting on.",
+				{ "Tier I - Afterimage: half a second after each light cut your shadow makes the same cut again, for half your hit.",
+				  "Tier II - Long Cut: a heavy brings down a blade of shadow through everything 9 m ahead - half a zombie's health to each (every 5 s).",
+				  "Legendary - Doom: every 15 kills the sword wakes. Your next shout costs no cooldown and strikes twice as hard." } },
 			// (Noah, 2026-11-21: the descriptions approved) Skyrim's own staff, its card in our words
 			{ "Spectral Javelin", "The Battle-mage's wonder, carried on your back like a staff. Hold attack to charge it overhand, let go to throw: it bursts in a spectral blast, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.", {} },
 			// (Noah, Dec 14, B7/B8: every item's card current, with what each debuff does and how long)
@@ -4638,7 +4605,7 @@ namespace coa::Classes
 			{ "Necromancer Set", "The Necromancer's robes.", { "Tier I: your summons take 20% less harm.", "Tier II: you can hold one more summon.", "Tier III: your summons' kills heal you." } },
 			{ "Battle-mage Set", "The Battle-mage's robes.", { "Tier I: spells cost 10% less.", "Tier II: magicka returns faster.", "Tier III: spells cost 25% less." } },
 			{ "Alchemist Set", "The Alchemist's armour. Every debuff you lay on the dead lasts longer: 2 s at Base.", { "Tier I: debuffs last 4 s longer.", "Tier II: debuffs last 7 s longer.", "Tier III: debuffs last 10 s longer." } },
-			{ "Spellsword Set", "The Spellsword's plate.", { "Tier I: you heal slowly while fighting.", "Tier II: blade hits restore magicka.", "Tier III: your blade hits 15% harder." } },
+			{ "Doomcaller Set", "The Doomcaller's black leather, hood and torn cloak.", { "Tier I: your shouts recharge 10% faster.", "Tier II: each kill of your sword takes 3 s off a shout instead of 2.", "Tier III: your shouts recharge 25% faster." } },
 		};
 		std::string want;
 		const Card* c = nullptr;
@@ -5125,16 +5092,10 @@ namespace coa::Classes
 				}
 			}
 		}
-		// the Spellsword's blade takes the element of the spell in the other hand: its look follows (Kit swaps it when it can)
-		static float look = 0;
-		if (cls == 3 && t >= 1 && (look -= a_delta) <= 0) {
-			look = 0.5f;
-			if (auto* wp = w->As<RE::TESObjectWEAP>(); wp && wp->formEnchanting != BladeLook(wp, t)) Kit::SyncWeapons(true);
-		}
 	}
 	void TickShadowflame(float a_delta) { TickShadow(a_delta); }
 
-	float WeaponBlock(RE::Actor* a_by) { return AegisBlock(a_by); }   // (the Spellsword's Spell Aegis: how much of a blocked blow gets through, -1 none of its)
+	float WeaponBlock(RE::Actor*) { return -1.0f; }   // (the Spellsword's Spell Aegis: how much of a blocked blow gets through, -1 none of its)
 	bool FlaskSwingBlocked(bool a_left)
 	{
 		const int el = FlaskHeld(a_left);
@@ -6011,7 +5972,7 @@ namespace coa::Classes
 		TickNewFlasks(a_delta);
 		TickAlchSpells(a_delta);
 		TickDestSpells(a_delta);
-		TickSwordSpells(a_delta);
+		TickDoomcaller(a_delta);
 		TickNecro(a_delta);
 		FlaskHeldLook();
 		TickGauntletBeam(a_delta);
@@ -6180,7 +6141,7 @@ namespace coa::Classes
 	std::string ArmourSetName(int a_cls, int a_tier)
 	{
 		if (a_cls < 0 || a_cls > 3) return "Armor";
-		static constexpr const char* kName[4] = { "Necromancer Set", "Battle-mage Set", "Alchemist Set", "Spellsword Set" };   // (Noah: "renamed to their class like \"Alchemist Set\"")
+		static constexpr const char* kName[4] = { "Necromancer Set", "Battle-mage Set", "Alchemist Set", "Doomcaller Set" };   // (Noah: "renamed to their class like \"Alchemist Set\"")
 		return a_tier >= 1 ? fmt::format("{} (Enchanted {})", kName[a_cls], a_tier >= 3 ? "III" : a_tier == 2 ? "II" : "I") : std::string(kName[a_cls]);
 	}
 
@@ -6188,11 +6149,11 @@ namespace coa::Classes
 	// named for its class's set and its place in it
 	void NameSetPieces()
 	{
-		static constexpr const char* kSet[4] = { "Necromancer Set", "Battle-mage Set", "Alchemist Set", "Spellsword Set" };
+		static constexpr const char* kSet[4] = { "Necromancer Set", "Battle-mage Set", "Alchemist Set", "Doomcaller Set" };
 		using S = RE::BGSBipedObjectForm::BipedObjectSlot;
 		for (int c = 0; c < 4; ++c) {
 			for (auto* a : SetForms(c, 0)) {
-				const char* part = (a->HasPartOf(S::kBody) || a->HasPartOf(static_cast<S>(1u << 28))) ? (c <= 1 ? "Robes" : "Cuirass") : (a->HasPartOf(S::kHead) || a->HasPartOf(S::kHair)) ? (c == 3 ? "Helm" : "Hood") : a->HasPartOf(S::kHands) ? "Gauntlets" : a->HasPartOf(S::kFeet) ? (c == 3 ? "Sabatons" : "Boots") : "Piece";
+				const char* part = (a->HasPartOf(S::kBody) || a->HasPartOf(static_cast<S>(1u << 28))) ? (c <= 1 ? "Robes" : "Cuirass") : (a->HasPartOf(S::kHead) || a->HasPartOf(S::kHair)) ? "Hood" : a->HasPartOf(S::kHands) ? "Gauntlets" : a->HasPartOf(S::kFeet) ? (c == 3 ? "Sabatons" : "Boots") : "Piece";
 				a->fullName = fmt::format("{} {}", kSet[c], part);
 			}
 		}
@@ -6426,49 +6387,8 @@ namespace coa::Classes
 	}
 }
 
-// (Dec 16: "the spellsword needs to have the color of whatever element is in the other hand if there is no spell in the other hand it should
-// be grey") the touch beside the blade, for the Rapier's look (src/WeaponFx.cpp)
-// (Dec 17, his game: "It should be able to do any spell, not just the touch ones. So I should be able to hold Fireball on my left hand, and
-// my light attack with my Spellbound Rapier should cast the Fireball with the fire visual effect on the blade") any spell beside the
-// blade gives it an element: a touch its own; any other by what it does (fire, frost, shock by the resistance it meets; the rest by name)
 namespace coa::Classes
 {
-	RE::SpellItem* BesideBlade()
-	{
-		auto* p = RE::PlayerCharacter::GetSingleton();
-		if (!p) return nullptr;
-		for (bool left : { true, false }) {
-			auto* o = p->GetEquippedObject(!left);
-			auto* w = o ? o->As<RE::TESObjectWEAP>() : nullptr;
-			if (!w || w->IsBow() || w->IsCrossbow() || w->IsStaff()) continue;
-			if (auto* f = p->GetEquippedObject(left); f && f->Is(RE::FormType::Spell)) return f->As<RE::SpellItem>();
-		}
-		return nullptr;
-	}
-	int ElementOfSpell(RE::SpellItem* a_sp)
-	{
-		if (!a_sp) return -1;
-		if (const int k = SwordKindOf(a_sp->GetFormID()); k >= 0) return k;
-		std::string nm = a_sp->GetName() ? a_sp->GetName() : "";
-		std::transform(nm.begin(), nm.end(), nm.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-		for (auto* e : a_sp->effects) {
-			if (!e || !e->baseEffect) continue;
-			switch (e->baseEffect->data.resistVariable) {
-			case RE::ActorValue::kResistFire: return 0;
-			case RE::ActorValue::kResistFrost: return 1;
-			case RE::ActorValue::kResistShock: return 2;
-			default: break;
-			}
-		}
-		for (auto [w, el] : { std::pair{ "fire", 0 }, { "flame", 0 }, { "ember", 0 }, { "frost", 1 }, { "ice", 1 }, { "rime", 1 }, { "shock", 2 },
-			     { "lightning", 2 }, { "spark", 2 }, { "storm", 2 }, { "sun", 3 }, { "light", 3 }, { "holy", 3 }, { "gale", 5 }, { "wind", 5 } })
-			if (nm.find(w) != std::string::npos) return el;
-		return 4;   // (arcane, void, poison and the rest: the arcane look)
-	}
-	int SpellswordElement()
-	{
-		if (const int k = SwordImbued(); k >= 0) return k;
-		return ElementOfSpell(BesideBlade());
-	}
+	bool ShoutMeter(const RE::TESForm* a_pw, float& a_left, float& a_most) { return ShoutMeterOf(a_pw, a_left, a_most); }
 	bool DeathMarked(RE::Actor* a_a) { return Marked(a_a); }
 }

@@ -226,7 +226,7 @@
       "effect": "ss_spellbind",
       "value": 1.25,
       "potionModel": "Clutter\\Potions\\PotionStaminaGreat.nif",
-      "description": "The spell carried on your blade hits 25% harder.",
+      "description": "Your shouts hit 25% harder.",
       "color": "6080FF",
       "verify": []
     },

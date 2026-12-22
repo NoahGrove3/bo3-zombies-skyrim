@@ -181,6 +181,7 @@ namespace coa
 
 	namespace Director
 	{
+		void LoseYou(bool a_on);           // (Dec 22, Nightfall) the night's dead lose you while on
 		void PurgeLater(RE::Actor* a_a);   // (Dec 6, the crashes) an actor put away now, deleted only once nothing of the game holds it
 		void LearnDance(bool a_announce);  // Tiny Terrors taught (Solitude freed, or the test kit)
 		bool  TinyStruck(RE::Actor* a_target, RE::Actor* a_by);  // (Tiny Terrors) a shrunk one struck by your side: dead in one blow (true: it was)
@@ -531,8 +532,7 @@ namespace coa
 		bool               WandCasting();             // the wand's attack held (its cast pouring)
 		int                WandShots();               // how many shots the Carian Wand has loosed (counted as each leaves)
 		bool               WandRayOn();               // its Legendary ray pouring
-		int                SpellswordElement();       // (Dec 16) the touch held beside a blade: 0 Flame .. 5 Gale, -1 none (the Rapier's look follows it)
-		RE::SpellItem*     BesideBlade();             // (Dec 17) the spell held in the hand beside a drawn blade, or none
+		bool               ShoutMeter(const RE::TESForm* a_pw, float& a_left, float& a_most);   // (Dec 22) a Doomcaller's shout: its own cooldown (true: it is one)
 		int                ElementOfSpell(RE::SpellItem* a_sp);   // (Dec 17) any spell's element, as the Rapier wears it: 0 fire 1 frost 2 shock 3 sun 4 arcane 5 wind
 		void               WandSpellFire(bool a_fired);  // (Dec 12) the wand cast's own spell-fire moment came (true) / a cast began or stopped (false)
 		bool               WandCastReady(float a_heldFor);  // a held wand may loose its shot: the cast's arm has come to its end
@@ -1015,6 +1015,24 @@ namespace coa
 		void                  ThrowStones(const RE::NiPoint3& a_at, float a_speed, float a_size);   // broken stone thrown out of the ground
 		void                  ThrowBack(const RE::NiPoint3& a_at, float a_radius, float a_mag);   // the dead thrown off their feet away from a point
 		void                  FlashLight(std::uint32_t a_ligh, const RE::NiPoint3& a_at, float a_life, float a_peak, float a_hold);   // a real light flaring (held a_hold s first)
+		// (Dec 22, src/DoomFx.inl) the Doomcaller's sword and shouts, as approved from their clips
+		using DoomHitFn = std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, const RE::NiMatrix3&)>;
+		void                  DoomAfterimage(DoomHitFn a_hit);   // the shadow's cut half a second after yours; a_hit(where it stands, ahead, its turn) as it bites
+		void                  DoomBite(RE::Actor* a_f, const RE::NiMatrix3& a_r, bool a_first);
+		void                  DoomLongCut(std::function<void(const RE::NiPoint3&, const RE::NiPoint3&)> a_slam);
+		void                  DoomAwake(bool a_on);
+		void                  DoomThorns(const RE::NiPoint3& a_from, const RE::NiPoint3& a_fwd, int a_n, float a_hold, std::function<void(int, const RE::NiPoint3&)> a_rise);
+		void                  DoomThornBite(RE::Actor* a_f);
+		void                  DoomWings(float a_dist, std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, const RE::NiPoint3&)> a_pass, std::function<void()> a_end);
+		void                  DoomWingBite(RE::Actor* a_f, float a_side);
+		void                  DoomRavens(const std::vector<RE::ActorHandle>& a_on, std::function<RE::ActorHandle(RE::Actor*, bool)> a_strike);
+		void                  DoomNight(std::function<bool()> a_on);
+		void                  DoomAmbush(RE::Actor* a_f, bool a_deep);
+		void                  DoomMaw(const RE::NiPoint3& a_at, float a_size, float a_open, bool a_hungry, std::shared_ptr<std::vector<float>> a_gulps, std::function<void(float)> a_tick, std::function<void()> a_bite);
+		RE::Actor*            DoomTwin();
+		void                  DoomTwinStand(std::function<bool()> a_on);
+		void                  DoomCloak(bool a_on);   // black smoke off the Doomcaller's cloak (told every frame)
+		void                  DoomTwinSwing(bool a_power, DoomHitFn a_hit);
 		void                  SerpentCast(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir);
 		void                  SerpentBite(const RE::NiPoint3& a_at, bool a_coil);
 		void                  RiftOpen(const RE::NiPoint3& a_at, float a_size, float a_life);
@@ -1291,6 +1309,7 @@ namespace coa
 		void  Tick(float a_delta);
 		void  OnHurt();                          // (a coin step: taken unhurt)
 		void  OnUndeadDeath(RE::Actor* a_actor); // (marked ground)
+		void  OnShoutKill(int a_k);   // (Dec 22, The Forging) one slain by a Doomcaller's shout (0-5)
 		void  OnClassKill(int a_how, int a_element);  // (Classes) a kill by summons 0, Destruction 1 (coffer element), flask 2, blade 3
 		void  OnPlayerHit(RE::Actor* a_target, RE::TESForm* a_source);  // (Events) your blow or spell landed
 		void  OnSoulRip(RE::Actor* a_from);   // (Dec 16, the Ossuary) a soul torn out by Soul Rip
@@ -1575,6 +1594,7 @@ namespace coa
 		void        QuestBanner(std::string a_text, float a_seconds);  // (log only, 2026-11-23: no quest lines across the screen)
 		void        Subtitle(std::string a_text, float a_seconds);     // a spoken line in the HUD's own subtitle line (Edge UI), if the MCM's subtitles are on
 		void        WeaponCard(std::string a_title, std::string a_text, float a_seconds);   // (Noah, Nov 26 doc) the held weapon's lore card, bottom right
+		void        Shade(float a_k);   // (Dec 22, Nightfall) how deep in your own shadow you are: the view's edges dim and cold
 		void        Hint(std::string a_text, float a_seconds);         // a weapon's hint across the screen (the Carian Wand, the Flask Lock Pistol - the only ones left)
 		void        ShoutLearned(std::string_view a_name, std::string_view a_words);  // the shout-learned pop-up (the one banner still shown)
 		void        Say(std::string a_who, std::string a_line, float a_seconds = 4.5f);  // a townsperson's words, as a subtitle

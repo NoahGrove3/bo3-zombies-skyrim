@@ -8,7 +8,7 @@ namespace coa::coffer
 	enum Element : std::uint8_t { kFire, kFrost, kShock, kPoison, kCorrosion, kSun, kBlood, kArcane, kElements };
 	inline constexpr const char* kElementName[kElements] = { "fire", "frost", "shock", "poison", "corrosion", "sun", "blood", "arcane" };
 	enum Class : std::uint8_t { kSummoner, kDestruction, kAlchemist, kSpellsword, kClasses };
-	inline constexpr const char* kClassName[kClasses] = { "Summoner", "Destruction", "Alchemist", "Spellsword" };
+	inline constexpr const char* kClassName[kClasses] = { "Summoner", "Destruction", "Alchemist", "Doomcaller" };
 	struct Spell { const char* plugin; std::uint32_t id; const char* name; Element element; std::uint8_t tier; std::uint16_t cost; bool concentration; float power;
 		Class cls; std::uint8_t ladder, rung, rungs; const char* ladderLabel; };   // rung 1 is what the altar rolls; the last rung is Legendary
 	inline constexpr int kLadders = 45;
@@ -104,12 +104,12 @@ namespace coa::coffer
 		{ "CurseOfAlduin.esp", 0x000667, "Arcane Missiles", kArcane, 0, 24, false, 1.0f, kDestruction, 30, 1, 1, "Arcane Missiles" },
 		{ "CurseOfAlduin.esp", 0x00066A, "Sunbeam", kSun, 0, 18, true, 1.0f, kDestruction, 31, 1, 1, "Sunbeam" },
 		{ "CurseOfAlduin.esp", 0x00066D, "Void Rift", kArcane, 0, 40, false, 1.0f, kDestruction, 32, 1, 1, "Void Rift" },
-		{ "CurseOfAlduin.esp", 0x0006AE, "Flame Touch", kFire, 0, 22, false, 1.0f, kSpellsword, 33, 1, 1, "Flame Touch" },
-		{ "CurseOfAlduin.esp", 0x0006B1, "Frost Touch", kFrost, 0, 22, false, 1.0f, kSpellsword, 34, 1, 1, "Frost Touch" },
-		{ "CurseOfAlduin.esp", 0x0006B4, "Shock Touch", kShock, 0, 24, false, 1.0f, kSpellsword, 35, 1, 1, "Shock Touch" },
-		{ "CurseOfAlduin.esp", 0x0006B7, "Sun Touch", kSun, 0, 26, false, 1.0f, kSpellsword, 36, 1, 1, "Sun Touch" },
-		{ "CurseOfAlduin.esp", 0x0006BA, "Arcane Touch", kArcane, 0, 24, false, 1.0f, kSpellsword, 37, 1, 1, "Arcane Touch" },
-		{ "CurseOfAlduin.esp", 0x0006BD, "Gale Touch", kArcane, 0, 24, false, 1.0f, kSpellsword, 38, 1, 1, "Gale Touch" },
+		{ "CurseOfAlduin.esp", 0x0006AE, "Creeping Dark", kArcane, 0, 0, false, 1.0f, kSpellsword, 33, 1, 1, "Creeping Dark" },
+		{ "CurseOfAlduin.esp", 0x0006B1, "Black Wings", kArcane, 0, 0, false, 1.0f, kSpellsword, 34, 1, 1, "Black Wings" },
+		{ "CurseOfAlduin.esp", 0x0006B4, "Raven Storm", kArcane, 0, 0, false, 1.0f, kSpellsword, 35, 1, 1, "Raven Storm" },
+		{ "CurseOfAlduin.esp", 0x0006B7, "Nightfall", kArcane, 0, 0, false, 1.0f, kSpellsword, 36, 1, 1, "Nightfall" },
+		{ "CurseOfAlduin.esp", 0x0006BA, "Maw", kArcane, 0, 0, false, 1.0f, kSpellsword, 37, 1, 1, "Maw" },
+		{ "CurseOfAlduin.esp", 0x0006BD, "Shadow Twin", kArcane, 0, 0, false, 1.0f, kSpellsword, 38, 1, 1, "Shadow Twin" },
 		{ "CurseOfAlduin.esp", 0x0006C0, "Spectral Wolves", kBlood, 0, 40, false, 1.0f, kSummoner, 39, 1, 1, "Spectral Wolves" },
 		{ "CurseOfAlduin.esp", 0x0006C2, "Raise Draugr", kBlood, 0, 60, false, 1.0f, kSummoner, 40, 1, 1, "Raise Draugr" },
 		{ "CurseOfAlduin.esp", 0x0006C4, "Ghost Warrior", kBlood, 0, 60, false, 1.0f, kSummoner, 41, 1, 1, "Ghost Warrior" },

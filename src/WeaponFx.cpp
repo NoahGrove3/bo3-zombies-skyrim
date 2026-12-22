@@ -605,7 +605,7 @@ namespace coa::WeaponFx
 			if (n.starts_with("PSYS_t") && n.size() >= 9) {
 				// (Dec 18, the Rapier's "Element in the cracks": a system named ..._el<n>... shows only with that touch in the other hand)
 				const auto pe = n.find("_el");
-				if (pe != npos && pe + 3 < n.size() && n[pe + 3] >= '0' && n[pe + 3] <= '9' && n[pe + 3] - '0' != Classes::SpellswordElement()) return 0;
+				if (pe != npos && pe + 3 < n.size() && n[pe + 3] >= '0' && n[pe + 3] <= '9' && n[pe + 3] - '0' != -1) return 0;
 				return a_tier >= std::max(n[6] - '0', 2) && (n[8] != 'f' || a_fight) ? 1 : 0;
 			}
 			const bool cast = n.find("_cast") != npos;
@@ -614,14 +614,14 @@ namespace coa::WeaponFx
 				const int t = n[et + 3] - '0';
 				const auto el = n.find("_el");
 				if (el != npos && el + 3 < n.size() && n[el + 3] >= '0' && n[el + 3] <= '9') {
-					const int want = n[el + 3] - '0', has = Classes::SpellswordElement();
+					const int want = n[el + 3] - '0', has = -1;
 					return t == a_tier && want != 9 && has == want && (!cast || a_casting) ? 1 : 0;   // (Dec 17, his pick: no spell in the other hand - plain steel, no look)
 				}
 				return t == a_tier && t >= 2 && (!cast || a_casting) ? 1 : 0;
 			}
 			if (cast) return a_casting && a_tier >= 2 ? 1 : 0;
 			if (n.find("_glow") != npos || n.find("_flow") != npos || n.find("_pulse") != npos)
-				return a_tier >= 1 && (!n.starts_with("Rapier_") || Classes::SpellswordElement() >= 0) ? 1 : 0;   // (the Rapier's cracks dark with no spell)
+				return a_tier >= 1 ? 1 : 0;
 			return -1;
 		}
 		// its glow map's light (the eyes, runes and cracks painted to glow) put out below Tier I, and given back from it
@@ -904,12 +904,7 @@ namespace coa::WeaponFx
 				int tier = Kit::TierOfWeapon(held);
 				const bool cls = tier >= 0;   // (a class weapon: Dec 16's four steps)
 				if (tier < 0) tier = 3;   // (wonders, the Tablet's and the priests' weapons: all of it)
-				// (Dec 18, the Rapier - his pick "Element in the cracks", and with no spell "No effect at all"): its cracks lit in the colour
-				// of the touch in the other hand, dark with none
-				bool rapier = false;
-				for (auto& ch : host->GetChildren()) if (ch && std::string_view(ch->name.c_str()).starts_with("Rapier_")) { rapier = true; break; }
-				const int rel = rapier ? Classes::SpellswordElement() : -1;
-				// (Dec 18: the Alchemist's blade poisons - "replaces its acid": while a coat is on the sickle its acid looks (the tier wraps and
+								// (Dec 18: the Alchemist's blade poisons - "replaces its acid": while a coat is on the sickle its acid looks (the tier wraps and
 				// particles) are put out; the coat's own look is hung on the blade by src/AlchSpells.inl TickCoatLook)
 				bool sickle = false;
 				for (auto& ch : host->GetChildren()) if (ch && std::string_view(ch->name.c_str()).starts_with("Sickle_")) { sickle = true; break; }
@@ -938,22 +933,7 @@ namespace coa::WeaponFx
 					for (auto& ch : host->GetChildren()) if (ch && std::string_view(ch->name.c_str()).starts_with("Sickle_")) tint(ch.get());
 					for (auto* ch : HandPsys(p->Get3D(a_view == 1), hand == 1)) tint(ch);
 				}
-				GlowGate(host, (!cls || tier >= 1) && (!rapier || rel >= 0) && !coated);
-				if (rapier && rel >= 0 && rel <= 5) {
-					static const float kEl[6][3] = { { 1.0f, 0.45f, 0.12f }, { 0.62f, 0.86f, 1.0f }, { 0.55f, 0.72f, 1.0f },
-						{ 1.0f, 0.8f, 0.35f }, { 0.55f, 0.5f, 1.0f }, { 0.86f, 0.9f, 0.95f } };
-					for (auto& ch : host->GetChildren()) {
-						if (!ch) continue;
-						const std::string_view n = ch->name.c_str();
-						if (!n.starts_with("Rapier_") || (n.find("_glow") == std::string_view::npos && n.find("_flow") == std::string_view::npos)) continue;
-						if (auto* geo = ch->AsGeometry()) {
-							auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(geo->GetGeometryRuntimeData().shaderProperty.get());
-							if (auto* m = ep ? static_cast<RE::BSEffectShaderMaterial*>(ep->material) : nullptr) {
-								m->baseColor.red = kEl[rel][0]; m->baseColor.green = kEl[rel][1]; m->baseColor.blue = kEl[rel][2];
-							}
-						}
-					}
-				}
+				GlowGate(host, (!cls || tier >= 1) && !coated);
 				for (auto* ch : HandPsys(p->Get3D(a_view == 1), hand == 1)) {
 					const std::string_view n = ch->name.c_str();
 					if (!n.starts_with("PSYS_t") || n.size() < 9) continue;
@@ -961,7 +941,7 @@ namespace coa::WeaponFx
 					const bool fightOnly = n[8] == 'f';
 					bool show = tier >= need && (!fightOnly || fight) && !coated;
 					const auto pe = n.find("_el");   // (the Rapier's element sets: only the touch in the other hand)
-					if (pe != std::string_view::npos && pe + 3 < n.size() && n[pe + 3] >= '0' && n[pe + 3] <= '9') show = show && n[pe + 3] - '0' == Classes::SpellswordElement();
+					if (pe != std::string_view::npos && pe + 3 < n.size() && n[pe + 3] >= '0' && n[pe + 3] <= '9') show = show && n[pe + 3] - '0' == -1;
 					PsysFadeTo(ch, show, a_dt);
 				}
 				// (Noah, Dec 15, 20:57: "they should rise faster when swinging then slow down to its idle speed when not swinging") the effects
@@ -996,7 +976,7 @@ namespace coa::WeaponFx
 						bool show = true;
 						if (cast) show = show && casting;
 						if (tiered) show = show && tier == n[et + 3] - '0';
-						if (elem) { const int want = n[el + 3] - '0', has = Classes::SpellswordElement(); show = show && want != 9 && has == want; }
+						if (elem) { const int want = n[el + 3] - '0', has = -1; show = show && want != 9 && has == want; }
 						PsysFadeTo(ch.get(), show, a_dt);
 					}
 					for (auto* c = ch->GetControllers(); c; c = c->next.get()) c->frequency = speed[hand];

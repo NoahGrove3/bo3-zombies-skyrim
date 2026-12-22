@@ -310,7 +310,7 @@ namespace coa::Picks
 			for (const auto& sp : coffer::kSpells) {
 				const std::string_view lad = sp.ladderLabel ? sp.ladderLabel : "";
 				std::optional<std::pair<S, S>> s;
-				if (sp.cls == coffer::kSpellsword && (lad == "Fire" || lad == "Frost" || lad == "Shock" || lad == "Sun" || lad == "Arcane")) s = { S::sx_touch_spells_cast, S::sx_touch_spells_land };
+				if (sp.cls == coffer::kSpellsword) {}   // (the Doomcaller's shouts carry their own)
 				else if (lad == "Fire") s = { S::sx_fire_line_cast, S::sx_fire_line_land };
 				else if (lad == "Frost") s = { S::sx_frost_line_cast, S::sx_frost_line_land };
 				else if (lad == "Shock") s = { S::sx_shock_line_cast, S::sx_shock_line_land };

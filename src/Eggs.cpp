@@ -1751,6 +1751,25 @@ namespace coa::Eggs
 		Bump(e, gen::kEggs[e].steps[Step(e)].n, "Souls");
 	}
 
+	// (Dec 22, The Forging) one slain by a Doomcaller's shout: five to each of the six
+	void OnShoutKill(int a_k)
+	{
+		const int e = g_live.egg;
+		if (a_k < 0 || a_k > 5 || e < 0 || Done(e) || !Director::NightNow() || Curse::ZoneTown() != CurTown(e) || Mech(e, Step(e)) != "heat") return;
+		static constexpr const char* kShout[6] = { "Creeping Dark", "Black Wings", "Raven Storm", "Nightfall", "Maw", "Shadow Twin" };
+		if (g_heat[a_k] >= 5) {
+			if (Throttle(6.0f)) Hud::QuestBanner(fmt::format("The blade has had its fill of {} - another shout.", kShout[a_k]), 3.0f);
+			return;
+		}
+		++g_heat[a_k];
+		int sum = 0;
+		for (int v : g_heat) sum += v;
+		SetRaw(e, Step(e) * 1000 + std::max(sum, Prog(e) + 1));
+		if (Prog(e) >= gen::kEggs[e].steps[Step(e)].n) { Advance(e); return; }
+		Forms::Play(gen::Sound::quest_step);
+		Hud::QuestBanner(fmt::format("Thorns {}  Wings {}  Ravens {}  Nightfall {}  Maw {}  Twin {}", g_heat[0], g_heat[1], g_heat[2], g_heat[3], g_heat[4], g_heat[5]), 3.0f);
+	}
+
 	// (Classes) a kill: 0 by your summons, 1 by Destruction (its coffer element), 2 by a flask, 3 by a blade - a quest counts its
 	// own class's way only
 	void OnClassKill(int a_how, int a_element)
@@ -1772,29 +1791,7 @@ namespace coa::Eggs
 				Bump(e, s.n, "Bound");
 				return;
 			}
-			if (m == "heat") {   // (The Forging) a blade's kill carrying each touch, five of each
-				if (a_how != 3) return;
-				const int k = Classes::SpellswordElement();
-				if (k < 0 || k > 5) {
-					if (Throttle(8.0f)) Hud::QuestBanner("The blade is cold. Hold a touch spell in your other hand.", 3.0f);
-					return;
-				}
-				static constexpr const char* kTouch[6] = { "flame", "frost", "shock", "sun", "arcane", "gale" };
-				if (g_heat[k] >= 5) {
-					if (Throttle(6.0f)) Hud::QuestBanner(fmt::format("The {} heat is done - another touch.", kTouch[k]), 3.0f);
-					return;
-				}
-				++g_heat[k];
-				int sum = 0;
-				for (int v : g_heat) sum += v;
-				SetRaw(e, Step(e) * 1000 + std::max(sum, Prog(e) + 1));
-				if (Prog(e) >= s.n) Advance(e);
-				else {
-					Forms::Play(gen::Sound::quest_step);
-					Hud::QuestBanner(fmt::format("Flame {}  Frost {}  Shock {}  Sun {}  Arcane {}  Gale {}", g_heat[0], g_heat[1], g_heat[2], g_heat[3], g_heat[4], g_heat[5]), 3.0f);
-				}
-				return;
-			}
+			if (m == "heat") return;   // (The Forging: the shouts' kills - OnShoutKill)
 			if (m == "temper") {   // (The Forging) blade kills untouched: a wound starts it over
 				if (a_how != 3) return;
 				if (g_live.hurt) {

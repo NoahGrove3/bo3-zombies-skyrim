@@ -3,7 +3,7 @@
 //   Summoner     Radiant Strike / Pillar of Dawn / Radiant Orbit             (holy)
 //   Destruction  Seeker Motes (tap) / Forking Beam (hold, costs magicka) / Arcane Familiar   (arcane)
 //   Alchemist    Hooking Slash (I), Acid Slash (II) / no heavy / Melt (Leg.) (acid - the Herbalist's Sickle; Dec 9 picks)
-//   Spellsword   Spellthrust / Spell Pillar / Spell Aegis                     (the spell in the other hand)
+//   Doomcaller   Afterimage / Long Cut / Doom                                 (living shadow - Dec 22, src/DoomShouts.inl)
 // (his picks of Nov 29, from six designs per tier, each in the weapon's own element; Seeker Motes "cast time .75" - one tap every
 // 0.75 s, two homing bolts)
 // (included in Classes.cpp's unnamed namespace, after the Soulcaller's: it uses its spectral look)
@@ -29,8 +29,6 @@ constexpr float kAcidBallR = 350.0f;   // (5 m: the acid ball's burst)
 constexpr float kAcidWaveR = 350.0f;   // (5 m: the acid shockwave)
 int g_acidSlashLook = 0;        // (Noah, Dec 8: made new, his pick from clips) the acid slash's look: 0 the thin hooked cut, 1 the heavy one
 float g_familiarT = 0.0f;       // (Arcane Familiar) seconds left with the wisp beside you
-struct AegisState { int took = 0; float cool = 0; };
-AegisState g_aegis;             // (Spell Aegis) blows the shield has taken, and its rest after it bursts
 std::unordered_map<RE::FormID, int> g_reapStacks;   // (Reaping Arc) how many sweeps have caught each one (its burn stacks)
 
 // ---- the Necromancer's scythe (Noah, Dec 13 - his picks: "Do soul but a different tier 3 ability", "Soul-fed blade"; the tiers making sense
@@ -151,61 +149,6 @@ void GreatbladeSwing(bool a_power)
 	logger::info("greatblade: Shadow Cleave");
 }
 
-// ---- the Spellsword's element: the spell in its other hand (0 fire 1 frost 2 shock 3 sun 4 arcane/blood), its burst and its pillar
-int SsEl()
-{
-	// (Dec 16, the Spellsword polish - "Rapier moves": the six touches) a touch in the other hand gives the moves its element; Gale Touch
-	// wears the arcane look (the pale one)
-	if (const int k = SwordImbued(); k >= 0) { static constexpr int kEl[kSwordKinds] = { 0, 1, 2, 3, 4, 4 }; return kEl[k]; }
-	switch (SpellswordElement()) {
-	case coffer::kFrost: return 1;
-	case coffer::kShock: return 2;
-	case coffer::kSun: return 3;
-	case coffer::kBlood: case coffer::kArcane: return 4;
-	default: return 0;
-	}
-}
-[[maybe_unused]] int SsBurst(int a_el) { static constexpr int k[5] = { 0, 1, 2, 4, 6 }; return k[std::clamp(a_el, 0, 4)]; }   // (Gun::ElemBurst)
-// (Dec 17) the Rapier's spell: does it fly (aimed, cast once), and its element's burst
-bool RapierFlies(RE::SpellItem* a_sp)
-{
-	return a_sp && a_sp->GetDelivery() == RE::MagicSystem::Delivery::kAimed && a_sp->GetCastingType() == RE::MagicSystem::CastingType::kFireAndForget;
-}
-int RapierBurstEl(int a_el) { static constexpr int k[6] = { 0, 1, 2, 4, 12, 3 }; return k[std::clamp(a_el, 0, 5)]; }   // (Gun::ElemBurst's)
-RE::SpellItem* SsSpell()
-{
-	const int i = Arcana::Hands()[0] >= 0 ? Arcana::Hands()[0] : BladeSpell();
-	return i >= 0 ? Arcana::Spell(i) : nullptr;
-}
-// the element laid on one of the dead: fire burns, frost slows (the spell itself), shock arcs to the next, sun burns, arcane drains
-void SsTouch(RE::Actor* a_a, int a_el, float a_pw, bool a_arc)
-{
-	if (!a_a || a_a->IsDead()) return;
-	// (Dec 16) with one of the six touches in the other hand, the moves lay the touch itself (its own debuff, its arcs, its knock-back;
-	// the move's own blow does the hurt) - the old casts of the spell at the struck were made for the Coffer's spells
-	if (const int k = SwordImbued(); k >= 0) {
-		SwordTouch(a_a, k, SwordTier(k), 0.02f * a_pw, a_arc);
-		return;
-	}
-	auto* p = RE::PlayerCharacter::GetSingleton();
-	const float whole = MoveWhole();
-	switch (a_el) {
-	case 0: case 3: Gun::Burn(a_a, whole * 0.04f * a_pw, 3.0f, a_el == 0 ? 0 : -1); break;
-	case 1: if (auto* sp = SsSpell(); sp && p) CastFrom(p, sp, a_a); break;
-	case 2:
-		if (a_arc) {
-			for (auto* f : NearFoes(a_a->GetPosition(), 420.0f, 4)) {
-				if (f == a_a || f->IsDead()) continue;
-				Gun::LightningArc(a_a->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f }, f->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f }, 0.0f);
-				Gun::AreaHurt(f->GetPosition(), 40.0f, 0.12f * a_pw, "");
-				break;
-			}
-		}
-		break;
-	default: if (auto* sp = SsSpell(); sp && p) CastFrom(p, sp, a_a); break;
-	}
-}
-
 // ---- a blow landed with a class weapon (Light moves that work on contact)
 void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 {
@@ -213,6 +156,7 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 	if (!p || !a_target || a_target->IsDead() || !a_src) return;
 	const int cls = SwordClass(a_src);
 	if (cls < 0 || cls == 1) return;
+	if (cls == 3) return;   // (the Doomcaller's moves are on its swings)
 	// (Noah, Dec 18: "base sickle should be the acid debuff. And then the blade poisons would replace the debuff that the sickle does") every
 	// blow the sickle lands, from Base, carries its acid - or the poison coating it
 	if (cls == 2) {
@@ -252,17 +196,6 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 		Gun::BakedAt("impact_void", a_target->GetPosition() + RE::NiPoint3{ 0, 0, -10.0f });   // (Noah, Dec 5: dark purple)
 		Gun::Burn(a_target, MoveWhole() * 0.035f * pw, 3.0f, -1);
 		Gun::Knock(a_target, 0.25f);
-	} else if (cls == 3 && !a_power) {
-		// Spellthrust: each thrust carries the spell in your other hand - fire burns, frost slows, shock arcs to one more
-		// (Dec 17, his picks) the spell beside the blade: a touch lays itself; a spell that flies has flown from the swing (RapierLight);
-		// any other bursts on the one cut, in its element; no spell - a plain cut
-		const int el = Classes::SpellswordElement();
-		auto* sp = Classes::BesideBlade();
-		if (el >= 0 && (SwordImbued() >= 0 || (sp && !RapierFlies(sp)))) {
-			Gun::ElemBurst(RapierBurstEl(el), Gun::FoeCentre(a_target), 0.35f, 0.0f, 0.4f);
-			if (SwordImbued() >= 0) SsTouch(a_target, SsEl(), pw, true);
-			else if (auto* pl = RE::PlayerCharacter::GetSingleton()) CastFrom(pl, sp, a_target);
-		}
 	}
 }
 
@@ -376,59 +309,6 @@ void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src)
 }
 
 // ---- a swing (hit or miss): the Alchemist's sweep, and each class's Heavy
-// ---- (Dec 17, his game, his picks) the Spellbound Rapier and any spell beside it: "the light attack should do the [spell] ... whichever is
-// in the left hand. And it should be a normal sword if there's not another spell in the other hand. It should be able to do any spell" -
-// his pick "Both, by spell type": a spell that flies (aimed, cast once) flies from the blade on each light swing, paid in its magicka;
-// any other (a touch, a stream, a ward, one on yourself) bursts on what the blade cuts. The heavy: his pick "Elemental wave" - a sweeping
-// slash throws a wave of the held element in a line ahead.
-void RapierLight(RE::PlayerCharacter* a_p)
-{
-	auto* sp = Classes::BesideBlade();
-	if (!sp || SwordKindOf(sp->GetFormID()) >= 0 || !RapierFlies(sp)) return;
-	auto* av = a_p->AsActorValueOwner();
-	const float cost = sp->CalculateMagickaCost(a_p);
-	if (av->GetActorValue(RE::ActorValue::kMagicka) < cost) return;   // (out of magicka: a plain cut)
-	auto* mc = a_p->GetMagicCaster(RE::MagicSystem::CastingSource::kRightHand);
-	if (!mc) return;
-	av->DamageActorValue(RE::ActorValue::kMagicka, cost);
-	// (cast from the blade's hand, at the blade's swing - Skyrim's own projectile, its own hit and its own numbers)
-	Tasks::Later(0.12f, [sp] {
-		auto* pl = RE::PlayerCharacter::GetSingleton();
-		if (auto* c = pl ? pl->GetMagicCaster(RE::MagicSystem::CastingSource::kRightHand) : nullptr) c->CastSpellImmediate(sp, false, nullptr, 1.0f, false, 0.0f, pl);
-	});
-	if (static int said = 0; said++ < 20) logger::info("rapier: {} flown from the blade ({:.0f} magicka)", sp->GetName(), cost);
-}
-void RapierWave(RE::PlayerCharacter* a_p, float a_pw, int a_t)
-{
-	auto* sp = Classes::BesideBlade();
-	const int el = Classes::SpellswordElement();
-	if (el < 0) return;   // (no spell: a plain heavy blow)
-	const RE::NiPoint3 me = a_p->GetPosition(), fwd = MoveFwd(a_p);
-	const int be = RapierBurstEl(el);
-	const float reach = 700.0f + 70.0f * static_cast<float>(a_t);   // (10 m and more each tier)
-	const int steps = 7;
-	for (int i = 0; i < steps; ++i) {
-		const float d = reach * (0.18f + 0.82f * static_cast<float>(i) / static_cast<float>(steps - 1));
-		const RE::NiPoint3 at = me + fwd * d + RE::NiPoint3{ 0, 0, 60.0f };
-		const float delay = 0.1f + 0.05f * static_cast<float>(i);
-		Gun::ElemBurst(be, at, 0.45f + 0.05f * static_cast<float>(i), delay, 0.5f);
-		Tasks::Later(delay, [at, a_pw, el, sp] {
-			Gun::AreaHurt(at, 120.0f, 0.12f * a_pw, "");
-			auto* pl = RE::PlayerCharacter::GetSingleton();
-			for (auto* f : NearFoes(at, 130.0f, 6)) {
-				if (const int k = SwordImbued(); k >= 0) SwordTouch(f, k, SwordTier(k), 0.02f * a_pw, false);
-				else if (sp && pl) CastFrom(pl, sp, f);
-				Gun::Knock(f, 0.35f);
-			}
-			(void)el;
-		});
-	}
-	static constexpr gen::Sound kSnd[kSwordKinds] = { gen::Sound::sx_imp_fire, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_shock,
-		gen::Sound::sx_imp_sun, gen::Sound::sx_imp_arcane, gen::Sound::sx_imp_wind };
-	const RE::NiPoint3 at = me + fwd * 200.0f;
-	Gun::Sfx(kSnd[std::clamp(el, 0, 5)], &at, 0.9f, 0.1f);
-	logger::info("rapier: Elemental wave (element {}, tier {})", el, a_t);
-}
 void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 {
 	auto* p = RE::PlayerCharacter::GetSingleton();
@@ -436,7 +316,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 	const int t = std::clamp(Kit::TierOfWeapon(a_w), 0, 3);
 	const float pw = MovePw(a_w);
 	const RE::NiPoint3 me = p->GetPosition(), fwd = MoveFwd(p);
-	if (a_cls == 3 && !a_power) { if (t >= 1) RapierLight(p); return; }
+	if (a_cls == 3) { DoomSwing(a_power, t, pw); return; }   // (Dec 22: the Doomcaller's Afterimage and Long Cut - src/DoomShouts.inl)
 	if (a_cls == 2 && !a_power) {
 		// (the sickle's Hooking Slash works on contact: MovesHit)
 		// Acid Ball (Noah, Dec 9, 21:51: "shoot acid balls that explode on impact and give the acid debuff to enemies within 5m of the
@@ -509,11 +389,6 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		return;
 	}
 	if (t < kHeavyTier) { if (static int said = 0; said++ < 20) logger::info("moves: heavy at tier {} - its heavy waits for Tier II", t); return; }
-	if (a_cls == 3) {
-		// (Dec 17, his pick "Elemental wave" - in the Spell Pillar's place) a wave of the held element through a line ahead
-		RapierWave(p, pw, t);
-		return;
-	}
 	if (a_cls == 0) {
 		// Soul Rip (Tier II): the heavy tears the soul from every marked one within 8 m
 		if (!a_power || t < kHeavyTier) return;
@@ -788,37 +663,10 @@ void MutagenStrike(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 	for (auto* f : NearFoes(at, 260.0f, 10)) Gun::Burn(f, share * 0.12f, 3.0f, 3);
 }
 
-// ---- (Spell Aegis, his pick, Nov 29) block with the rapier and your element forms a shield: it takes the blows from the front, and
-// at the 4th it breaks, bursting outward - your element on every one of the dead round you - then rests 6 s. Returns how much of the
-// blow gets through (-1: not the aegis's)
-float AegisBlock(RE::Actor* a_by)
-{
-	auto* p = RE::PlayerCharacter::GetSingleton();
-	auto* w = p ? p->GetEquippedObject(false) : nullptr;
-	if (!p || !w || SwordClass(w) != 3 || MoveTier(w) < kSpecialTier || g_aegis.cool > 0.0f) return -1.0f;
-	const int el = SsEl();
-	static constexpr const char* kImp[5] = { "impact_fire", "impact_frost", "impact_shock", "impact_holy", "impact_arcane" };
-	const RE::NiPoint3 me = p->GetPosition();
-	Gun::BakedAt(kImp[el], me + MoveFwd(p) * 50.0f + RE::NiPoint3{ 0, 0, 30.0f }, Gun::kBakedScale * 0.8f);
-	if (++g_aegis.took >= 4) {
-		g_aegis = {}, g_aegis.cool = 6.0f;
-		static constexpr const char* kNova[5] = { "nova_fire", "nova_frost", "nova_shock", "nova_holy", "nova_arcane" };
-		Gun::BakedAt(kNova[el], me);
-		static constexpr const char* kSnd[5] = { "fireball", "frost", "runeshock", "lightmassive", "shockmass" };
-		Gun::BlastSound(kSnd[el], me, 0.9f);
-		const float pw = MovePw(w);
-		Gun::AreaHurt(me, 320.0f, 0.35f * pw, "");
-		for (auto* f : NearFoes(me, 320.0f, 16)) { SsTouch(f, el, pw, false); Gun::Knock(f, 0.7f); }
-		logger::info("moves: Spell Aegis - broke, burst");
-	}
-	(void)a_by;
-	return 0.0f;
-}
-// each frame: the Aegis's rest, the Familiar's time and wisp, and the Summoner's Radiant Orbit (his pick, Nov 29: three orbs of light
+// each frame: the Familiar's time and wisp, and the Summoner's Radiant Orbit (his pick, Nov 29: three orbs of light
 // circle you and strike the dead that come close - the staff drawn, from Tier III)
 void MovesTick(float a_dt)
 {
-	g_aegis.cool = std::max(0.0f, g_aegis.cool - a_dt);
 	g_necroClock += a_dt;
 	if (g_fedT > 0.0f) g_fedT = std::max(0.0f, g_fedT - a_dt);
 	if (static float sweep = 0; (sweep += a_dt) > 2.0f) { sweep = 0; std::erase_if(g_deathMark, [](const auto& e) { return e.second <= g_necroClock; }); }

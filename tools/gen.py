@@ -243,6 +243,7 @@ o.append('\tstruct AudioMix { std::string_view plugin; std::uint32_t id; float e
 o.append(f'\tinline constexpr std::array<AudioMix, {len(_AM)}> kAudioMix{{ {{' + ', '.join('{ "%s", 0x%06X, %.1ff }' % (r['plugin'], int(r['localId'], 16), r['extraDb']) for r in _AM) + '} };')
 o.append(f'\tinline constexpr std::uint32_t kClassChest = 0x{IDS[("CONT", "classchest")]:03X};')
 o.append(f'\tinline constexpr std::uint32_t kMuzzleLight = 0x{IDS[("LIGH", "muzzle")]:03X}, kLanternLight = 0x{IDS[("LIGH", "lantern")]:03X}, kLightArcane = 0x{IDS[("LIGH", "fx_arcane")]:03X}, kLightVoid = 0x{IDS[("LIGH", "fx_void")]:03X}, kLightGhost = 0x{IDS[("LIGH", "fx_ghost")]:03X};')
+o.append(f'\tinline constexpr std::uint32_t kShadeRim = 0x{IDS[("EFSH", "shaderim")]:03X};')
 o.append(f'\tinline constexpr std::uint32_t kMadnessSword = 0x{IDS[("WEAP", "madness")]:03X}, kLanternItem = 0x{IDS[("ARMO", "lantern")]:03X}, kLanternSpell = 0x{IDS[("SPEL", "lanternlight")]:03X}, kLanternEffect = 0x{IDS[("MGEF", "lanternlight")]:03X}, kSetSwift = 0x{IDS[("SPEL", "set_swift")]:03X}, kUnderwear = 0x{IDS[("ARMO", "underwear")]:03X}, kJavelinWeap = 0x{IDS[("WEAP", "javelin")]:03X};  // the Spellsword\'s blade; the belt lantern, its light')
 o.append(f'\tinline constexpr std::uint32_t kRiftblade = 0x{IDS[("WEAP", "riftblade")]:03X};  // the Summoner dagger: Rift Stab')
 import esp_ids as _ei
@@ -500,7 +501,7 @@ _OURS = 'CurseOfAlduin/weaponicons.swf'
 _SKY = 'skyui/icons_item_psychosteve.swf'
 _KINDS = [('javelin', 'Javelin', _OURS, 'javelin'), ('flaskweap_philosopher', 'Wand', _OURS, 'wand'), ('carianblade', 'Wand', _OURS, 'wand'),
           ('tab_wanderstar', 'Wand', _OURS, 'wand'), ('alchknife', 'Sickle', _OURS, 'sickle'), ('riftblade', 'Scythe', _OURS, 'scythe'),   # (Dec 13: the Necromancer's scythe; the greatblade SkyUI's own greatsword)
-          ('madness', 'Rapier', _OURS, 'rapier'), ('tab_frostmourn', 'Rapier', _OURS, 'rapier'),
+          ('tab_frostmourn', 'Rapier', _OURS, 'rapier'),
           ('tab_stormtalons', 'Claws', _OURS, 'claws'), ('tab_talons', 'Claws', _OURS, 'claws'), ('tab_cinderclaws', 'Claws', _OURS, 'claws'),
           ('tab_wyrmspine', 'Pike', _OURS, 'pike'), ('tab_eclipse', 'Pike', _OURS, 'pike'), ('tab_riverstone', 'Halberd', _OURS, 'halberd'),
           ('tab_lanternwick', 'Quarterstaff', _OURS, 'quarterstaff'), ('tab_silverscythe', 'Scythe', _OURS, 'scythe'),

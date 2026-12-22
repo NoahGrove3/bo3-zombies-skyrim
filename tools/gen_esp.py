@@ -641,7 +641,7 @@ for key, label, text, cast, cost, elem, hand, stream, at in DEST_SPELLS:
 # (Noah, Dec 15: the Spellsword's six touches, tools/esp_ids.py SWORD_SPELLS) made as the Battle-mage's are: a tap that plays the throw cast
 # through the modelless carrier (what the palm strike and the imbued blade do is ours: src/SwordSpells.inl)
 from esp_ids import SWORD_SPELLS, NECRO_SUMMONS, PACT
-def _hand_spell(pre, key, label, text, cast, cost, hand_fid, mdob_key, school=None):
+def _hand_spell(pre, key, label, text, cast, cost, hand_fid, mdob_key, school=None, power=False):
     md = bytearray(tsub('mgef_firebolt', 'DATA'))
     if school is not None:   # (Dec 16, his: "the necromancers spells show up as destruction") its own school, no fire resistance
         struct.pack_into('<ii', md, 12, school, -1)
@@ -654,18 +654,21 @@ def _hand_spell(pre, key, label, text, cast, cost, hand_fid, mdob_key, school=No
     struct.pack_into('<I', md, 84, 2)
     for off in (96, 100, 108, 116): struct.pack_into('<I', md, off, 0)
     struct.pack_into('<I', md, 92, hand_fid)
+    if power:   # (a lesser power, spoken with the shout button: on yourself, nothing carried, no hand)
+        struct.pack_into('<I', md, 72, 0); struct.pack_into('<I', md, 84, 0); struct.pack_into('<ii', md, 12, -1, -1)
     _mdob = struct.pack('<I', fid('STAT', mdob_key)) if ('STAT', mdob_key) in IDS else tsub('mgef_firebolt', 'MDOB')
     recs['MGEF'].append(record('MGEF', fid('MGEF', pre + key), [
         sub('EDID', z('COA_' + pre + key)), sub('FULL', z(label)), sub('MDOB', _mdob), sub('DATA', bytes(md)), sub('DNAM', z(''))]))
     sp = bytearray(tsub('spel_firebolt', 'SPIT'))
     struct.pack_into('<IIIfIIffI', sp, 0, cost, 0x1, 0, 0.0, cast, 2, 0.35 if cast == 1 else 0.0, 0.0, 0)
+    if power: struct.pack_into('<IIIfIIffI', sp, 0, 0, 0x1, 3, 0.0, 1, 0, 0.0, 0.0, 0)
     recs['SPEL'].append(record('SPEL', fid('SPEL', pre + key), [
         sub('EDID', z('COA_' + pre + key)), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('FULL', z(label)),
-        sub('MDOB', _mdob), sub('ETYP', tsub('spel_firebolt', 'ETYP')), sub('DESC', z(text)),
+        sub('MDOB', _mdob), sub('ETYP', struct.pack('<I', 0x00025BEE) if power else tsub('spel_firebolt', 'ETYP')), sub('DESC', z(text)),
         sub('SPIT', bytes(sp)), sub('EFID', struct.pack('<I', fid('MGEF', pre + key))), sub('EFIT', struct.pack('<fII', 0.0, 0, 0))]))
 for key, label, text, cast, cost, elem, hand, stream, at in SWORD_SPELLS:
     arto('sword_' + key, hand, 0)
-    _hand_spell('sword_', key, label, text, cast, cost, fid('ARTO', 'sword_' + key), f'sm_spellsword_touch_{key}_1')   # (the sheet's ladder names: spellsword_touch_<key>)
+    _hand_spell('sword_', key, label, text, cast, cost, 0, f'sm_spellsword_touch_{key}_1', power=True)   # (Dec 22: the Doomcaller's shouts; the sheet's ladder names are the touches' old ones, their ids kept)
 # (Noah, Dec 15: the Necromancer's six undead, tools/esp_ids.py NECRO_SUMMONS) each a tap cast (the throw, its hand in Skyrim's dark
 # paralysis art); what it calls up and for how long is ours (src/NecroSummons.inl) - each tier's creature our own record on Skyrim's own
 arto('necro_hand', 'CurseOfAlduin\\fx\\summon_hand.nif', 0)   # (Dec 21: "The necromancer should use the Skyrim conjuration look and portal" - Skyrim's own summoning hand, tools/necrolook.py portal; Dec 16's reanimate hand before)
@@ -896,8 +899,8 @@ SWORD_DESC = {   # (Noah, 2026-11-12: "update all the weapons descriptions so th
     'radiant': "The Necromancer's scythe of bone and shadow, swung in two hands.",   # (Dec 13: his picture's model)
     'carian': "The Battle-mage's wand, held in either hand. Hold attack to cast: a magic pebble, a fast crystal that strikes hard, twice a second.",
     'alch': "The Alchemist's sickle, its green-glass edge dripping acid. Swung in either hand; the other stays free for a spell.",
-    'ss_none': "The Spellsword's blade. It takes the element of the spell in your other hand.",
-    'slayer': "The Spellsword's wonder, a two-handed dragonbone sword. Light: a golden fireball, double damage to dragons. Heavy: 5 s of golden fireballs on the dead within 20 m. Swings 50% faster.",
+    'ss_none': "The Doomcaller's greatsword, black stone in a dark iron frame, the old words cut down its blade. Each kill with it takes 2 s off a cooling shout.",
+    'slayer': "The Doomcaller's wonder, a two-handed dragonbone sword. Light: a golden fireball, double damage to dragons. Heavy: 5 s of golden fireballs on the dead within 20 m. Swings 50% faster.",
 }
 TIER_TEXT = {   # (the look's enchantment on the item card: what this tier adds)
     'radiant': ("Death Mark: light blows mark the dead for 10 s - marked, they take 25% more damage.", "Soul Rip: a heavy tears the soul from every marked one within 8 m; each heals you.", "Soul-fed Blade: ten souls ripped ignite the scythe for 8 s - every hit marks and rips."),   # (Dec 13: the Necromancer's scythe)
@@ -970,7 +973,7 @@ MAD_GLOW = [  # its tiers: the blade's own fire, brighter each tier (src/Kit.cpp
     dict(persist=1.3, pulse=0.3, particles=True, birth=140.0, alpha=(0.12, 0.65, 0.12), scale2=11.0, life=0.8, fill=(215, 35, 18), keys=((255, 170, 90), (230, 45, 20), (120, 0, 0)), edge=(240, 40, 15)),
 ]
 # (the audit: the Madness Sword's first-person static pointed at Saints & Seducers' model - Creation Club content, never required: gone)
-crystal_weapon('madness', 'COA_MadnessSword', 'Spellbound Rapier', hip('spellbound'), '1st_kvred',
+crystal_weapon('madness', 'COA_MadnessSword', 'Word-Wall Blade', hip('spellbound'), '1st_kvred',
     SWORD_DESC['ss_none'],
     (900, 10.0, 10))
 
@@ -1231,6 +1234,11 @@ for name, hx in T['efsh_enchpurple']['subs']:
     if name == 'EDID': continue
     subs.append(sub(name, bytes(d) if name == 'DATA' else bytes.fromhex(hx)))
 recs['EFSH'].append(record('EFSH', fid('EFSH', 'deathmark'), subs))
+# (Dec 22) a living shadow's outline (Shadow Twin, Nightfall: src/DoomFx.inl ShadeBody): no film over the black, a thin cold white rim
+struct.pack_into('<f', d, 0x20, 0.0); struct.pack_into('<f', d, 0x24, 0.0)
+d[0x10:0x13] = bytes((0, 0, 0)); d[0x38:0x3B] = bytes((120, 160, 205))
+subs = [sub('EDID', z('COA_ShadeRimShader'))] + [sub(name, bytes(d) if name == 'DATA' else bytes.fromhex(hx)) for name, hx in T['efsh_enchpurple']['subs'] if name != 'EDID']
+recs['EFSH'].append(record('EFSH', fid('EFSH', 'shaderim'), subs))
 # (Noah: the Tablet's roll "with green being a common weapon and gold being a legendary") the reel's little weapons glow in
 # their rarity: worn green, battered gold (src/Tablet.cpp)
 for key, fill, edge in (('tabletgreen', (40, 110, 255), (150, 200, 255)), ('tabletgold', (235, 165, 30), (255, 225, 120))):
@@ -1803,7 +1811,7 @@ def guide_text():
              "Cursed Essence is the only coin the Echo Altars take."),
            "[pagebreak]", h("The Echo Altar"),
            p("Every city has one. Look into its star and press Activate. Its menu does not stop the night. Move through it with the D-pad (or W and S) and take a row with A (or Enter); B leaves."),
-           p("<b>Your class</b> - Necromancer, Battle-mage, Alchemist or Spellsword, chosen at the top of the altar (a change costs 10,000 Cursed Essence). Each keeps its own gear and spells when you change; collect your starting kit from the Kit tab."),
+           p("<b>Your class</b> - Necromancer, Battle-mage, Alchemist or Doomcaller, chosen at the top of the altar (a change costs 10,000 Cursed Essence). Each keeps its own gear and spells when you change; collect your starting kit from the Kit tab."),
            p("<b>Your kit</b> - every item your class carries, with its tier and the price of its next upgrade: Base, Tier I, Tier II, then Legendary - each tier a new power."),
            p("<b>The Armory</b> - each class has six spells (or summons, or touch spells) of its own: the first is free, the rest open with your 2nd, 4th, 6th, 8th and 9th city freed, and each grows from Base to Legendary."),
                       p("<b>Relics</b> - every Dragon Priest you slay leaves a relic for your class: take it at any altar."),
@@ -1839,7 +1847,7 @@ def guide_text():
            p("<b>Bonelord's Greatblade</b> (Necromancer) - a greatsword of fused bone; its heavy blows fling a wave of shadow through a line of the dead, and every 20 kills a Bonelord rises to fight beside you."),
            p("<b>Spectral Javelin</b> (Battle-mage) - charge it overhand and throw: it bursts in a spectral blast, leaps on to the next of the dead with each kill, then flies back to you."),
            p("<b>Catalyst Wand</b> (Alchemist) - a beam of all six brews braided together: every one it holds burns, slows, sickens, weakens and is drained at once."),
-           p("<b>Dragon Slayer</b> (Spellsword) - a dragonbone greatsword; its blows loose golden fireballs, and its heavy calls a rain of them down."),
+           p("<b>Dragon Slayer</b> (Doomcaller) - a dragonbone greatsword; its blows loose golden fireballs, and its heavy calls a rain of them down."),
            p("When the three dragons fall, every wonder wakes to its <b>Legendary</b> form."),
            "[pagebreak]", h("The Three Dragons"),
            p("With all four wonders won (a party pools theirs), Alduin's three words wake as dragons, each at its own place: <b>SLEN</b> - Slenvahrin, at the cult's old shrine in the Reach; "
@@ -2145,7 +2153,7 @@ recs['ARMO'].append(record('ARMO', fid('ARMO', 'underwear'), [
 from esp_ids import CLASS_SET
 CS_SLOT = {'robes': 1 << 2, 'cuirass': 1 << 2, 'hood': 1 << 1, 'gauntlets': 1 << 3, 'boots': 1 << 7}
 CS_KW = {'robes': 0x06C0EC, 'cuirass': 0x06C0EC, 'hood': 0x06C0EE, 'gauntlets': 0x06C0EF, 'boots': 0x06C0ED}   # ArmorCuirass, Helmet, Gauntlets, Boots
-CS_NAME = {'summoner': 'Necromancer', 'destruction': 'Battle-mage', 'alchemist': 'Alchemist', 'spellsword': 'Spellsword'}
+CS_NAME = {'summoner': 'Necromancer', 'destruction': 'Battle-mage', 'alchemist': 'Alchemist', 'spellsword': 'Doomcaller'}
 NAKED_TORSO = 0x000D67
 # (2026-11-24, Noah's first-person shot: the hands floating, the sleeves stopping short) a robe's or cuirass's sleeve below the
 # elbow is its mesh's forearm partition (34), its legs below the knee the calves (38): Skyrim draws a partition only where the
@@ -2162,7 +2170,7 @@ CS_OWN_SLOT = {}   # (Dec 3: the Elven set is worn on the body slot)
 # (Noah, Nov 27 decision: the Spellsword's legs - the Black Mage trousers and greaves, tools/sslegs.py) its 'boots' are worn on the
 # leg's slot (53) as well as the feet: the mesh is all slot 53 (tools/armoursets.py OWN_SLOT), its addon claims 53 with the feet
 # and calves, so the body's own feet aren't drawn through the greaves
-CS_EXTRA_SLOT = {}
+CS_EXTRA_SLOT = {('spellsword', 'cuirass'): 0x2802}   # (Dec 22: the Doomcaller's hood is one with its cuirass: hair, long hair, ears)
 # (Noah, 2026-11-26: "the class sets when viewing them in the inventory, they don't have a model") each piece's look on the
 # ground and in the inventory: Skyrim's own for the armour it was made from (the Necromancer's and Arch-Mage's robes and boots,
 # a mage's hood for the hoods, which Skyrim only has on its hooded robes; the Morag Tong's chitin; the Draugr's)
@@ -2176,24 +2184,25 @@ CS_GND = {
     ('alchemist', 'cuirass'): ('DLC02\\Armor\\ChitinLight\\CuirassGND.nif', 'DLC02\\Armor\\ChitinLight\\CuirassGND.nif'),
     ('alchemist', 'gauntlets'): ('DLC02\\Armor\\ChitinLight\\GauntletsGND.nif', 'DLC02\\Armor\\ChitinLight\\GauntletsGND.nif'),
     ('alchemist', 'boots'): ('DLC02\\Armor\\ChitinLight\\BootsGND.nif', 'DLC02\\Armor\\ChitinLight\\BootsGND.nif'),
-    ('spellsword', 'cuirass'): ('Armor\\Elven\\M\\CuirassGND.nif', 'Armor\\Elven\\M\\CuirassGND.nif'),
-    ('spellsword', 'gauntlets'): ('Armor\\Elven\\M\\GauntletsGND.nif', 'Armor\\Elven\\M\\GauntletsGND.nif'),
-    ('spellsword', 'boots'): ('Armor\\Elven\\M\\BootsGND.nif', 'Armor\\Elven\\M\\BootsGND.nif'),
+    ('spellsword', 'cuirass'): ('Armor\\Nightingale\\M\\TorsoGND.nif',) * 2,
+    ('spellsword', 'gauntlets'): ('Armor\\Nightingale\\M\\GauntletsGND.nif',) * 2,
+    ('spellsword', 'boots'): ('Armor\\Nightingale\\M\\BootsGND.nif',) * 2,
 }
 for _c, _ps in CLASS_SET.items():
     for _p in _ps:
         for _t in range(4):
-            m = lambda sx: z(f'CurseOfAlduin\\armour\\{_c}\\{_p}_{sx}_t{_t}_1.nif')
+            _d = {'spellsword': 'doomcaller'}.get(_c, _c)   # (Dec 22: the Doomcaller Set, tools/doomarmour.py)
+            m = lambda sx: z(f'CurseOfAlduin\\armour\\{_d}\\{_p}_{sx}_t{_t}_1.nif')
             # (2026-11-23: the forearm unseen in first person) a robe or cuirass is seen in first person through Skyrim's own
             # first-person piece in the tier's look (tools/armoursets.py first_person); the rest keep their own model
-            fp = (lambda sx: z(f'CurseOfAlduin\\armour\\{_c}\\{_p}_{sx}_1p_t{_t}_1.nif')) if CS_SLOT[_p] == 1 << 2 else m
+            fp = (lambda sx: z(f'CurseOfAlduin\\armour\\{_d}\\{_p}_{sx}_1p_t{_t}_1.nif')) if CS_SLOT[_p] == 1 << 2 or (_d == 'doomcaller' and _p == 'gauntlets') else m
             recs['ARMA'].append(record('ARMA', fid('ARMA', f'ca_{_c}_{_p}_t{_t}'), [
                 sub('EDID', z(f'COA_CS_{_c}_{_p}_T{_t}AA')), sub('BOD2', struct.pack('<II', ((1 << (CS_OWN_SLOT[(_c, _p)] - 30)) if (_c, _p) in CS_OWN_SLOT else CS_AA_SLOT.get(_p, CS_SLOT[_p])) | CS_EXTRA_SLOT.get((_c, _p), 0), 0)), sub('RNAM', struct.pack('<I', 0x19)),
                 sub('DNAM', bytes.fromhex('000002020000001700000000')),
                 sub('MOD2', m('m')), sub('MOD3', m('f')), sub('MOD4', fp('m')), sub('MOD5', fp('f'))] + [sub('MODL', struct.pack('<I', r)) for r in UW_RACES]))
         # (Noah, Nov 26 night: "Still makes my body invisible" - NakedTorso carried in the cuirass did not bring the body back) a
         # piece on its own slot claims only that slot, never the body's: the body stays the skin's, as if nothing were worn there
-        addons = [fid('ARMA', f'ca_{_c}_{_p}_t0')] + ([NAKED_TORSO] if CS_SLOT[_p] == 1 << 2 and (_c, _p) not in CS_OWN_SLOT else [])
+        addons = [fid('ARMA', f'ca_{_c}_{_p}_t0')] + ([NAKED_TORSO] if CS_SLOT[_p] == 1 << 2 and (_c, _p) not in CS_OWN_SLOT and _c != 'spellsword' else [])   # (the Doomcaller's cuirass covers the whole body)
         recs['ARMO'].append(record('ARMO', fid('ARMO', f'ca_{_c}_{_p}'), [
             sub('EDID', z(f'COA_CS_{_c}_{_p}')), sub('OBND', bytes(12)), sub('FULL', z(f'{CS_NAME[_c]} Set {_p.title()}')),
             sub('MOD2', z(CS_GND[(_c, _p)][0])), sub('MOD4', z(CS_GND[(_c, _p)][1])),
@@ -2264,7 +2273,7 @@ hdr = [sub('HEDR', struct.pack('<fiI', 1.71, count, NEXT)), sub('CNAM', z('Noah 
 from esp_ids import CLASS_ARMOUR, CLASS_PIECES
 _BM = json.load(open(ROOT / 'tools' / 'templates' / 'blackmage_set.json'))['pieces']
 # (Noah: "the names for the armor sets should be different to match the class")
-CLASS_ARMOUR_NAMES = {'summoner': "Conjurer's Violet", 'destruction': "Battlemage's Ember", 'alchemist': "Alchemist's Verdant", 'spellsword': "Spellsword's Azure"}
+CLASS_ARMOUR_NAMES = {'summoner': "Conjurer's Violet", 'destruction': "Battlemage's Ember", 'alchemist': "Alchemist's Verdant", 'spellsword': "Doomcaller's Black"}
 for _c in CLASS_ARMOUR:
     for _pc in CLASS_PIECES:
         _p = _BM[_pc]

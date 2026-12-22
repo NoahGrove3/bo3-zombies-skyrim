@@ -3076,6 +3076,25 @@
   "SNDR:sx_jav_ghost": "0x777",
   "LIGH:fx_arcane": "0x778",
   "LIGH:fx_void": "0x779",
-  "LIGH:fx_ghost": "0x77a"
+  "LIGH:fx_ghost": "0x77a",
+  "SNDR:sx_doom_loop": "0x77b",
+  "SNDR:sx_doom_toll": "0x77c",
+  "SNDR:sx_long_fall": "0x77d",
+  "SNDR:sx_long_slam": "0x77e",
+  "SNDR:sx_shade_swing": "0x77f",
+  "SNDR:sx_shade_cut": "0x780",
+  "SNDR:sx_sh_voice": "0x781",
+  "SNDR:sx_sh_thorns": "0x782",
+  "SNDR:sx_sh_wings": "0x783",
+  "SNDR:sx_sh_wingcut": "0x784",
+  "SNDR:sx_sh_flock": "0x785",
+  "SNDR:sx_sh_dive": "0x786",
+  "SNDR:sx_sh_night": "0x787",
+  "SNDR:sx_sh_ambush": "0x788",
+  "SNDR:sx_sh_maw_rise": "0x789",
+  "SNDR:sx_sh_maw_gulp": "0x78a",
+  "SNDR:sx_sh_maw_bite": "0x78b",
+  "SNDR:sx_sh_twin": "0x78c",
+  "EFSH:shaderim": "0x78d"
  }
 }

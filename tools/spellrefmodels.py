@@ -47,6 +47,11 @@ POISONS = {'nightshade': ('bleed', 'glintsweep'), 'firesalts': ('weakness', 'orb
            'voidsalts': ('drain', 'orbit'), 'deathbell': ('paralysis', 'flash'), 'vampiredust': ('frenzy', 'sunpulse')}
 MOTION.update({f'alchemist_{k}': m for k, (_, m) in POISONS.items()})
 PICS = {f'spellsword_touch_{k}': ROOT / 'references/eleven2' / f'spellsword_{k}.png' for k in ('flame', 'frost', 'shock', 'sun', 'arcane', 'gale')}
+# (Dec 22: the touches gone - the Doomcaller's six shouts in their places, their approved pictures references/doomcaller/shout_*.png; the records keep
+# the touches' keys) dark things on black: lifted so the added light still draws them, a cold gleam passing over
+SHOUTS = {'flame': ('creeping', 1.9, 'glintsweep'), 'frost': ('wings', 1.7, 'glintsweep'), 'shock': ('ravens', 1.7, 'orbit'), 'sun': ('nightfall', 2.2, 'rise'), 'arcane': ('maw', 1.2, 'sunpulse'), 'gale': ('twin', 1.8, 'glintsweep')}
+PICS.update({f'spellsword_touch_{k}': ROOT / 'references/doomcaller' / f'shout_{p}.png' for k, (p, _, _) in SHOUTS.items()}); MOTION.update({f'spellsword_touch_{k}': m for k, (_, _, m) in SHOUTS.items()})
+GAIN = {f'spellsword_touch_{k}': g for k, (_, g, _) in SHOUTS.items()}
 PICS.update({f'alchemist_{k}': ROOT / 'references/eleven2' / f'poison_{p}.png' for k, (p, _) in POISONS.items()})
 PICS.update({f'summoner_undead_{k}': ROOT / 'references/eleven2' / f'necro_{p}.png' for k, p in
              (('wolves', 'wolf'), ('draugr', 'draugr'), ('ghost', 'ghost'), ('wrathman', 'wrathman'), ('bonelord', 'bonelord'), ('dragonpriest', 'priest'))})
@@ -55,6 +60,7 @@ PICS.update({f'summoner_undead_{k}': ROOT / 'references/eleven2' / f'necro_{p}.p
 def cut(name):
     """the object out of its picture: the bounding box of everything lit, squared and padded, at 1024"""
     im = np.asarray(Image.open(PICS.get(name, REFS / f'{name}.png')).convert('RGB'), np.float32) / 255
+    im = 1 - (1 - im) ** GAIN.get(name, 1.0)
     lum = im.max(-1)
     ys, xs = np.where(gaussian_filter(lum, 2) > 0.035)
     cy, cx = (ys.min() + ys.max()) / 2, (xs.min() + xs.max()) / 2

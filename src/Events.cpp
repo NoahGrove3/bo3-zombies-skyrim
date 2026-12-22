@@ -1254,30 +1254,6 @@ namespace coa
 					if (auto* t = a_event->target->As<RE::Actor>(); t && !spellHit && Director::IsFoe(t)) {
 						Gun::StormHit(t);  // (a blade, a fist or Skyrim's own bow: the Stormblast charge goes off too)
 					}
-					// (Noah: "nothing I try lets me imbue my sword with a spell") the Spellsword's blade carries the spell in
-					// the other hand by itself - no storing, no keys: each blade hit on one of the dead also strikes it with
-					// that spell (a moment apart, for free). The Spellsword mod's own "contains one spell" slot is not used.
-					if (auto* t = a_event->target->As<RE::Actor>(); t && !spellHit && !t->IsDead() && Director::IsFoe(t) && src && src->As<RE::TESObjectWEAP>() &&
-						Classes::Get() == 3) {  // (3: the Spellsword - src/CofferSpells.h)
-						static auto last = std::chrono::steady_clock::time_point{};
-						const auto  now = std::chrono::steady_clock::now();
-						if (now - last > std::chrono::milliseconds(350)) {
-							// (the Spellsword review: a shell or cloak in hand was cast at the foe) only the altar's Spellsword spells ride
-							// the blade - the one in a hand, or the last held with a two-handed blade
-							auto*          bw = src->As<RE::TESObjectWEAP>();
-							const int      bi = bw && (bw->IsTwoHandedSword() || bw->IsTwoHandedAxe()) ? -1 : Classes::BladeSpell();  // (a two-handed wonder casts its own)
-							RE::SpellItem* sp = bi >= 0 ? Arcana::Spell(bi) : nullptr;
-							if (sp && sp->GetSpellType() == RE::MagicSystem::SpellType::kSpell) {
-								last = now;
-								if (g_rider.size() > 256) g_rider.clear();
-								g_rider[t->GetFormID()] = now;
-								if (!Classes::ArcaneBladeHit(t, sp)) Forms::CastOnce(player, sp, t, Perks::BladeSpellMult(), player);  // (Spellbinder's Draught: harder)
-								// (Noah: "remove twin resonance from the spellsword class") only the one spell rides the blade
-								static int told = 0;
-								if (told++ < 5) logger::info("spellsword: the blade struck with {}", sp->GetName());
-							}
-						}
-					}
 				}
 				if (a_event && player && a_event->cause.get() == player && a_event->target.get() == player) {
 					Perks::SelfHit();  // (your own spells never hurt you)

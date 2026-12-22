@@ -1,6 +1,6 @@
 {
  "sheet": "echo",
- "about": "The story after the altars (src/Echo.cpp). Act II: once six cities are free each class's hidden quest wakes (sheet: eggs); finishing it makes the Greybeards call and the class's wonder waits on its pedestal in the Reliquary beneath High Hrothgar (wonders: one per class, in class order Summoner, Destruction, Ranger, Spellsword - the ids are the pedestals' old keys). Act III: with all four wonders won (a party pools theirs), three dragons wake at their places (words rows 0-2); each comes at night after a siege of the dead and gives a lasting power. Act IV: with the three dead, the Echo of Alduin waits on the Throat of the World (row 3); its fall breaks the curse and opens the Hall of the Awakened. Positions in Skyrim units (Tamriel or the HighHrothgar cell); yaw in degrees, clockwise from north.",
+ "about": "The story after the altars (src/Echo.cpp). Act II: once six cities are free each class's hidden quest wakes (sheet: eggs); finishing it makes the Greybeards call and the class's wonder waits on its pedestal in the Reliquary beneath High Hrothgar (wonders: one per class, in class order Summoner, Destruction, Alchemist, Doomcaller - the ids are the pedestals' old keys). Act III: with all four wonders won (a party pools theirs), three dragons wake at their places (words rows 0-2); each comes at night after a siege of the dead and gives a lasting power. Act IV: with the three dead, the Echo of Alduin waits on the Throat of the World (row 3); its fall breaks the curse and opens the Hall of the Awakened. Positions in Skyrim units (Tamriel or the HighHrothgar cell); yaw in degrees, clockwise from north.",
  "wonders": [
   {
    "id": "gravecaller",
@@ -28,7 +28,7 @@
    "label": "Dragon Slayer",
    "color": "FF7A3C",
    "text": "The Akaviri dragon slayer. Every hit carries the spell in your other hand. Once the three dragons fall, a power attack sends that spell down the line.",
-   "cls": "Spellsword"
+   "cls": "Doomcaller"
   }
  ],
  "parts": [

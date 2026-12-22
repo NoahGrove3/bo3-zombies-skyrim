@@ -336,7 +336,7 @@
     {
      "type": "classkills",
      "n": 30,
-     "text": "Heat the blade: 5 kills with your blade carrying each of your six touches",
+     "text": "Feed the blade the dark: 5 kills with each of your six shouts",
      "element": "any",
      "night": true,
      "r0": 0,
@@ -346,8 +346,8 @@
      "name": "",
      "row": "none",
      "dark": false,
-     "hint": "The blade must be heated in every element. Slay five of the dead with a blade carrying each of your six touches.",
-     "done": "The steel glows in every colour.",
+     "hint": "The steel is cold until it has drunk the dark. Slay five of the dead with each of your six shouts.",
+     "done": "The steel has drunk its fill.",
      "mech": "heat",
      "title": "The Heat"
     },

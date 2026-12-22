@@ -356,8 +356,8 @@ namespace coa::Arcana
 		}
 		if (a_equip) {
 			if (auto* em = RE::ActorEquipManager::GetSingleton()) {
-				auto* right = RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x13F42);
-				em->EquipSpell(p, sp, right);
+				// (Dec 22: a Doomcaller's shout goes on the shout button, not in a hand)
+				em->EquipSpell(p, sp, RE::TESForm::LookupByID<RE::BGSEquipSlot>(sp->GetSpellType() == RE::MagicSystem::SpellType::kLesserPower ? 0x25BEE : 0x13F42));
 			}
 		}
 		logger::info("arcana: {} learned{}", coffer::kSpells[a_index].name, a_equip ? " and in hand" : "");

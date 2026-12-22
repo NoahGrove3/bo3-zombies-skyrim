@@ -74,6 +74,7 @@ namespace coa
 		std::atomic<int>          g_clicks{ 0 };        // left clicks since the last frame (menus)
 		std::atomic<bool>         g_mouseHeld{ false }; // (Noah, Nov 28: the sliders dragged) the left button held down now
 		std::atomic<int>          g_cxScroll{ 0 }, g_cxChapter{ 0 }, g_cxBook{ 0 };  // the Codex: wheel / keys since the last frame
+		std::atomic<float>        g_shade{ 0.0f };   // (Nightfall: how deep in the shadow you are)
 		std::atomic<bool>         g_padLast{ false };   // the last thing touched was a controller: show its buttons
 		std::chrono::steady_clock::time_point g_menuQuietUntil{};   // (until then the main menu lets presses go: Skyrim's page just closed)
 		std::atomic<int>          g_padMove{ 0 }, g_padAccept{ 0 }, g_padBack{ 0 }, g_padSide{ 0 }, g_wheel{ 0 };  // main menu: pad / arrow keys since the last frame
@@ -799,10 +800,10 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				  "A rogue's acid sickle, six blade poisons cast onto it, and the Catalyst Wand",
 				  "Freed cities open a new poison each; every debuff you lay lasts longer - up to 10 s with the Alchemist Set",
 				  "Herbalist's Sickle \xC2\xB7 Bleed \xC2\xB7 Alchemist Set" },
-				{ "SPELLSWORD", "A Vigilant of Stendarr", IM_COL32(120, 180, 255, 255), "Steel in one hand, a spell in the other.",
-				  "The Spellbound Rapier, which takes on the spell held in your other hand",
-				  "Freed cities open frost, shock, sun and arcane touches; the blade and every spell climb to Legendary",
-				  "Spellbound Rapier \xC2\xB7 Burning Touch \xC2\xB7 Spellsword Set" } };
+				{ "DOOMCALLER", "A voice out of the dark", IM_COL32(190, 215, 240, 255), "A greatsword, and shouts of living shadow.",
+				  "A blade of black stone, six shouts - thorns, wings, ravens, nightfall, the Maw and your own shadow - and the Dragon Slayer",
+				  "Freed cities open a new shout each; every kill of the sword brings them back sooner",
+				  "Word-Wall Blade \xC2\xB7 Creeping Dark \xC2\xB7 Doomcaller Set" } };
 			// (Noah: "the background for each class a photo of a character from the modded loading screens ... the selected box
 			// to grow bigger when hovering over it and hide the text unless it's being hovered ... smooth like the echo alter
 			// nav animations") each card wears a Lore-Based Loading Screens painting (read from the player's own install, never
@@ -813,7 +814,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// class and what they use in class" - his pick "Hero in action", his own ElevenLabs pictures, references/classart/) our own
 			// paintings now, shipped with the mod (16:9, 2560 x 1440): Lore-Based Loading Screens is no longer needed for them
 			static constexpr const wchar_t* kPic[4] = { L"Data\\Interface\\CurseOfAlduin\\class_necromancer.jpg", L"Data\\Interface\\CurseOfAlduin\\class_battlemage.jpg",
-				L"Data\\Interface\\CurseOfAlduin\\class_alchemist.jpg", L"Data\\Interface\\CurseOfAlduin\\class_spellsword.jpg" };
+				L"Data\\Interface\\CurseOfAlduin\\class_alchemist.jpg", L"Data\\Interface\\CurseOfAlduin\\class_doomcaller.jpg" };
 			static constexpr float kFocusX[4] = { 0.55f, 0.48f, 0.50f, 0.55f };   // where in each painting its figure stands
 			static ID3D11ShaderResourceView* pic[4]{};
 			static bool tried = false;
@@ -1837,6 +1838,14 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				}
 			}
 
+			// (Dec 22, Nightfall) inside your own shadow the world goes dim and cold at its edges - never the middle
+			if (const float sh = g_shade.load(); sh > 0.01f) {
+				const ImU32 r = IM_COL32(4, 7, 13, static_cast<int>(205 * sh)), z = IM_COL32(4, 7, 13, 0);
+				dl->AddRectFilledMultiColor({ 0, 0 }, { size.x, size.y * 0.34f }, r, r, z, z);
+				dl->AddRectFilledMultiColor({ 0, size.y * 0.66f }, size, z, z, r, r);
+				dl->AddRectFilledMultiColor({ 0, 0 }, { size.x * 0.28f, size.y }, r, z, z, r);
+				dl->AddRectFilledMultiColor({ size.x * 0.72f, 0 }, size, z, r, r, z);
+			}
 			// Damage vignette. (Noah: "make that more subtle - a light red border around the screen, not covering the whole
 			// screen") a thin soft red edge when hurt (a little deeper when low), never reaching in past 7% of the screen
 			const float hpFrac = s.hpMax > 0 ? s.hp / s.hpMax : 1.0f;
@@ -3394,7 +3403,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				Divider(dl, cx, a.y + 54 * k - scroll, w * 0.38f, k);
 				float y = a.y + 68 * k - scroll;
 				if (altarCls >= 0) {
-					static constexpr const char* kCalling[4] = { "THE SUMMONER'S ALTAR", "THE DESTRUCTION MAGE'S ALTAR", "THE ALCHEMIST'S ALTAR", "THE SPELLSWORD'S ALTAR" };
+					static constexpr const char* kCalling[4] = { "THE SUMMONER'S ALTAR", "THE DESTRUCTION MAGE'S ALTAR", "THE ALCHEMIST'S ALTAR", "THE DOOMCALLER'S ALTAR" };
 					TxtC(dl, g_body, 15 * k, cx, y - 8 * k, Fade(tint, 0.95f), kCalling[altarCls], 0.0f, 0);
 					y += 18 * k;
 				}
@@ -3502,7 +3511,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					const ImU32 cc = cls < 0 ? IM_COL32(255, 210, 120, 255) : kParch;
 					Txt(dl, g_title, 21 * k, { L + 36 * k, y + 3 * k }, cc, cls < 0 ? std::string("CHOOSE YOUR CLASS") : "CLASS: " + Upper(std::string(Classes::Name(cls))));
 					Txt(dl, g_body, 17 * k, { L + 36 * k, y + 32 * k }, IM_COL32(196, 182, 160, 235),
-						cls < 0 ? std::string("Necromancer, Battle-mage, Alchemist or Spellsword - free, your first path") : std::string("Change class - 10,000 Cursed Essence; your gear and spells stay with you"));
+						cls < 0 ? std::string("Necromancer, Battle-mage, Alchemist or Doomcaller - free, your first path") : std::string("Change class - 10,000 Cursed Essence; your gear and spells stay with you"));
 					if (cls >= 0) price(y + 2 * k, Classes::SwitchCost(), s.points >= Classes::SwitchCost());
 					y += 64 * k;
 					Divider(dl, cx, y, w * 0.30f, k, 0.6f);
@@ -6944,7 +6953,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const float tabH = 46 * k, gap = 8 * k;
 				const int   n = static_cast<int>(books.size());
 				const float tw = (W - 60 * k - gap * (n - 1)) / n;
-				static constexpr const char* kTab[5] = { "CURSE OF ALDUIN", "SUMMONER", "BATTLE-MAGE", "ALCHEMIST", "SPELLSWORD" };
+				static constexpr const char* kTab[5] = { "CURSE OF ALDUIN", "SUMMONER", "BATTLE-MAGE", "ALCHEMIST", "DOOMCALLER" };
 				for (int i = 0; i < n; ++i) {
 					const int    b = books[i];
 					const ImVec2 a{ o.x + i * (tw + gap), o.y }, z{ a.x + tw, o.y + tabH };
@@ -8717,6 +8726,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			logger::info("quest (not shown): {}", a_text);
 		}
 		// (Noah, Nov 26 doc: the hints - "dont include this only the Lore Cards") the log only
+		void Shade(float a_k) { g_shade = std::clamp(a_k, 0.0f, 1.0f); }
 		void Hint(std::string a_text, float a_seconds) { (void)a_seconds; logger::info("hint (not shown): {}", a_text); }
 		namespace { std::string g_wcTitle, g_wcText; std::chrono::steady_clock::time_point g_wcAt{}; float g_wcLen = 0; }
 		void WeaponCard(std::string a_title, std::string a_text, float a_seconds)

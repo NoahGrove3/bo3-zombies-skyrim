@@ -17553,6 +17553,335 @@
    "atten": 0,
    "loop": false,
    "use": "(Dec 21, approved with its clip) the Spectral Javelin where it strikes"
+  },
+  {
+   "id": "sx_doom_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_doom_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\doom_loop.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\doom_loop.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 22, approved with its clip) Doom: the woken sword"
+  },
+  {
+   "id": "sx_doom_toll",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_doom_toll",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\doom_toll.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\doom_toll.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Doom: the sword wakes"
+  },
+  {
+   "id": "sx_long_fall",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_long_fall",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\long_fall.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\long_fall.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Long Cut: the giant blade falls"
+  },
+  {
+   "id": "sx_long_slam",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_long_slam",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\long_slam.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\long_slam.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Long Cut: it lands"
+  },
+  {
+   "id": "sx_shade_swing",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_shade_swing",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\shade_swing_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\shade_swing_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\shade_swing_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Afterimage: the shadow's cut"
+  },
+  {
+   "id": "sx_shade_cut",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_shade_cut",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\shade_cut_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\shade_cut_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\shade_cut_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Afterimage: it bites"
+  },
+  {
+   "id": "sx_sh_voice",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sh_voice",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_voice_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_voice_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_voice_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) a Doomcaller's shout: the word"
+  },
+  {
+   "id": "sx_sh_thorns",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sh_thorns",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_thorns_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_thorns_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_thorns_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Creeping Dark: the thorns burst up"
+  },
+  {
+   "id": "sx_sh_wings",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sh_wings",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_wings.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_wings.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Black Wings: they open and beat"
+  },
+  {
+   "id": "sx_sh_wingcut",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sh_wingcut",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_wingcut.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_wingcut.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Black Wings: one struck in passing"
+  },
+  {
+   "id": "sx_sh_flock",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sh_flock",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_flock.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_flock.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Raven Storm: the flock leaves"
+  },
+  {
+   "id": "sx_sh_dive",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sh_dive",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_dive_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_dive_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_dive_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Raven Storm: a raven strikes"
+  },
+  {
+   "id": "sx_sh_night",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sh_night",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_night.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_night.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Nightfall: you go into the dark"
+  },
+  {
+   "id": "sx_sh_ambush",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sh_ambush",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_ambush.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_ambush.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Nightfall: the first hit out of it"
+  },
+  {
+   "id": "sx_sh_maw_rise",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sh_maw_rise",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_maw_rise.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_maw_rise.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Maw: it opens"
+  },
+  {
+   "id": "sx_sh_maw_gulp",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sh_maw_gulp",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_maw_gulp.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_maw_gulp.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Maw: one swallowed"
+  },
+  {
+   "id": "sx_sh_maw_bite",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sh_maw_bite",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_maw_bite.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_maw_bite.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Maw: it bites shut"
+  },
+  {
+   "id": "sx_sh_twin",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sh_twin",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_twin.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sh_twin.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Shadow Twin: it stands up"
   }
  ]
 }

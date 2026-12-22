@@ -173,7 +173,7 @@ namespace coa::Tester
 				// weapon, its six and its armour, by today's names)
 				static const std::vector<std::string> kTiers{ "BASE", "I", "II", "LEGENDARY" };
 				static constexpr const char* kPath[4] = { "Necromancer: scythe, the six undead", "Battle-mage: Carian Wand, the six spells",
-					                                      "Alchemist: sickle, the six brews", "Spellsword: Rapier, the six touches" };
+					                                      "Alchemist: sickle, the six poisons", "Doomcaller: Word-Wall Blade, the six shouts" };
 				for (int c = 0; c < 4; ++c) {
 					Row r;
 					r.name = std::string(kPath[c]) + " and armour";
@@ -258,7 +258,7 @@ namespace coa::Tester
 			if (!dh || !p) return v;
 			if (a_sub <= 3) {
 				static constexpr int kCls[4] = { coffer::kSummoner, coffer::kDestruction, coffer::kAlchemist, coffer::kSpellsword };
-				static constexpr const char* kPathName[4] = { "Necromancer", "Battle-mage", "Alchemist", "Spellsword" };
+				static constexpr const char* kPathName[4] = { "Necromancer", "Battle-mage", "Alchemist", "Doomcaller" };
 				const int cls = kCls[a_sub];
 				std::vector<RE::SpellItem*> mine;
 				for (const auto& s : coffer::kSpells) if (s.cls == cls && Kit::LadderLive(cls, s.ladderLabel)) if (auto* sp = dh->LookupForm<RE::SpellItem>(s.id, s.plugin)) mine.push_back(sp);   // (Dec 16: the retired ladders left out)
@@ -596,7 +596,7 @@ namespace coa::Tester
 	{
 		switch (Page(a_shown)) {
 		case 0: return { "CLASS KITS", "WEAPONS", "ARMOUR", "POTIONS", "BOOKS & MORE" };
-		case 1: return { "NECROMANCER", "BATTLE-MAGE", "ALCHEMIST", "SPELLSWORD", "OURS & SHOUTS" };
+		case 1: return { "NECROMANCER", "BATTLE-MAGE", "ALCHEMIST", "DOOMCALLER", "OURS & SHOUTS" };
 		case 3: return { "COMMON", "HEAVIES", "CASTERS & ARCHERS", "OTHERS" };
 		case 4: return { "DRAGON PRIESTS", "NIGHT BOSSES", "MINI-BOSSES" };
 		default: return {};

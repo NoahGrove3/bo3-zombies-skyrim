@@ -17,7 +17,7 @@ R = lambda *p: os.path.join(ROOT, 'references', *p)
 JOBS = []   # (source, cache name, destination or None)
 for f in sorted(glob.glob(R('loading', 'load_*.png'))):
     n = os.path.basename(f)[:-4]; JOBS.append((f, n, os.path.join(UI, n + '.jpg')))
-for k in ('alchemist', 'battlemage', 'necromancer', 'spellsword'):
+for k in ('alchemist', 'battlemage', 'necromancer', 'doomcaller'):
     JOBS.append((R('classart', k + '.png'), 'class_' + k, None if k == 'alchemist' else os.path.join(UI, f'class_{k}.jpg')))
 for f in sorted(glob.glob(R('trialcards', '*.png'))):
     n = os.path.basename(f)[:-4]; JOBS.append((f, 'trial_' + n, os.path.join(UI, f'trial_{n}.jpg')))

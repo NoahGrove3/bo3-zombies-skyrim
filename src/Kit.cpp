@@ -35,10 +35,10 @@ namespace coa::Kit
 		// removed) the six spells in the flasks' places (a save's owned bits by place), each one spell on its own level, Base to Legendary
 		constexpr Def kAlchemist[] = { { Kind::Blade, "knife", -1 }, { Kind::Ladder, "Bleed", -1 }, { Kind::Ladder, "Weakness", 2 }, { Kind::Ladder, "Fire Oil", 4 },
 			{ Kind::Ladder, "Drain", 6 }, { Kind::Ladder, "Paralysis", 8 }, { Kind::Ladder, "Frenzy", 9 }, { Kind::Armour, "armour", -1 } };   // (Dec 18: the six blade poisons in the spells' places)  // (Noah: "replace the crossbows with ... throwing daggers") (last: the saves' order)
-		// (Noah, Dec 15: "add the 6 new spell sword touch spells") the six touches in the old ladders' places (a save's owned bits by place)
-		constexpr Def kSpellsword[] = { { Kind::Blade, "sword", -1 }, { Kind::Ladder, "Flame Touch", -1 }, { Kind::Ladder, "Frost Touch", 2 }, { Kind::Ladder, "Flame Breath", kGone },
-			{ Kind::Ladder, "Shock Touch", 4 }, { Kind::Ladder, "Frost Breath", kGone }, { Kind::Ladder, "Sun Touch", 6 }, { Kind::Ladder, "Storm Breath", kGone },
-			{ Kind::Ladder, "Arcane Touch", 8 }, { Kind::Ladder, "Gale Touch", 9 }, { Kind::Ladder, "Blood Breath", kGone }, { Kind::Ladder, "Poison Breath", kGone },
+		// (Dec 22) the Doomcaller's six shouts in the six touches' places (a save's owned bits by place)
+		constexpr Def kSpellsword[] = { { Kind::Blade, "sword", -1 }, { Kind::Ladder, "Creeping Dark", -1 }, { Kind::Ladder, "Black Wings", 2 }, { Kind::Ladder, "Flame Breath", kGone },
+			{ Kind::Ladder, "Raven Storm", 4 }, { Kind::Ladder, "Frost Breath", kGone }, { Kind::Ladder, "Nightfall", 6 }, { Kind::Ladder, "Storm Breath", kGone },
+			{ Kind::Ladder, "Maw", 8 }, { Kind::Ladder, "Shadow Twin", 9 }, { Kind::Ladder, "Blood Breath", kGone }, { Kind::Ladder, "Poison Breath", kGone },
 			{ Kind::Armour, "armour", -1 } };
 		std::span<const Def> Defs(int a_cls)
 		{
@@ -650,15 +650,7 @@ namespace coa::Kit
 	}
 	float AuraMeleeTaken() { return PartyHas(3) ? 0.9f : 1.0f; }
 
-	// your blow landed: (the Spellsword's set, Tier II) the blade's hits put magicka back
-	void OnPlayerHit(RE::Actor* a_target, const RE::TESForm* a_source)
-	{
-		if (Cls() != 3 || !a_target || !a_source || a_source != Classes::SpellswordBlade() || ArmourTier(3) < 2) return;
-		if (auto* p = RE::PlayerCharacter::GetSingleton()) {
-			auto* av = p->AsActorValueOwner();
-			av->RestoreActorValue(RE::ActorValue::kMagicka, av->GetPermanentActorValue(RE::ActorValue::kMagicka) * 0.03f);
-		}
-	}
+	void OnPlayerHit(RE::Actor*, const RE::TESForm*) {}   // (Dec 22: the Spellsword's magicka on a blow gone with it)
 
 	// (the class armour sets, once a second) a class from before them gets its set (owned, worn); the Spellsword's mending
 	// and the Battle-mage's quickened magicka
@@ -675,7 +667,6 @@ namespace coa::Kit
 			Hud::Banner(Classes::ArmourSetName(c, 0) + " - your class's armor waits in Your Kit at the Echo Altar", 5.0f);
 		}
 		auto* av = p->AsActorValueOwner();
-		if (c == 3 && ArmourTier(3) >= 1 && p->IsInCombat()) av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.006f);  // (Tier I: mending in a fight)
 		if (c != 2 && PartyHas(2) && p->IsInCombat()) av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.005f);  // (an Alchemist in your party: you mend slowly in a fight)
 		if (c == 1 && ArmourTier(1) >= 2) av->RestoreActorValue(RE::ActorValue::kMagicka, av->GetPermanentActorValue(RE::ActorValue::kMagicka) * 0.012f);          // (Tier II: magicka comes back faster)
 	}
@@ -698,7 +689,8 @@ namespace coa::Kit
 		const float breath = 0.5f + 0.5f * std::sin(clock * 2.1f);   // (one breath every three seconds)
 		const float k = 0.5f + 0.7f * breath + 1.4f * flare;
 		int worn = -1;
-		static constexpr const char* kCls[4] = { "\\summoner\\", "\\destruction\\", "\\alchemist\\", "\\spellsword\\" };
+		bool doom = false;
+		static constexpr const char* kCls[4] = { "\\summoner\\", "\\destruction\\", "\\alchemist\\", "\\doomcaller\\" };
 		for (const bool first : { false, true }) {
 			auto* root = p->Get3D(first);
 			if (!root) continue;
@@ -710,12 +702,17 @@ namespace coa::Kit
 				if (!d) return RE::BSVisit::BSVisitControl::kContinue;
 				std::string path(d);
 				std::transform(path.begin(), path.end(), path.begin(), [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+				if (path.find("\\armour\\doomcaller\\") != std::string::npos) {   // (Dec 22, the Doomcaller Set: its runes, and at Legendary its edges, breathe cold white)
+					if (lp->emissiveColor && lp->emissiveMult > 0.01f) lp->emissiveMult = 1.7f * (0.45f + 0.55f * breath + 0.8f * flare), doom = true;
+					return RE::BSVisit::BSVisitControl::kContinue;
+				}
 				if (path.find("curseofalduin\\armour\\") == std::string::npos || !path.ends_with("_t3.dds")) return RE::BSVisit::BSVisitControl::kContinue;
 				for (int c = 0; c < 4; ++c) if (path.find(kCls[c]) != std::string::npos) worn = c;
 				lp->emissiveMult = 1.6f * k;   // (its own glow, 1.6, as tools/armoursets.py made it)
 				return RE::BSVisit::BSVisitControl::kContinue;
 			});
 		}
+		Gun::DoomCloak(doom && Cls() == 3 && ArmourTier(3) >= 2);   // (its Tier II: black smoke off the cloak)
 		if ((check -= a_delta) > 0) return;
 		check = 1.0f;
 		auto* pl = RE::ProcessLists::GetSingleton();

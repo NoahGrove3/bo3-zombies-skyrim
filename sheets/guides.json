@@ -101,7 +101,7 @@
                     "title": "The Alchemist",
                     "paras": [
                         "A rogue of the Drifter's road: a sickle dripping <b>acid</b> and six <b>blade poisons</b> cast onto it - bleed, weakness, fire oil, drain, paralysis and frenzy. <b>Signature:</b> every debuff you lay lasts longer - <b>+2 s</b> in the Alchemist Set, <b>+4 / +7 / +10 s</b> at its Tiers I / II / III (crowd control - paralysis, frenzy, frozen solid - keeps its own time).",
-                        "<b>You start with</b> the <b>Herbalist's Sickle</b> (one-handed, every blow burns them with acid, 12% of one of the dead a second for 5 s, renewed by every hit; Tier I <b>Hooking Slash</b>; Tier II <b>Acid Ball</b>: a light swing throws a glob of acid that bursts over 5 m (every 2 s); Legendary <b>Acid Shockwave</b>: a heavy blow sends a ring of acid out 5 m round you (every 5 s)), the poison <b>Bleed</b> and the <b>Alchemist Set</b> - your armor set: Tier I your poisons cost 15% less magicka, Tier II they reach 20% wider, Tier III each kill heals you 2%.",
+                        "<b>You start with</b> the <b>Herbalist's Sickle</b> (one-handed, every blow burns them with acid, 12% of one of the dead a second for 5 s, renewed by every hit; Tier I <b>Hooking Slash</b>; Tier II <b>Acid Ball</b>: a light swing throws a glob of acid that bursts over 5 m (every 2 s); Legendary <b>Acid Shockwave</b>: a heavy blow sends a ring of acid out 5 m round you (every 5 s)), the poison <b>Bleed</b> and the <b>Alchemist Set</b> - your armor set: every debuff you lay lasts 2 s longer, 4 / 7 / 10 s at Tiers I / II / III.",
                         "An Alchemist in your party lets everyone mend slowly in a fight."
                     ]
                 },
@@ -109,7 +109,7 @@
                     "title": "Your Altar",
                     "paras": [
                         "<b>Your kit</b> - your sickle and each spell with its tier and the price of its next upgrade.",
-                        "<b>The Armory</b> - more spells as you free cities: <b>Fire Salts</b> at 2, <b>Frost Salts</b> at 4, <b>Void Salts</b> at 6, <b>Deathbell Cloud</b> at 8, <b>Vampire Dust</b> at 9.",
+                        "<b>The Armory</b> - more poisons as you free cities: <b>Weakness</b> at 2, <b>Fire Oil</b> at 4, <b>Drain</b> at 6, <b>Paralysis</b> at 8, <b>Frenzy</b> at 9.",
                         "<b>Dragon Priests</b> - every Dragon Priest you slay drops <b>3,000 Cursed Essence</b>."
                     ]
                 },
@@ -139,34 +139,36 @@
         },
         {
             "id": "spellsword",
-            "book": "The Spellsword's Path",
+            "book": "The Doomcaller's Path",
             "chapters": [
                 {
-                    "title": "The Spellsword",
+                    "title": "The Doomcaller",
                     "paras": [
-                        "A <b>Vigilant of Stendarr</b>: the <b>Spellbound Rapier</b> in one hand, a spell in the other. <b>Signature:</b> the spell you hold imbues its power into the Rapier - and only the Rapier.",
-                        "<b>You start with</b> the <b>Spellbound Rapier</b> (its element is the spell in your other hand; at Tier III its arcs carry that spell), <b>Burning Touch</b> (left hand) and the <b>Spellsword Set</b> (Black Mage Armor's Black Archmage plate: cuirass, helm, gauntlets and sabatons) (your armor set): Tier I you mend in a fight, Tier II your blade's hits put magicka back, Tier III your blade hits 15% harder. No shields: your off hand is always a spell, and every blade hit casts it."
+                        "A dark mage behind a greatsword: a blade of <b>black stone</b> cut with the old words, and six <b>shouts</b> of living shadow on your shout button, each with a cooldown of its own. <b>Signature - Rising Voice:</b> every kill of your sword takes <b>2 s</b> off the shout you are waiting on (3 s from the Set's Tier II).",
+                        "<b>You start with</b> the <b>Word-Wall Blade</b> (two-handed; Tier I <b>Afterimage</b>: half a second after each light cut your shadow makes the same cut, half your hit; Tier II <b>Long Cut</b>: a heavy brings a blade of shadow down through everything 9 m ahead, half a zombie's health to each, every 5 s; Legendary <b>Doom</b>: every 15 kills the sword wakes, and your next shout costs no cooldown and strikes twice as hard), the shout <b>Creeping Dark</b> and the <b>Doomcaller Set</b> - your armor set: Tier I shouts recharge 10% faster, Tier II each kill takes 3 s off instead of 2, Tier III shouts recharge 25% faster.",
+                        "A Doomcaller in your party takes a tenth off every blow that lands on any of you."
                     ]
                 },
                 {
                     "title": "Your Altar",
                     "paras": [
                         "<b>Your kit</b> - the blade and each spell with its tier and the price of its next upgrade.",
-                        "<b>The Armory</b> - more touch spells open as you free cities: Frost touch at 1, Shock touch at 3, Sun touch at 5, Arcane touch at 7.",
+                        "<b>The Armory</b> - more shouts as you free cities: <b>Black Wings</b> at 2, <b>Raven Storm</b> at 4, <b>Nightfall</b> at 6, <b>Maw</b> at 8, <b>Shadow Twin</b> at 9.",
                         "<b>Dragon Priests</b> - every Dragon Priest you slay drops <b>3,000 Cursed Essence</b>."
                     ]
                 },
                 {
                     "title": "Getting Stronger",
                     "paras": [
-                        "<b>One curve for everything.</b> Every item in your kit climbs Base, <b>Tier I</b> (1.3 times its damage), <b>Tier II</b> (1.7 times), then <b>Legendary</b> (2.2 times), each tier with a power of its own. Prices: Tier I 4,000, Tier II 6,000 (needs 2 freed cities), Legendary 8,000 (4 cities); after night 10 every upgrade and Armory price is 3% higher each night. Your class's <b>armor set</b> is in your kit too: it starts at 5% damage reduction and every tier adds 5% (20% at Legendary), with a power of its own at each tier. As the set climbs it wraps you in an <b>aura</b> of your class's colour."
+                        "<b>One curve for everything.</b> Every item in your kit climbs Base, <b>Tier I</b> (1.3 times its damage), <b>Tier II</b> (1.7 times), then <b>Legendary</b> (2.2 times), each tier with a power of its own. Prices: Tier I 4,000, Tier II 6,000 (needs 2 freed cities), Legendary 8,000 (4 cities); after night 10 every upgrade and Armory price is 3% higher each night. Your class's <b>armor set</b> is in your kit too: it starts at 5% damage reduction and every tier adds 5% (20% at Legendary), with a power of its own at each tier. As the set climbs it wraps you in an <b>aura</b> of your class's colour.",
+                        "<b>The shouts</b> grow from Base to Legendary. <b>Creeping Dark</b>: thorns in a line 8 to 14 m, half to all of a zombie's health, 15 to 10 s; <b>Legendary</b> pins what survives for 3 s. <b>Black Wings</b>: a flight 8 to 12 m through them, unhurt, 40 to 80%, 12 to 8 s; <b>Legendary</b> a second flight within 3 s. <b>Raven Storm</b>: 5 to 10 ravens, one zombie each, half to all of its health, 20 to 14 s; <b>Legendary</b> a raven that kills dives at one more. <b>Nightfall</b>: the dead lose you for 5 to 8 s or until you strike, 40 to 28 s; <b>Legendary</b> that strike hits four times as hard. <b>Maw</b>: a mouth 3 to 5 m wide drags them in for 4 s and swallows 4 to 8 whole, bosses lose a tenth to a fifth, 45 to 32 s; <b>Legendary</b> it closes in a blast over 6 m. <b>Shadow Twin</b>: your shadow copies every swing at half your hit for 10 to 15 s, 60 to 42 s; <b>Legendary</b> it repeats your next shout."
                     ]
                 },
                 {
                     "title": "Your Perks",
                     "paras": [
                         "<b>Bladesong Mead</b> - each blade hit heals you 5% of your maximum health.",
-                        "<b>Spellbinder's Draught</b> - the spell carried on your blade hits 25% harder.",
+                        "<b>Spellbinder's Draught</b> - your shouts hit 25% harder.",
                         "<b>Spellguard Ale</b> - blocking costs no stamina.",
                         "Up to <b>five brews</b> at once, 3,000 each. They stay through death; select one you hold at the altar to give it back for half. Your class's brews work only while you play this class (they still count toward the five); the seven brews every class can take are in <i>The Echo Altar</i>."
                     ]
@@ -174,7 +176,7 @@
                 {
                     "title": "Your Trial and Wonder",
                     "paras": [
-                        "<b>Dragon Slayer</b> (your wonder): it can't be bought. Once six cities are freed, all four <b>secrets</b> wake - long hidden quests played from altar to altar, never twice in a row in the same city, one at a time (your own class's first). Any class may win and wield any wonder. Listen to the freed altars' whispers. When it is won the Greybeards call: the wonder floats waiting in High Hrothgar's great hall. It stands two tiers above your blade, and every hit carries the last Spellsword spell you held; once the three dragons fall it grows stronger again, and power attacks loose that spell on the dead round you."
+                        "<b>Dragon Slayer</b> (your wonder): it can't be bought. Once six cities are freed, all four <b>secrets</b> wake - long hidden quests played from altar to altar, never twice in a row in the same city, one at a time (your own class's first). Any class may win and wield any wonder. Listen to the freed altars' whispers. When it is won the Greybeards call: the wonder floats waiting in High Hrothgar's great hall. A two-handed katana of golden fire: a light swing looses a golden fireball, a heavy calls 5 s of them down on the dead within 20 m, and every blow burns in golden fire. Its kills feed your shouts as the Word-Wall Blade's do."
                     ]
                 }
             ]

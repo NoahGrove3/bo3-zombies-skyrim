@@ -29,7 +29,8 @@ using namespace nifly;
 
 struct Shape
 {
-	std::string          name, tex, blend = "add", palette;
+	std::string          name, tex, ntex, blend = "add", palette;
+	float                gloss = 40.0f, spec = 0.6f; bool cut = false;   // (blend=lit: a solid lit as Skyrim lights its own - ntex= its normal map, cut=1 its texture's alpha cut out)
 	float                col[4]{ 1, 1, 1, 1 }, scale = 1.0f;
 	bool                 falloff = false, vcol = false, rim = false, single = false;
 	float                vscroll = 0.0f, uscroll = 0.0f;
@@ -87,6 +88,10 @@ int main(int argc, char** argv)
 				auto key = kv.substr(0, e), val = kv.substr(e + 1);
 				if (key == "tex") s.tex = val;
 				else if (key == "palette") s.palette = val;
+				else if (key == "ntex") s.ntex = val;
+				else if (key == "gloss") s.gloss = std::stof(val);
+				else if (key == "spec") s.spec = std::stof(val);
+				else if (key == "cut") s.cut = val == "1";
 				else if (key == "color") sscanf(val.c_str(), "%f,%f,%f,%f", &s.col[0], &s.col[1], &s.col[2], &s.col[3]);
 				else if (key == "scale") s.scale = std::stof(val);
 				else if (key == "blend") s.blend = val;
@@ -202,6 +207,18 @@ int main(int argc, char** argv)
 				nif.SetShapeVertWeights(s.name, uint16_t(v), bid, wt);
 			}
 			nif.UpdateSkinPartitions(sh);
+		}
+		if (s.blend == "lit") {   // (Dec 22) a real solid of stone, horn or feather: Skyrim's own lighting
+			nif.CalcTangentsForShape(sh);
+			nif.SetTextureSlot(sh, s.tex, 0); nif.SetTextureSlot(sh, s.ntex, 1);
+			if (auto* ls = dynamic_cast<BSLightingShaderProperty*>(nif.GetShader(sh))) {
+				ls->shaderFlags1 = SLSF1_SPECULAR | SLSF1_RECEIVE_SHADOWS | SLSF1_CAST_SHADOWS | SLSF1_REMAPPABLE_TEXTURES | SLSF1_ZBUFFER_TEST;
+				ls->shaderFlags2 = SLSF2_ZBUFFER_WRITE | (s.cut ? SLSF2_DOUBLE_SIDED : 0u) | (s.vcol ? SLSF2_VERTEX_COLORS : 0u);
+				ls->specularStrength = s.spec, ls->glossiness = s.gloss;
+			}
+			if (s.cut) { auto a = std::make_unique<NiAlphaProperty>(); a->flags = 0x12EC; a->threshold = 118; nif.AssignAlphaProperty(sh, std::move(a)); }
+			if (!s.parent.empty()) { if (auto* pn = nif.FindBlockByName<NiNode>(s.parent)) nif.SetParentNode(sh, pn); else fprintf(stderr, "no node %s\n", s.parent.c_str()); }
+			continue;
 		}
 		// swap the default lighting shader for an effect shader: unlit, its own colour, additive
 		auto fx = std::make_unique<BSEffectShaderProperty>();

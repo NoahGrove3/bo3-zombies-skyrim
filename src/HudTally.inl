@@ -994,7 +994,7 @@ ID3D11ShaderResourceView* ClassPainting(int a_cls)
 {
 	// (Dec 20: his class pictures, the class picker's own - Lore-Based Loading Screens no longer needed)
 	static constexpr const wchar_t* kPic[4] = { L"Data\\Interface\\CurseOfAlduin\\class_necromancer.jpg", L"Data\\Interface\\CurseOfAlduin\\class_battlemage.jpg",
-		L"Data\\Interface\\CurseOfAlduin\\class_alchemist.jpg", L"Data\\Interface\\CurseOfAlduin\\class_spellsword.jpg" };
+		L"Data\\Interface\\CurseOfAlduin\\class_alchemist.jpg", L"Data\\Interface\\CurseOfAlduin\\class_doomcaller.jpg" };
 	static ID3D11ShaderResourceView* pic[4]{};
 	static bool tried[4]{};
 	if (a_cls < 0 || a_cls > 3) return nullptr;
@@ -1174,7 +1174,7 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 			TText(dl, Inter(), 0.7f * u, { px0 + 1.2f * u, py1 - 1.5f * u }, Fade(kTTxt, bodyA), fmt::format("Tier {}", tier <= 0 ? std::string("I") : tier == 1 ? std::string("I") : tier == 2 ? std::string("II") : std::string("III")));
 		}
 		const float lx0 = cls >= 0 ? px0 + pw + 2.0f * u : L0, lx1 = R0;
-		line(30, lx0, lx1, 0, cls < 0 ? std::string("Choose your class") : "Class: " + std::string(Classes::Name(cls)), cls < 0 ? std::string("Necromancer, Battle-mage, Alchemist or Spellsword - free, your first path") : std::string("Change class - your gear and spells stay with you"),
+		line(30, lx0, lx1, 0, cls < 0 ? std::string("Choose your class") : "Class: " + std::string(Classes::Name(cls)), cls < 0 ? std::string("Necromancer, Battle-mage, Alchemist or Doomcaller - free, your first path") : std::string("Change class - your gear and spells stay with you"),
 			cls >= 0 ? Num(Classes::SwitchCost()) : std::string("Choose"), cls >= 0 && s.points >= Classes::SwitchCost() ? kTGold : cls < 0 ? kTAcc : IM_COL32(200, 90, 70, 255));
 		for (const auto& l : s.kitLines) {
 			const bool all = l.tier < 0;

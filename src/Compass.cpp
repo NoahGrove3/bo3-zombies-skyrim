@@ -396,9 +396,16 @@ namespace coa::Compass
 				g_cdLeft = std::min(g_cdLeft, cap);
 			}
 			g_cdLeft = std::max(0.0f, g_cdLeft - a_delta);
-			const float rec = std::max(pl ? std::max(0.0f, pl->GetVoiceRecoveryTime()) : 0.0f, g_cdLeft);
+			float rec = std::max(pl ? std::max(0.0f, pl->GetVoiceRecoveryTime()) : 0.0f, g_cdLeft);
+			float dcMost = 0;   // (Dec 22: a Doomcaller's shout has a cooldown of its own)
+			static const RE::TESForm* dcWas = nullptr;
+			const RE::TESForm* dcNow = pl ? pl->GetActorRuntimeData().selectedPower : nullptr;
+			const bool dc = Classes::ShoutMeter(dcNow, rec, dcMost);
+			if (dc && dcWas != dcNow) last = rec;   // (another shout chosen: no flash of ready)
+			dcWas = dcNow;
 			if (g_cdFresh) most = std::max(rec, 0.1f), g_cdFresh = false;
 			if (rec > last + 0.25f || rec > most) most = rec;  // (a new shout: its full cooldown)
+			if (dc) most = dcMost;
 			if (last > 0.05f && rec <= 0.0f) ready = 1.0f;
 			last = rec;
 			ready = std::max(0.0f, ready - a_delta * 1.6f);
