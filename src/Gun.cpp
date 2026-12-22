@@ -4130,10 +4130,10 @@ namespace coa
 				r.turned = true, r.mat = a_turn, r.rise = a_rise, r.depth = a_depth;
 			}
 		}
-		void GrowTurned(const std::string& a_model, const RE::NiPoint3& a_at, const RE::NiMatrix3& a_turn, float a_scale, float a_life, float a_light)
+		void GrowTurned(const std::string& a_model, const RE::NiPoint3& a_at, const RE::NiMatrix3& a_turn, float a_scale, float a_life, float a_light, float a_from)
 		{
 			const auto n = g_grows.size();
-			GrowEx(a_model, a_at, 0.0f, a_scale, a_scale, 0.01f, a_life, 0.0f, false);
+			GrowEx(a_model, a_at, 0.0f, a_from > 0 ? a_from : a_scale, a_scale, a_from > 0 ? a_life : 0.01f, a_life, 0.0f, false);
 			if (g_grows.size() == n + 1) {
 				auto& r = g_grows.back();
 				r.turned = true, r.mat = a_turn, r.light0 = std::clamp(a_light, 0.0f, 1.0f);

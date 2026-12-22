@@ -732,7 +732,20 @@ namespace coa::WeaponFx
 					v.z += 0.15f;
 					v.Unitize();
 					const float k = 0.15f + 0.85f * static_cast<float>((n * 3) % 5) / 4.0f;   // (up and down the blade, never all off its tip)
-					Gun::PsysFxAt("CurseOfAlduin\\fx\\soul_wisps.nif", mid + (tip - mid) * k, 1.0f, 0.0f, 1.4f, v);
+					const RE::NiPoint3 from = mid + (tip - mid) * k;
+					// (its +Y the blade's way, rolled a different way each time) the wisps stretch off the blade over half a second and thin out
+					RE::NiPoint3 x = std::abs(v.z) < 0.95f ? v.Cross(RE::NiPoint3{ 0, 0, 1 }) : RE::NiPoint3{ 1, 0, 0 };
+					x.Unitize();
+					const RE::NiPoint3 z = x.Cross(v);
+					const float a = Rand(0.0f, 6.2832f), c = std::cos(a), s = std::sin(a);
+					const RE::NiPoint3 X = x * c + z * s, Z = z * c - x * s;
+					RE::NiMatrix3 m;
+					m.entry[0][0] = X.x, m.entry[0][1] = v.x, m.entry[0][2] = Z.x;
+					m.entry[1][0] = X.y, m.entry[1][1] = v.y, m.entry[1][2] = Z.y;
+					m.entry[2][0] = X.z, m.entry[2][1] = v.z, m.entry[2][2] = Z.z;
+					static const std::string kWisp[3] = { "CurseOfAlduin\\fx\\soul_wisp0.nif", "CurseOfAlduin\\fx\\soul_wisp1.nif", "CurseOfAlduin\\fx\\soul_wisp2.nif" };
+					Gun::GrowTurned(kWisp[n % 3], from, m, 1.0f, 0.5f, 1.0f, 0.3f);
+					if (n % 2 == 0) Gun::PsysFxAt("CurseOfAlduin\\fx\\soul_wisps.nif", from, 1.0f, 0.0f, 1.4f, v);   // (their fine motes)
 					gap = 0.05f, ++n;
 				}
 			}

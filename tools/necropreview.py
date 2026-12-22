@@ -75,9 +75,9 @@ def attack():
     from mathutils import Matrix, Vector
     m = np.load(WORK / 'soulcaller_masks.npz'); BT.RES = 720; BT.SPP = 10; BT.OUT = B.OUT; os.environ.pop('FOCUS', None)
     piv, work = BT.scene_for('greatblade_attack', 'classweap/soulcaller.nif'); sc = bpy.context.scene; W_, H_ = 960, 540
-    sc.render.resolution_x, sc.render.resolution_y = W_, H_; sc.cycles.samples = 8
+    sc.render.resolution_x, sc.render.resolution_y = W_, H_; sc.cycles.samples = 8; sc.cycles.transparent_max_bounces = 96
     parts = [o for o in sc.objects if o.type == 'MESH']
-    g = m['glow'].astype(np.float32)[..., None] * np.array(VIOLET) * 1.6 + m['cage'].astype(np.float32)[..., None] * np.array(PALE) * 0.55
+    g = m['glow'].astype(np.float32)[..., None] * np.array(VIOLET) * 1.6 + (m['cage'].astype(np.float32) * (0.22 + 0.75 * cv2.resize(np.tile(soul_tile()[1], (4, 2)), m['cage'].shape[::-1])))[..., None] * np.array(VIOLET) * 0.8
     Image.fromarray((np.clip(g, 0, 1) * 255).astype(np.uint8)).save(work / 'emit.png'); im = bpy.data.images.load(str(work / 'emit.png'))
     for o in parts:
         for s in o.material_slots:
@@ -112,15 +112,16 @@ def attack():
                 tc = N.new('ShaderNodeUVMap'); mp = N.new('ShaderNodeMapping'); mp.name = 'map'; ti = N.new('ShaderNodeTexImage'); ti.image = bpy.data.images.load(tile, check_existing=True); ti.image.colorspace_settings.name = 'Non-Color'
                 rp = N.new('ShaderNodeValToRGB'); e = rp.color_ramp.elements; e[0].position = 0.34; e[0].color = (0, 0, 0, 1); e[1].position = 0.75; e[1].color = (*[c ** 1.6 for c in VIOLET], 1); x = e.new(1.0); x.color = (*[c ** 1.6 for c in PALE], 1)
                 Lk(tc.outputs['UV'], mp.inputs['Vector']); Lk(mp.outputs['Vector'], ti.inputs['Vector']); Lk(ti.outputs['Color'], rp.inputs['Fac']); Lk(rp.outputs['Color'], em.inputs['Color'])
-            else: em.inputs['Color'].default_value = (*PALE, 1)
+            else: em.inputs['Color'].default_value = (*[float(c) for c in s['o']['color'].split(',')[:3]], 1)
             Lk(mu.outputs[0], em.inputs['Strength']); Lk(em.outputs[0], ad.inputs[0]); Lk(tr.outputs[0], ad.inputs[1]); Lk(ad.outputs[0], o_.inputs['Surface'])
             me.materials.append(q); x = bpy.data.objects.new(nm, me); sc.collection.objects.link(x); x.visible_shadow = False
             out.append((x, q, float(s['o'].get('uscroll', 0)), float(s['o'].get('vscroll', 0)), mu.inputs[1].default_value))
         return out
-    cl = wave(WORK / 'cleave.job', 1.0)
+    cl = wave(WORK / 'cleave.job', 1.0); tl = [wave(WORK / 'cleave_trail.job', 1.0) for _ in range(12)]   # (the trail: the game lays one every 14 units and fades it over 0.3 s; here every third, three times as bright)
+    ws = [wave(WORK / f'wisp{i % 3}.job', 1.0) for i in range(6)]   # (each burst its own copy: three shapes, six a swing)
     lit = bpy.data.lights.new('soul', 'POINT'); lit.color = VIOLET; lit.energy = 0; lo = bpy.data.objects.new('soul', lit); sc.collection.objects.link(lo); lit.shadow_soft_size = 60
     for l in bpy.data.lights:
-        if l.type == 'SUN': l.energy *= 0.30
+        if l.type == 'SUN': l.energy *= 0.10 if l.name.startswith('rim') else 0.32
     sc.world.node_tree.nodes['Background'].inputs[1].default_value = 0.5
     hand = np.array([14.0, 34.0, 100.0]); ease = lambda t: t * t * (3 - 2 * t)
     def pose(t, heavy):
@@ -132,7 +133,7 @@ def attack():
         M = np.eye(4); M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = X2, Y, Z2, hand; return M
     wis = systems('soul_wisps'); held = systems('soulcaller', 'i'); mo = systems('cleave'); fr = work / 'passes'; fr.mkdir(exist_ok=True); ca = {}; reel = []
     for heavy, title, sub in ((False, 'light swing', 'soul wisps thrown off the way the blade is going'), (True, 'heavy: Shadow Cleave', 'the same 10 m wave, now made of the caged souls')):
-        n = int((1.25 if heavy else 1.1) * RATE); rng = np.random.default_rng(5); live = []; last = None; gap = 0; cnt = 0; imgs = []; dt = 1 / RATE
+        n = int((1.25 if heavy else 1.1) * RATE); rng = np.random.default_rng(5); live = []; thrown = []; last = None; gap = 0; cnt = 0; imgs = []; dt = 1 / RATE
         for f in range(n):
             t = f * dt; M = pose(t, heavy)
             for o in parts: o.matrix_world = Matrix(M.tolist())
@@ -146,7 +147,19 @@ def attack():
                     if 'map' in mt.node_tree.nodes: mt.node_tree.nodes['map'].inputs['Location'].default_value = (ct / us if us else 0, ct / vs if vs else 0, 0)
                 lo.location = at + [0, -30, 20]; lit.energy = 9e5 * fade
             else: lit.energy = 0
+            for i, w in enumerate(tl):
+                gb = ct * 1500 - (ct * 1500) % 42 - i * 42; age = ct - gb / 1500; vis = heavy and 0 < gb < 700 and age < 0.3
+                for x, mt, us, vs, k0 in w:
+                    x.hide_render = not vis
+                    if vis:
+                        q = gb / 700; g_ = 0.32 + 0.83 * (1 - (1 - q) ** 2); D = np.diag([g_, g_, g_, 1.0]); D[:3, 3] = (0, 160 + gb, 105); x.matrix_world = Matrix(D.tolist())
+                        mt.node_tree.nodes['k'].inputs[1].default_value = k0 * 3 * 0.6 * (1 - age / .3) * (1 - max(0, (q - .72) / .28))
             for x, *_ in cl: x.hide_render = not on
+            for i, w in enumerate(ws):
+                q = next(((t - a, D) for a, D, k in thrown if k == i), None); vis = q is not None and q[0] < 0.5
+                for x, mt, us, vs, k0 in w:
+                    x.hide_render = not vis
+                    if vis: u = q[0] / 0.5; sc_ = 0.3 + 0.7 * u; x.matrix_world = Matrix((q[1] @ np.diag([sc_, sc_, sc_, 1])).tolist()); mt.node_tree.nodes['k'].inputs[1].default_value = k0 * (1 - u); mt.node_tree.nodes['map'].inputs['Location'].default_value = (0, q[0] / vs, 0)
             # births: the held blade's own (in its space), the thrown bursts (in the world), the wave's (in the wave's space)
             def born(sy, frame, D, rate=1.0):
                 for s in sy:
@@ -160,13 +173,14 @@ def attack():
             born(held, 'held', None, 0.25)
             if last is not None and 0.24 < t < 0.47 and gap <= 0 and cnt < 6:
                 v = (tip - last) / np.linalg.norm(tip - last); v[2] += .15; v /= np.linalg.norm(v); up = np.array([0, 0, 1.0]); X = np.cross(v, up); X /= np.linalg.norm(X)
-                D = np.eye(4); D[:3, 0], D[:3, 1], D[:3, 2], D[:3, 3] = X, v, np.cross(X, v), mid + (tip - mid) * (.15 + .85 * ((cnt * 3) % 5) / 4); live.append(['burst', D, t]); gap = .05; cnt += 1
+                D = np.eye(4); D[:3, 0], D[:3, 1], D[:3, 2], D[:3, 3] = X, v, np.cross(X, v), mid + (tip - mid) * (.15 + .85 * ((cnt * 3) % 5) / 4); live.extend([['burst', D, t]] if cnt % 2 == 0 else []); gap = .05
+                r = rng.uniform(0, 6.28); R = np.eye(4); R[0, 0] = R[2, 2] = math.cos(r); R[0, 2] = math.sin(r); R[2, 0] = -R[0, 2]; thrown.append((t, D @ R, cnt)); cnt += 1
             for q in [q for q in live if isinstance(q[0], str)]:
                 if t - q[2] < 0.13: born(wis, 'world', q[1])
             if on: born(mo, 'wave', None)
             last = tip
             bpy.context.view_layer.update(); P = np.array(cam.calc_matrix_camera(bpy.context.evaluated_depsgraph_get(), x=W_, y=H_)) @ np.array(cam.matrix_world.inverted())
-            sc.render.filepath = str(fr / 'f.jpg'); bpy.ops.render.render(write_still=True); img = cv2.imread(str(fr / 'f.jpg'))[:, :, ::-1].astype(np.float32) / 255; add = np.zeros_like(img); keep = []
+            sc.render.filepath = str(fr / 'f.jpg'); (bpy.ops.render.render(write_still=True) if not os.environ.get('ONLY') or str(f) in os.environ['ONLY'].split(',') else None); img = cv2.imread(str(fr / 'f.jpg'))[:, :, ::-1].astype(np.float32) / 255; add = np.zeros_like(img); keep = []
             for q in live:
                 if isinstance(q[0], str): keep.append(q); continue
                 q[2] += dt
@@ -186,6 +200,7 @@ def attack():
                 spr = ca.setdefault((s['kind'], int(px * 2)), B.sprite(s['kind'], px)); k = spr.shape[0]; x0, y0 = int(x - k / 2), int(y - k / 2); xa, ya, xb, yb = max(0, x0), max(0, y0), min(W_, x0 + k), min(H_, y0 + k)
                 if xa < xb and ya < yb: add[ya:yb, xa:xb] += spr[ya - y0:yb - y0, xa - x0:xb - x0, None] * col * (1 if s['kind'] == 'mote' else .55)
             live = keep; img = 1 - (1 - img) * np.exp(-add); imgs.append((np.clip(img, 0, 1) * 255).astype(np.uint8))
+        if os.environ.get('ONLY'): [cv2.imwrite(f'/tmp/at_{int(heavy)}_{k}.png', imgs[int(k)][:, :, ::-1]) for k in os.environ['ONLY'].split(',')]
         for lab, step in (('real speed', 3), ('a third as fast', 1), ('real speed', 3)):
             reel += [B.label(i.copy(), f"Bonelord's Greatblade - {title}", f'{sub}  ({lab})') for i in imgs[::step]]
         print('segment', title, len(imgs), flush=True)

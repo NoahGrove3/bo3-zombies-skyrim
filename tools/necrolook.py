@@ -156,7 +156,7 @@ def cutting_edge(V, G):
         Z[s] = cv2.GaussianBlur(z, (0, 0), 3)
     # for every column the lowest point of the blade: from the tip to where its broken plates begin (x -8.5)
     xs = np.arange(int(np.nonzero(sil.any(0))[0][0]) + 2, int((-9.0 - x0) * K))   # (from its very point)
-   ; ys = sil[:, xs].argmax(0).astype(np.float32)
+    ys = sil[:, xs].argmax(0).astype(np.float32)
     ys = cv2.GaussianBlur(cv2.medianBlur(ys.reshape(1, -1), 5), (0, 0), 5).ravel()
     c = np.stack([xs / K + x0, ys / K + y0], -1)
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]; u = np.linspace(0, d[-1], 260)
@@ -294,14 +294,32 @@ def greatblade():
 
 # ------------------------------------------------------------------------------------------------ on a swing: soul wisps thrown off
 def wisps():
-    """(his pick "Soul wisps thrown off") one small one-shot, set where the blade passes and turned so its +Y is the way the blade is going
-    (src/WeaponFx.cpp): a few ghostly wisps and their fine motes flung that way, slowing and thinning out"""
-    nif = MESH / 'fx/soul_wisps.nif'
-    P = np.c_[rng.uniform(-7, 7, 120), rng.uniform(-4, 4, 120), rng.uniform(-4, 4, 120)]
-    sy = [sysd('PSYS_wisp_mist', 'mist', P, 26.0, (0.75, 0.2), (1.9, 0.6), (150.0, 60.0), 8.0, VIOLET, 0.42, 1.2, (0, 1, 0), (0.22, 0.14), (0.1, 0.7), (0.5, 1.6), once=0.14),
-          sysd('PSYS_wisp_tail', 'streak', P, 40.0, (0.6, 0.15), (0.9, 0.3), (190.0, 60.0), 6.0, PALE, 0.8, 1.2, (0, 1, 0), (0.25, 0.15), (0.05, 0.75), (1.0, 0.2), once=0.12),
-          sysd('PSYS_wisp_mote', 'mote', P, 60.0, (0.9, 0.3), (0.35, 0.12), (130.0, 70.0), 10.0, PALE, 1.0, 1.6, (0, 1, 0), (0.35, 0.2), (0.05, 0.7), (1.0, 0.3), once=0.14)]
-    _new(nif, sy, 'soul_wisps')
+    """(his pick "Soul wisps thrown off") what is left where the blade passes, its +Y the way the blade is going (src/WeaponFx.cpp):
+      soul_wisp0..2.nif  a few ghostly wisps each - curling, tapering ribbons of the cage's soul light flowing outward (two at right angles down
+                         one path, so they show from every side); the game stretches them off the blade and fades them over half a second
+      soul_wisps.nif     their fine motes and a breath of mist, flung the same way (particles, once)
+    (the first try's strip particles drew as straight sticks: not used)"""
+    grad = grad_soul()
+    for m in range(3):
+        r = np.random.default_rng(40 + m); L = [f'out {MESH / f"fx/soul_wisp{m}.nif"}']
+        for w in range(3):
+            n, rows = 40, 4; ln = r.uniform(62, 105); wd = r.uniform(3.4, 5.6); t = np.linspace(0, 1, n + 1); ph = r.uniform(0, 6.28); turn = r.choice([-1, 1]) * r.uniform(0.8, 1.35)
+            curl = 3 + 15 * t ** 1.6; ang = ph + turn * 2 * np.pi * t ** 1.3
+            C = np.c_[r.uniform(-7, 7) + curl * np.cos(ang) + r.uniform(-14, 14) * t, ln * t, r.uniform(-4, 4) + curl * np.sin(ang) * 0.8 + 9 * t ** 2]
+            tg = np.gradient(C, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); s1 = np.cross(tg, [0.0, 0.0, 1.0]); s1 /= np.linalg.norm(s1, axis=1, keepdims=True) + 1e-9; s2 = np.cross(tg, s1)
+            for k, sd in enumerate((s1, s2)):
+                L.append(f'shape wisp{w}{k} tex=Effects\\CloudTile.dds palette={grad} color=1,1,1,1 scale=1.9 blend=add single=0 vscroll=-0.9')
+                for i in range(n + 1):
+                    ww = wd * np.sin(np.pi * t[i] ** 0.55) ** 0.8 * (1.1 - 0.5 * t[i]); al = min(1, t[i] * 7) * (1 - t[i]) ** 0.7
+                    for j in range(rows + 1):
+                        x = 2 * j / rows - 1; q = C[i] + sd[i] * x * ww
+                        L.append('v %.3f %.3f %.3f %.4f %.4f 1 1 1 %.3f' % (*q, 0.11 * w + 0.16 * j / rows, 0.23 * w + 0.75 * t[i], al * (1 - x * x) ** 1.2))
+                L += [f't {i * (rows + 1) + j} {(i + 1) * (rows + 1) + j} {(i + 1) * (rows + 1) + j + 1}\nt {i * (rows + 1) + j} {(i + 1) * (rows + 1) + j + 1} {i * (rows + 1) + j + 1}' for i in range(n) for j in range(rows)]
+        job = WORK / f'wisp{m}.job'; job.write_text('\n'.join(L) + '\n'); S.run(T / 'fxwrite', job)
+    P = np.c_[rng.uniform(-7, 7, 120), rng.uniform(-4, 4, 120), rng.uniform(-4, 4, 120)]; soul = (0.72, 0.40, 1.0)
+    _new(MESH / 'fx/soul_wisps.nif', [
+        sysd('PSYS_wisp_mist', 'mist', P, 16.0, (0.7, 0.2), (1.7, 0.5), (120.0, 50.0), 8.0, VIOLET, 0.26, 1.0, (0, 1, 0), (0.25, 0.15), (0.1, 0.7), (0.5, 1.6), once=0.12),
+        sysd('PSYS_wisp_mote', 'mote', P, 45.0, (0.8, 0.3), (0.17, 0.07), (120.0, 70.0), 10.0, soul, 1.0, 1.3, (0, 1, 0), (0.35, 0.2), (0.05, 0.7), (1.0, 0.3), once=0.12)], 'soul_wisps')
 
 
 def _new(nif, sy, tag):
@@ -345,19 +363,22 @@ def cleave():
     grad = grad_soul(); white = dds(np.ones((32, 32), np.float32), TEX / 'staff_edgeline.dds', mips=1)
     soul = f'tex=Effects\\CloudTile.dds palette={grad} color=1,1,1,1 blend=add single=0'
     L = [f'out {MESH / "fx/shadow_cleave.nif"}']
-    _wave(L, 'souls', soul + ' scale=2.0 uscroll=-1.5', H_, uvs=(3.0, 0.9), ragged=0.42, seed=1, lean=0.9)
-    _wave(L, 'streaming', soul + ' scale=1.6 uscroll=-0.9 vscroll=1.6', 0, depth=120.0, uvs=(4.0, 0.8), ragged=0.5, seed=2)
-    _wave(L, 'edge', f'tex={white} color={f2(PALE)},1 scale=1.6 blend=add single=0', 1.5, uvs=(1, 1), rows=6, apow=1.6)
+    # its body: one unbroken wave of dim violet light, the souls streaming over it, the cutting edge a keen pale line with its own glow
+    _wave(L, 'body', f'tex={white} color={f2(DEEP)},1 scale=0.36 blend=add single=0', H_ * 0.92, uvs=(1, 1), rows=14, apow=1.7, ragged=0.16, seed=1, lean=0.9)
+    _wave(L, 'souls', soul + ' scale=2.6 uscroll=-1.5', H_ * 1.15, uvs=(2.6, 0.75), rows=14, ragged=0.26, seed=1, lean=0.9, apow=0.75)
+    _wave(L, 'streaming', soul + ' scale=2.0 uscroll=-0.9 vscroll=1.6', 0, depth=130.0, uvs=(3.4, 0.8), ragged=0.5, seed=2)
+    _wave(L, 'edgeglow', f'tex={white} color={f2(VIOLET)},1 scale=1.1 blend=add single=0', 11.0, uvs=(1, 1), rows=10, apow=2.6)
+    _wave(L, 'edge', f'tex={white} color={f2(PALE)},1 scale=2.4 blend=add single=0', 2.6, uvs=(1, 1), rows=6, apow=1.2)
     job = WORK / 'cleave.job'; job.write_text('\n'.join(L) + '\n'); S.run(T / 'fxwrite', job)
     a = np.radians(rng.uniform(-HALF_ * .9, HALF_ * .9, 600)); P = np.c_[R_ * np.sin(a), R_ * np.cos(a) - R_ - 4, rng.uniform(-22, 22, 600) * np.cos(a * 1.4)]
     sy = []
     for i, q in enumerate(clusters(P, 5)):
-        sy += [sysd(f'PSYS_cleave_mist{i}', 'mist', q, 12.0, (0.55, 0.15), (3.2, 1.0), (170.0, 70.0), 10.0, VIOLET, 0.32, 1.1, (0, -1, 0), (0.3, 0.2), (0.1, 0.7), (0.6, 1.5)),
-               sysd(f'PSYS_cleave_mote{i}', 'mote', q, 45.0, (0.6, 0.2), (0.40, 0.14), (150.0, 80.0), 12.0, PALE, 1.0, 1.6, (0, -1, 0), (0.45, 0.25), (0.05, 0.7), (1.0, 0.3))]
+        sy += [sysd(f'PSYS_cleave_mist{i}', 'mist', q, 12.0, (0.55, 0.15), (3.0, 1.0), (170.0, 70.0), 10.0, VIOLET, 0.26, 1.1, (0, -1, 0), (0.3, 0.2), (0.1, 0.7), (0.6, 1.5)),
+               sysd(f'PSYS_cleave_mote{i}', 'mote', q, 45.0, (0.6, 0.2), (0.24, 0.09), (150.0, 80.0), 12.0, (0.72, 0.40, 1.0), 1.0, 1.4, (0, -1, 0), (0.45, 0.25), (0.05, 0.7), (1.0, 0.3))]
     nif = MESH / 'fx/shadow_cleave.nif'; graft(nif, sy, 'cleave')
     L = [f'out {MESH / "fx/shadow_cleave_trail.nif"}']
-    _wave(L, 'mist', soul.replace('color=1,1,1,1', 'color=0.55,0.55,0.75,1') + ' scale=0.8 uscroll=-1.2', H_ * 0.8, uvs=(1.8, 0.8), segs=60, rows=8, apow=1.9, ragged=0.4, seed=3)
-    job.write_text('\n'.join(L) + '\n'); S.run(T / 'fxwrite', job); print('cleave and its trail')
+    _wave(L, 'mist', soul.replace('color=1,1,1,1', 'color=0.55,0.55,0.75,1') + ' scale=0.17 uscroll=-1.2', H_ * 0.8, uvs=(1.8, 0.8), segs=60, rows=8, apow=1.9, ragged=0.4, seed=3)
+    job = WORK / 'cleave_trail.job'; job.write_text('\n'.join(L) + '\n'); S.run(T / 'fxwrite', job); print('cleave and its trail')
 
 
 def portal():
