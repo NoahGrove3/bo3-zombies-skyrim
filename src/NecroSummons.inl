@@ -35,6 +35,10 @@ int NecroTier(int a_k)
 struct NecroUp { RE::ActorHandle who; int kind = 0; };
 std::vector<NecroUp> g_necro;
 float g_bonelordUntil = 0, g_necroClock2 = 0;
+bool IsNecroUp(RE::Actor* a_a)
+{
+	return a_a && std::ranges::any_of(g_necro, [a_a](const NecroUp& u) { return u.who.get().get() == a_a; });
+}
 
 // one of the six called up where you aim (on the ground, never inside a wall), on your side for 60 s
 RE::Actor* NecroRaise(RE::PlayerCharacter* p, int a_k, int a_t, const RE::NiPoint3& a_at)
@@ -85,22 +89,30 @@ bool NecroCast(RE::FormID a_spell)
 		logger::info("necromancer: the Bonelord called (tier {})", t);
 		return true;
 	}
-	std::erase_if(g_necro, [](const NecroUp& u) { auto a = u.who.get(); return !a || a->IsDead() || a->IsDisabled(); });
-	// (Dec 16, his: "the max summons out at a time should be 4") 4 at most, Legendary too (a Legendary cast still calls two)
-	const int cap = g_bonelordUntil > g_necroClock2 ? 3 : 4, want = t >= 3 ? 2 : 1;   // (the spell's Bonelord standing takes one place)
-	while (!g_necro.empty() && static_cast<int>(g_necro.size()) + want > cap) {   // (the oldest goes)
-		if (auto a = g_necro.front().who.get()) EndThrall(a.get());
-		g_necro.erase(g_necro.begin());
-	}
+	const int want = t >= 3 ? 2 : 1;
 	RE::NiPoint3 at = Gun::CrosshairPoint(1500.0f);
 	if (at.GetDistance(p->GetPosition()) > 1500.0f || at.GetDistance(p->GetPosition()) < 120.0f) {
 		const float yaw = p->GetAngleZ();
 		at = p->GetPosition() + RE::NiPoint3{ std::sin(yaw) * 250.0f, std::cos(yaw) * 250.0f, 0 };
 	}
+	// (Noah, Dec 21: "The necromancer should use the Skyrim conjuration look and portal") as Skyrim's own conjuring goes: the portal opens
+	// first, and the undead steps out of it as it turns
 	for (int i = 0; i < want; ++i) {
-		const float yaw = p->GetAngleZ() + 1.5708f;
-		const RE::NiPoint3 side{ std::sin(yaw) * 90.0f * (i ? 1.0f : -1.0f) * (want > 1 ? 1.0f : 0.0f), std::cos(yaw) * 90.0f * (i ? 1.0f : -1.0f) * (want > 1 ? 1.0f : 0.0f), 0 };
-		NecroRaise(p, k, t, at + side);
+		const float yaw = p->GetAngleZ() + 1.5708f, s = want > 1 ? (i ? 90.0f : -90.0f) : 0.0f;
+		const RE::NiPoint3 to = at + RE::NiPoint3{ std::sin(yaw) * s, std::cos(yaw) * s, 0 };
+		Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", to, 1.1f, 0.0f, 2.2f, true);
+		Tasks::Later(0.6f, [k, t, to] {
+			auto* pc = RE::PlayerCharacter::GetSingleton();
+			if (!pc || pc->IsDead() || !pc->Is3DLoaded() || pc->GetPosition().GetDistance(to) > 6000.0f) return;   // (gone through a door meanwhile)
+			std::erase_if(g_necro, [](const NecroUp& u) { auto a = u.who.get(); return !a || a->IsDead() || a->IsDisabled(); });
+			// (Dec 16, his: "the max summons out at a time should be 4") 4 at most, Legendary too (a Legendary cast still calls two)
+			const int cap = g_bonelordUntil > g_necroClock2 ? 3 : 4;   // (the spell's Bonelord standing takes one place)
+			while (!g_necro.empty() && static_cast<int>(g_necro.size()) + 1 > cap) {   // (the oldest goes)
+				if (auto a = g_necro.front().who.get()) EndThrall(a.get());
+				g_necro.erase(g_necro.begin());
+			}
+			NecroRaise(pc, k, t, to);
+		});
 	}
 	logger::info("necromancer: {} (tier {}) - {} up", kNecroName[k], t, g_necro.size());
 	return true;

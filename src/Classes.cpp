@@ -1991,6 +1991,7 @@ namespace coa::Classes
 		// faction, in yours; when its time is up it crumbles back into the dark
 		static auto* PlayerFaction() { static auto* f = RE::TESForm::LookupByID<RE::TESFaction>(0x00000DB1); return f; }
 #include "WyrmHorn.inl"
+		bool IsNecroUp(RE::Actor* a_a);   // (NecroSummons.inl: one of the Necromancer's six)
 		void EndThrall(RE::Actor* a)
 		{
 			if (!a) return;
@@ -2110,7 +2111,7 @@ namespace coa::Classes
 				}
 				auto open = [](RE::Actor* a) {
 					if (!a || a->IsDead() || a->IsDisabled() || !a->Is3DLoaded() || !seen.insert(a->GetFormID()).second) return;
-					Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", a->GetPosition(), 1.1f, 0.0f, 2.0f, true);
+					if (!IsNecroUp(a)) Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", a->GetPosition(), 1.1f, 0.0f, 2.0f, true);   // (Dec 21: the six came out of theirs already)
 					std::string n = a->GetName() ? a->GetName() : "";
 					for (auto& ch : n) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
 					auto has = [&](const char* w) { return n.find(w) != std::string::npos; };

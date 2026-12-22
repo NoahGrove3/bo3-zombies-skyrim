@@ -2574,7 +2574,7 @@ namespace coa
 			});
 			RE::NiTimeController::StartAnimations(a_root);
 		}
-		struct PsysFx { RE::ObjectRefHandle h; float left; RE::NiPoint3 at; float scale; bool posed = false; float age = 0; bool told = false; std::string model; };
+		struct PsysFx { RE::ObjectRefHandle h; float left; RE::NiPoint3 at; float scale; bool posed = false; float age = 0; bool told = false; std::string model; RE::NiPoint3 dir{ 0, 1, 0 }; };   // (dir: the way its +Y is turned)
 		std::vector<PsysFx> g_psysFx;
 		bool IsPsysFx(const std::string& a_model)
 		{
@@ -2585,14 +2585,14 @@ namespace coa
 				if (m.find(k) != std::string::npos) return true;
 			return false;
 		}
-		void PsysFxAt(const std::string& a_model, const RE::NiPoint3& a_at, float a_scale, float a_delay, float a_life)
+		void PsysFxAt(const std::string& a_model, const RE::NiPoint3& a_at, float a_scale, float a_delay, float a_life, const RE::NiPoint3& a_dir)
 		{
-			if (a_delay > 0.01f) { Tasks::Later(a_delay, [a_model, a_at, a_scale, a_life] { PsysFxAt(a_model, a_at, a_scale, 0.0f, a_life); }); return; }
+			if (a_delay > 0.01f) { Tasks::Later(a_delay, [a_model, a_at, a_scale, a_life, a_dir] { PsysFxAt(a_model, a_at, a_scale, 0.0f, a_life, a_dir); }); return; }
 			if (g_psysFx.size() > 40) return;   // (never a screen of them)
 			(void)Spellcraft::LoadPath(a_model);
 			if (auto r = PlaceAtPoint(ModelActivator(a_model), a_at)) {
 				r->GetReferenceRuntimeData().refScale = static_cast<std::uint16_t>(std::clamp(a_scale, 0.1f, 9.0f) * 100.0f);
-				g_psysFx.push_back({ r->GetHandle(), std::max(a_life, 2.5f), a_at, a_scale, false, 0.0f, false, a_model });
+				g_psysFx.push_back({ r->GetHandle(), std::max(a_life, 1.2f), a_at, a_scale, false, 0.0f, false, a_model, a_dir });
 			}
 		}
 		void TickPsysFx(float a_delta)
@@ -2603,7 +2603,7 @@ namespace coa
 				// (filmed: a model placed this way was left out of the scene - hung in it and set where it stands once its 3D is in, as the
 				// altar's own effects are)
 				if (r && !f.posed && r->Get3D()) {
-					PoseModel(f.h, f.at, RE::NiPoint3{ 0, 1, 0 }, f.scale), f.posed = true;
+					PoseModel(f.h, f.at, f.dir, f.scale), f.posed = true;
 					// (filmed: the ring stood but the burst never came - its controllers ran on the game's clock, so a one-shot's moment had
 					// long gone before it was placed) every controller in it counted from now
 					StartFromNow(r->Get3D());

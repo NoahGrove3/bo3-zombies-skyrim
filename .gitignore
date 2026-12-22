@@ -44,3 +44,7 @@ assets/fx/Meshes/CurseOfAlduin/priests/morokei_maul.nif
 assets/fx/Meshes/CurseOfAlduin/priests/vahlok_keyhammer.nif
 assets/fx/Meshes/CurseOfAlduin/egg/brazier.nif
 assets/fx/Textures/CurseOfAlduin/egg/cauldron_*.dds
+
+# (Dec 21) Skyrim's own conjuring portal and hands, read out of his game's archive (tools/necrolook.py portal) - never committed
+assets/fx/Meshes/CurseOfAlduin/fx/soul_portal.nif
+assets/fx/Meshes/CurseOfAlduin/fx/summon_hand.nif

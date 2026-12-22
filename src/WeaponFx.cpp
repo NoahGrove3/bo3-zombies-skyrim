@@ -711,6 +711,33 @@ namespace coa::WeaponFx
 			walk(wn);
 			return out;
 		}
+		// (Noah, Dec 21, 19:35, his pick for the Bonelord's Greatblade's swing: "Soul wisps thrown off") while the blade cuts, small bursts of soul
+		// wisps (tools/necrolook.py wisps) are left where it passes, each flung the way the blade is going at that moment
+		void SoulWisps(RE::PlayerCharacter* p, RE::NiNode* a_host, int a_view, float a_dt)
+		{
+			static RE::NiPoint3 last[2];
+			static int lastView = -1, n = 0;
+			static float gap = 0.0f;
+			auto at = [&](float a_y) { const RE::NiPoint3 w = a_host->world * RE::NiPoint3{ 0, a_y, 0 }; return a_view == 1 ? Gun::ViewmodelToWorld(w) : w; };
+			const RE::NiPoint3 tip = at(82.0f), mid = at(48.0f);
+			const auto as = p->AsActorState()->GetAttackState();
+			const bool cut = as == RE::ATTACK_STATE_ENUM::kSwing || as == RE::ATTACK_STATE_ENUM::kHit;
+			if (!cut) n = 0;
+			gap -= a_dt;
+			if (cut && lastView == a_view && a_dt > 0.0005f && gap <= 0.0f && n < 6) {
+				RE::NiPoint3 v = tip - last[0];
+				const float speed = v.Length() / a_dt;
+				if (speed > 220.0f && speed < 20000.0f) {   // (moving through the cut, never the wind-up or a jump of the camera)
+					v.Unitize();
+					v.z += 0.15f;
+					v.Unitize();
+					const float k = 0.15f + 0.85f * static_cast<float>((n * 3) % 5) / 4.0f;   // (up and down the blade, never all off its tip)
+					Gun::PsysFxAt("CurseOfAlduin\\fx\\soul_wisps.nif", mid + (tip - mid) * k, 1.0f, 0.0f, 1.4f, v);
+					gap = 0.05f, ++n;
+				}
+			}
+			last[0] = tip, last[1] = mid, lastView = a_view;
+		}
 		void PsysGate(int a_view, float a_dt)
 		{
 			{
@@ -803,6 +830,7 @@ namespace coa::WeaponFx
 						}
 					}
 				}
+				if (hand == 0 && host->GetObjectByName("Soulcaller_cagesoul")) SoulWisps(p, host, a_view, a_dt);
 				int tier = Kit::TierOfWeapon(held);
 				const bool cls = tier >= 0;   // (a class weapon: Dec 16's four steps)
 				if (tier < 0) tier = 3;   // (wonders, the Tablet's and the priests' weapons: all of it)
