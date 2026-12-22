@@ -1454,6 +1454,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   round (tools/scythehead.py): the outline cut again from his picture (the vertebrae's spikes and the skull's crown had been lost), the thickness
   from round forms plus the depth read off the picture, both faces meeting in one rounded rim with no side walls, the paint the picture at 4x on a
   2K sheet; the grip unchanged; the same effects on it (tools/necrolook.py scythe). Any other picture-cut weapon that reads flat can be done this way.
+  Then (Dec 21, ~20:50, his picks): he couldn't see the rounded scythe's video (sent again with a still) - its Keep is still open, so its model waits in
+  D:\un_tmp\scythe_round_dec21.zip; build 78a1919's plugin (the poison on a Base sickle) installed. The in-game test of both classes **You test and
+  film** - not started: Rocket League was running. Next class **Battle-mage** (his words first).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
