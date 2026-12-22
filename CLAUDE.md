@@ -1430,7 +1430,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Reel "Catalyst Wand beam round 3.mp4"; install set alch_dec21.zip (updated).
 - **The Alchemist's looks settled (Dec 21, 19:02):** "Perfect. I think the Catalyst one is approved. So that should settle it for the Alchemist
   class. Let's do the next class now. And save this progress for the Alchemist class for when you install." The sickle's tiers and coats and
-  the Catalyst Wand with its beam (round 3) **approved** from their previews; not installed or seen in game yet - waiting in alch_dec21.zip.
+  the Catalyst Wand with its beam (round 3) **approved** from their previews; not installed or seen in game yet - waiting in
+  D:\un_tmp\alch_dec21.zip (38 files, paths from Data\; extract with the game closed). Found while checking it: the sickle's sheets sharpened on
+  Dec 18 (sickle_0_d/_n, sickle_grip_d/_n) had never been installed - git-ignored, so easily missed - now in the pack.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
