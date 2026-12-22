@@ -37,9 +37,10 @@ def render_passes(key, nif, layers):
     parts = [o for o in sc.objects if o.type == 'MESH']
     beauty = {o.name: [s.material for s in o.material_slots] for o in parts}
     # each glow layer: the same surfaces, black, emitting its mask (white - the colour is laid on after)
-    lay_mats = {}
+    lay_mats = {}; moving = {}
     for ln, (mask, texname) in layers.items():
         png = work / f'mask_{ln}.png'
+        if callable(mask): moving[ln] = (mask, png); mask = mask(0)   # (a layer that moves: its picture made again for every frame)
         Image.fromarray((np.clip(mask, 0, 1) * 255).astype(np.uint8)).save(png)
         mats = {}
         for o in parts:
@@ -79,6 +80,10 @@ def render_passes(key, nif, layers):
         w.node_tree.nodes['Background'].inputs[1].default_value = 0.0
         sc.cycles.samples = 2
         for ln, mats in lay_mats.items():
+            if ln in moving:
+                fn, png = moving[ln]; Image.fromarray((np.clip(fn(f), 0, 1) * 255).astype(np.uint8)).save(png)
+                for im in bpy.data.images:
+                    if pathlib.Path(im.filepath).name == png.name: im.reload()
             for o in parts:
                 for i, s in enumerate(o.material_slots):
                     b0 = beauty[o.name][i]
@@ -445,4 +450,4 @@ def catalyst():
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    {'sickle': sickle, 'catalyst': catalyst}[sys.argv[1]]()
+    if sys.argv[1] in ('sickle', 'catalyst'): {'sickle': sickle, 'catalyst': catalyst}[sys.argv[1]]()

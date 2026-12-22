@@ -155,7 +155,8 @@ def cutting_edge(V, G):
             cv2.fillPoly(z, [p], float(t[:, 2].mean())); cv2.fillPoly(sil, [p], 1)
         Z[s] = cv2.GaussianBlur(z, (0, 0), 3)
     # for every column the lowest point of the blade: from the tip to where its broken plates begin (x -8.5)
-    xs = np.arange(int(1.4 * K), int((-9.0 - x0) * K)); ys = sil[:, xs].argmax(0).astype(np.float32)
+    xs = np.arange(int(np.nonzero(sil.any(0))[0][0]) + 2, int((-9.0 - x0) * K))   # (from its very point)
+   ; ys = sil[:, xs].argmax(0).astype(np.float32)
     ys = cv2.GaussianBlur(cv2.medianBlur(ys.reshape(1, -1), 5), (0, 0), 5).ravel()
     c = np.stack([xs / K + x0, ys / K + y0], -1)
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]; u = np.linspace(0, d[-1], 260)
@@ -169,7 +170,7 @@ def scythe():
     src, nif = WORK / 'staff_src.nif', MESH / 'classweap/staff.nif'
     D = paint(WORK / 'staff_d_src.dds')
     rune, crack, eye = scythe_masks(D)
-    glow = np.clip(np.maximum(np.maximum(rune, crack * 0.8), eye), 0, 1)
+    glow = np.clip(np.maximum(np.maximum(rune, crack * 0.8), eye * 0.62), 0, 1)
     # Base: "just the weapon" - the runes painted white cut dark into the steel, the eyes' lit violet gone to dusk
     k = cv2.dilate((rune > 0.12).astype(np.uint8), el(3))
     B = cv2.inpaint((D * 255).astype(np.uint8), k, 4, cv2.INPAINT_TELEA).astype(np.float32) / 255
@@ -187,7 +188,7 @@ def scythe():
     c, n, hz = cutting_edge(V, G)
     white = dds(np.ones((32, 32), np.float32), TEX / 'staff_edgeline.dds', mips=1)
     L.append(f'shape Staff_edge_et3 tex={white} color={f2(VIOLET)},1 scale=1.8 blend=add single=0 pulse=3.6,0.75,1.25')
-    rows = (0.0, 0.05, 0.12, 0.22, 0.36, 0.55, 0.85); b = 0; ends = np.minimum(1, np.minimum(np.linspace(0, 12, len(c)), np.linspace(18, 0, len(c))))
+    rows = (0.0, 0.05, 0.12, 0.22, 0.36, 0.55, 0.85); b = 0; ends = np.minimum(1, np.minimum(np.linspace(0.35, 90, len(c)), np.linspace(18, 0, len(c))))
     for s in (-1, 1):
         for i in range(len(c)):
             for d in rows:
