@@ -1794,3 +1794,5 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **The other three brought up to the Doomcaller (Dec 22, 14:27, his picks "1. A, 2. A, 3. A-C in that order. 4. Anytime is good"):** "Cape physics look amazing" - the cape **approved**. **Remake them all**,
   Skyrim's own spell art too (Fireball, Ice Lance, Chain Lightning, the Sunbeam, the summoning portal) - each ability's idea, damage and cooldown kept, its look and sound rebuilt to the Doomcaller's standard;
   **a new armour set for each of the three** the Doomcaller's way (pictures approved first); order **Battle-mage, Necromancer, Alchemist**; his PC **any time** for testing and filming (Dec 22).
+  From the first clip and pictures (Dec 22, 18:07): the remade **Fireball** (tools/magespells.py, magefire.py, magesounds.py) "Keep the fireball it looks great" - **approved**, the game must match the clip;
+  the Battle-mage's armour **B** (references/battlemage/armor_front_b.png: midnight robe with wide gold knotwork, engraved steel breastplate, star-carved shoulder plates, the long open robe).
