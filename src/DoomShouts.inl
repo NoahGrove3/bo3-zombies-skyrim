@@ -185,8 +185,7 @@ void ShoutMaw(int a_t, float a_mult, const Facing2& a_w)
 	const float d = std::clamp(to.Length(), 280.0f, 980.0f);
 	if (to.Length() < 1.0f) to = a_w.fwd;
 	to.Unitize();
-	RE::NiPoint3 at = a_w.at + to * d, g;
-	if (Gun::GroundUnder(at + RE::NiPoint3{ 0, 0, 120.0f }, 500.0f, g)) at = g;
+	const RE::NiPoint3 at = Gun::DoomFloor(a_w.at + to * d);
 	struct Prey { RE::ActorHandle h; RE::NiPoint3 from; float t0, eat; bool gone = false; };
 	auto prey = std::make_shared<std::vector<Prey>>();
 	auto gulps = std::make_shared<std::vector<float>>();
@@ -375,6 +374,19 @@ void TickDoomcaller(float a_delta)
 	for (auto& c : g_doom.left) c = std::max(0.0f, c - a_delta);
 	g_doom.wingAgain = std::max(0.0f, g_doom.wingAgain - a_delta);
 	auto* p = RE::PlayerCharacter::GetSingleton();
+	static bool fresh = false;   // (a save come up: its shouts all ready, nothing of them left standing)
+	if (const float up = Save::SinceWorldReady(); up < 3.0f) {
+		if (!fresh && up > 1.5f) {
+			fresh = true;
+			g_doom = DoomState{};
+			g_shoutOn.clear();
+			Gun::DoomReset();
+			Director::LoseYou(false);
+			if (p) if (auto* av = p->AsActorValueOwner(); av->GetActorValue(RE::ActorValue::kInvisibility) == 1.0f) av->SetActorValue(RE::ActorValue::kInvisibility, 0.0f);
+		}
+		return;
+	}
+	fresh = false;
 	if (g_doom.twin > 0) g_doom.twin = std::max(0.0f, g_doom.twin - a_delta);
 	if (g_doom.night > 0 && ((g_doom.night - a_delta) <= 0 || !p || p->IsDead())) NightOff();
 	else if (g_doom.night > 0) g_doom.night -= a_delta;

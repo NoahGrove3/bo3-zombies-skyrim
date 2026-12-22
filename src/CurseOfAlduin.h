@@ -1031,6 +1031,8 @@ namespace coa
 		void                  DoomMaw(const RE::NiPoint3& a_at, float a_size, float a_open, bool a_hungry, std::shared_ptr<std::vector<float>> a_gulps, std::function<void(float)> a_tick, std::function<void()> a_bite);
 		RE::Actor*            DoomTwin();
 		void                  DoomTwinStand(std::function<bool()> a_on);
+		RE::NiPoint3          DoomFloor(const RE::NiPoint3& a_at);   // the ground there, whatever body stands on it
+		void                  DoomReset();
 		void                  DoomCloak(bool a_on);   // black smoke off the Doomcaller's cloak (told every frame)
 		void                  DoomTwinSwing(bool a_power, DoomHitFn a_hit);
 		void                  SerpentCast(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir);

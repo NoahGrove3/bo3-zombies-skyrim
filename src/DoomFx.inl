@@ -33,6 +33,46 @@ namespace
 	}
 	bool FirstPerson() { auto* c = RE::PlayerCamera::GetSingleton(); return c && c->IsInFirstPerson(); }
 
+	// the first wall, ground or rock along a line - never a body, living or dead (>1: nothing)
+	float SolidHit(const RE::NiPoint3& a_a, const RE::NiPoint3& a_b)
+	{
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		auto* world = p && p->GetParentCell() ? p->GetParentCell()->GetbhkWorld() : nullptr;
+		if (!world) return 2.0f;
+		const float s = RE::bhkWorld::GetWorldScale(), whole = a_a.GetDistance(a_b);
+		if (whole < 1.0f) return 2.0f;
+		const RE::NiPoint3 d = (a_b - a_a) * (1.0f / whole);
+		RE::CFilter self{};
+		p->GetCollisionFilterInfo(self);
+		float gone = 0;
+		for (int i = 0; i < 14 && gone < whole - 1.0f; ++i) {
+			RE::bhkPickData pick;
+			pick.rayInput.from = RE::hkVector4((a_a + d * gone) * s);
+			pick.rayInput.to = RE::hkVector4(a_b * s);
+			pick.rayInput.filterInfo.SetSystemGroup(self.GetSystemGroup());
+			pick.rayInput.filterInfo.SetCollisionLayer(RE::COL_LAYER::kLOS);
+			RE::TESObjectREFR* ref = nullptr;
+			{
+				RE::BSReadLockGuard lock(world->worldLock);
+				world->PickObject(pick);
+				if (!pick.rayOutput.HasHit()) return 2.0f;
+				if (pick.rayOutput.rootCollidable) ref = RE::TESHavokUtilities::FindCollidableRef(*pick.rayOutput.rootCollidable);
+			}
+			const float at = gone + pick.rayOutput.hitFraction * (whole - gone);
+			if (!ref || !ref->As<RE::Actor>()) return at / whole;
+			gone = at + 35.0f;   // (through the body, and on)
+		}
+		return 2.0f;
+	}
+	bool FloorUnder(const RE::NiPoint3& a_at, float a_above, float a_below, RE::NiPoint3& a_out)
+	{
+		const RE::NiPoint3 a = a_at + RE::NiPoint3{ 0, 0, a_above }, b = a_at - RE::NiPoint3{ 0, 0, a_below };
+		if (const float f = SolidHit(a, b); f <= 1.0f) { a_out = a + (b - a) * f; return true; }
+		if (float land = 0; RE::TES::GetSingleton()->GetLandHeight(a_at, land) && land < a.z && land > b.z) { a_out = { a_at.x, a_at.y, land }; return true; }
+		a_out = a_at;
+		return false;
+	}
+
 	// one model of a scene. A model of light alone is hung on the cell's own scene (placed as a reference such a one never drew, Dec 4), a solid one is
 	// placed (hung, a lit one never drew, Dec 13); its light can be turned down, its nodes stood where the scene wants them
 	struct Piece
@@ -139,7 +179,7 @@ namespace
 	}
 	void Smoke(const char* a_n, const RE::NiPoint3& a_at, float a_scale, float a_life, const RE::NiPoint3& a_dir = { 0, 1, 0 }) { PsysFxAt(VoidFx(a_n), a_at, a_scale, 0.0f, a_life, a_dir); }
 	RE::NiMatrix3 Yaw(float a) { return AboutAxis({ 0, 0, 1 }, a); }
-	RE::NiPoint3 Floor(const RE::NiPoint3& a_at) { RE::NiPoint3 g; return GroundUnder(a_at + RE::NiPoint3{ 0, 0, 90.0f }, 420.0f, g) ? g : a_at; }
+	RE::NiPoint3 Floor(const RE::NiPoint3& a_at) { RE::NiPoint3 g; return FloorUnder(a_at, 120.0f, 330.0f, g) ? g : a_at; }
 
 	// ---- the sword's own cut, as the shadow makes it
 	const float kTau = 0.34907f;   // (20 degrees)
@@ -178,6 +218,8 @@ namespace
 		FlashLight(gen::kLightGhost, c + RE::NiPoint3{ 0, 0, 20.0f }, 0.24f, 0.8f, 0.0f);
 	}
 }
+
+RE::NiPoint3 DoomFloor(const RE::NiPoint3& a_at) { return Floor(a_at); }
 
 // ---- Tier I, Afterimage: half a second behind you, your sword's shadow makes the same cut
 void DoomAfterimage(std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, const RE::NiMatrix3&)> a_hit)
@@ -350,7 +392,7 @@ void DoomWings(float a_dist, std::function<void(const RE::NiPoint3&, const RE::N
 	const RE::NiPoint3 fwd = w.r * kFwd;
 	// (how far the world lets you: never into a wall, felt for at the knee and the chest)
 	float dist = a_dist;
-	for (const float z : { 45.0f, 95.0f }) { const RE::NiPoint3 a = w.o + RE::NiPoint3{ 0, 0, z }; dist = std::min(dist, Spellcraft::WorldHit(a, a + fwd * (a_dist + 45.0f)) * (a_dist + 45.0f) - 45.0f); }
+	for (const float z : { 45.0f, 95.0f }) { const RE::NiPoint3 a = w.o + RE::NiPoint3{ 0, 0, z }; dist = std::min(dist, std::min(1.0f, SolidHit(a, a + fwd * (a_dist + 45.0f))) * (a_dist + 45.0f) - 45.0f); }
 	dist = std::max(0.0f, dist);
 	Sfx(gen::Sound::sx_sh_wings, nullptr, 1.0f);
 	struct Go { float y = 0; float z = 0; bool set = false; };
@@ -367,7 +409,7 @@ void DoomWings(float a_dist, std::function<void(const RE::NiPoint3&, const RE::N
 		if (y > go->y + 0.5f) {
 			const RE::NiPoint3 from = w.o + fwd * go->y;
 			RE::NiPoint3 to = w.o + fwd * y, g;
-			if (GroundUnder({ to.x, to.y, go->z + 40.0f }, 160.0f, g) && g.z < go->z + 75.0f) go->z = std::max(g.z, go->z - 40.0f);   // (over a rise, down a step)
+			if (FloorUnder({ to.x, to.y, go->z }, 80.0f, 160.0f, g) && g.z < go->z + 75.0f) go->z = std::max(g.z, go->z - 40.0f);   // (over a rise, down a step)
 			to.z = go->z + 2.0f;
 			p->SetPosition(to, true);
 			if (a_pass) a_pass({ from.x, from.y, to.z }, to, fwd);
@@ -690,9 +732,9 @@ void DoomTwinStand(std::function<bool()> a_on)
 		}
 		const Stand w = You(0.0f);
 		RE::NiPoint3 at = w.At(kOff);
-		if (Spellcraft::WorldHit(p->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }, at + RE::NiPoint3{ 0, 0, 80.0f }) < 1.0f) at = w.At({ 0, -40, 0 });   // (a wall on that side: it stands at your back)
+		if (SolidHit(p->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }, at + RE::NiPoint3{ 0, 0, 80.0f }) < 1.0f) at = w.At({ 0, -40, 0 });   // (a wall on that side: it stands at your back)
 		RE::NiPoint3 g = at;
-		if (GroundUnder(at + RE::NiPoint3{ 0, 0, 40.0f }, 150.0f, g)) at.z = g.z;
+		if (FloorUnder(at, 80.0f, 150.0f, g)) at.z = g.z;
 		const float up = Sm(s.t / 1.0f);
 		at.z -= 134.0f * (1 - up);
 		if (t->Is3DLoaded()) {
@@ -751,6 +793,20 @@ void DoomCloak(bool a_on)
 	if (!pc.own.obj) pc = Piece("cloak_smoke", false);
 	const float z = p->GetAngleZ();
 	pc.Place(p->GetPosition(), Before({}, { std::sin(z), std::cos(z), 0 }).r, p->GetScale());
+}
+
+// a save come up: nothing of a scene, a shadow or a twin from before it stays
+void DoomReset()
+{
+	for (auto& s : g_shows) for (auto& p : s->p) p.Gone();
+	g_shows.clear(), g_shaded.clear(), g_twin = {};
+	DoomAwake(false);
+	Hud::Shade(0.0f);
+	auto* pc = RE::PlayerCharacter::GetSingleton();
+	if (auto* pl = RE::ProcessLists::GetSingleton()) for (auto& h : pl->highActorHandles) if (auto a = h.get(); a && pc && a.get() != pc && a->GetActorBase() == pc->GetActorBase() && !Party::IsFriend(a.get())) {
+		logger::info("doom: a twin left in the save put away");
+		Director::PurgeLater(a.get());
+	}
 }
 
 void TickDoom(float a_delta)
