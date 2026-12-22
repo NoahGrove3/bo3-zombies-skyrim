@@ -196,8 +196,8 @@ void ShoutMaw(int a_t, float a_mult, const Facing2& a_w)
 		if (a < kOpen - 0.7f && static_cast<int>(prey->size()) < most) for (auto* f : NearFoes(at, lip * 2.3f + 260.0f, 24)) {
 			if (static_cast<int>(prey->size()) >= most) break;
 			if (!Hittable(f) || Rooted(f) || std::any_of(prey->begin(), prey->end(), [&](const Prey& x) { return x.h.get().get() == f; })) continue;
-			const float far = f->GetPosition().GetDistance(at);
-			prey->push_back({ f->GetHandle(), f->GetPosition(), a, std::min(kOpen - 0.45f, a + 0.45f + far / 420.0f + 0.12f * static_cast<float>(prey->size())) });
+			const float away = f->GetPosition().GetDistance(at);
+			prey->push_back({ f->GetHandle(), f->GetPosition(), a, std::min(kOpen - 0.45f, a + 0.45f + away / 420.0f + 0.12f * static_cast<float>(prey->size())) });
 		}
 		for (auto& x : *prey) {
 			auto f = x.h.get();
