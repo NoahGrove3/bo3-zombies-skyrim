@@ -1433,6 +1433,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the Catalyst Wand with its beam (round 3) **approved** from their previews; not installed or seen in game yet - waiting in
   D:\un_tmp\alch_dec21.zip (38 files, paths from Data\; extract with the game closed). Found while checking it: the sickle's sheets sharpened on
   Dec 18 (sickle_0_d/_n, sickle_grip_d/_n) had never been installed - git-ignored, so easily missed - now in the pack.
+- **The Necromancer's looks, his words (Dec 21, 19:20-19:35):** next class **Necromancer**. The scythe: "I want the same visuals style we used
+  for the alchemist per tier" - Base just the weapon; Tier I the runes, cracks and skull eyes pulse violet; Tier II dark violet mist and fine
+  particles come off those runes and cracks; Legendary the blade's edge glows violet; a sharp edge; no circling strands. The Bonelord's
+  Greatblade: "definitely something purple", his pick of my ideas **Soul cage** (violet soul light trapped inside the ribcage down the blade,
+  wisps slipping out between the ribs; runes and skull eyes glowing), on a swing **Soul wisps thrown off** (not a trail, not a flare-up),
+  its heavy Shadow Cleave **Rebuild it to match** (same wide wave, reach and damage, made of the soul cage's wisps and energy). The six
+  summons: "The necromancer should use the Skyrim conjuration look and portal" - Skyrim's own conjuration hands and summon portal (this
+  replaces Dec 16's dark violet reanimate hands and the portal-less rise).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
