@@ -1537,6 +1537,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the Maw and the raven (3 views each), six Magic-menu pictures, the class picture.
   From the clips and pictures (Dec 22, 08:52): "I approve all of it really well done" - the six shouts (tools/doomshouts.py, shoutkit.py, shoutsounds.py), the six Magic-menu pictures and the
   class picture **approved**; the game must match the clips. Next: the class into the plugin, and its armour set (asked).
+- **The Doomcaller Set (Dec 22, 09:01, his picks, "1. A 2. A 3. A 4. A"):** made from Skyrim's **Nightingale** armour, reshaped and retextured to the approved class picture (black leather, dark
+  iron, a deep hood, a torn cloak); tiers the **same steps as the sword** (Base plain; Tier I the leather's runes glow cold white; Tier II black smoke off the cloak; Legendary the edges glow);
+  bonuses **Voice** (5 / 10 / 15 / 20% less damage like every set; Tier I shouts recharge 10% faster, Tier II each sword kill takes 3 s off the shout instead of 2, Legendary shouts recharge 25%
+  faster); **the face shows** under the hood. Order: front, back and side pictures (ElevenLabs, made by me) for his approval, then the model, then a turntable on a man and a woman, then in game.
 - **Coating the sickle, the cast (Dec 21, 22:55):** the arm sweep posed in code "feels clunky and not smooth" - his pick **A, Skyrim's own self-cast** with a
   one-handed weapon out (mlh/mrh_self*, as Oakflesh is cast): the free hand charges and releases, and on the release the coat lights the blade guard to tip.
   Movement::PoseCoatSweep goes.
