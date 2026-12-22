@@ -1791,3 +1791,6 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   is the doomcaller class you just made. Can you make sure the other 3 classes have the same level of quality for the visuals, weapons and spells?" - the audit in notes/class_quality_dec22.md.
   The cape **installed with the game closed** (Dec 22, 14:06: build a304d6c's plugin, the 16 cloth meshes, DoomcallerCloak.xml; the plugin before it in D:\un_tmp\backup_dec22_cloth); its clip sent, **not seen in
   game yet**. Asked: Skyrim's own spell art remade too?, new armour for the three?, which class first.
+- **The other three brought up to the Doomcaller (Dec 22, 14:27, his picks "1. A, 2. A, 3. A-C in that order. 4. Anytime is good"):** "Cape physics look amazing" - the cape **approved**. **Remake them all**,
+  Skyrim's own spell art too (Fireball, Ice Lance, Chain Lightning, the Sunbeam, the summoning portal) - each ability's idea, damage and cooldown kept, its look and sound rebuilt to the Doomcaller's standard;
+  **a new armour set for each of the three** the Doomcaller's way (pictures approved first); order **Battle-mage, Necromancer, Alchemist**; his PC **any time** for testing and filming (Dec 22).
