@@ -3,7 +3,7 @@
 // Job file:
 //   out <nif>
 //   base <nif>                   (optional: add the shapes to this NIF - e.g. a lit model - instead of a new one)
-//   shape <name> tex=<texture> color=r,g,b,a scale=<base colour scale> [blend=add|alpha] [falloff=1] [rim=1] [single=1] [vscroll=<s>] [uscroll=<s>]
+//   shape <name> tex=<texture> color=r,g,b,a scale=<base colour scale> [blend=add|alpha|opaque] [falloff=1] [rim=1] [single=1] [vscroll=<s>] [uscroll=<s>]
 //         [billboard=1] [flip=<cols>x<rows> fps=<n> phase=<s>]
 //     billboard: the shape always faces the camera (under a NiBillboardNode)
 //     flip: the texture is a flipbook atlas played in a loop (the shape's UVs span one cell)
@@ -332,6 +332,10 @@ int main(int argc, char** argv)
 			nif.SetParentNode(sh, bbp);
 		}
 		ts->ShaderPropertyRef()->index = ref;
+		if (s.blend == "opaque") {   // (Dec 21) solid: real black, which no blended card of ours can draw - it writes its depth and hides what is behind it
+			fxp->shaderFlags2 |= 0x1u;
+			continue;
+		}
 		auto alpha = std::make_unique<NiAlphaProperty>();
 		alpha->flags = s.blend == "add" ? 4109 : 4333;  // additive (src alpha, one) or alpha blend
 		alpha->threshold = 0;
