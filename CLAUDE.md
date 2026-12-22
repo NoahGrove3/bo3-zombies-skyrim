@@ -1499,7 +1499,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **The Doomcaller's sword (Dec 21, 22:35-22:55):** his pictures references/doomcaller/sword_front/back/side.png (black stone blade in a dark iron frame, a
   column of claw-cut runes, tattered-wing guard with a stone mask, black leather grip with three silver bands, clawed stone pommel). His picks: **Mask on
   both sides** (as the side picture; the back picture's plain guard not used), the tiers the **same steps** as the sickle, scythe and wand, its look "Black
-  smoke and cold white magic visuals on the sword". Its abilities: he asked for ideas (given in chat, his pick waiting).
+  smoke and cold white magic visuals on the sword". Its abilities (22:49, his pick **A, Shadow Edge**): Tier I light
+  **Afterimage** (your shadow repeats the same cut half a second later), Tier II heavy **Long Cut** (a giant blade of black smoke with a cold white edge
+  through everything ahead), Legendary **Doom** (every 15 kills the next shout costs no cooldown and hits twice as hard).
 - **Clips and question cards (Dec 21, 22:55):** "I don't see the clips until after I answer these" - never ask Keep/Redo on a card in the same turn as the
   clips: send the clips, end the turn, and ask in the reply's own words.
   Waiting on his word: arcane_serpents.mp4, void_rift.mp4, javelin_ghost_burst.mp4 (tools/voidlook.py, tools/glpreview.py). Their flight, opening and
