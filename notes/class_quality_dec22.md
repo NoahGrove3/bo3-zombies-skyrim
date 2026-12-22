@@ -10,3 +10,14 @@ weight, a layered sound on every beat; weapons and armour from three views (tool
 | Necromancer | Necromancer's Scythe and its tiers, Bonelord's Greatblade, Shadow Cleave | Death Mark (a film), Soul Rip (two flat cards), Soul-fed Blade (no look of its own beyond the scythe's), the six undead's rising (Skyrim's portal - his Dec 21 pick) and their bodies (Skyrim's), Raise the Fallen (mist, eyes); the armour set (Necromancer robes, retextured) |
 
 Asked Dec 22: remake the ones he chose Skyrim's art for?; new armour for the three?; which class first.
+
+## Where it stands (Dec 22, ~16:00)
+- Battle-mage: **Fireball** remade (tools/magefire.py the fire sheets, tools/magespells.py models + clip, tools/magesounds.py sounds) - clip sent, waiting on his Keep / Redo; not in the game code yet.
+- Battle-mage armour: two front pictures (references/battlemage/armor_front_a / _b.png) sent - he picks one, then its side and back views.
+- Still to remake: Ice Lance, Chain Lightning, Sunbeam, Overcharge, the wand's pebble hits, the Arcane Ray; then the Necromancer, then the Alchemist.
+- In-game test of the Doomcaller, first pass: all six shouts were dead (the old-spell filter dropped them at startup) - fixed, seen working on the real shout button. Installed but NOT yet seen in game: the black
+  bodies of Long Cut / Afterimage / ground cracks (shapes without normals were never drawn), the armour's lit runes, the wings', thorns' and Maw's colours, the tighter cloak.
+- The freeze at 15:23 (console coc teleport while testing): the thread dump shows a Skyrim job thread stuck inside Precision.dll on a lock; no thread of ours or of the cloak's physics was in it.
+- 34 files in his game differ from the repo; cause not checked yet.
+- Lessons: an unblended effect-shader shape needs normals or the game never draws it; glow is multiplied by the paint under it (lit runes need pale paint); paint must be much darker than in previews (noon light);
+  loose files copied while the game runs are not seen until it restarts.

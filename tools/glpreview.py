@@ -31,6 +31,12 @@ void main(){ vec3 d=normalize(a-eye), x=normalize(cross(d,vec3(0,0,1))), y=cross
 uniform sampler2D tex; uniform int nl; uniform vec3 lp[8], lc[8]; in vec2 t; in vec3 k, w; in float A; flat in float F; out vec4 o;
 vec4 cell(float f){ f=mod(floor(f),16.); return texture(tex,(vec2(mod(f,4.),floor(f/4.))+clamp(t,.01,.99))/4.); }
 void main(){ vec4 s=mix(cell(F),cell(F+1.),fract(F)); vec2 e=t*2.-1.; float a=s.a*A*smoothstep(0.,14.,w.z)*smoothstep(1.,.55,length(e)); vec3 r=k*(.55+.75*s.r)*vec3(.40,.47,.64); for(int i=0;i<nl;i++){ vec3 q=lp[i]-w; r+=k*lc[i]*.32/(1.+dot(q,q)/9000.); } o=vec4(r*a,a); }''')
+FL = C.program(vertex_shader='''#version 330
+uniform mat4 VP; uniform vec3 eye; in vec2 q; in vec3 a, c; in float s, al, fr, ro; out vec2 t; out vec3 k; out float z; flat out float F;
+void main(){ vec3 d=normalize(a-eye), x=normalize(cross(d,vec3(0,0,1))), y=cross(x,d); vec2 p=vec2(q.x*cos(ro)-q.y*sin(ro), q.x*sin(ro)+q.y*cos(ro)); vec3 w=a+(x*p.x+y*p.y)*s; t=q*.5+.5; k=c*al; F=fr; z=w.z; gl_Position=VP*vec4(w,1); }''', fragment_shader='''#version 330
+uniform sampler2D tex; in vec2 t; in vec3 k; in float z; flat in float F; out vec4 o;
+vec4 cell(float f){ f=mod(floor(f),32.); vec2 u=clamp(t,.006,.994); u.y=1.-u.y; return texture(tex,(vec2(mod(f,8.),floor(f/8.))+u)/vec2(8.,4.)); }
+void main(){ o=vec4(mix(cell(F),cell(F+1.),fract(F)).rgb*k*smoothstep(-6.,10.,z),0); }''')
 SKY = C.program(vertex_shader='#version 330\nin vec2 q; out vec2 t; void main(){ t=q; gl_Position=vec4(q,.99999,1); }', fragment_shader='''#version 330
 uniform float hz; in vec2 t; out vec4 o; void main(){ float y=t.y-hz; o=vec4(mix(vec3(.026,.038,.064),vec3(.006,.010,.022),clamp(y*1.1,0.,1.)),0); }''')
 QUAD = C.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], 'f4').tobytes()); skyv = C.vertex_array(SKY, [(QUAD, '2f', 'q')])
@@ -44,6 +50,10 @@ def tex(path, linear=False):
 
 
 _a = np.array(Image.open(ROOT / 'build/blendfx/smoke_sheet.png').convert('RGBA')); SMT = C.texture(_a.shape[1::-1], 4, np.ascontiguousarray(_a).tobytes()); SMT.build_mipmaps(); SMT.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
+
+
+_f = ROOT / 'build/magefire/mage_billow.png'
+if _f.exists(): _a = np.array(Image.open(_f).convert('RGBA')); FLT = C.texture(_a.shape[1::-1], 4, np.ascontiguousarray(_a).tobytes()); FLT.build_mipmaps(); FLT.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
 
 
 class Model:
@@ -97,19 +107,19 @@ class Parts:
             if q['name'].startswith('PSYS_in'): d = np.array([0, 0, 108.]) - b[0]; L = np.linalg.norm(d); b[1] = b[1] + d / (L + 1e-3) * q['grav'] * dt; b[2] = 9 if L < 9 else b[2]
             else:
                 b[1] = b[1] + np.array([0, 0, q['grav']]) * dt
-                if q['kit'] == 'smoke': b[1] = b[1] * (1 - min(.9, 3.2 * dt))
+                if q['kit'] in ('smoke', 'flame'): b[1] = b[1] * (1 - min(.9, 3.2 * dt))
             b[0] = b[0] + b[1] * dt
         s.b = [b for b in s.b if b[2] < b[3]]
-    def smoke(s, eye):
+    def smoke(s, eye, kit='smoke'):
         o = []
         for i, (p, v, a, life, sz, c, q, M) in enumerate(s.b):
-            if q['kit'] != 'smoke': continue
+            if q['kit'] != kit: continue
             f = a / life; fi, fo = q['fade']; al = min(1, f / max(fi, .01)) * min(1, (1 - f) / max(fo, .01)) * q['alpha']; s0, s1 = q['scale']; m = M() if callable(M) else M; g = id(p) if False else life * 977 + sz * 131; o.append([*(m[:3, :3] @ p + m[:3, 3]), *q['tint'], sz * (s0 + (s1 - s0) * (1 - (1 - f) ** 2)), al, g % 16 + f * 9, g % 6.28 + f * (g % 1.4 - .7)])
         o = np.array(o, 'f4').reshape(-1, 10); return o[np.argsort(-np.linalg.norm(o[:, :3] - eye, axis=1))]
     def arr(s):
         o = []
         for p, v, a, life, sz, c, q, M in s.b:
-            if q['kit'] == 'smoke': continue
+            if q['kit'] in ('smoke', 'flame'): continue
             if q['kit'] == 'streak': v = v * 2.6
             f = a / life; fi, fo = q['fade']; al = min(1, f / max(fi, .01)) * min(1, (1 - f) / max(fo, .01)); s0, s1 = q['scale']; m = M() if callable(M) else M; o.append([*(m[:3, :3] @ p + m[:3, 3]), *(m[:3, :3] @ v), *(c * al), sz * (s0 + (s1 - s0) * f)])
         return np.array(o, 'f4').reshape(-1, 10)
@@ -138,6 +148,8 @@ class Scene:
         C.blend_func = moderngl.ONE, moderngl.ONE
         for m, M, t, l, nd in fx:
             if l > .003: m.draw(s, M, t, l, False, nd)
+        q = parts.smoke(s.eye, 'flame') if parts else []
+        if len(q): FLT.use(0); FL['VP'].write(s.VP.T.astype('f4').tobytes()); FL['eye'] = tuple(s.eye); va = C.vertex_array(FL, [(QUAD, '2f', 'q'), (C.buffer(q.tobytes()), '3f 3f 1f 1f 1f 1f/i', 'a', 'c', 's', 'al', 'fr', 'ro')]); va.render(moderngl.TRIANGLE_STRIP, instances=len(q)); va.release()
         a = parts.arr() if parts else np.zeros((0, 10), "f4")
         if len(a): va = C.vertex_array(PT, [(QUAD, '2f', 'q'), (C.buffer(a.tobytes()), '3f 3f 3f 1f/i', 'a', 'v', 'c', 's')]); va.render(moderngl.TRIANGLE_STRIP, instances=len(a)); va.release()
         FB.depth_mask = True; C.copy_framebuffer(RS, FB); I = np.frombuffer(RS.read(components=3, dtype='f2'), 'f2').reshape(HT, WD, 3)[::-1].astype(np.float32); sm = cv2.resize(np.maximum(I - .55, 0), (WD // 4, HT // 4), interpolation=cv2.INTER_AREA)
