@@ -1457,6 +1457,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Then (Dec 21, ~20:50, his picks): he couldn't see the rounded scythe's video (sent again with a still) - its Keep is still open, so its model waits in
   D:\un_tmp\scythe_round_dec21.zip; build 78a1919's plugin (the poison on a Base sickle) installed. The in-game test of both classes **You test and
   film** - not started: Rocket League was running. Next class **Battle-mage** (his words first).
+  Then (20:50): "I see it now. It looks good. I approve." - the rounded scythe **approved** and installed (what it replaced kept in
+  D:\un_tmp\backup_dec21_scythe). The Necromancer's looks are settled from their previews; the in-game test still to do.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
