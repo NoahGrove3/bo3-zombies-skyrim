@@ -1504,8 +1504,16 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   through everything ahead), Legendary **Doom** (every 15 kills the next shout costs no cooldown and hits twice as hard).
 - **Clips and question cards (Dec 21, 22:55):** "I don't see the clips until after I answer these" - never ask Keep/Redo on a card in the same turn as the
   clips: send the clips, end the turn, and ask in the reply's own words.
-  Waiting on his word: arcane_serpents.mp4, void_rift.mp4, javelin_ghost_burst.mp4 (tools/voidlook.py, tools/glpreview.py). Their flight, opening and
+  His word on the three (Dec 21, 22:51): "1-3 look good but they need to be hyper realistic and feel like it packs more of a punch they also need sound
+  effects" - round 2: the same ideas, more real and harder hitting, with sound.
+  Round 1's clips: arcane_serpents.mp4, void_rift.mp4, javelin_ghost_burst.mp4 (tools/voidlook.py, tools/glpreview.py). Their flight, opening and
   growth are only in the preview so far - src/Gun.cpp, DestSpells.inl, Classes.cpp and fxmap.ini still to be written once he keeps them.
+  Then (23:04): "the visual effects need to be 3D no paper thin visuals" - every effect a body with depth (round tubes, volumes, solid stone, real smoke), never a flat
+  sheet or crossed cards; holds for every effect from here. Round 2 built: tools/voidlook.py (tube, stone, star, dust), sounds tools/voidsounds.py
+  (assets/sound/v2/27_Dec21, ElevenLabs), preview with sound tools/glpreview.py - waiting on his word; the game code (weave, ThrowStones, shake, the sounds' rows) after it.
+- **Coating the sickle, the cast (Dec 21, 22:55):** the arm sweep posed in code "feels clunky and not smooth" - his pick **A, Skyrim's own self-cast** with a
+  one-handed weapon out (mlh/mrh_self*, as Oakflesh is cast): the free hand charges and releases, and on the release the coat lights the blade guard to tip.
+  Movement::PoseCoatSweep goes.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
