@@ -6201,6 +6201,28 @@ namespace coa::Classes
 		for (auto* a : want) GiveItem(p, a, p->GetItemCount(a) > 0 ? 0 : 1, a_wear);
 		logger::info("classes: {} - {} (tier {}) given{}", Name(a_cls), ArmourSetName(a_cls, a_tier), a_tier, a_wear ? ", worn" : "");
 	}
+	// (Noah, Dec 22: "make the cape on the doomcaller armor have real physics when the player is moving around") the Doomcaller's
+	// cuirass has a second set of meshes whose cloak hangs on cloth bones (tools/doomcape.py; SKSE/Plugins/hdtSkinnedMeshConfigs/CurseOfAlduin/
+	// DoomcallerCloak.xml): worn where FSMP is there to move them - without it the plain ones stay, so it is asked of no one
+	void ClothCloak()
+	{
+		static bool done = false;
+		if (done) return;
+		done = true;
+		if (!::GetModuleHandleW(L"hdtsmp64.dll")) { logger::info("classes: no FSMP - the Doomcaller's cloak hangs on Skyrim's own bones"); return; }
+		auto* dh = RE::TESDataHandler::GetSingleton();
+		int n = 0;
+		for (int t = 0; t < 4 && dh; ++t) {
+			auto* aa = dh->LookupForm<RE::TESObjectARMA>(gen::kClassSetLook[3][0][t], gen::kPlugin);
+			if (!aa) continue;
+			for (int s = 0; s < 2; ++s) {
+				const std::string path = fmt::format("CurseOfAlduin\\armour\\doomcaller\\cloth\\cuirass_{}_t{}_1.nif", s ? "f" : "m", t);
+				if (RE::BSResourceNiBinaryStream f("meshes\\" + path); !f.good()) continue;
+				aa->bipedModels[s].SetModel(path.c_str()), ++n;
+			}
+		}
+		logger::info("classes: the Doomcaller's cloak on cloth physics ({} of 8 meshes)", n);
+	}
 	// (Noah: "the appearance of the armor sets needs to change each upgraded tier" - "Worn to legendary", the hood too) each
 	// piece of the class's set wears its tier's look (Base worn, I its colour, II new trims, III glowing): its addon swapped
 	// for the tier's; what you have on is put on again so the new look shows (Skyrim starts every load at the Base look)

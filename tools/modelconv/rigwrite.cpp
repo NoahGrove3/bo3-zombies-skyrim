@@ -34,6 +34,7 @@ int main(int argc, char** argv)
 	std::string   line, tmpl, out;
 	std::vector<std::string> boneNames; std::vector<MatTransform> boneXf;
 	std::vector<Shape> shapes;
+	std::map<int, int> boneUnder; std::vector<std::pair<std::string, std::string>> extras; bool compact = false;   // (Dec 22, cloth bones: `under <bone> <its parent>`, `extra <name>|<value>`, `compact` - each shape lists only the bones that hold it; a shape named CC_* is hidden)
 	while (std::getline(in, line)) {
 		std::istringstream ss(line);
 		std::string k;
@@ -49,6 +50,9 @@ int main(int argc, char** argv)
 			for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) x.rotation[i][j] = r[i * 3 + j];
 			boneXf.push_back(x);
 		}
+		else if (k == "under") { int a, b; ss >> a >> b; boneUnder[a] = b; }
+		else if (k == "compact") compact = true;
+		else if (k == "extra") { std::string rest; std::getline(ss >> std::ws, rest); auto bar = rest.find('|'); extras.push_back({ rest.substr(0, bar), rest.substr(bar + 1) }); }
 		else if (k == "shape") {
 			shapes.emplace_back();
 			auto& s = shapes.back();
@@ -87,8 +91,20 @@ int main(int argc, char** argv)
 	const int nb = int(boneNames.size());
 	std::vector<int> boneId(nb);
 	std::vector<MatTransform> boneGlobal = boneXf;
-	for (int i = 0; i < nb; ++i) boneId[i] = nif.GetBlockID(nif.AddNode(boneNames[i], boneXf[i], nif.GetRootNode()));
+	for (int i = 0; i < nb; ++i) {   // (a bone comes after the one it hangs under)
+		auto u = boneUnder.find(i);
+		auto* parent = u == boneUnder.end() ? nif.GetRootNode() : nif.GetHeader().GetBlock<NiNode>(boneId[u->second]);
+		boneId[i] = nif.GetBlockID(nif.AddNode(boneNames[i], u == boneUnder.end() ? boneXf[i] : boneXf[u->second].InverseTransform().ComposeTransforms(boneXf[i]), parent));
+	}
+	for (auto& [n, x] : extras) { auto e = std::make_unique<NiStringExtraData>(); e->name.get() = n; e->stringData.get() = x; nif.AssignExtraData(nif.GetRootNode(), std::move(e)); }
+	const auto allId = boneId; const auto allGlobal = boneGlobal;
 	for (auto& s : shapes) {
+		if (compact) {
+			std::map<int, int> re; for (auto& w : s.w) for (auto& [b, x] : w) re[b] = 0;
+			boneId.clear(), boneGlobal.clear(); for (auto& [b, i] : re) i = int(boneId.size()), boneId.push_back(allId[b]), boneGlobal.push_back(allGlobal[b]);
+			for (auto& w : s.w) for (auto& [b, x] : w) b = re[b];
+		}
+		const int nb = int(boneId.size());
 		NiShape* sh = nif.CreateShapeFromData(s.name, &s.v, &s.t, &s.uv, &s.n);
 		nif.CreateSkinning(sh);
 		std::vector<int> ids(boneId.begin(), boneId.end());
@@ -138,6 +154,7 @@ int main(int argc, char** argv)
 			if (auto* ls = dynamic_cast<BSLightingShaderProperty*>(nif.GetShader(sh))) ls->shaderFlags2 &= ~SLSF2_ZBUFFER_WRITE;
 			nif.AssignAlphaProperty(sh, std::move(a));
 		}
+		if (s.name.rfind("CC_", 0) == 0) sh->flags |= 1;   // (never drawn: only for touching)
 		printf("shape %s: %zu verts %zu tris\n", s.name.c_str(), s.v.size(), s.t.size());
 	}
 	if (nif.Save(out)) { fprintf(stderr, "save failed\n"); return 1; }

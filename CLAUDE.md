@@ -1784,3 +1784,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Plugins.txt - the list before kept as D:\un_tmp\Plugins_before_loadscreens_dec19.txt), Meshes\loreloadscreens, and 455 of the 470
   paintings in Textures\loreloadscreens - the 15 our menus still show (the setup cards, the Codex chapters, the class guide, the old
   menu's fallback) stay. Installed with the game closed (build bbbca5c).
+- **The armour kept, the cloak's physics, the other three classes (Dec 22, 13:44):** "Armor is fucking fantastic very well done", "Yes those changes are good" - the Doomcaller
+  Set and its two changes (The Forging's 5 kills with each shout, Spellbinder's Draught) **approved**. "Also make the cape on the doomcaller armor have real physics when the player is
+  moving around": its cloak on 56 cloth bones for FSMP (tools/doomcape.py; tested on Bullet with FSMP's own settings, tools/capesim.cpp, `doomarmour.py cape`), kept off the body by hidden
+  shapes; the cloth meshes (armour/doomcaller/cloth) worn only where FSMP is installed (Classes::ClothCloak), the plain ones otherwise - no new requirement. "I think the best visually
+  is the doomcaller class you just made. Can you make sure the other 3 classes have the same level of quality for the visuals, weapons and spells?" - the audit in notes/class_quality_dec22.md.

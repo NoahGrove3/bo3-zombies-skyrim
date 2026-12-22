@@ -438,6 +438,7 @@ namespace coa
 
 	namespace Classes
 	{
+		void ClothCloak();                                           // (Dec 22) the Doomcaller's cloak on cloth physics, where FSMP is there
 		bool DeathMarked(RE::Actor* a_a);   // (Dec 16, the Ossuary) one of the dead carries the Necromancer's Death Mark
 		int HandLookKey();     // (Noah, 2026-11-24) the look the class weapon in your right hand wears, or -1 (src/WeaponFx.cpp)
 		int JavelinLook(const RE::TESForm* a_w, bool a_left);   // the Spectral Javelin's look by its other hand's element (0 fire 1 frost 2 shock), or -1 if not it

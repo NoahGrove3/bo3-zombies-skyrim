@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The Curse of Alduin: the Doomcaller's cloak, 7 columns x 8 rows of cloth (tools/doomcape.py) -->
+<system xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="definitions.xsd">
+  <bone-default><mass>0</mass><inertia x="0" y="0" z="0"/><centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></centerOfMassTransform><linearDamping>0</linearDamping><angularDamping>0</angularDamping><friction>0</friction><rollingFriction>0</rollingFriction><restitution>0</restitution><margin-multiplier>1</margin-multiplier></bone-default>
+  <bone name="NPC Spine2 [Spn2]"/>
+  <bone name="NPC Spine1 [Spn1]"/>
+  <bone name="NPC Pelvis [Pelv]"/>
+  <bone name="NPC R Thigh [RThg]"/>
+  <bone name="NPC R Calf [RClf]"/>
+  <bone name="NPC R Foot [Rft ]"/>
+  <bone name="NPC L Thigh [LThg]"/>
+  <bone name="NPC L Calf [LClf]"/>
+  <bone name="NPC L Foot [Lft ]"/>
+  <bone name="SkirtBBone01"/>
+  <bone-default><mass>2.20</mass><inertia x="34" y="34" z="16"/><centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-5"/></centerOfMassTransform><linearDamping>0.75</linearDamping><angularDamping>0.93</angularDamping><friction>0</friction><rollingFriction>0</rollingFriction><restitution>0</restitution><margin-multiplier>1</margin-multiplier></bone-default>
+  <bone name="CAPE_C0_R0"/>
+  <bone name="CAPE_C1_R0"/>
+  <bone name="CAPE_C2_R0"/>
+  <bone name="CAPE_C3_R0"/>
+  <bone name="CAPE_C4_R0"/>
+  <bone name="CAPE_C5_R0"/>
+  <bone name="CAPE_C6_R0"/>
+  <bone-default><mass>2.08</mass><inertia x="34" y="34" z="16"/><centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-5"/></centerOfMassTransform><linearDamping>0.77</linearDamping><angularDamping>0.93</angularDamping><friction>0</friction><rollingFriction>0</rollingFriction><restitution>0</restitution><margin-multiplier>1</margin-multiplier></bone-default>
+  <bone name="CAPE_C0_R1"/>
+  <bone name="CAPE_C1_R1"/>
+  <bone name="CAPE_C2_R1"/>
+  <bone name="CAPE_C3_R1"/>
+  <bone name="CAPE_C4_R1"/>
+  <bone name="CAPE_C5_R1"/>
+  <bone name="CAPE_C6_R1"/>
+  <bone-default><mass>1.96</mass><inertia x="34" y="34" z="16"/><centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-5"/></centerOfMassTransform><linearDamping>0.78</linearDamping><angularDamping>0.92</angularDamping><friction>0</friction><rollingFriction>0</rollingFriction><restitution>0</restitution><margin-multiplier>1</margin-multiplier></bone-default>
+  <bone name="CAPE_C0_R2"/>
+  <bone name="CAPE_C1_R2"/>
+  <bone name="CAPE_C2_R2"/>
+  <bone name="CAPE_C3_R2"/>
+  <bone name="CAPE_C4_R2"/>
+  <bone name="CAPE_C5_R2"/>
+  <bone name="CAPE_C6_R2"/>
+  <bone-default><mass>1.84</mass><inertia x="34" y="34" z="16"/><centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-5"/></centerOfMassTransform><linearDamping>0.80</linearDamping><angularDamping>0.92</angularDamping><friction>0</friction><rollingFriction>0</rollingFriction><restitution>0</restitution><margin-multiplier>1</margin-multiplier></bone-default>
+  <bone name="CAPE_C0_R3"/>
+  <bone name="CAPE_C1_R3"/>
+  <bone name="CAPE_C2_R3"/>
+  <bone name="CAPE_C3_R3"/>
+  <bone name="CAPE_C4_R3"/>
+  <bone name="CAPE_C5_R3"/>
+  <bone name="CAPE_C6_R3"/>
+  <bone-default><mass>1.72</mass><inertia x="34" y="34" z="16"/><centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-5"/></centerOfMassTransform><linearDamping>0.81</linearDamping><angularDamping>0.91</angularDamping><friction>0</friction><rollingFriction>0</rollingFriction><restitution>0</restitution><margin-multiplier>1</margin-multiplier></bone-default>
+  <bone name="CAPE_C0_R4"/>
+  <bone name="CAPE_C1_R4"/>
+  <bone name="CAPE_C2_R4"/>
+  <bone name="CAPE_C3_R4"/>
+  <bone name="CAPE_C4_R4"/>
+  <bone name="CAPE_C5_R4"/>
+  <bone name="CAPE_C6_R4"/>
+  <bone-default><mass>1.60</mass><inertia x="34" y="34" z="16"/><centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-5"/></centerOfMassTransform><linearDamping>0.82</linearDamping><angularDamping>0.91</angularDamping><friction>0</friction><rollingFriction>0</rollingFriction><restitution>0</restitution><margin-multiplier>1</margin-multiplier></bone-default>
+  <bone name="CAPE_C0_R5"/>
+  <bone name="CAPE_C1_R5"/>
+  <bone name="CAPE_C2_R5"/>
+  <bone name="CAPE_C3_R5"/>
+  <bone name="CAPE_C4_R5"/>
+  <bone name="CAPE_C5_R5"/>
+  <bone name="CAPE_C6_R5"/>
+  <bone-default><mass>1.48</mass><inertia x="34" y="34" z="16"/><centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-5"/></centerOfMassTransform><linearDamping>0.84</linearDamping><angularDamping>0.90</angularDamping><friction>0</friction><rollingFriction>0</rollingFriction><restitution>0</restitution><margin-multiplier>1</margin-multiplier></bone-default>
+  <bone name="CAPE_C0_R6"/>
+  <bone name="CAPE_C1_R6"/>
+  <bone name="CAPE_C2_R6"/>
+  <bone name="CAPE_C3_R6"/>
+  <bone name="CAPE_C4_R6"/>
+  <bone name="CAPE_C5_R6"/>
+  <bone name="CAPE_C6_R6"/>
+  <bone-default><mass>1.36</mass><inertia x="34" y="34" z="16"/><centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-5"/></centerOfMassTransform><linearDamping>0.85</linearDamping><angularDamping>0.90</angularDamping><friction>0</friction><rollingFriction>0</rollingFriction><restitution>0</restitution><margin-multiplier>1</margin-multiplier></bone-default>
+  <bone name="CAPE_C0_R7"/>
+  <bone name="CAPE_C1_R7"/>
+  <bone name="CAPE_C2_R7"/>
+  <bone name="CAPE_C3_R7"/>
+  <bone name="CAPE_C4_R7"/>
+  <bone name="CAPE_C5_R7"/>
+  <bone name="CAPE_C6_R7"/>
+  <generic-constraint-default>
+    <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+    <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+    <linearLowerLimit x="0" y="0" z="0"/>
+    <linearUpperLimit x="0" y="0" z="0"/>
+    <angularLowerLimit x="-0" y="-0.03" z="-0.02"/>
+    <angularUpperLimit x="0.03" y="0.03" z="0.02"/>
+    <linearStiffness x="0" y="0" z="0"/>
+    <angularStiffness x="0" y="0" z="0"/>
+    <linearDamping x="0" y="0" z="0"/>
+    <angularDamping x="1500" y="1500" z="1500"/>
+    <linearEquilibrium x="0" y="0" z="0"/>
+    <angularEquilibrium x="0" y="0" z="0"/>
+    <linearBounce x="0" y="0" z="0"/>
+    <angularBounce x="0" y="0" z="0"/>
+  </generic-constraint-default>
+  <generic-constraint bodyA="CAPE_C0_R0" bodyB="NPC Spine2 [Spn2]"/>
+  <generic-constraint bodyA="CAPE_C1_R0" bodyB="NPC Spine2 [Spn2]"/>
+  <generic-constraint bodyA="CAPE_C2_R0" bodyB="NPC Spine2 [Spn2]"/>
+  <generic-constraint bodyA="CAPE_C3_R0" bodyB="NPC Spine2 [Spn2]"/>
+  <generic-constraint bodyA="CAPE_C4_R0" bodyB="NPC Spine2 [Spn2]"/>
+  <generic-constraint bodyA="CAPE_C5_R0" bodyB="NPC Spine2 [Spn2]"/>
+  <generic-constraint bodyA="CAPE_C6_R0" bodyB="NPC Spine2 [Spn2]"/>
+  <generic-constraint-default>
+    <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+    <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+    <linearLowerLimit x="0" y="0" z="0"/>
+    <linearUpperLimit x="0" y="0" z="0"/>
+    <angularLowerLimit x="-0.015" y="-0.07" z="-0.05"/>
+    <angularUpperLimit x="0.08" y="0.07" z="0.05"/>
+    <linearStiffness x="0" y="0" z="0"/>
+    <angularStiffness x="0" y="0" z="0"/>
+    <linearDamping x="0" y="0" z="0"/>
+    <angularDamping x="1500" y="1500" z="1500"/>
+    <linearEquilibrium x="0" y="0" z="0"/>
+    <angularEquilibrium x="0" y="0" z="0"/>
+    <linearBounce x="0" y="0" z="0"/>
+    <angularBounce x="0" y="0" z="0"/>
+  </generic-constraint-default>
+  <generic-constraint bodyA="CAPE_C0_R1" bodyB="CAPE_C0_R0"/>
+  <generic-constraint bodyA="CAPE_C1_R1" bodyB="CAPE_C1_R0"/>
+  <generic-constraint bodyA="CAPE_C2_R1" bodyB="CAPE_C2_R0"/>
+  <generic-constraint bodyA="CAPE_C3_R1" bodyB="CAPE_C3_R0"/>
+  <generic-constraint bodyA="CAPE_C4_R1" bodyB="CAPE_C4_R0"/>
+  <generic-constraint bodyA="CAPE_C5_R1" bodyB="CAPE_C5_R0"/>
+  <generic-constraint bodyA="CAPE_C6_R1" bodyB="CAPE_C6_R0"/>
+  <generic-constraint-default>
+    <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+    <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+    <linearLowerLimit x="0" y="0" z="0"/>
+    <linearUpperLimit x="0" y="0" z="0"/>
+    <angularLowerLimit x="-0.025" y="-0.09" z="-0.07"/>
+    <angularUpperLimit x="0.11" y="0.09" z="0.07"/>
+    <linearStiffness x="0" y="0" z="0"/>
+    <angularStiffness x="0" y="0" z="0"/>
+    <linearDamping x="0" y="0" z="0"/>
+    <angularDamping x="1500" y="1500" z="1500"/>
+    <linearEquilibrium x="0" y="0" z="0"/>
+    <angularEquilibrium x="0" y="0" z="0"/>
+    <linearBounce x="0" y="0" z="0"/>
+    <angularBounce x="0" y="0" z="0"/>
+  </generic-constraint-default>
+  <generic-constraint bodyA="CAPE_C0_R2" bodyB="CAPE_C0_R1"/>
+  <generic-constraint bodyA="CAPE_C1_R2" bodyB="CAPE_C1_R1"/>
+  <generic-constraint bodyA="CAPE_C2_R2" bodyB="CAPE_C2_R1"/>
+  <generic-constraint bodyA="CAPE_C3_R2" bodyB="CAPE_C3_R1"/>
+  <generic-constraint bodyA="CAPE_C4_R2" bodyB="CAPE_C4_R1"/>
+  <generic-constraint bodyA="CAPE_C5_R2" bodyB="CAPE_C5_R1"/>
+  <generic-constraint bodyA="CAPE_C6_R2" bodyB="CAPE_C6_R1"/>
+  <generic-constraint-default>
+    <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+    <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+    <linearLowerLimit x="0" y="0" z="0"/>
+    <linearUpperLimit x="0" y="0" z="0"/>
+    <angularLowerLimit x="-0.03" y="-0.1" z="-0.08"/>
+    <angularUpperLimit x="0.13" y="0.1" z="0.08"/>
+    <linearStiffness x="0" y="0" z="0"/>
+    <angularStiffness x="0" y="0" z="0"/>
+    <linearDamping x="0" y="0" z="0"/>
+    <angularDamping x="1500" y="1500" z="1500"/>
+    <linearEquilibrium x="0" y="0" z="0"/>
+    <angularEquilibrium x="0" y="0" z="0"/>
+    <linearBounce x="0" y="0" z="0"/>
+    <angularBounce x="0" y="0" z="0"/>
+  </generic-constraint-default>
+  <generic-constraint bodyA="CAPE_C0_R3" bodyB="CAPE_C0_R2"/>
+  <generic-constraint bodyA="CAPE_C1_R3" bodyB="CAPE_C1_R2"/>
+  <generic-constraint bodyA="CAPE_C2_R3" bodyB="CAPE_C2_R2"/>
+  <generic-constraint bodyA="CAPE_C3_R3" bodyB="CAPE_C3_R2"/>
+  <generic-constraint bodyA="CAPE_C4_R3" bodyB="CAPE_C4_R2"/>
+  <generic-constraint bodyA="CAPE_C5_R3" bodyB="CAPE_C5_R2"/>
+  <generic-constraint bodyA="CAPE_C6_R3" bodyB="CAPE_C6_R2"/>
+  <generic-constraint-default>
+    <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+    <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+    <linearLowerLimit x="0" y="0" z="0"/>
+    <linearUpperLimit x="0" y="0" z="0"/>
+    <angularLowerLimit x="-0.035" y="-0.11" z="-0.09"/>
+    <angularUpperLimit x="0.14" y="0.11" z="0.09"/>
+    <linearStiffness x="0" y="0" z="0"/>
+    <angularStiffness x="0" y="0" z="0"/>
+    <linearDamping x="0" y="0" z="0"/>
+    <angularDamping x="1500" y="1500" z="1500"/>
+    <linearEquilibrium x="0" y="0" z="0"/>
+    <angularEquilibrium x="0" y="0" z="0"/>
+    <linearBounce x="0" y="0" z="0"/>
+    <angularBounce x="0" y="0" z="0"/>
+  </generic-constraint-default>
+  <generic-constraint bodyA="CAPE_C0_R4" bodyB="CAPE_C0_R3"/>
+  <generic-constraint bodyA="CAPE_C1_R4" bodyB="CAPE_C1_R3"/>
+  <generic-constraint bodyA="CAPE_C2_R4" bodyB="CAPE_C2_R3"/>
+  <generic-constraint bodyA="CAPE_C3_R4" bodyB="CAPE_C3_R3"/>
+  <generic-constraint bodyA="CAPE_C4_R4" bodyB="CAPE_C4_R3"/>
+  <generic-constraint bodyA="CAPE_C5_R4" bodyB="CAPE_C5_R3"/>
+  <generic-constraint bodyA="CAPE_C6_R4" bodyB="CAPE_C6_R3"/>
+  <generic-constraint-default>
+    <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+    <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+    <linearLowerLimit x="0" y="0" z="0"/>
+    <linearUpperLimit x="0" y="0" z="0"/>
+    <angularLowerLimit x="-0.04" y="-0.12" z="-0.1"/>
+    <angularUpperLimit x="0.14" y="0.12" z="0.1"/>
+    <linearStiffness x="0" y="0" z="0"/>
+    <angularStiffness x="0" y="0" z="0"/>
+    <linearDamping x="0" y="0" z="0"/>
+    <angularDamping x="1500" y="1500" z="1500"/>
+    <linearEquilibrium x="0" y="0" z="0"/>
+    <angularEquilibrium x="0" y="0" z="0"/>
+    <linearBounce x="0" y="0" z="0"/>
+    <angularBounce x="0" y="0" z="0"/>
+  </generic-constraint-default>
+  <generic-constraint bodyA="CAPE_C0_R5" bodyB="CAPE_C0_R4"/>
+  <generic-constraint bodyA="CAPE_C1_R5" bodyB="CAPE_C1_R4"/>
+  <generic-constraint bodyA="CAPE_C2_R5" bodyB="CAPE_C2_R4"/>
+  <generic-constraint bodyA="CAPE_C3_R5" bodyB="CAPE_C3_R4"/>
+  <generic-constraint bodyA="CAPE_C4_R5" bodyB="CAPE_C4_R4"/>
+  <generic-constraint bodyA="CAPE_C5_R5" bodyB="CAPE_C5_R4"/>
+  <generic-constraint bodyA="CAPE_C6_R5" bodyB="CAPE_C6_R4"/>
+  <generic-constraint-default>
+    <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+    <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+    <linearLowerLimit x="0" y="0" z="0"/>
+    <linearUpperLimit x="0" y="0" z="0"/>
+    <angularLowerLimit x="-0.045" y="-0.13" z="-0.11"/>
+    <angularUpperLimit x="0.15" y="0.13" z="0.11"/>
+    <linearStiffness x="0" y="0" z="0"/>
+    <angularStiffness x="0" y="0" z="0"/>
+    <linearDamping x="0" y="0" z="0"/>
+    <angularDamping x="1500" y="1500" z="1500"/>
+    <linearEquilibrium x="0" y="0" z="0"/>
+    <angularEquilibrium x="0" y="0" z="0"/>
+    <linearBounce x="0" y="0" z="0"/>
+    <angularBounce x="0" y="0" z="0"/>
+  </generic-constraint-default>
+  <generic-constraint bodyA="CAPE_C0_R6" bodyB="CAPE_C0_R5"/>
+  <generic-constraint bodyA="CAPE_C1_R6" bodyB="CAPE_C1_R5"/>
+  <generic-constraint bodyA="CAPE_C2_R6" bodyB="CAPE_C2_R5"/>
+  <generic-constraint bodyA="CAPE_C3_R6" bodyB="CAPE_C3_R5"/>
+  <generic-constraint bodyA="CAPE_C4_R6" bodyB="CAPE_C4_R5"/>
+  <generic-constraint bodyA="CAPE_C5_R6" bodyB="CAPE_C5_R5"/>
+  <generic-constraint bodyA="CAPE_C6_R6" bodyB="CAPE_C6_R5"/>
+  <generic-constraint-default>
+    <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+    <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+    <linearLowerLimit x="0" y="0" z="0"/>
+    <linearUpperLimit x="0" y="0" z="0"/>
+    <angularLowerLimit x="-0.05" y="-0.14" z="-0.12"/>
+    <angularUpperLimit x="0.16" y="0.14" z="0.12"/>
+    <linearStiffness x="0" y="0" z="0"/>
+    <angularStiffness x="0" y="0" z="0"/>
+    <linearDamping x="0" y="0" z="0"/>
+    <angularDamping x="1500" y="1500" z="1500"/>
+    <linearEquilibrium x="0" y="0" z="0"/>
+    <angularEquilibrium x="0" y="0" z="0"/>
+    <linearBounce x="0" y="0" z="0"/>
+    <angularBounce x="0" y="0" z="0"/>
+  </generic-constraint-default>
+  <generic-constraint bodyA="CAPE_C0_R7" bodyB="CAPE_C0_R6"/>
+  <generic-constraint bodyA="CAPE_C1_R7" bodyB="CAPE_C1_R6"/>
+  <generic-constraint bodyA="CAPE_C2_R7" bodyB="CAPE_C2_R6"/>
+  <generic-constraint bodyA="CAPE_C3_R7" bodyB="CAPE_C3_R6"/>
+  <generic-constraint bodyA="CAPE_C4_R7" bodyB="CAPE_C4_R6"/>
+  <generic-constraint bodyA="CAPE_C5_R7" bodyB="CAPE_C5_R6"/>
+  <generic-constraint bodyA="CAPE_C6_R7" bodyB="CAPE_C6_R6"/>
+  <stiffspring-constraint-default><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.03</maxDistanceFactor><stiffness>90</stiffness><damping>0.9</damping><equilibrium>0.5</equilibrium></stiffspring-constraint-default>
+  <stiffspring-constraint bodyA="CAPE_C0_R1" bodyB="CAPE_C1_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R1" bodyB="CAPE_C2_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R1" bodyB="CAPE_C3_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R1" bodyB="CAPE_C4_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R1" bodyB="CAPE_C5_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R1" bodyB="CAPE_C6_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C0_R2" bodyB="CAPE_C1_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R2" bodyB="CAPE_C2_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R2" bodyB="CAPE_C3_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R2" bodyB="CAPE_C4_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R2" bodyB="CAPE_C5_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R2" bodyB="CAPE_C6_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C0_R3" bodyB="CAPE_C1_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R3" bodyB="CAPE_C2_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R3" bodyB="CAPE_C3_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R3" bodyB="CAPE_C4_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R3" bodyB="CAPE_C5_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R3" bodyB="CAPE_C6_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C0_R4" bodyB="CAPE_C1_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R4" bodyB="CAPE_C2_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R4" bodyB="CAPE_C3_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R4" bodyB="CAPE_C4_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R4" bodyB="CAPE_C5_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R4" bodyB="CAPE_C6_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C0_R5" bodyB="CAPE_C1_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R5" bodyB="CAPE_C2_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R5" bodyB="CAPE_C3_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R5" bodyB="CAPE_C4_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R5" bodyB="CAPE_C5_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R5" bodyB="CAPE_C6_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C0_R6" bodyB="CAPE_C1_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R6" bodyB="CAPE_C2_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R6" bodyB="CAPE_C3_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R6" bodyB="CAPE_C4_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R6" bodyB="CAPE_C5_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R6" bodyB="CAPE_C6_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C0_R7" bodyB="CAPE_C1_R7"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R7" bodyB="CAPE_C2_R7"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R7" bodyB="CAPE_C3_R7"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R7" bodyB="CAPE_C4_R7"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R7" bodyB="CAPE_C5_R7"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R7" bodyB="CAPE_C6_R7"/>
+  <stiffspring-constraint-default><minDistanceFactor>0.82</minDistanceFactor><maxDistanceFactor>1.08</maxDistanceFactor><stiffness>90</stiffness><damping>0.9</damping><equilibrium>0.5</equilibrium></stiffspring-constraint-default>
+  <stiffspring-constraint bodyA="CAPE_C0_R1" bodyB="CAPE_C1_R0"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R1" bodyB="CAPE_C0_R0"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R1" bodyB="CAPE_C2_R0"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R1" bodyB="CAPE_C1_R0"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R1" bodyB="CAPE_C3_R0"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R1" bodyB="CAPE_C2_R0"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R1" bodyB="CAPE_C4_R0"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R1" bodyB="CAPE_C3_R0"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R1" bodyB="CAPE_C5_R0"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R1" bodyB="CAPE_C4_R0"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R1" bodyB="CAPE_C6_R0"/>
+  <stiffspring-constraint bodyA="CAPE_C6_R1" bodyB="CAPE_C5_R0"/>
+  <stiffspring-constraint bodyA="CAPE_C0_R2" bodyB="CAPE_C1_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R2" bodyB="CAPE_C0_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R2" bodyB="CAPE_C2_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R2" bodyB="CAPE_C1_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R2" bodyB="CAPE_C3_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R2" bodyB="CAPE_C2_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R2" bodyB="CAPE_C4_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R2" bodyB="CAPE_C3_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R2" bodyB="CAPE_C5_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R2" bodyB="CAPE_C4_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R2" bodyB="CAPE_C6_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C6_R2" bodyB="CAPE_C5_R1"/>
+  <stiffspring-constraint bodyA="CAPE_C0_R3" bodyB="CAPE_C1_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R3" bodyB="CAPE_C0_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R3" bodyB="CAPE_C2_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R3" bodyB="CAPE_C1_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R3" bodyB="CAPE_C3_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R3" bodyB="CAPE_C2_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R3" bodyB="CAPE_C4_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R3" bodyB="CAPE_C3_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R3" bodyB="CAPE_C5_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R3" bodyB="CAPE_C4_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R3" bodyB="CAPE_C6_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C6_R3" bodyB="CAPE_C5_R2"/>
+  <stiffspring-constraint bodyA="CAPE_C0_R4" bodyB="CAPE_C1_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R4" bodyB="CAPE_C0_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R4" bodyB="CAPE_C2_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R4" bodyB="CAPE_C1_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R4" bodyB="CAPE_C3_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R4" bodyB="CAPE_C2_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R4" bodyB="CAPE_C4_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R4" bodyB="CAPE_C3_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R4" bodyB="CAPE_C5_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R4" bodyB="CAPE_C4_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R4" bodyB="CAPE_C6_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C6_R4" bodyB="CAPE_C5_R3"/>
+  <stiffspring-constraint bodyA="CAPE_C0_R5" bodyB="CAPE_C1_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R5" bodyB="CAPE_C0_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R5" bodyB="CAPE_C2_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R5" bodyB="CAPE_C1_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R5" bodyB="CAPE_C3_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R5" bodyB="CAPE_C2_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R5" bodyB="CAPE_C4_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R5" bodyB="CAPE_C3_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R5" bodyB="CAPE_C5_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R5" bodyB="CAPE_C4_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R5" bodyB="CAPE_C6_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C6_R5" bodyB="CAPE_C5_R4"/>
+  <stiffspring-constraint bodyA="CAPE_C0_R6" bodyB="CAPE_C1_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R6" bodyB="CAPE_C0_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R6" bodyB="CAPE_C2_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R6" bodyB="CAPE_C1_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R6" bodyB="CAPE_C3_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R6" bodyB="CAPE_C2_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R6" bodyB="CAPE_C4_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R6" bodyB="CAPE_C3_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R6" bodyB="CAPE_C5_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R6" bodyB="CAPE_C4_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R6" bodyB="CAPE_C6_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C6_R6" bodyB="CAPE_C5_R5"/>
+  <stiffspring-constraint bodyA="CAPE_C0_R7" bodyB="CAPE_C1_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R7" bodyB="CAPE_C0_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C1_R7" bodyB="CAPE_C2_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R7" bodyB="CAPE_C1_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C2_R7" bodyB="CAPE_C3_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R7" bodyB="CAPE_C2_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C3_R7" bodyB="CAPE_C4_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R7" bodyB="CAPE_C3_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C4_R7" bodyB="CAPE_C5_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R7" bodyB="CAPE_C4_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C5_R7" bodyB="CAPE_C6_R6"/>
+  <stiffspring-constraint bodyA="CAPE_C6_R7" bodyB="CAPE_C5_R6"/>
+  <per-vertex-shape name="CC_DoomCloth"><margin>1.2</margin><shared>private</shared><tag>doom_cape</tag><can-collide-with-tag>doom_body</can-collide-with-tag></per-vertex-shape>
+  <per-vertex-shape name="CC_Doom_60"><margin>7.10</margin><shared>private</shared><tag>doom_body</tag><can-collide-with-tag>doom_cape</can-collide-with-tag></per-vertex-shape>
+  <per-vertex-shape name="CC_Doom_70"><margin>8.10</margin><shared>private</shared><tag>doom_body</tag><can-collide-with-tag>doom_cape</can-collide-with-tag></per-vertex-shape>
+  <per-vertex-shape name="CC_Doom_82"><margin>9.30</margin><shared>private</shared><tag>doom_body</tag><can-collide-with-tag>doom_cape</can-collide-with-tag></per-vertex-shape>
+  <per-vertex-shape name="CC_Doom_80"><margin>9.10</margin><shared>private</shared><tag>doom_body</tag><can-collide-with-tag>doom_cape</can-collide-with-tag></per-vertex-shape>
+  <per-vertex-shape name="CC_Doom_78"><margin>8.90</margin><shared>private</shared><tag>doom_body</tag><can-collide-with-tag>doom_cape</can-collide-with-tag></per-vertex-shape>
+  <per-vertex-shape name="CC_Doom_76"><margin>8.70</margin><shared>private</shared><tag>doom_body</tag><can-collide-with-tag>doom_cape</can-collide-with-tag></per-vertex-shape>
+  <per-vertex-shape name="CC_Doom_74"><margin>8.50</margin><shared>private</shared><tag>doom_body</tag><can-collide-with-tag>doom_cape</can-collide-with-tag></per-vertex-shape>
+  <per-vertex-shape name="CC_Doom_72"><margin>8.30</margin><shared>private</shared><tag>doom_body</tag><can-collide-with-tag>doom_cape</can-collide-with-tag></per-vertex-shape>
+  <per-vertex-shape name="CC_Doom_66"><margin>7.74</margin><shared>private</shared><tag>doom_body</tag><can-collide-with-tag>doom_cape</can-collide-with-tag></per-vertex-shape>
+  <per-vertex-shape name="CC_Doom_63"><margin>7.38</margin><shared>private</shared><tag>doom_body</tag><can-collide-with-tag>doom_cape</can-collide-with-tag></per-vertex-shape>
+  <per-vertex-shape name="CC_Doom_59"><margin>7.02</margin><shared>private</shared><tag>doom_body</tag><can-collide-with-tag>doom_cape</can-collide-with-tag></per-vertex-shape>
+  <per-vertex-shape name="CC_Doom_56"><margin>6.66</margin><shared>private</shared><tag>doom_body</tag><can-collide-with-tag>doom_cape</can-collide-with-tag></per-vertex-shape>
+  <per-vertex-shape name="CC_Doom_52"><margin>6.30</margin><shared>private</shared><tag>doom_body</tag><can-collide-with-tag>doom_cape</can-collide-with-tag></per-vertex-shape>
+  <per-vertex-shape name="CC_Doom_42"><margin>5.30</margin><shared>private</shared><tag>doom_body</tag><can-collide-with-tag>doom_cape</can-collide-with-tag></per-vertex-shape>
+</system>
