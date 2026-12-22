@@ -14,12 +14,12 @@ uniform mat4 M, VP; uniform vec2 off; in vec3 p; in vec2 uv; in vec4 c; in vec3 
 void main(){ vec4 q = M*vec4(p,1); w=q.xyz; m=mat3(M)*n; t=uv+off; k=c; gl_Position=VP*q; }'''
 FX = C.program(vertex_shader=VS, fragment_shader='''#version 330
 uniform sampler2D tex; uniform vec4 col; uniform float scale, em; uniform int fall, opq; uniform vec3 eye; in vec2 t; in vec4 k; in vec3 w, m; out vec4 o;
-void main(){ vec4 s=texture(tex,t); vec3 r=s.rgb*col.rgb*k.rgb*scale*em; float a=k.a*col.a; if(fall==1){ float f=abs(dot(normalize(m),normalize(eye-w))); a*=f; } if(fall==2){ float f=abs(dot(normalize(m),normalize(eye-w))); a*=1.0-f; } o = opq==1 ? vec4(r,1) : vec4(r*a,0); }''')
+void main(){ vec4 s=texture(tex,t); vec3 r=s.rgb*col.rgb*k.rgb*scale*em; float a=k.a*col.a; if(fall==1){ float f=abs(dot(normalize(m),normalize(eye-w))); a*=f; } if(fall==2){ float f=abs(dot(normalize(m),normalize(eye-w))); a*=1.0-f; } if(fall==3){ float f=abs(dot(normalize(m),normalize(eye-w))); a*=pow(1.0-f,2.6); } o = opq==1 ? vec4(r,1) : vec4(r*a,0); }''')
 LIT = C.program(vertex_shader=VS, fragment_shader='''#version 330
-uniform sampler2D tex, nt; uniform int un, ns; uniform vec4 sh[8]; uniform vec3 eye, tint; uniform int nl; uniform vec3 lp[8], lc[8]; uniform float amb, rough; in vec2 t; in vec4 k; in vec3 w, m; out vec4 o;
-void main(){ vec3 n=normalize(m), v=normalize(eye-w); if(dot(n,v)<0) n=-n; if(un==1){ vec3 q=texture(nt,t).rgb*2.-1.; vec3 a=dFdx(w), b=dFdy(w); vec2 c=dFdx(t), e=dFdy(t); vec3 T=a*e.y-b*c.y; if(dot(T,T)>1e-12){ T=normalize(T-n*dot(n,T)); if(c.x*e.y-c.y*e.x<0.) T=-T; vec3 B=cross(n,T); n=normalize(T*q.x-B*q.y+n*max(q.z,.25)); } } vec3 d=texture(tex,t).rgb*tint*k.rgb; vec3 L=normalize(vec3(-.45,-.5,.75)); vec3 r=d*(amb*(.55+.45*n.z)*vec3(.55,.68,1.0)+max(dot(n,L),0.)*.62*vec3(.62,.74,1.0));
+uniform sampler2D tex, nt; uniform int un, ns; uniform vec4 sh[8]; uniform vec3 eye, tint; uniform int nl; uniform vec3 lp[8], lc[8]; uniform float amb, rough, rimk; in vec2 t; in vec4 k; in vec3 w, m; out vec4 o;
+void main(){ if(texture(tex,t).a<.5) discard; vec3 n=normalize(m), v=normalize(eye-w); if(dot(n,v)<0) n=-n; if(un==1){ vec3 q=texture(nt,t).rgb*2.-1.; vec3 a=dFdx(w), b=dFdy(w); vec2 c=dFdx(t), e=dFdy(t); vec3 T=a*e.y-b*c.y; if(dot(T,T)>1e-12){ T=normalize(T-n*dot(n,T)); if(c.x*e.y-c.y*e.x<0.) T=-T; vec3 B=cross(n,T); n=normalize(T*q.x-B*q.y+n*max(q.z,.25)); } } vec3 d=texture(tex,t).rgb*tint*k.rgb; vec3 L=normalize(vec3(-.45,-.5,.75)); vec3 r=d*(amb*(.55+.45*n.z)*vec3(.55,.68,1.0)+max(dot(n,L),0.)*.62*vec3(.62,.74,1.0));
  r+=pow(max(dot(n,normalize(L+v)),0.),24.)*rough*vec3(.6,.7,.9); for(int i=0;i<ns;i++){ vec2 q=(w.xy-sh[i].xy)/sh[i].z; r*=1.-sh[i].w*exp(-dot(q,q)); }
- for(int i=0;i<nl;i++){ vec3 q=lp[i]-w; float g=length(q); r+=(d+.02)*lc[i]*max(dot(n,q/g)*.7+.3,0.)/(1.+g*g/9000.); } float fog=1.-exp(-length(eye-w)/3600.); o=vec4(mix(r,vec3(.026,.038,.064),fog),0); }''')
+ for(int i=0;i<nl;i++){ vec3 q=lp[i]-w; float g=length(q); r+=(d+.02)*lc[i]*max(dot(n,q/g)*.7+.3,0.)/(1.+g*g/9000.); } r+=rimk*pow(1.-abs(dot(n,v)),3.)*vec3(.55,.74,1.); float fog=1.-exp(-length(eye-w)/3600.); o=vec4(mix(r,vec3(.026,.038,.064),fog),0); }''')
 PT = C.program(vertex_shader='''#version 330
 uniform mat4 VP; uniform vec3 eye; in vec2 q; in vec3 a, v; in vec3 c; in float s; out vec2 t; out vec3 k;
 void main(){ vec3 d=normalize(a-eye); vec3 st=v*0.012; float l=length(st); vec3 y = l>1e-4 ? st/l : vec3(0,0,1); vec3 x=cross(y,d); float X=length(x); x = X>1e-3 ? x/X : vec3(1,0,0); y=cross(d,x); t=q; k=c; gl_Position=VP*vec4(a+x*q.x*s+y*q.y*(s+l*.5),1); }''',
@@ -39,7 +39,7 @@ _t = {}; PV = ROOT / 'build/pvtex'   # (Skyrim's own draugr, armour and ground, 
 def tex(path, linear=False):
     k = str(path)
     if k not in _t:
-        a = np.array(Image.open(path).convert('RGB')) if path else np.full((4, 4, 3), 200, np.uint8); a = np.ascontiguousarray(a); _t[k] = t = C.texture(a.shape[1::-1], 3, a.tobytes()); t.build_mipmaps(); t.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); t.anisotropy = 8
+        q = Image.open(path) if path else None; a = np.array(q if q.mode == 'RGBA' else q.convert('RGB')) if path else np.full((4, 4, 3), 200, np.uint8); a = np.ascontiguousarray(a); _t[k] = t = C.texture(a.shape[1::-1], a.shape[2], a.tobytes()); t.build_mipmaps(); t.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); t.anisotropy = 8
     return _t[k]
 
 
@@ -130,8 +130,8 @@ class Scene:
         k = shake; a, b, c = (k * np.sin(t * 71 + 1), k * np.sin(t * 83 + 2), k * .6 * np.sin(t * 59)); Rk = np.eye(4); Rk[:3, :3] = np.eye(3) + np.array([[0, -c, b], [c, 0, -a], [-b, a, 0]]); s.VP = s.P @ Rk @ s.V
         for p in (FX, LIT, PT, SM): p['VP'].write(s.VP.T.astype('f4').tobytes()); p['eye'] = tuple(s.eye)
         L = list(lights)[:8]; LIT['nt'] = 1; Sh = [tuple(map(float, q)) for q in shadows][:8]; LIT['ns'] = len(Sh); LIT['sh'] = Sh + [(0, 0, 1, 0)] * (8 - len(Sh)); LIT['nl'] = len(L); LIT['lp'] = [tuple(map(float, l[0])) for l in L] + [(0, 0, 0)] * (8 - len(L)); LIT['lc'] = [tuple(map(float, l[1])) for l in L] + [(0, 0, 0)] * (8 - len(L)); LIT['amb'] = .34; LIT['off'] = (0, 0)
-        LIT['M'].write(np.eye(4, dtype='f4').tobytes()); SM['nl'] = LIT['nl'].value; SM['lp'] = LIT['lp'].value; SM['lc'] = LIT['lc'].value; LIT['tint'] = (.62, .56, .60); LIT['rough'] = .02; LIT['un'] = 1; s.gt.use(0); s.gn.use(1); s.ground.render(); LIT['ns'] = 0
-        for va, tx, tint, M, ro, *nm in solids: LIT['un'] = int(bool(nm)); (nm[0].use(1) if nm else 0); LIT['M'].write(M.T.astype('f4').tobytes()); LIT['tint'] = tint; LIT['rough'] = ro; tx.use(0); va.render()
+        LIT['M'].write(np.eye(4, dtype='f4').tobytes()); SM['nl'] = LIT['nl'].value; SM['lp'] = LIT['lp'].value; SM['lc'] = LIT['lc'].value; LIT['tint'] = (.62, .56, .60); LIT['rough'] = .02; LIT['rimk'] = 0.; LIT['un'] = 1; s.gt.use(0); s.gn.use(1); s.ground.render(); LIT['ns'] = 0
+        for va, tx, tint, M, ro, *nm in solids: LIT['un'] = int(bool(nm)); (nm[0].use(1) if nm else 0); LIT['M'].write(M.T.astype('f4').tobytes()); LIT['tint'] = tint; LIT['rough'], LIT['rimk'] = ro if isinstance(ro, tuple) else (ro, 0.); tx.use(0); va.render()
         for m, M, t, l, nd in fx: m.draw(s, M, t, l, True, nd)
         C.enable(moderngl.BLEND); FB.depth_mask = False; q = parts.smoke(s.eye) if parts else []
         if len(q): C.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA; SMT.use(0); va = C.vertex_array(SM, [(QUAD, '2f', 'q'), (C.buffer(q.tobytes()), '3f 3f 1f 1f 1f 1f/i', 'a', 'c', 's', 'al', 'fr', 'ro')]); va.render(moderngl.TRIANGLE_STRIP, instances=len(q)); va.release()
