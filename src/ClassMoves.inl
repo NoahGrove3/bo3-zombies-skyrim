@@ -726,7 +726,7 @@ void SetBeamCarrier(std::uint32_t a_mgef, std::uint32_t a_proj)
 	}
 }
 RayState g_ray;
-bool WandRayOn() { return g_ray.on; }   // (the crystal's flare held while it pours)
+bool RayPouring() { return g_ray.on; }   // (the crystal's flare held while it pours)
 void RayStop()
 {
 	if (g_ray.on) g_ray.back = g_ray.len;

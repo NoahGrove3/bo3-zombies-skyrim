@@ -39,6 +39,7 @@ namespace coa::Classes
 		float WandEvery(RE::TESObjectWEAP* a_w);
 		bool WandRays(RE::TESObjectWEAP* a_w);
 		void RayTick(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, float a_dt);
+		bool RayPouring();
 		void RayStop();
 		void SetBeamCarrier(std::uint32_t a_mgef, std::uint32_t a_proj);   // (Dec 15: a held cast poured as a real beam - ClassMoves.inl)
 		float AegisBlock(RE::Actor* a_by);
@@ -2742,6 +2743,7 @@ namespace coa::Classes
 	// very frame each shot leaves with its sounds: src/WeaponFx.cpp WandCastLight flares by it
 	namespace { int g_wandShots = 0; }
 	int WandShots() { return g_wandShots; }
+	bool WandRayOn() { return RayPouring(); }
 	void WandKick(int a_slot)
 	{
 		if (a_slot < 0 || a_slot > 2) return;

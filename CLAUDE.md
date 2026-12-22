@@ -1469,7 +1469,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Wand_edge_et3 / Wand_claw_et3 the crystal's cut edges and claw tips. The Spectral Javelin, my design: a spear out of the night sky - its
   paint made clean (the picture's light had been painted into the gold), every rune cut new and lit cyan, the dark windows in the blade full of
   stars drifting to the point, fine cyan and gold stars off the edge; thrown, it leaves its pale ghost and stars behind it (javelin_ghost,
-  javelin_wake; WeaponFx::Wake - the old wake's cards never drew); its burst his Dec 20 one, unchanged. Fireball's hand now Skyrim's own
+  javelin_wake; WeaponFx::Wake - the old wake's cards never drew); its burst his Dec 20 one, unchanged.
+  The wand's tiers **approved** (21:28), "but it needs casting visuals too in sync with the projectiles shot and the wand sound effects" - built
+  (WandCastLight, tools/magelook.py cast_fx): the star-charts light from the hand up over the cast's 0.31 s, fine stars drawn in to the crystal, and on the
+  frame each shot leaves with its sounds the crystal flares and its eight-pointed star opens at the tip with a throw of sparks; the ray holds the flare.
+  From wand_cast.mp4 (21:47): **"PERFECT the carian wand is 100% done now."** The storm's release sound now plays on every shot, not every other. Fireball's hand now Skyrim's own
   (magic\fireball01handeffects.nif); its bolt and burst, Ice Lance and Chain Lightning were Skyrim's already. Arcane Missiles and Void
   Rift: asked.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
