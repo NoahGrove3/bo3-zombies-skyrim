@@ -1522,6 +1522,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   its own solved smoke tools/doomsmoke.py) - previews sent (Dec 22, 01:08). (01:11) "It's perfect this is the level of quality I've been looking for", the tier looks
   "look perfect. Proceed with the swords moves" - model and tiers **approved, unchanged**; doomsword.py's way (three views, turned parts, depth relief) is how every
   picture-built weapon is made from here. Nothing of the class is in the plugin yet.
+  The sword's moves (tools/doommoves.py, sounds tools/doomsounds.py, assets/sound/v2/28_Dec22): Afterimage (the shadow sword alone repeats the cut 0.5 s later, half your
+  hit), Long Cut (half a zombie's health along a 9 m line, 5 s cooldown), Doom (the 15th kill wakes the sword, lit until the next shout) - from the clips (Dec 22, 01:36)
+  "Those moves are approved". The game must match the clips. Next: the six shouts' looks, numbers and tiers, asked first.
 - **Coating the sickle, the cast (Dec 21, 22:55):** the arm sweep posed in code "feels clunky and not smooth" - his pick **A, Skyrim's own self-cast** with a
   one-handed weapon out (mlh/mrh_self*, as Oakflesh is cast): the free hand charges and releases, and on the release the coat lights the blade guard to tip.
   Movement::PoseCoatSweep goes.
