@@ -41,3 +41,5 @@ text, no logo, no border.
 
 ## Where the six shouts stand (Dec 22, ~04:20)
 Previews with sound sent for his word (tools/doomshouts.py, shoutkit.py, shoutsounds.py; not in the plugin): Creeping Dark, Black Wings, Raven Storm, Nightfall, Maw, Shadow Twin. Also waiting: the six Magic-menu pictures and the class picture.
+
+All approved (Dec 22, 08:52).

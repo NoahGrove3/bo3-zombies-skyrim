@@ -1535,6 +1535,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   **Twin's voice** (it copies your next shout). Rising Voice: each sword kill takes 2 s off the current shout cooldown. Doom on Nightfall doubles its time, on the Maw the number swallowed.
   Looks: solid black bodies with cold white edges, real black smoke, cracked ground, thrown stone, each its own sounds. His reference pictures from my prompts (notes/doomcaller_prompts.md):
   the Maw and the raven (3 views each), six Magic-menu pictures, the class picture.
+  From the clips and pictures (Dec 22, 08:52): "I approve all of it really well done" - the six shouts (tools/doomshouts.py, shoutkit.py, shoutsounds.py), the six Magic-menu pictures and the
+  class picture **approved**; the game must match the clips. Next: the class into the plugin, and its armour set (asked).
 - **Coating the sickle, the cast (Dec 21, 22:55):** the arm sweep posed in code "feels clunky and not smooth" - his pick **A, Skyrim's own self-cast** with a
   one-handed weapon out (mlh/mrh_self*, as Oakflesh is cast): the free hand charges and releases, and on the release the coat lights the blade guard to tip.
   Movement::PoseCoatSweep goes.
