@@ -141,6 +141,7 @@ int main(int argc, char** argv)
 				nif.SetTextureSlot(sh, s.glow, 2);
 				ls->SetShaderType(BSLSP_GLOWMAP);
 				ls->shaderFlags2 |= SLSF2_GLOW_MAP;
+				ls->shaderFlags1 |= SLSF1_OWN_EMIT;   // (Dec 22, his game: without it the runes never lit - as Dec 20's altar)
 				ls->emissiveColor = s.emit, ls->emissiveMultiple = s.emitMult;
 			}
 		}

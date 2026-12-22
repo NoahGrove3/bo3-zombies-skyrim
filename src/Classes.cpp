@@ -6365,7 +6365,9 @@ namespace coa::Classes
 				auto* dh = RE::TESDataHandler::GetSingleton();
 				const int col = std::clamp(AuraColour(c), 0, 8);
 				const int ti = std::clamp(at, 1, 3) - 1;
-				auto* want = on ? dh->LookupForm<RE::TESEffectShader>(gen::kArmShimmer[ti][col], gen::kPlugin) : nullptr;
+				// (Dec 22, seen in his game: over the Doomcaller's black leather it read as polished silver and drowned the runes - that set's own
+				// light, his approved look, is all it wears)
+				auto* want = on && c != 3 ? dh->LookupForm<RE::TESEffectShader>(gen::kArmShimmer[ti][col], gen::kPlugin) : nullptr;
 				std::vector<RE::NiAVObject*> nodes;
 				if (want) {
 					const auto set = SetForms(c, 0);

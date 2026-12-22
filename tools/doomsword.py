@@ -206,7 +206,8 @@ def hilt(nif, sheet, v0):
 
 
 def save(sh, name):
-    d, n, s = sh; Image.fromarray(np.clip(d, 0, 255).astype(np.uint8)).save(WORK / f'{name}_d.png'); Image.fromarray(np.dstack([(n * .5 + .5) * 255, np.clip(s, 0, 1) * 255]).clip(0, 255).astype(np.uint8), 'RGBA').save(WORK / f'{name}_n.png')
+    # (Dec 22, his game: Skyrim's noon sun lit this grey stone as white as bone - the paint is laid far darker, so it reads the approved black there)
+    d, n, s = sh; d = 255 * np.clip(d / 255, 0, 1) ** 1.35 * .42; s = np.clip(s, 0, 1) * .45; Image.fromarray(np.clip(d, 0, 255).astype(np.uint8)).save(WORK / f'{name}_d.png'); Image.fromarray(np.dstack([(n * .5 + .5) * 255, np.clip(s, 0, 1) * 255]).clip(0, 255).astype(np.uint8), 'RGBA').save(WORK / f'{name}_n.png')
     for k, c in (('d', 'dxt1'), ('n', 'dxt5')): subprocess.run(['convert', WORK / f'{name}_{k}.png', '-define', f'dds:compression={c}', '-define', 'dds:mipmaps=12', TEX / f'doomblade_{name}_{k}.dds'], check=True)
 
 
@@ -220,6 +221,7 @@ def main():
     subprocess.run(['convert', '-size', '32x32', 'xc:black', '-define', 'dds:compression=dxt1', TEX / 'doomblade_g.dds'], check=True)
     for s in ('DB_blade_F', 'DB_blade_B', 'DB_guard_F', 'DB_guard_B', 'DB_mask_F', 'DB_mask_B', 'DB_hilt_A', 'DB_hilt_B'):
         k = 'blade' if 'blade' in s else 'hilt'; subprocess.run([T / 'settex', nif, s, f'{t}{k}_d.dds', f'{t}{k}_n.dds', f'{t}g.dds'], check=True)
+    subprocess.run([T / 'nifprune', nif, 'PSYS', 'EmitBox', 'EME_', 'EMC_'], check=True)   # (the greatblade's old souls)
     subprocess.run(['cp', nif, MESH / 'doomblade.nif'], check=True)
 
 

@@ -81,8 +81,8 @@
     <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
     <linearLowerLimit x="0" y="0" z="0"/>
     <linearUpperLimit x="0" y="0" z="0"/>
-    <angularLowerLimit x="-0" y="-0.03" z="-0.02"/>
-    <angularUpperLimit x="0.03" y="0.03" z="0.02"/>
+    <angularLowerLimit x="-0" y="-0.02" z="-0.02"/>
+    <angularUpperLimit x="0.03" y="0.02" z="0.02"/>
     <linearStiffness x="0" y="0" z="0"/>
     <angularStiffness x="0" y="0" z="0"/>
     <linearDamping x="0" y="0" z="0"/>
@@ -104,8 +104,8 @@
     <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
     <linearLowerLimit x="0" y="0" z="0"/>
     <linearUpperLimit x="0" y="0" z="0"/>
-    <angularLowerLimit x="-0.015" y="-0.07" z="-0.05"/>
-    <angularUpperLimit x="0.08" y="0.07" z="0.05"/>
+    <angularLowerLimit x="-0.015" y="-0.04" z="-0.05"/>
+    <angularUpperLimit x="0.07" y="0.04" z="0.05"/>
     <linearStiffness x="0" y="0" z="0"/>
     <angularStiffness x="0" y="0" z="0"/>
     <linearDamping x="0" y="0" z="0"/>
@@ -127,8 +127,8 @@
     <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
     <linearLowerLimit x="0" y="0" z="0"/>
     <linearUpperLimit x="0" y="0" z="0"/>
-    <angularLowerLimit x="-0.025" y="-0.09" z="-0.07"/>
-    <angularUpperLimit x="0.11" y="0.09" z="0.07"/>
+    <angularLowerLimit x="-0.025" y="-0.05" z="-0.07"/>
+    <angularUpperLimit x="0.09" y="0.05" z="0.07"/>
     <linearStiffness x="0" y="0" z="0"/>
     <angularStiffness x="0" y="0" z="0"/>
     <linearDamping x="0" y="0" z="0"/>
@@ -150,8 +150,8 @@
     <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
     <linearLowerLimit x="0" y="0" z="0"/>
     <linearUpperLimit x="0" y="0" z="0"/>
-    <angularLowerLimit x="-0.03" y="-0.1" z="-0.08"/>
-    <angularUpperLimit x="0.13" y="0.1" z="0.08"/>
+    <angularLowerLimit x="-0.03" y="-0.055" z="-0.08"/>
+    <angularUpperLimit x="0.1" y="0.055" z="0.08"/>
     <linearStiffness x="0" y="0" z="0"/>
     <angularStiffness x="0" y="0" z="0"/>
     <linearDamping x="0" y="0" z="0"/>
@@ -173,8 +173,8 @@
     <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
     <linearLowerLimit x="0" y="0" z="0"/>
     <linearUpperLimit x="0" y="0" z="0"/>
-    <angularLowerLimit x="-0.035" y="-0.11" z="-0.09"/>
-    <angularUpperLimit x="0.14" y="0.11" z="0.09"/>
+    <angularLowerLimit x="-0.035" y="-0.06" z="-0.09"/>
+    <angularUpperLimit x="0.11" y="0.06" z="0.09"/>
     <linearStiffness x="0" y="0" z="0"/>
     <angularStiffness x="0" y="0" z="0"/>
     <linearDamping x="0" y="0" z="0"/>
@@ -196,8 +196,8 @@
     <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
     <linearLowerLimit x="0" y="0" z="0"/>
     <linearUpperLimit x="0" y="0" z="0"/>
-    <angularLowerLimit x="-0.04" y="-0.12" z="-0.1"/>
-    <angularUpperLimit x="0.14" y="0.12" z="0.1"/>
+    <angularLowerLimit x="-0.04" y="-0.065" z="-0.1"/>
+    <angularUpperLimit x="0.11" y="0.065" z="0.1"/>
     <linearStiffness x="0" y="0" z="0"/>
     <angularStiffness x="0" y="0" z="0"/>
     <linearDamping x="0" y="0" z="0"/>
@@ -219,8 +219,8 @@
     <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
     <linearLowerLimit x="0" y="0" z="0"/>
     <linearUpperLimit x="0" y="0" z="0"/>
-    <angularLowerLimit x="-0.045" y="-0.13" z="-0.11"/>
-    <angularUpperLimit x="0.15" y="0.13" z="0.11"/>
+    <angularLowerLimit x="-0.045" y="-0.07" z="-0.11"/>
+    <angularUpperLimit x="0.12" y="0.07" z="0.11"/>
     <linearStiffness x="0" y="0" z="0"/>
     <angularStiffness x="0" y="0" z="0"/>
     <linearDamping x="0" y="0" z="0"/>
@@ -242,8 +242,8 @@
     <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
     <linearLowerLimit x="0" y="0" z="0"/>
     <linearUpperLimit x="0" y="0" z="0"/>
-    <angularLowerLimit x="-0.05" y="-0.14" z="-0.12"/>
-    <angularUpperLimit x="0.16" y="0.14" z="0.12"/>
+    <angularLowerLimit x="-0.05" y="-0.075" z="-0.12"/>
+    <angularUpperLimit x="0.13" y="0.075" z="0.12"/>
     <linearStiffness x="0" y="0" z="0"/>
     <angularStiffness x="0" y="0" z="0"/>
     <linearDamping x="0" y="0" z="0"/>

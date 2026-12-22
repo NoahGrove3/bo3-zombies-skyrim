@@ -80,7 +80,8 @@ namespace coa::Arcana
 			const float firstSummon = me.cls == coffer::kSummoner && me.rung == 1 ? 0.5f : 1.0f;
 			// (Noah, Dec 10: the Alchemist Set's Tier I and Quickhand Elixir carried over to the six spells - 15% and 25% less magicka)
 			const float alch = me.cls == coffer::kAlchemist ? (Kit::ArmourTier(coffer::kAlchemist) >= 1 ? 0.85f : 1.0f) * Perks::FlaskCostMult() : 1.0f;
-			sp->data.costOverride = std::max(1, static_cast<int>(std::lround(TierSpellCost(ups) * (Concentration(a_index) ? 0.2f : 1.0f) * Difficulty::Mana() * firstSummon * Kit::AuraCostMult() * alch * (Echo::WearsRobes() ? 0.75f : 1.0f))));  // (one cost for every spell at a tier; a stream's is a second's)
+			if (sp->GetSpellType() == RE::MagicSystem::SpellType::kLesserPower) sp->data.costOverride = 0;   // (a shout costs its cooldown, never magicka)
+			else sp->data.costOverride = std::max(1, static_cast<int>(std::lround(TierSpellCost(ups) * (Concentration(a_index) ? 0.2f : 1.0f) * Difficulty::Mana() * firstSummon * Kit::AuraCostMult() * alch * (Echo::WearsRobes() ? 0.75f : 1.0f))));  // (one cost for every spell at a tier; a stream's is a second's)
 		}
 	}
 
@@ -95,7 +96,9 @@ namespace coa::Arcana
 		for (std::size_t i = 0; i < coffer::kSpells.size(); ++i) {
 			const auto& s = coffer::kSpells[i];
 			auto*       sp = dh->LookupForm<RE::SpellItem>(s.id, s.plugin);
-			if (sp && sp->GetSpellType() != RE::MagicSystem::SpellType::kSpell) {
+			// (Dec 22, found in his game: the Doomcaller's six shouts are lesser powers on the shout button - left out here, none could ever be learned)
+			const bool shout = sp && s.cls == coffer::kSpellsword && std::string_view(s.plugin) == gen::kPlugin && sp->GetSpellType() == RE::MagicSystem::SpellType::kLesserPower;
+			if (sp && !shout && sp->GetSpellType() != RE::MagicSystem::SpellType::kSpell) {
 				logger::info("arcana: {} is not a spell you cast (an ability or power) - left out", s.name);
 				sp = nullptr;  // (an ability can't be cast: it would sit in the Magic menu doing nothing)
 			}
