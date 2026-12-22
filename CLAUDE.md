@@ -1789,3 +1789,5 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   moving around": its cloak on 56 cloth bones for FSMP (tools/doomcape.py; tested on Bullet with FSMP's own settings, tools/capesim.cpp, `doomarmour.py cape`), kept off the body by hidden
   shapes; the cloth meshes (armour/doomcaller/cloth) worn only where FSMP is installed (Classes::ClothCloak), the plain ones otherwise - no new requirement. "I think the best visually
   is the doomcaller class you just made. Can you make sure the other 3 classes have the same level of quality for the visuals, weapons and spells?" - the audit in notes/class_quality_dec22.md.
+  The cape **installed with the game closed** (Dec 22, 14:06: build a304d6c's plugin, the 16 cloth meshes, DoomcallerCloak.xml; the plugin before it in D:\un_tmp\backup_dec22_cloth); its clip sent, **not seen in
+  game yet**. Asked: Skyrim's own spell art remade too?, new armour for the three?, which class first.
