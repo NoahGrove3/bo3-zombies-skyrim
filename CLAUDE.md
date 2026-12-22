@@ -11,6 +11,8 @@ Latest: Dec 6-7, 2026 ("I keep having to repeat myself").
 - **Hyper realistic.** It should look like Skyrim with modern-level visuals. Build it from
   Skyrim's own full-resolution effect textures and models (or our own made to the same
   standard). Never blurry, low resolution, or flat-shaded.
+- **The standard (Dec 21, 23:20):** the Battle-mage's Arcane serpents, Void Rift and Javelin hit (tools/voidlook.py) - "this is the direction I want to go" for
+  all weapons and spells: 3D bodies, never paper thin; realistic; hits with a punch; its own sounds.
 - **Small particle effects.** Use fine sparks, embers, snow, frost crystals, arcs, motes and
   wisps. Never colored orbs or glowing balls, and never flat cards that read as stickers.
 - **Its shape comes from what it is.** Shape the effect to what makes most sense for the
@@ -1511,6 +1513,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Then (23:04): "the visual effects need to be 3D no paper thin visuals" - every effect a body with depth (round tubes, volumes, solid stone, real smoke), never a flat
   sheet or crossed cards; holds for every effect from here. Round 2 built: tools/voidlook.py (tube, stone, star, dust), sounds tools/voidsounds.py
   (assets/sound/v2/27_Dec21, ElevenLabs), preview with sound tools/glpreview.py - waiting on his word; the game code (weave, ThrowStones, shake, the sounds' rows) after it.
+  (23:20): "These are AMAZING fantastic work!!! Keep them as they are and approve them. If we can make all of the visual effects for my weapons and spells this is
+  the direction I want to go" - all three **approved** with their sounds, nothing changed from the clips. **The standard for every weapon and spell effect from here:**
+  round 2's kit - real forked lightning, smoke carried through a flow, bodies with depth, the ground cracking, stone and a wall of dust thrown, light on what's near,
+  the dead thrown, camera shake, a layered sound on every beat - each effect still its own idea and colour. The game must match the clips.
 - **Coating the sickle, the cast (Dec 21, 22:55):** the arm sweep posed in code "feels clunky and not smooth" - his pick **A, Skyrim's own self-cast** with a
   one-handed weapon out (mlh/mrh_self*, as Oakflesh is cast): the free hand charges and releases, and on the release the coat lights the blade guard to tip.
   Movement::PoseCoatSweep goes.
