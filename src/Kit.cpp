@@ -688,7 +688,7 @@ namespace coa::Kit
 		const float breath = 0.5f + 0.5f * std::sin(clock * 2.1f);   // (one breath every three seconds)
 		const float k = 0.5f + 0.7f * breath + 1.4f * flare;
 		int worn = -1;
-		bool doom = false, mage = false, necro = false;
+		bool doom = false, mage = false, necro = false, alch = false;
 		static constexpr const char* kCls[4] = { "\\summoner\\", "\\destruction\\", "\\alchemist\\", "\\doomcaller\\" };
 		for (const bool first : { false, true }) {
 			auto* root = p->Get3D(first);
@@ -713,13 +713,17 @@ namespace coa::Kit
 					if (lp->emissiveColor && lp->emissiveMult > 0.01f) lp->emissiveMult = 1.05f * (0.55f + 0.45f * breath + 0.9f * flare), necro = true;
 					return RE::BSVisit::BSVisitControl::kContinue;
 				}
+				if (path.find("\\armour\\alchemist\\") != std::string::npos) {   // (Dec 23, the Alchemist Set: its engravings and the brews, and at Legendary its edges and hems, green)
+					if (lp->emissiveColor && lp->emissiveMult > 0.01f) lp->emissiveMult = 1.05f * (0.55f + 0.45f * breath + 0.9f * flare), alch = true;
+					return RE::BSVisit::BSVisitControl::kContinue;
+				}
 				if (path.find("curseofalduin\\armour\\") == std::string::npos || !path.ends_with("_t3.dds")) return RE::BSVisit::BSVisitControl::kContinue;
 				for (int c = 0; c < 4; ++c) if (path.find(kCls[c]) != std::string::npos) worn = c;
 				lp->emissiveMult = 1.6f * k;   // (its own glow, 1.6, as tools/armoursets.py made it)
 				return RE::BSVisit::BSVisitControl::kContinue;
 			});
 		}
-		Gun::SetMist(doom && Cls() == 3 && ArmourTier(3) >= 2 ? "cloak_smoke" : mage && Cls() == 1 && ArmourTier(1) >= 2 ? "robe_mist" : necro && Cls() == 0 && ArmourTier(0) >= 2 ? "shroud_mist" : nullptr);   // (their Tier II: black smoke off the cloak; blue mist and fine sparks off the robe)
+		Gun::SetMist(doom && Cls() == 3 && ArmourTier(3) >= 2 ? "cloak_smoke" : mage && Cls() == 1 && ArmourTier(1) >= 2 ? "robe_mist" : necro && Cls() == 0 && ArmourTier(0) >= 2 ? "shroud_mist" : alch && Cls() == 2 && ArmourTier(2) >= 2 ? "leaf_mist" : nullptr);   // (their Tier II: black smoke off the cloak; blue mist and fine sparks off the robe)
 		if ((check -= a_delta) > 0) return;
 		check = 1.0f;
 		auto* pl = RE::ProcessLists::GetSingleton();

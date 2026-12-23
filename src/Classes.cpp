@@ -4608,7 +4608,7 @@ namespace coa::Classes
 		static const Card kSets[] = {
 			{ "Necromancer Set", "The Necromancer's blackened iron, torn violet shroud, rib-bone collar and horned skull. Its tier sets how many summons you can have out: 1 at Base.", { "Tier I: 2 summons out at once.", "Tier II: 3 summons out at once.", "Tier III: 4 summons out at once." } },
 			{ "Battle-mage Set", "The Battle-mage's midnight robe, engraved steel and star-carved plates.", { "Tier I: your spells cost 10% less magicka.", "Tier II: each spell kill gives back 4% of your magicka.", "Tier III: Overcharge hits 25% harder." } },
-			{ "Alchemist Set", "The Alchemist's armour. Every debuff you lay on the dead lasts longer: 2 s at Base.", { "Tier I: debuffs last 4 s longer.", "Tier II: debuffs last 7 s longer.", "Tier III: debuffs last 10 s longer." } },
+			{ "Alchemist Set", "The Alchemist's leaf bronze and torn green hood, a serpent at the shoulder and corked vials across the chest. Every debuff you lay on the dead lasts longer: 2 s at Base.", { "Tier I: debuffs last 4 s longer.", "Tier II: debuffs last 7 s longer.", "Tier III: debuffs last 10 s longer." } },
 			{ "Doomcaller Set", "The Doomcaller's black leather, hood and torn cloak.", { "Tier I: your shouts recharge 10% faster.", "Tier II: each kill of your sword takes 3 s off a shout instead of 2.", "Tier III: your shouts recharge 25% faster." } },
 		};
 		std::string want;
@@ -6276,7 +6276,7 @@ namespace coa::Classes
 		int n = 0;
 		// (and, his 18:08: "Make sure the cloths like robes or capes have physics on all the class armor sets" - the Battle-mage's robe and cuffs,
 		// tools/robecloth.py)
-		static constexpr std::pair<int, const char*> kCloth[] = { { 3, "doomcaller" }, { 1, "battlemage" }, { 0, "necromancer" } };
+		static constexpr std::pair<int, const char*> kCloth[] = { { 3, "doomcaller" }, { 1, "battlemage" }, { 0, "necromancer" }, { 2, "alchemist" } };
 		for (const auto& [set, dir] : kCloth) for (int t = 0; t < 4 && dh; ++t) {
 			auto* aa = dh->LookupForm<RE::TESObjectARMA>(gen::kClassSetLook[set][0][t], gen::kPlugin);
 			if (!aa) continue;
@@ -6286,7 +6286,7 @@ namespace coa::Classes
 				aa->bipedModels[s].SetModel(path.c_str()), ++n;
 			}
 		}
-		logger::info("classes: the sets' cloaks and robes on cloth physics ({} of 24 meshes)", n);
+		logger::info("classes: the sets' cloaks and robes on cloth physics ({} of 32 meshes)", n);
 	}
 	// (Noah: "the appearance of the armor sets needs to change each upgraded tier" - "Worn to legendary", the hood too) each
 	// piece of the class's set wears its tier's look (Base worn, I its colour, II new trims, III glowing): its addon swapped

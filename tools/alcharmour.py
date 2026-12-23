@@ -215,6 +215,9 @@ if __name__ == '__main__':
     if 'textures' in sys.argv: D.textures()
     if 'nif' in sys.argv: D.nifs()
     if 'gnd' in sys.argv: D.gnd('alchemist')
+    if 'mist' in sys.argv:                                                      # (Tier II) feet at the origin, facing +y; pushed along by src/DoomFx.inl SetMist
+        from doommoves import sysd, psys; r = np.random.default_rng(29); z_ = 16 + 58 * r.random(700) ** 1.4; u_ = r.uniform(-1, 1, 700); P_ = np.array([(leafcloth.atb if i % 5 < 3 else leafcloth.ats if i % 5 == 3 else leafcloth.atl)(a, b if i % 5 < 3 else max(b, 38)) for i, (a, b) in enumerate(zip(u_, z_))], float)
+        psys('leaf_mist', [sysd('PSYS_mist', 'mist', P_, 28, (2.4, .5), (7., 2.4), (5, 3), 5., (.05, .30, .09), .34, 1.0, (0, 0, 1), None, (.3, .5), (.5, 1.9)), sysd('PSYS_mote', 'mote', P_, 36, (1.8, .5), (.28, .10), (8, 5), 9., (.34, 1., .42), .9, 1.6, None, None, (.2, .5), (1, .4))])
     if 'cape' in sys.argv: D.cape()
     if 'look' in sys.argv: alchparts.look()
     if 'reel' in sys.argv or 'still' in sys.argv: alchparts.reel()

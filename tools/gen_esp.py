@@ -2170,7 +2170,7 @@ CS_OWN_SLOT = {}   # (Dec 3: the Elven set is worn on the body slot)
 # (Noah, Nov 27 decision: the Spellsword's legs - the Black Mage trousers and greaves, tools/sslegs.py) its 'boots' are worn on the
 # leg's slot (53) as well as the feet: the mesh is all slot 53 (tools/armoursets.py OWN_SLOT), its addon claims 53 with the feet
 # and calves, so the body's own feet aren't drawn through the greaves
-CS_EXTRA_SLOT = {('spellsword', 'cuirass'): 0x2802, ('summoner', 'cuirass'): 0x2802}   # (Dec 22: the Doomcaller's hood is one with its cuirass: hair, long hair, ears)
+CS_EXTRA_SLOT = {('spellsword', 'cuirass'): 0x2802, ('summoner', 'cuirass'): 0x2802, ('alchemist', 'cuirass'): 0x2802}   # (Dec 22: the Doomcaller's hood is one with its cuirass: hair, long hair, ears)
 # (Noah, 2026-11-26: "the class sets when viewing them in the inventory, they don't have a model") each piece's look on the
 # ground and in the inventory: Skyrim's own for the armour it was made from (the Necromancer's and Arch-Mage's robes and boots,
 # a mage's hood for the hoods, which Skyrim only has on its hooded robes; the Morag Tong's chitin; the Draugr's)
@@ -2181,9 +2181,9 @@ CS_GND = {
     ('destruction', 'cuirass'): ('CurseOfAlduin\\armour\\battlemage\\cuirass_gnd.nif',) * 2,
     ('destruction', 'gauntlets'): ('CurseOfAlduin\\armour\\battlemage\\gauntlets_gnd.nif',) * 2,
     ('destruction', 'boots'): ('CurseOfAlduin\\armour\\battlemage\\boots_gnd.nif',) * 2,
-    ('alchemist', 'cuirass'): ('DLC02\\Armor\\ChitinLight\\CuirassGND.nif', 'DLC02\\Armor\\ChitinLight\\CuirassGND.nif'),
-    ('alchemist', 'gauntlets'): ('DLC02\\Armor\\ChitinLight\\GauntletsGND.nif', 'DLC02\\Armor\\ChitinLight\\GauntletsGND.nif'),
-    ('alchemist', 'boots'): ('DLC02\\Armor\\ChitinLight\\BootsGND.nif', 'DLC02\\Armor\\ChitinLight\\BootsGND.nif'),
+    ('alchemist', 'cuirass'): ('CurseOfAlduin\\armour\\alchemist\\cuirass_gnd.nif',) * 2,
+    ('alchemist', 'gauntlets'): ('CurseOfAlduin\\armour\\alchemist\\gauntlets_gnd.nif',) * 2,
+    ('alchemist', 'boots'): ('CurseOfAlduin\\armour\\alchemist\\boots_gnd.nif',) * 2,
     ('spellsword', 'cuirass'): ('CurseOfAlduin\\armour\\doomcaller\\cuirass_gnd.nif',) * 2,
     ('spellsword', 'gauntlets'): ('CurseOfAlduin\\armour\\doomcaller\\gauntlets_gnd.nif',) * 2,
     ('spellsword', 'boots'): ('CurseOfAlduin\\armour\\doomcaller\\boots_gnd.nif',) * 2,
@@ -2191,7 +2191,7 @@ CS_GND = {
 # (Dec 22, evening: the Battle-mage Set from his picture B, tools/magearmour.py - a robe with its plates, bracers with gloves, greaved boots) its records keep
 # their ids (a save's own pieces stay): 'robes' wears the new cuirass meshes, 'hood' is the gauntlets now
 CS_AS = {(c, a): b for c in ('destruction', 'summoner') for a, b in (('robes', 'cuirass'), ('hood', 'gauntlets'))}   # (and, 22:28, the Necromancer Set, tools/necroarmour.py)
-CS_FULL = ('spellsword', 'destruction', 'summoner')                                       # (sets that cover the whole body and bring their own first-person gloves)
+CS_FULL = ('spellsword', 'destruction', 'summoner', 'alchemist')                                       # (sets that cover the whole body and bring their own first-person gloves)
 for _c, _ps in CLASS_SET.items():
     for _p0 in _ps:
         _p = CS_AS.get((_c, _p0), _p0)

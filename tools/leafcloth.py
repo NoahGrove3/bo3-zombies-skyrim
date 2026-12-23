@@ -39,7 +39,7 @@ def hidden_cloth():
 def hidden_weights(nm, P): return _w(by[nm[len(HID):]], P)
 for k in ('BONES', 'NAMES', 'GRID', 'GROUPS', 'HID', 'XMLPATH', 'LINKS', 'BODY', 'ARMS', 'cloth', 'hidden_cloth', 'hidden_weights'): setattr(B, k, globals()[k])
 def xml(extra): return B.xml(extra).replace("the Necromancer's shroud (tools/shroudcloth.py)", "the Alchemist's cloths (tools/leafcloth.py)").replace('necro_', 'leaf_')
-hidden_shapes, parents, kin, hidden_body, simulate = B.hidden_shapes, B.parents, B.kin, B.hidden_body, B.simulate; MOVES, FPS = B.MOVES, B.FPS
+hidden_shapes = hidden_cloth; parents, kin, hidden_body, simulate = B.parents, B.kin, B.hidden_body, B.simulate; MOVES, FPS = B.MOVES, B.FPS
 if __name__ == '__main__':
     import json; S = simulate(json.load(open(pathlib.Path(__file__).parent.parent / 'build/doomarmour/skel_m.json'))['nodes']); ix = {n: i for i, n in enumerate(S['names'])}
     for a, b, nm in MOVES:
