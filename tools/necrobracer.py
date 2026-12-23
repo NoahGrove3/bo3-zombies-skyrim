@@ -10,8 +10,8 @@ def skullmap(W, w, h, cx, cy, width):
     lo, hi = Q[u].min(0), Q[u].max(0); s = width / (hi[0] - lo[0]); px, py, d = cx + (Q[:, 0] - (lo[0] + hi[0]) / 2) * s, cy + (Q[:, 1] - (lo[1] + hi[1]) / 2) * s, (Q[:, 2] - lo[2]) * s
     H = np.zeros((h, w), np.float32); T = np.stack([px[F], py[F]], 2); dz = d[F].mean(1)
     for k in np.argsort(dz): cv2.fillConvexPoly(H, np.round(T[k] * 8).astype(np.int32), float(dz[k]), cv2.LINE_8, 3)
-    m = np.zeros((h // 4, w // 4), np.uint8); [cv2.circle(m, (int(x * SS / 4), int(y * SS / 4)), int(r * SS / 4), 255, -1) for x, y, r in ((640, 168, 47), (638, 287, 33), (662, 92, 32))]; k = cv2.resize(H, (w // 4, h // 4), interpolation=cv2.INTER_AREA); m[(k <= 0) & (np.arange(h // 4)[:, None] < 90 * SS / 4)] = 0
-    f = cv2.resize(cv2.inpaint(k, m, 5, cv2.INPAINT_NS), (w, h), interpolation=cv2.INTER_CUBIC); mm = cv2.GaussianBlur(cv2.resize(m, (w, h)).astype(np.float32) / 255, (0, 0), 5); return H * (1 - mm) + f * mm   # (the horns' stumps closed over)
+    m = np.zeros((h // 4, w // 4), np.uint8); [cv2.circle(m, (int(x * SS / 4), int(y * SS / 4)), int(r * SS / 4), 255, -1) for x, y, r in ((640, 168, 47), (638, 287, 33))]; k = cv2.resize(H, (w // 4, h // 4), interpolation=cv2.INTER_AREA); m[(k <= 0) & (np.arange(h // 4)[:, None] < 90 * SS / 4)] = 0
+    f = cv2.resize(cv2.inpaint(k, m, 5, cv2.INPAINT_NS), (w, h), interpolation=cv2.INTER_CUBIC); mm = cv2.GaussianBlur(cv2.resize(m, (w, h)).astype(np.float32) / 255, (0, 0), 5); H = H * (1 - mm) + f * mm; H[:100 * SS] = 0; return H   # (the horns' stumps closed over)
 def run(W):
     c = cv2.imread(str(W / 'gauntlets_d.png'), -1); nm = cv2.imread(str(W / 'gauntlets_n.png')); rn, ed = [cv2.imread(str(W / f'gauntlets_{k}.png'), 0) for k in ('rune', 'edge')]
     w, h = (X1 - X0) * SS, (Y1 - Y0) * SS; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32) / SS; C = 655.; P = lambda q: np.round(np.array(q) * SS * 8).astype(np.int32)
@@ -26,7 +26,7 @@ def run(W):
     b = cv2.GaussianBlur(np.random.default_rng(5).normal(0, 1, (h, w)).astype(np.float32), (0, 0), sigmaX=.8, sigmaY=22); b /= b.std(); wear = np.clip(noise(h, w, 90, 6) * .5 + noise(h, w, 34, 7) * .35, -1, 1.4); pits = np.clip(noise(h, w, 9, 9) - 2.1, 0, 1.)
     r_ = np.random.default_rng(12); sc = np.zeros((h, w), np.uint8)
     for _ in range(260): x, y, a, l = r_.uniform(60, 1250), r_.uniform(30, 1230), r_.normal(1.4, .6), r_.uniform(10, 60); cv2.line(sc, (int(x * SS), int(y * SS)), (int((x + l * np.cos(a)) * SS), int((y + l * np.sin(a)) * SS)), int(r_.uniform(40, 170)), 1, cv2.LINE_AA)
-    sc = sc.astype(np.float32) / 255; iron = np.array([43, 41, 42.])[None, None] * (1 + .13 * b + .22 * wear + .55 * sc - .5 * pits)[..., None]; trim = np.array([74, 88, 100.])[None, None] * (1 + .10 * b + .3 * wear + .4 * sc - .4 * pits)[..., None]
+    sc = sc.astype(np.float32) / 255; iron = np.array([34, 32, 33.])[None, None] * (1 + .13 * b + .22 * wear + .55 * sc - .5 * pits)[..., None]; trim = np.array([50, 58, 65.])[None, None] * (1 + .10 * b + .3 * wear + .4 * sc - .4 * pits)[..., None]
     glow = np.zeros((h, w), np.float32); edge = glow.copy()
     def plate(pts, base, rim=13):
         """one iron plate laid over what is there: its shadow, a rounded edge, a worn raised rim with a groove inside it"""
@@ -38,7 +38,7 @@ def run(W):
         for i, y in enumerate((872, 580, 288)):
             q = [(C + sd * a, y + f) for a, f in ((120, 0), (330, -36), (470, -58), (585, -6), (560, 120), (520, 232), (480, 322), (330, 300), (120, 330))]; plate(q, 4 + 2 * i, 11)
             for a, f in ((520, 24), (470, 250)):
-                e = np.hypot(xx - C - sd * a, yy - y - f); m = np.clip(9 - e, 0, 1); H = H * (1 - m) + (20 + 5 * np.sqrt(np.clip(1 - (e / 9) ** 2, 0, 1))) * m; col = col * (1 - .7 * np.exp(-((e - 11) / 2.) ** 2))[..., None]; col = col * (1 - m[..., None]) + np.array([80, 96, 108.]) * m[..., None]
+                e = np.hypot(xx - C - sd * a, yy - y - f); m = np.clip(9 - e, 0, 1); H = H * (1 - m) + (20 + 5 * np.sqrt(np.clip(1 - (e / 9) ** 2, 0, 1))) * m; col = col * (1 - .7 * np.exp(-((e - 11) / 2.) ** 2))[..., None]; col = col * (1 - m[..., None]) + np.array([58, 68, 76.]) * m[..., None]
     half = [(0, 22), (62, 60), (128, 122), (196, 196), (214, 330), (176, 470), (188, 640), (204, 820), (196, 990), (150, 1110), (70, 1190), (0, 1246)]
     m, d = plate([(C + x, y) for x, y in half] + [(C - x, y) for x, y in half[::-1]], 14, 15)
     # --- the knotwork: three strands plaited down the middle, each under the next and over the one after
@@ -48,11 +48,11 @@ def run(W):
     for k in range(3):                                                                        # (each strand's distance and depth at every point; the nearest one is what you see, with a dark line round it)
         ph = 2 * np.pi * (yy - y0) / per + 2 * np.pi * k / 3; dx = np.abs(xx - C - A * fade * np.sin(ph)) / np.sqrt(1 + (A * fade * 2 * np.pi / per * np.cos(ph)) ** 2); z = np.sin(2 * ph); f = (dx < 16.5) & (z > top) & (inside > 0)
         top = np.where(f, z, top); Hk = np.where(f, np.sqrt(np.clip(1 - (dx / 13) ** 2, 0, 1)) * (.8 + .2 * z), Hk); on = np.where(f, np.clip(13 - dx, 0, 1), on); cut = np.where(f, np.clip(1.9 - dx, 0, 1), cut)
-    H += 9 * Hk * m - 4. * cv2.GaussianBlur(cut, (0, 0), 1.); q = np.array([60, 66, 74.])[None, None] * (1 + .12 * b + .3 * wear)[..., None]; col = col * (1 - .6 * bed * (1 - on))[..., None]; col = col * (1 - on[..., None]) + q * on[..., None]
+    H += 9 * Hk * m - 4. * cv2.GaussianBlur(cut, (0, 0), 1.); q = np.array([33, 33, 36.])[None, None] * (1 + .12 * b + .3 * wear)[..., None]; col = col * (1 - .6 * bed * (1 - on))[..., None]; col = col * (1 - on[..., None]) + q * on[..., None]
     col = col * (1 - .7 * cut)[..., None]; glow = np.maximum(glow, cut)
     # --- the skull at its head, the shoulder's own, bone let into the iron
     K = skullmap(W, w, h, C * SS, 282 * SS, 262 * SS) / SS; s_ = (K > 0).astype(np.float32); s_ = cv2.GaussianBlur(s_, (0, 0), 1.); Kb = cv2.GaussianBlur(K, (0, 0), 1.6); K2 = Kb * .30; sh = np.clip(cv2.GaussianBlur(cv2.dilate(s_, np.ones((9, 9))), (0, 0), 14) - s_, 0, 1); col *= (1 - .8 * sh)[..., None]
-    cav = np.clip(1 + (Kb - cv2.GaussianBlur(Kb, (0, 0), 16)) * .035, .22, 1.25); bone = np.array([84, 108, 124.])[None, None] * (cav * (1 + .10 * g + .10 * wear))[..., None]; H = H * (1 - s_) + (20 + K2) * s_; col = col * (1 - s_[..., None]) + bone * s_[..., None]
+    cav = np.clip(1 + (Kb - cv2.GaussianBlur(Kb, (0, 0), 16)) * .035, .22, 1.25); bone = np.array([56, 74, 86.])[None, None] * (cav * (1 + .10 * g + .10 * wear))[..., None]; H = H * (1 - s_) + (20 + K2) * s_; col = col * (1 - s_[..., None]) + bone * s_[..., None]
     edge *= 1 - s_; glow *= 1 - s_
     H = cv2.GaussianBlur(H, (0, 0), 1.1); ao = np.clip(1 + (H - cv2.GaussianBlur(H, (0, 0), 9)) * .045, .6, 1.18); col = np.clip(col * ao[..., None], 0, 255)
     gx, gy = cv2.Sobel(H, cv2.CV_32F, 1, 0) / 8 * SS, cv2.Sobel(H, cv2.CV_32F, 0, 1) / 8 * SS; N = np.dstack([-gx, gy * SGN, np.ones_like(gx)]); N /= np.linalg.norm(N, axis=2, keepdims=True)

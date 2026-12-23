@@ -681,7 +681,7 @@ for key, label, text, cost, tiers, at in NECRO_SUMMONS:
         # (Dec 16, his test: the ghost "a normal guy casting spells", the wolves running off and roaming) their factions, AI and
         # packages no longer the template's: ours - aggressive, foolhardy, helps friends and allies, following you (Skyrim's
         # HowlSummonedWolfFollowPlayer); the ghosts Skyrim's own ghost warriors, not bandit mages
-        struct.pack_into('<H', acbs, 18, 0x1F3F & ~(0x4 | 0x10 | 0x20))
+        struct.pack_into('<H', acbs, 18, 0x1F3F & ~(0x4 | 0x10 | 0x20 | (0x8 if key == 'draugr' else 0)))   # (Dec 23, his game: your own draugr shouted you off your feet, Fus Ro Da - no shouts for them)
         recs['NPC_'].append(record('NPC_', fid('NPC_', f'necro_{key}_{t}'), [sub('EDID', z(f'COA_Necro_{key}_{t}')), sub('OBND', tsub('npc_draugr', 'OBND')), sub('ACBS', bytes(acbs)),
              sub('TPLT', struct.pack('<I', tmpl)), sub('RNAM', tsub('npc_draugr', 'RNAM')), sub('AIDT', struct.pack('<8BIII', 1, 4, 50, 0, 0, 2, 0, 0, 0, 0, 0)),
              sub('PKID', struct.pack('<I', 0x0010ACD1)), sub('CNAM', tsub('npc_draugr', 'CNAM')), sub('FULL', z({'wolves': 'Spectral Wolf'}.get(key, label.replace('Raise ', '')))), sub('DATA', b''), sub('DNAM', tsub('npc_draugr', 'DNAM')),

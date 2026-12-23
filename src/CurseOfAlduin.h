@@ -1092,6 +1092,7 @@ namespace coa
 		bool                  BakedAt(std::string_view a_name, const RE::NiPoint3& a_at, float a_k = kBakedScale, float a_delay = 0.0f);
 		float                 BakedHalfWidth(std::string_view a_name);   // (the workshop's units: to size one to a reach)
 		void                  StartFromNow(RE::NiAVObject* a_root);   // (Dec 21) a placed model's controllers counted from now
+		void                  SummonGone(const RE::NiPoint3& a_feet);   // (Dec 23: one of your undead let go - its body falls to shreds of violet soul, src/NecroFx.inl)
 		void                  PsysFxAt(const std::string& a_model, const RE::NiPoint3& a_at, float a_scale, float a_delay, float a_life, const RE::NiPoint3& a_dir = { 0, 1, 0 });   // (Dec 20) one of our particle effects placed for a while
 		void                  QueueFx(std::string a_path, const RE::NiPoint3& a_at, float a_scale, float a_delay, float a_life, bool a_flat);   // one of our effect models (or its effects-map stand-ins) set off at a point   // a cyclone of an element carried along the ground (FireCyclone's, any look)
 		void                  FireCyclone(const RE::NiPoint3& a_from, const RE::NiPoint3& a_fwd, float a_dist, float a_life, float a_share, std::function<void(RE::Actor*)> a_touch, std::function<void(const RE::NiPoint3&)> a_burst);  // a tornado of violet fire carried along the ground

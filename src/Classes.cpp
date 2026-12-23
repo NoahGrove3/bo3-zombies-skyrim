@@ -2003,7 +2003,7 @@ namespace coa::Classes
 				});
 			}
 			a->StopCombat();
-			Gun::FxBlast("dark", a->GetPosition() + RE::NiPoint3{ 0, 0, 50.0f });
+			Gun::SummonGone(a->GetPosition());   // (Dec 23, his game: calling a fifth sent the oldest away in a red blast)
 			Console(a, "SetPlayerTeammate 0");
 			Director::PurgeLater(a);   // (Dec 6, the crashes: deleted only once the game has let it go)
 		}
@@ -2064,7 +2064,7 @@ namespace coa::Classes
 				const RE::NiPoint3 at = a->GetPosition();
 				if (auto* t = RaiseAlly(p, base, at, secs, hp, risen ? 12 : pt.level >= 2 ? 3 : 2)) {
 					if (risen) RisenLook(t, secs);
-					Gun::FxBlast("dark", at + RE::NiPoint3{ 0, 0, 40.0f });
+					if (risen) Gun::SummonGone(at); else Gun::FxBlast("dark", at + RE::NiPoint3{ 0, 0, 40.0f });
 					a->Disable();  // (the body it rose from is gone)
 					static int told = 0;
 					if (told++ < 10) logger::info("classes: Reanimate - {} rises as your thrall for {:.0f} s", t->GetName(), secs);
@@ -2409,7 +2409,7 @@ namespace coa::Classes
 			}
 			for (auto& h : RE::ProcessLists::GetSingleton()->highActorHandles) {  // (any left over: banished)
 				if (auto a = h.get(); a && !a->IsDead() && a->IsCommandedActor() && a->GetCommandingActor().get() == p) {
-					Gun::FxBlast("dark", a->GetPosition() + RE::NiPoint3{ 0, 0, 50.0f });
+					Gun::SummonGone(a->GetPosition());
 					a->KillImmediate(), ++n;
 				}
 			}

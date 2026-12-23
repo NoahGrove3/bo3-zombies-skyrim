@@ -235,6 +235,14 @@ namespace
 	}
 }
 
+// ---- one of your undead let go (its time is up, or a newer one takes its place): it comes apart into shreds of violet soul
+void SummonGone(const RE::NiPoint3& a_feet)
+{
+	Smoke("soul_shreds", a_feet, 1.0f, 2.0f);
+	Sfx(gen::Sound::sx_nc_drink, &a_feet, 0.6f, 0.08f);
+	FlashLight(gen::kLightVoid, a_feet + RE::NiPoint3{ 0, 0, 80.0f }, 0.3f, 1.2f, 0.0f);
+}
+
 // ---- the summoned dead climb out of the ground: it splits and burns violet, the earth is thrown, and the body heaves itself up and out. a_who: the body, once there is one
 void GraveRise(const RE::NiPoint3& a_at, float a_size, std::function<RE::Actor*()> a_who)
 {

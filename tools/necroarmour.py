@@ -265,7 +265,7 @@ def tone(pc, c):
     """(Dec 23, his game: in the sun the shroud paled to a dusty mauve, the hood lighter than the cloak) every violet cloth deeper and truer, the hood brought down to the cloak"""
     if pc not in ('cuirass', 'hood'): return c
     q = c[..., :3].astype(np.float32); L = q.mean(2, keepdims=True); v = np.clip((np.minimum(q[..., 0], q[..., 2]) - q[..., 1] - 2) / 6, 0, 1)[..., None]
-    d = (L + (q - L) * 1.75) * [.96, .86, 1.10] * (.70 if pc == 'hood' else .88); o = c.copy(); o[..., :3] = np.clip(q * (1 - v) + d * v, 0, 255); return o
+    d = (L + (q - L) * 1.45) * [.80, .84, 1.10] * (.62 if pc == 'hood' else .78); o = c.copy(); o[..., :3] = np.clip(q * (1 - v) + d * v, 0, 255); return o
 D.TONE = tone
 def pack(ps):
     """every part laid in its sheet, tallest first, each in the lowest place it fits (a skyline)"""
