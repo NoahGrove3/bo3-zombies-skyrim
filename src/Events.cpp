@@ -391,6 +391,7 @@ namespace coa
 				}
 				const bool tr = trace < 240;
 				auto       T = [&](const char* a_what) {
+                    Watchdog::Doing(a_what);
                     if (tr) {
                         logger::info("tick {} {}", trace, a_what);
                     }
@@ -486,6 +487,7 @@ namespace coa
 					T("ground");
 					Ground::Tick(a_delta);   // (Noah: "anything that is floating should be fixed for the whole map")
 					T("done");
+					Watchdog::Doing(nullptr);
 				} catch (const std::exception& e) {
 					logger::error("tick: {}", e.what());
 				}

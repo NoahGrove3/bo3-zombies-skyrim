@@ -245,6 +245,18 @@ namespace coa
 				Gun::DevMagOff(a != "off", x, y, z);
 				return;
 			}
+			if (cmd == "bytes") {   // bytes <offset> <length>: that stretch of the running game's code, for reading a crash (hex, beside our log)
+				std::size_t rva = 0, len = 256;
+				in >> std::hex >> rva >> len;
+				len = std::min<std::size_t>(len, 0x4000);
+				std::vector<std::uint8_t> b(len);
+				SIZE_T got = 0;
+				::ReadProcessMemory(::GetCurrentProcess(), reinterpret_cast<const void*>(REL::Module::get().base() + rva), b.data(), len, &got);
+				std::string h;
+				for (SIZE_T i = 0; i < got; ++i) h += fmt::format("{:02X}", b[i]);
+				logger::info("bytes {:X} {}", rva, h);
+				return;
+			}
 			if (cmd == "handful") {   // handful <n> [dist]: that many raised together before you, by one portal
 				int n = 4;
 				float d = 700.0f;

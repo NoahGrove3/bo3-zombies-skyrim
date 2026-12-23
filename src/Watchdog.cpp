@@ -346,6 +346,8 @@ namespace coa::Watchdog
 			return EXCEPTION_CONTINUE_EXECUTION;
 		}
 
+		std::atomic<const char*> g_doing{ nullptr };
+		std::atomic<DWORD>       g_doingOn{ 0 };
 		// a crash: where it happened and what is on that thread's stack (module + offset), written before the game dies
 		LONG CALLBACK OnCrash(EXCEPTION_POINTERS* a_info)
 		{
@@ -362,6 +364,16 @@ namespace coa::Watchdog
 				a_info->ExceptionRecord->ExceptionInformation[0] ? "writing" : "reading", a_info->ExceptionRecord->ExceptionInformation[1], ::GetCurrentThreadId(),
 				::GetCurrentThreadId() == g_main.load() ? " (the game's main thread)" : "");
 			logger::critical("crash: rax {:X} rbx {:X} rcx {:X} rdx {:X} rsi {:X} rdi {:X} r8 {:X} r9 {:X}", ctx->Rax, ctx->Rbx, ctx->Rcx, ctx->Rdx, ctx->Rsi, ctx->Rdi, ctx->R8, ctx->R9);
+			// (Dec 23: the detection job's crashes) what our own frame was doing at that moment, and what the two records in hand held
+			logger::critical("crash: ours was at '{}' (thread {})", g_doing.load() ? g_doing.load() : "nothing", g_doingOn.load());
+			for (const auto& [n, at] : { std::pair{ "rdx", ctx->Rdx }, std::pair{ "rdi", ctx->Rdi }, std::pair{ "rcx", ctx->Rcx } }) {
+				std::array<std::uint32_t, 24> w{};
+				SIZE_T got = 0;
+				if (at < 0x10000 || !::ReadProcessMemory(::GetCurrentProcess(), reinterpret_cast<const void*>(at), w.data(), sizeof(w), &got) || got != sizeof(w)) continue;
+				std::string b;
+				for (auto v : w) b += fmt::format("{:08X} ", v);
+				logger::critical("crash: at {}: {}", n, b);
+			}
 			const auto* sp = reinterpret_cast<const DWORD64*>(ctx->Rsp);
 			int         shown = 0;
 			for (int i = 0; i < 2048 && shown < 40; ++i) {
@@ -382,6 +394,7 @@ namespace coa::Watchdog
 
 	void WorldLoaded() { g_tickDue = NowMs() + 15000; }
 	void PlayerTicked() { g_tickDue = 0; }
+	void Doing(const char* a_what) { g_doing = a_what, g_doingOn = ::GetCurrentThreadId(); }
 
 	void Beat()
 	{

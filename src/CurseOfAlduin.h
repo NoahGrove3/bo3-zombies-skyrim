@@ -1436,6 +1436,7 @@ namespace coa
 		void Beat();   // a frame was drawn (from Present)
 		void WorldLoaded();   // a load finished: the player should update soon
 		void PlayerTicked();  // it did
+		void Doing(const char* a_what);   // (Dec 23) what our frame is at, for the crash log
 		void Start(bool a_onMainThread);  // the thread that logs where the game is stuck when frames stop
 	}
 
