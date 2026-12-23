@@ -27,6 +27,13 @@ def tear(k):
         for i in range(n + 1): L.append('v %.3f %.3f %.3f %.4f %.4f %.4f %.4f %.4f 1' % (*R[cl(i)], i / n * 5, q * 1.9, *g))
     for m in range(M - 1):
         for i in range(n): b = m * (n + 1) + i; L += [f't {b} {b + n + 1} {b + n + 2}', f't {b} {b + n + 2} {b + 1}']
+    # (Dec 23, 16:32: the sky showed through its far end as a pale dot) closed there by the same black rock
+    e_ = ringp(1., 1.02); ec = e_.mean(0)
+    for u in (.6, .25, .0):
+        g = np.array(D) * .10 * u + .002
+        for i in range(n + 1): q_ = ec + (e_[cl(i)] - ec) * u - np.array([0, 5 * (1 - u), 0]); L.append('v %.3f %.3f %.3f %.4f %.4f %.4f %.4f %.4f 1' % (*q_, i / n * 5 * u, 1.9 + (1 - u) * .4, *g))
+    for m in range(M - 1, M + 2):
+        for i in range(n): b = m * (n + 1) + i; L += [f't {b} {b + n + 1} {b + n + 2}', f't {b} {b + n + 2} {b + 1}']
     # a breath of dark mist sliding down the walls; what turns in it is its own model (portal_vortex, portal_deep), spun by the game
     m_ = 17; L.append(f'shape Mist tex={WISP} color={f2(D)},1 scale=1.5 blend=add uscroll=-6.1 vscroll=-1.7')
     for m in range(m_):

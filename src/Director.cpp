@@ -6139,8 +6139,19 @@ namespace coa
 		bool IsOurBase(RE::Actor* a)
 		{
 			auto* base = a ? a->GetActorBase() : nullptr;
-			auto* file = base ? base->GetFile(0) : nullptr;
-			return file && file->GetFilename() == gen::kPlugin;
+			const auto ours = [](RE::TESForm* f) { auto* file = f ? f->GetFile(0) : nullptr; return file && file->GetFilename() == gen::kPlugin; };
+			if (ours(base)) return true;
+			// (Dec 23, 17:14, his game: four of the dead from a save stood round you for good, by day and night, and no sweep knew them) one made from
+			// a template wears a base made up on the spot, of no file: what it was made from is asked instead
+			if (!base || (base->GetFormID() >> 24) != 0xFF) return false;
+			if (auto* x = a->extraList.GetByType<RE::ExtraLeveledCreature>(); x && (ours(x->originalBase) || ours(x->templateBase))) return true;
+			RE::TESForm* f = base->baseTemplateForm;
+			for (int k = 0; f && k < 8; ++k) {
+				if (ours(f)) return true;
+				auto* n = f->As<RE::TESNPC>();
+				f = n ? n->baseTemplateForm : nullptr;
+			}
+			return false;
 		}
 
 		// Undead left over from a save (raised in an earlier session, so not on our books): they would be
@@ -6160,6 +6171,13 @@ namespace coa
 				}
 				// (Noah, 2026-11-23: "the wolf summon spawns a wolf then it disappears after 5 seconds") the Summoner's summons are
 				// ours by their base record too: anything conjured, commanded or following you is never a stray
+				if (static int told = 0; told < 12) if (auto a = h.get(); a && a.get() != a_player && !g_ours.contains(a->GetFormID()) && (a->GetFormID() >> 24) == 0xFF && !a->IsDisabled()) {
+					static std::unordered_set<RE::FormID> said;
+					auto* b = a->GetActorBase();
+					auto* x = a->extraList.GetByType<RE::ExtraLeveledCreature>();
+					if (said.insert(a->GetFormID()).second) ++told, logger::info("stray? {:08X} {} base {:08X} from {:08X} / {:08X} template {:08X} ours {} commanded {} teammate {} ai {}", a->GetFormID(), a->GetName(), b ? b->GetFormID() : 0,
+						x && x->originalBase ? x->originalBase->GetFormID() : 0, x && x->templateBase ? x->templateBase->GetFormID() : 0, b && b->baseTemplateForm ? b->baseTemplateForm->GetFormID() : 0, IsOurBase(a.get()), a->IsCommandedActor(), a->IsPlayerTeammate(), a->IsAIEnabled());
+				}
 				if (auto a = h.get(); a && a.get() != a_player && !g_ours.contains(a->GetFormID()) && IsOurBase(a.get()) && !a->IsDisabled() &&
 					!a->IsCommandedActor() && !a->IsPlayerTeammate()) {
 					Vanish(a.get());
