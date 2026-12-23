@@ -1140,6 +1140,8 @@ namespace coa
 		void                  RedStrike(const RE::NiPoint3& a_at);                 // (elites and bosses arrive) a blood-red bolt of lightning onto the ground
 		// (Dec 22, src/NecroFx.inl) the cursed portal each of the night's dead arrives by (red and bigger for elites and bosses), and the Necromancer's moves, as approved
 		unsigned              OpenPortal(const RE::NiPoint3& a_at, const RE::NiPoint3& a_toward, bool a_great, float a_longer = 0.0f);   // the night's dead arrive (Dec 22); a_longer: seconds it stands open past one arrival's; 0 when none was opened
+		void                  HeavePortal(unsigned a_id);   // (Dec 23) one comes through it now: the mouth heaves
+		RE::NiPoint3          SummonFloor(const RE::NiPoint3& a_aim);   // (Dec 23) the floor under where you aim, for one called up there: never on a body or in the air
 		void                  HoldPortal(unsigned a_id, float a_secs);
 		void                  NecroMarkOn(RE::Actor* a_a, float a_secs);   // Death Mark's three hooks, for so long
 		void                  NecroMarkOff(RE::Actor* a_a);

@@ -1833,3 +1833,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   1 base and max being 4 legendary and the perk can make it 5 total." - the Necromancer Set **approved**; its bonuses now 5 / 10 / 15 / 20% less damage and **1 / 2 / 3 / 4 summon slots** (this replaces the cheaper, longer
   and harder-hitting summons, and the flat 4), Pack Leader Mead one more, 5 at most (NecroSlots; the spell's Bonelord takes one, the greatblade's own and the risen dead none; a Legendary pair needs two slots); **Soul Rip**
   also takes the soul of the marked who died in the last 3 s - the bone hooks stay in the body meanwhile - and a light blow that kills outright marks as it lands.
+  (Dec 23, 12:07) "I like B for the alchemist armor set" - the Alchemist's armour **B** (references/alchemist/armor_sheet_b.png: leaf bronze, a serpent-head shoulder, a vial strap, a green waist cloth). The portal "looks good but I
+  think it needs some more oomf while it's sitting there open and enemies popping out of it, also make it a darker green color and instead of a solid image it should look like a real portal and the placement of the portals
+  should be smart around the world so they aren't spawning surrounding the player within 10m" - a turning tunnel you look down into, a ring of stones round it, the mouth heaving as each comes out; never within 10 m, each wave
+  from about one side of you. (12:15) "the necromancer summons look like they spawn floating in the air that needs to be fixed" - they rise on the floor under where you aim, never at a foe's chest height or up a wall.

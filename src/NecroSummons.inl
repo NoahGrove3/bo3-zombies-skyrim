@@ -104,7 +104,9 @@ bool NecroCast(RE::FormID a_spell)
 	// first, and the undead steps out of it as it turns
 	for (int i = 0; i < want; ++i) {
 		const float yaw = p->GetAngleZ() + 1.5708f, s = want > 1 ? (i ? 90.0f : -90.0f) : 0.0f;
-		const RE::NiPoint3 to = at + RE::NiPoint3{ std::sin(yaw) * s, std::cos(yaw) * s, 0 };
+		// (Dec 23: they rose floating) on the floor there, each its own; one whose floor is far off the other's (a ledge, a wall's foot) stands by the other
+		RE::NiPoint3 to = Gun::SummonFloor(at + RE::NiPoint3{ std::sin(yaw) * s, std::cos(yaw) * s, 0 });
+		if (const auto mid = Gun::SummonFloor(at); std::abs(to.z - mid.z) > 90.0f) to = mid + RE::NiPoint3{ std::sin(yaw) * s * 0.35f, std::cos(yaw) * s * 0.35f, 0 };
 		// (Dec 22, 22:09, approved) no portal now: the ground splits and it climbs out (src/NecroFx.inl GraveRise)
 		auto who = std::make_shared<RE::ActorHandle>();
 		Gun::GraveRise(to, 1.0f, [who] { return who->get().get(); });

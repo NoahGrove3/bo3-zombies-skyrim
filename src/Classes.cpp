@@ -5574,7 +5574,7 @@ namespace coa::Classes
 			if (auto* wolf = SoulWolf(); wolf && wolf->race && base->race && base->race->data.unarmedDamage > 0.0f) dmg = kCatStrength * wolf->race->data.unarmedDamage / base->race->data.unarmedDamage;
 			const float z = p->GetAngleZ();
 			// (Dec 13 on film: the Bone Colossus rising 2.4 m off, its portal and flames filled the whole view blue - it rises 7 m ahead)
-			const RE::NiPoint3 at = p->GetPosition() + RE::NiPoint3{ std::sin(z) * 500.0f, std::cos(z) * 500.0f, 0.0f };
+			const RE::NiPoint3 at = Gun::SummonFloor(p->GetPosition() + RE::NiPoint3{ std::sin(z) * 500.0f, std::cos(z) * 500.0f, 60.0f });   // (Dec 23: on the floor there, never in the air over a slope)
 			if (!a_spell) ++g_soulPending;
 			// (Noah, Nov 27 final: "the spectral cat should spawn from skyrims purple portals") Skyrim's own conjuring portal opens
 			// first, and the cat steps out of it as it turns

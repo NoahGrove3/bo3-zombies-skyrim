@@ -318,7 +318,7 @@ void GraveRise(const RE::NiPoint3& a_at, float a_size, std::function<RE::Actor*(
 // ---- the cursed portal (Dec 22, 19:30, his pick "Cursed portal"): a ragged tear of green opens in the air, one of the dead comes out of it, it snaps shut; an elite's or a boss's red and bigger
 namespace
 {
-	struct CursedPortal { Piece tear, ground; RE::NiPoint3 at; RE::NiMatrix3 r; float t = 0, size = 1; bool red = false; unsigned did = 0; float hold = 1.75f, lit = 0; unsigned id = 0; };   // (hold: how long it stands open - Dec 23, as long as the dead keep coming out of it)
+	struct CursedPortal { Piece tear, ground, vortex, deep, orbit; float spin = 0, near = 0, heave = -9.0f; int heaves = 0; RE::NiPoint3 at; RE::NiMatrix3 r; float t = 0, size = 1; bool red = false; unsigned did = 0; float hold = 1.75f, lit = 0; unsigned id = 0; };   // (hold: how long it stands open - Dec 23, as long as the dead keep coming out of it)
 	unsigned g_portalIds = 0;
 	std::vector<std::unique_ptr<CursedPortal>> g_portals;
 	constexpr float kPortOpen = 0.34f, kPortHold = 1.75f, kPortShut = 0.13f;
@@ -357,16 +357,30 @@ namespace
 				RE::NiMatrix3 m = o.r;
 				const float   dp = 0.35f + 0.65f * std::min(1.0f, x);
 				for (int i = 0; i < 3; ++i) m.entry[i][0] *= x, m.entry[i][1] *= dp, m.entry[i][2] *= h;
-				o.tear.Light(std::min(1.0f, q * 9));
+				// (Dec 23, 12:07: "some more oomf while it's sitting there open and enemies popping out of it ... look like a real portal") each one through
+				// throws the mouth wider for a moment, brighter with it; inside, two wound sheets of arms turn at their own pace, made round and laid on the
+				// mouth's shape; broken stone rides round it (tools/deadportal.py: the same numbers)
+				const float hq = q - o.heave, hv = hq >= 0 && hq < 2 ? 0.17f * std::exp(-hq * 5.5f) * std::cos(hq * 13) : 0.0f, near = hq > -0.2f && hq < 2 ? std::exp(-std::abs(hq) * 4) : 0.0f;
+				for (int i = 0; i < 3; ++i) m.entry[i][0] *= 1 + hv, m.entry[i][2] *= 1 + hv * 0.6f;
+				o.tear.Light(std::min(1.0f, q * 9) * (1 + 0.55f * near));
 				o.tear.Place(o.at, m, z);
-			} else if (once(6, 0)) o.tear.Gone();
+				RE::NiMatrix3 rnd = m;   // (from round to the mouth's own oval: 44 and 86 over 60)
+				for (int i = 0; i < 3; ++i) rnd.entry[i][0] *= 44.0f / 60.0f, rnd.entry[i][2] *= 86.0f / 60.0f;
+				const RE::NiPoint3 mid = o.at + m * RE::NiPoint3{ 0, 0, 78.0f * z };
+				auto spin = [](float a) { RE::NiMatrix3 y; const float c = std::cos(a), s = std::sin(a); y.entry[0][0] = c, y.entry[0][1] = 0, y.entry[0][2] = s, y.entry[1][0] = 0, y.entry[1][1] = 1, y.entry[1][2] = 0, y.entry[2][0] = -s, y.entry[2][1] = 0, y.entry[2][2] = c; return y; };
+				const float lit = std::min(1.0f, q * 5) * (1 + 0.5f * near);
+				o.vortex.Light(lit), o.deep.Light(lit);
+				o.vortex.Place(mid, rnd * spin(std::remainder(1.5f * q, 6.2831853f)), z), o.deep.Place(mid, rnd * spin(std::remainder(2.7f * q, 6.2831853f)), z);
+				const float g0 = std::clamp((q - 0.25f) / 0.7f, 0.0f, 1.0f), grown = g0 * g0 * (3 - 2 * g0), end = std::clamp((q - o.hold + 0.25f) / 0.3f, 0.0f, 1.0f);
+				if (grown > 0.01f) o.orbit.Light(grown), o.orbit.Place(o.at + RE::NiPoint3{ 0, 0, 78.0f * z }, o.r * spin(std::remainder(1.15f * q, 6.2831853f)), z * (0.55f + 0.45f * grown) * (1 + 0.5f * hv) * (1 - 0.8f * end * end));
+			} else if (once(6, 0)) o.tear.Gone(), o.vortex.Gone(), o.deep.Gone(), o.orbit.Gone();
 			if (q > 0.08f) {
 				const float e = 1.0f - std::pow(1.0f - std::clamp((q - 0.08f) / 0.3f, 0.0f, 1.0f), 3.0f), g = std::clamp((q - o.hold - 1.0f) / 0.6f, 0.0f, 1.0f);
-				o.ground.Light((q < o.hold ? 0.5f : 0.5f * std::exp(-(q - o.hold) * 1.6f)) * (1 - g));
+				o.ground.Light((q < o.hold ? 0.30f + 0.08f * std::sin(q * 5) + (q - o.heave < 2 && q >= o.heave ? 0.4f * std::exp(-(q - o.heave) * 4) : 0.0f) : 0.5f * std::exp(-(q - o.hold) * 1.6f)) * (1 - g));
 				o.ground.Place(o.at + RE::NiPoint3{ 0, 0, 1.0f }, LandLie(o.at, 60.0f * z) * o.r, z * (0.05f + 0.95f * e) * (1 - 0.98f * g * g));
 			}
 		}
-		for (auto& o : g_portals) if (o->t > o->hold + 1.6f) o->tear.Gone(), o->ground.Gone();
+		for (auto& o : g_portals) if (o->t > o->hold + 1.6f) o->tear.Gone(), o->ground.Gone(), o->vortex.Gone(), o->deep.Gone(), o->orbit.Gone();
 		std::erase_if(g_portals, [](const auto& o) { return o->t > o->hold + 1.6f; });
 	}
 }
@@ -374,6 +388,45 @@ void HoldPortal(unsigned a_id, float a_secs)   // (kept open at least this much 
 {
 	if (!a_id) return;
 	for (auto& o : g_portals) if (o->id == a_id && o->t < o->hold) o->hold = std::max(o->hold, o->t + a_secs);
+}
+// (Dec 23) one of them comes through: a ring of its fire thrown off the lip, sparks, a flash, a crack of it (never two sounds at once)
+void HeavePortal(unsigned a_id)
+{
+	if (!a_id) return;
+	for (auto& p : g_portals) {
+		auto& o = *p;
+		if (o.id != a_id || o.t >= o.hold) continue;
+		o.heave = o.t, ++o.heaves;
+		const char* c = o.red ? "r" : "g";
+		const RE::NiPoint3 fw{ o.r.entry[0][1], o.r.entry[1][1], 0.0f };
+		Burst(o.red ? "portal_surge_r" : "portal_surge_g", o.at, o.r, 0.96f * o.size, 1.2f * o.size, 0.42f, 1.0f);
+		Smoke(o.red ? "portal_burst_r" : "portal_burst_g", o.at, o.size * 0.9f, 1.8f, fw);
+		FlashLight(o.red ? gen::kLightBlood : gen::kLightCurse, o.at + fw * 60.0f * o.size + RE::NiPoint3{ 0, 0, 80.0f * o.size }, 0.7f, 1.4f, 0.35f);
+		Shake(o.red ? 0.28f : 0.07f, o.at, 0.2f);
+		auto*       pl = RE::PlayerCharacter::GetSingleton();
+		const float vol = std::clamp(1.0f - (pl ? pl->GetPosition().GetDistance(o.at) : 0.0f) / 2400.0f, 0.0f, 1.0f) * (o.red ? 0.8f : 0.45f);
+		if (o.heaves > 1 && vol > 0.03f) Sfx(gen::Sound::sx_portal_breath, &o.at, vol, 0.25f);
+		(void)c;
+	}
+}
+// (Dec 23, 12:15: "the necromancer summons look like they spawn floating in the air") the aim's point is the middle of a foe's body when you point at one, or
+// high on a wall: the floor under it, from below any body standing there
+RE::NiPoint3 SummonFloor(const RE::NiPoint3& a_aim)
+{
+	auto*       pl = RE::PlayerCharacter::GetSingleton();
+	RE::NiPoint3 from = a_aim;
+	if (auto* l = RE::ProcessLists::GetSingleton()) {
+		for (auto& h : l->highActorHandles) {
+			auto a = h.get();
+			if (!a || !a->Is3DLoaded() || a->IsDisabled()) continue;
+			const auto p = a->GetPosition();
+			if (std::hypot(p.x - a_aim.x, p.y - a_aim.y) < 95.0f && a_aim.z > p.z - 40.0f && a_aim.z < p.z + 260.0f) from.z = std::min(from.z, p.z);
+		}
+	}
+	RE::NiPoint3 g;
+	if (FloorUnder(from, 35.0f, 1500.0f, g)) return g;
+	if (float z = 0; pl && RE::TES::GetSingleton()->GetLandHeight(a_aim, z) && std::abs(z - pl->GetPositionZ()) < 1200.0f) return { a_aim.x, a_aim.y, z };
+	return { a_aim.x, a_aim.y, pl ? pl->GetPositionZ() : a_aim.z };
 }
 unsigned OpenPortal(const RE::NiPoint3& a_at, const RE::NiPoint3& a_toward, bool a_great, float a_longer)
 {
@@ -383,6 +436,7 @@ unsigned OpenPortal(const RE::NiPoint3& a_at, const RE::NiPoint3& a_toward, bool
 	const char* t = a_great ? "portal_r" : "portal_g";
 	o->tear = Piece(t, false), o->ground = Piece(a_great ? "portal_ground_r" : "portal_ground_g", false), o->red = a_great, o->size = a_great ? 1.42f : 1.0f;
 	if (!o->tear.own.obj) return 0;
+	o->vortex = Piece(a_great ? "portal_vortex_r" : "portal_vortex_g", false), o->deep = Piece(a_great ? "portal_deep_r" : "portal_deep_g", false), o->orbit = Piece(a_great ? "portal_orbit_r" : "portal_orbit_g", false);
 	RE::NiPoint3 d = a_toward - a_at;
 	d.z = 0;
 	if (d.Length() < 1.0f) d = { 0, 1, 0 };

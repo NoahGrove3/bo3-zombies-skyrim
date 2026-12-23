@@ -552,6 +552,37 @@ namespace coa
 			const float d = a_from.GetDistance(a_to);
 			return pick.rayOutput.hitFraction * d < d - 75.0f;
 		}
+		// (Noah, Dec 23, 12:07: "the placement of the portals should be smart around the world so they aren't spawning surrounding the player
+		// within 10m") never nearer than ten metres; and never all round you: the wave comes from one side - a third of the way round, chosen anew
+		// each wave - so there is always a way open behind you
+		constexpr float kPortalNear = 760.0f;   // (10 m is 700: a pace over it, as you may be walking toward it)
+		struct Side { int night = -1, wave = -1; float yaw = 0; } g_side;
+		float OffSide(const RE::NiPoint3& a_from, const RE::NiPoint3& a_at)   // (how far round from the wave's side it lies, 0 .. pi)
+		{
+			return std::abs(std::remainder(std::atan2(a_at.x - a_from.x, a_at.y - a_from.y) - g_side.yaw, 6.2831853f));
+		}
+		constexpr float kSideHalf = 1.05f;   // (60 degrees either way)
+		// room for a portal: solid level ground under its whole width, nothing over it, nothing standing in its mouth, its tunnel not buried in a wall
+		// close behind, and clear ground in front for them to walk out on toward you
+		bool PortalRoom(RE::TESObjectCELL* a_cell, const RE::NiPoint3& a_at, const RE::NiPoint3& a_toward)
+		{
+			RE::NiPoint3 d = a_toward - a_at;
+			d.z = 0;
+			if (d.Length() < 1.0f) return true;
+			d.Unitize();
+			const RE::NiPoint3 r{ d.y, -d.x, 0 }, up{ 0, 0, 1 };
+			for (const float h : { 45.0f, 115.0f }) {
+				const auto m = a_at + up * h;
+				for (const float sx : { -70.0f, 70.0f }) if (RayBlocked(a_cell, m, m + r * sx)) return false;
+				if (RayBlocked(a_cell, m, m - d * 90.0f) || RayBlocked(a_cell, m, m + d * 230.0f)) return false;
+			}
+			if (RayBlocked(a_cell, a_at + up * 40.0f, a_at + up * 185.0f)) return false;
+			for (const auto& o : { r * 48.0f, r * -48.0f, d * 70.0f, d * 160.0f }) {
+				const auto f = WalkTop(a_cell, a_at + o, 70.0f);
+				if (!f || std::abs(*f - a_at.z) > 42.0f) return false;
+			}
+			return true;
+		}
 		// (Noah: "in the wild or a dungeon the enemies should spawn randomly within 25 meters of the player on floor level
 		// and not in any objects - only clear spaces") a spot 7-25 m from you on the floor you stand on: open above it
 		// (no roof, table or shelf over it, room to stand), clear all round (no wall, rock or prop touching it), and not
@@ -561,9 +592,10 @@ namespace coa
 			auto* cell = a_player->GetParentCell();
 			if (!cell) return std::nullopt;
 			const auto pp = a_player->GetPosition();
-			for (int tryN = 0; tryN < 32; ++tryN) {
-				const float ang = Uniform(0.0f, 6.2832f), dist = Uniform(500.0f, 1750.0f);
-				RE::NiPoint3 c{ pp.x + std::cos(ang) * dist, pp.y + std::sin(ang) * dist, pp.z };
+			for (int tryN = 0; tryN < 56; ++tryN) {
+				// (the wave's own side first, with room for a portal; then any side; at the last any clear floor ten metres off)
+				const float ang = tryN < 30 ? g_side.yaw + Uniform(-kSideHalf, kSideHalf) : Uniform(0.0f, 6.2832f), dist = Uniform(kPortalNear, 1950.0f);
+				RE::NiPoint3 c{ pp.x + std::sin(ang) * dist, pp.y + std::cos(ang) * dist, pp.z };
 				const auto floor = WalkTop(cell, c, 160.0f);
 				if (!floor || std::abs(*floor - pp.z) > 220.0f) continue;  // (another floor, a pit, a ledge)
 				c.z = *floor;
@@ -575,6 +607,7 @@ namespace coa
 					tight = RayBlocked(cell, mid, mid + RE::NiPoint3{ std::cos(a) * 55.0f, std::sin(a) * 55.0f, 0 });
 				}
 				if (tight) continue;
+				if (tryN < 46 && !PortalRoom(cell, c, pp)) continue;
 				if (RayBlocked(cell, pp + RE::NiPoint3{ 0, 0, 90.0f }, c + RE::NiPoint3{ 0, 0, 90.0f }) &&
 					RayBlocked(cell, pp + RE::NiPoint3{ 0, 0, 30.0f }, c + RE::NiPoint3{ 0, 0, 30.0f })) continue;  // (behind a wall)
 				if (Party::FriendDistance(c) < 400.0f) continue;
@@ -590,6 +623,7 @@ namespace coa
 		}
 		RE::NiPoint3 SpawnSpot(RE::PlayerCharacter* a_player)
 		{
+			if (g_side.wave != g_wave || g_side.night != g_current) g_side = { g_current, g_wave, a_player->GetAngleZ() + Uniform(-2.2f, 2.2f) };   // (a new wave, a new side: seldom straight behind you)
 			const bool  interior = a_player->GetParentCell() && a_player->GetParentCell()->IsInteriorCell();
 			const auto& ring = interior ? R.spawnRingInterior : R.spawnRingExterior;
 			// (Noah: "I have placed all my city echo altars and enemy spawn points within cities") in a city the dead climb
@@ -619,7 +653,7 @@ namespace coa
 				std::vector<const RE::NiPoint3*> ok;
 				for (const auto& p : g_points.pts) {
 					const float d = p.GetDistance(a_player->GetPosition());
-					if (d > 500.0f && d < gen::kChaseRelocateDist * 0.85f && Party::FriendDistance(p) > 400.0f) {  // (the audit: a point past the chase distance was "far behind" the moment it rose)
+					if (d > kPortalNear && d < gen::kChaseRelocateDist * 0.85f && Party::FriendDistance(p) > 400.0f) {  // (the audit: a point past the chase distance was "far behind" the moment it rose)
 						ok.push_back(&p);
 					}
 				}
@@ -648,7 +682,10 @@ namespace coa
 						// (Dec 2, his night: the dead raised 2,000-3,000 away stood still there "in combat" with you, never walking, and
 						// were set down again and again) the points within 1,800 strongly first; past 2,600 only when nothing nearer is free
 						const float nearW = d < 1800.0f ? 1.0f : d < 2600.0f ? 0.3f : d < 3200.0f ? 0.08f : 0.02f;
-						wts.push_back(seen * nearW / (1.0f + 1.5f * static_cast<float>(crowd[bin(*q)])));  // (the near ones first)
+						// (Dec 23) all of a wave from about one side; a place too tight for a portal only when there is no other
+						const float side = OffSide(pp, *q) < kSideHalf ? 1.0f : OffSide(pp, *q) < 1.8f ? 0.12f : 0.01f;
+						const float roomy = PortalRoom(pcell, *q, pp) ? 1.0f : 0.05f;
+						wts.push_back(side * roomy * seen * nearW / (1.0f + 0.35f * static_cast<float>(crowd[bin(*q)])));  // (the near ones first)
 					}
 					// (Noah: "they spawn on top of each other") a spot just used rests a few seconds, and each one is set
 					// where none of the dead already stands: tried round its point until it is clear by a body's width
@@ -695,8 +732,8 @@ namespace coa
 			const auto  base = a_player->GetPosition();
 			RE::NiPoint3 pos{};
 			for (int tryN = 0; tryN < 8; ++tryN) {  // (in a party: never close to a friend either)
-				const float angle = a_player->GetAngleZ() + RE::NI_PI + Uniform(-2.1f, 2.1f);
-				const float dist = Uniform(ring[0], ring[1]);
+				const float angle = g_side.yaw + Uniform(-kSideHalf, kSideHalf);
+				const float dist = Uniform(std::max(ring[0], kPortalNear), std::max(ring[1], kPortalNear + 500.0f));
 				pos = { base.x + std::sin(angle) * dist, base.y + std::cos(angle) * dist, base.z + R.spawnHeightOffset };
 				if (Party::FriendDistance(pos) > ring[0]) {
 					break;
@@ -1039,6 +1076,16 @@ namespace coa
 								const int most = std::min(kGateMost, g->count + waiting);
 								r.struck = r.stepping = true, r.t = 0, r.delay = kRedBeamFall;
 								g->next = 1e6f;
+								// (Dec 23) you walked up to where it was to open: it opens somewhere else
+								if (auto* pc = RE::PlayerCharacter::GetSingleton(); pc && std::hypot(pc->GetPositionX() - g->mouth.x, pc->GetPositionY() - g->mouth.y) < 700.0f) {
+									auto to = SpawnSpot(pc);
+									if (std::hypot(pc->GetPositionX() - to.x, pc->GetPositionY() - to.y) >= 700.0f) {
+										if (const auto f = WalkTop(pc->GetParentCell(), to, 60.0f); f && std::abs(*f - to.z) < 80.0f) to.z = *f;
+										if (static int told = 0; told++ < 20) logger::info("riser: you were too near portal {} - it opens at ({:.0f},{:.0f},{:.0f}) instead", g->id, to.x, to.y, to.z);
+										g->mouth = to, r.floorZ = to.z;
+										PlaceSolid(a.get(), to + RE::NiPoint3{ 0, 0, 6.0f });
+									}
+								}
 								if (auto* pc = RE::PlayerCharacter::GetSingleton()) g->portal = Gun::OpenPortal(g->mouth, pc->GetPosition(), g->great, g->great ? 0.0f : 0.75f * static_cast<float>(most - 1));   // (Dec 22: the cursed portal, its mouth toward you)
 								if (static int told = 0; told++ < 20) logger::info("riser: {:08X} {} opens a portal at ({:.0f},{:.0f},{:.0f}), {} to come", a->GetFormID(), a->GetName(), g->mouth.x, g->mouth.y, g->mouth.z, most);
 							} else if (!r.struck && g->t >= g->next) {
@@ -1061,6 +1108,7 @@ namespace coa
 							shows = r.stepping && r.t >= r.delay;
 							if (!r.stepping && r.t > 14.0f) shows = true;   // (never left waiting: its turn never came)
 							if (shows || a->IsDead()) {
+								if (r.stepping) Gun::HeavePortal(g->portal);   // (Dec 23: the mouth heaves as one comes through)
 								if (r.stepping) g->next = g->t + Uniform(0.35f, 0.6f);
 								g->last = r.h;
 								if (static int told = 0; told++ < 40) logger::info("riser: {:08X} {} steps out of portal {} ({:.1f} s after it opened)", a->GetFormID(), a->GetName(), g->id, g->t);
