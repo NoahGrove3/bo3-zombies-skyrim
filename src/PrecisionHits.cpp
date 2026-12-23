@@ -48,6 +48,36 @@ namespace coa::PrecisionHits
 		{
 			return !a_a || a_a->IsDeleted() || a_a->IsDisabled() || !const_cast<RE::Actor*>(a_a)->GetActorRuntimeData().currentProcess;
 		}
+		// (Dec 23, 11:47: a blade on a horse trough) a blow on scenery is settled for its sparks alone and asks no one: Skyrim's "whom does
+		// this swing strike" is called at once for the one who swung. Precision keeps that function's address in its own data - ours there
+		// instead, which asks first whether they are still here
+		struct Strikes
+		{
+			static RE::TESObjectREFR* thunk(RE::Actor* a_a)
+			{
+				if (Gone(a_a)) {
+					if (++g_off <= 10) logger::info("precision: a swing by {} let go - put away meanwhile", a_a ? a_a->GetName() : "nobody");
+					return nullptr;
+				}
+				return reinterpret_cast<decltype(&thunk)>(was)(a_a);
+			}
+			static inline std::uintptr_t was = 0;
+		};
+		int TakeAddress(HMODULE a_mod)
+		{
+			Strikes::was = REL::ID(38628).address();
+			auto* base = reinterpret_cast<std::uint8_t*>(a_mod);
+			auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(base + reinterpret_cast<const IMAGE_DOS_HEADER*>(base)->e_lfanew);
+			auto* sec = IMAGE_FIRST_SECTION(nt);
+			int n = 0;
+			for (int i = 0; i < nt->FileHeader.NumberOfSections; ++i) {
+				if (std::memcmp(sec[i].Name, ".data", 6) != 0) continue;   // (writable: no protection to lift)
+				auto* q = reinterpret_cast<std::uintptr_t*>(base + sec[i].VirtualAddress);
+				for (std::size_t k = 0; k < sec[i].Misc.VirtualSize / 8; ++k)
+					if (q[k] == Strikes::was) q[k] = reinterpret_cast<std::uintptr_t>(&Strikes::thunk), ++n;
+			}
+			return n;
+		}
 	}
 	void Install()
 	{
@@ -55,6 +85,8 @@ namespace coa::PrecisionHits
 		if (std::exchange(done, true)) return;
 		const auto mod = ::GetModuleHandleW(L"Precision.dll");
 		if (!mod) return;
+		const int n = TakeAddress(mod);
+		logger::info("precision: swings by those put away are let go ({} place(s))", n);
 		using Ask = void* (*)(std::uint8_t);
 		auto* ask = reinterpret_cast<Ask>(::GetProcAddress(mod, "RequestPluginAPI"));
 		auto* api = ask ? static_cast<PRECISION_API::IVPrecision1*>(ask(0)) : nullptr;
