@@ -1398,7 +1398,7 @@ namespace coa
 		bool  OnSpellCast(RE::FormID a_spell);   // notes the cast's element and where (false: never claims it)
 		void  Heard(int a_town);                 // (retired)
 		void  Reset();                           // a save loaded or a new game: the live step forgotten
-		struct Whisper { std::string title, info; int id; int group = 0; };  // a card in the altar's Whispers: its title, a short note, what a click replays, its sub-tab (0 the voice, 1-4 a wonder)
+		struct Whisper { std::string title, info; int id; int group = 0; std::string text; };  // a card in the altar's Whispers: its title, a short note, what a click replays, its sub-tab (0 the voice, 1-4 a wonder)
 		bool  Named();                           // the voice has said its name (Felldir) - six altars awake
 		std::string GroupName(int a_group);      // a Whispers sub-tab's name
 		std::vector<Whisper> Whispers(int a_town);  // the altar's whispers: a card more for each step found

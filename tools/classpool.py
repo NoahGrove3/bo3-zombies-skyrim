@@ -171,7 +171,7 @@ def main():
          '\tenum Element : std::uint8_t { ' + ', '.join(f'k{e.capitalize()}' for e in ELEMENTS) + ', kElements };',
          '\tinline constexpr const char* kElementName[kElements] = { ' + ', '.join(f'"{e}"' for e in ELEMENTS) + ' };',
          '\tenum Class : std::uint8_t { kSummoner, kDestruction, kAlchemist, kSpellsword, kClasses };',
-         '\tinline constexpr const char* kClassName[kClasses] = { "Summoner", "Destruction", "Alchemist", "Doomcaller" };',
+         '\tinline constexpr const char* kClassName[kClasses] = { "Necromancer", "Battle-mage", "Alchemist", "Doomcaller" };',
          '\tstruct Spell { const char* plugin; std::uint32_t id; const char* name; Element element; std::uint8_t tier; std::uint16_t cost; bool concentration; float power;',
          '\t\tClass cls; std::uint8_t ladder, rung, rungs; const char* ladderLabel; };   // rung 1 is what the altar rolls; the last rung is Legendary',
          f'\tinline constexpr int kLadders = {len(ladders)};',

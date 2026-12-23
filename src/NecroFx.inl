@@ -462,7 +462,8 @@ void NecroFxReset()   // (a save loading: nothing of these belongs to it)
 {
 	for (auto& m : g_nMarks) m->hooks.Gone(), m->leak.Gone();
 	for (auto& s : g_nSouls) s->husk.Gone(), s->shroud.Gone(), s->stream.Gone();
-	for (auto& o : g_portals) o->tear.Gone(), o->ground.Gone();
+	// (his playtest, Dec 23: "I see the summon portals floating randomly") the swirl, the tunnel and the stones round it were left hanging in the world after every load
+	for (auto& o : g_portals) o->tear.Gone(), o->ground.Gone(), o->vortex.Gone(), o->deep.Gone(), o->orbit.Gone();
 	for (auto& g : g_fedGather) g.first.Gone();
 	for (int v = 0; v < 2; ++v) g_fedFire[v].Gone(), g_fedEmber[v].Gone(), g_fedFire[v] = Piece{}, g_fedEmber[v] = Piece{};
 	g_nMarks.clear(), g_nSouls.clear(), g_portals.clear(), g_fedGather.clear();

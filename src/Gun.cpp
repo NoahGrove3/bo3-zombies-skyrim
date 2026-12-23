@@ -4995,6 +4995,7 @@ namespace coa
 		void Reset()
 		{
 			g_migrated = false;
+			NecroFxReset();   // (Dec 23: the portals, marks and souls of the game being left, off the scene before it goes)
 			g_hits.clear();
 			Spellcraft::Reset();
 			OrbDown();  // (the Light Orb and its light hung again on the new game's body, never carried over a load)

@@ -3059,7 +3059,7 @@ namespace coa::Classes
 			held = g_wandButton && ok;
 			if (static float told = 0; (told -= a_delta) <= 0 && g_wandButton && !ok) {
 				told = 4.0f;
-				Hud::Banner("Only a Destruction mage can use the Carian Wand", 2.5f);
+				Hud::Banner("Only a Battle-mage can use the Carian Wand", 2.5f);
 			}
 			if (!held && casting && c) c->InterruptCast(false);
 		}

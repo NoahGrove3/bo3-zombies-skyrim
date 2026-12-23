@@ -1949,6 +1949,28 @@ namespace coa::Eggs
 	// itself (the wonders asleep, what it has said of who it is); 1-4 a wonder's secret (its sign, its calling, its steps). Ids:
 	// 1 asleep, 3-5 the voice's reveals, 1000 + quest*20: + 0 its calling, + 1.. a step, + 15 where the next step waits, + 16 the
 	// altar's plain words, + 17 its sign; 2000 + quest its finale
+	// (his playtest, Dec 23: "There's also no text in the Echo Altar's Whisper tab. It's literally just the images") the words were only ever shown on a
+	// card behind the altar's own menu: each whisper's words are written in the tab itself now, under its title
+	static std::string Words(int a_id)
+	{
+		if (a_id >= 7000 && a_id < 7100) {
+			const auto mw = Curse::MainWhispers();
+			return a_id - 7000 < static_cast<int>(mw.size()) ? mw[a_id - 7000].second : std::string();
+		}
+		if (a_id == 1) return std::string(gen::kWhisperAsleep);
+		if (a_id >= 3 && a_id <= 5) return std::string(kRevealLine[a_id - 3]);
+		if (a_id >= 2000 && a_id < 2000 + kCount) return std::string(gen::kEggs[a_id - 2000].finale);
+		if (a_id >= 1000 && a_id < 1000 + kCount * 20) {
+			const int   e = (a_id - 1000) / 20, k = (a_id - 1000) % 20;
+			const auto& d = gen::kEggs[e];
+			if (k == 0) return std::string(d.open);
+			if (k >= 1 && k <= d.nSteps) return std::string(d.steps[k - 1].hint);
+			if (k == 15) { const int t = CurTown(e); return t >= 0 && t < 10 ? std::string(gen::kWhisperNext) + " " + std::string(gen::kWhisperCity[t]) : std::string(); }
+			if (k == 16 && Step(e) < d.nSteps) return std::string(d.steps[Step(e)].text);
+			if (k == 17) return std::string(kSignLine[e]);
+		}
+		return {};
+	}
 	std::vector<Whisper> Whispers(int a_town)
 	{
 		static constexpr const char* kNum[9] = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX" };
@@ -1979,6 +2001,7 @@ namespace coa::Eggs
 			const auto mw = Curse::MainWhispers();
 			for (int i = 0; i < static_cast<int>(mw.size()); ++i) out.push_back({ mw[i].first, "the curse's own", 7000 + i, 0 });
 		}
+		for (auto& w : out) w.text = Words(w.id);
 		return out;
 	}
 	bool Named() { return RevealSaid(2) || FreedTowns() >= 6; }

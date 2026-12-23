@@ -1384,6 +1384,24 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 				if (g == 0 && w.id >= 7000 && w.id < 7100 && !mainShown) mainShown = true, banner(5);
 				const bool saying = s.whisperSpeaking == w.id;
 				line(300 + wi, L0 + 2.0f * u, R0, 0, w.title, saying ? std::string(s.whisperNamed ? "Felldir speaks..." : "The voice speaks...") : w.info, saying ? std::string("speaking") : std::string(), IM_COL32(170, 200, 245, 255));
+				if (w.text.empty()) continue;
+				// (Dec 23) its words, written out under it
+				const float px = 0.84f * u, lead = px * 1.45f, tx0 = L0 + 3.0f * u, tw = R0 - 1.5f * u - tx0;
+				std::string row;
+				auto put = [&] {
+					if (row.empty()) return;
+					TText(dl, Inter(), px, { tx0, y }, Fade(kTRead, bodyA), row, 0.0f, IM_COL32(0, 0, 0, 200), 0.05f * u);
+					y += lead, row.clear();
+				};
+				for (std::size_t p0 = 0, p1; p0 < w.text.size(); p0 = p1 + 1) {
+					p1 = std::min(w.text.find_first_of(" \n", p0), w.text.size());
+					const std::string wd = w.text.substr(p0, p1 - p0);
+					if (!row.empty() && Measure(Inter(), px, row + " " + wd).x > tw) put();
+					if (!wd.empty()) row += (row.empty() ? "" : " ") + wd;
+					if (p1 < w.text.size() && w.text[p1] == '\n') put();
+				}
+				put();
+				y += 0.8f * u;
 			}
 		}
 	}

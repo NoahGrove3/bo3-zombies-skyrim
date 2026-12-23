@@ -3358,7 +3358,9 @@ namespace coa
 						g_pause, g_spawnTimer, g_alive.size(), want, Movement::Gliding(), a_player->IsInMidair(), airborne, filmCam);
 				}
 				if (g_waveSpawned > 0) none = 0;
-				if (g_pause <= 0 && !g_bodyStall && (g_spawnTimer -= a_delta) <= 0 && WaveAlive() < want && !Movement::Gliding() && (filmCam || !inAir)) {  // (none dropped in under you while you fly: the crash)
+				// (his playtest, Dec 23, 18:32: the game went down as his save loaded after a fall - bodies were still being built for the portals as the load began)
+				// while you lie fallen, and as your save comes up, no more are called
+				if (g_pause <= 0 && !g_bodyStall && !Party::SoloFallen() && (g_spawnTimer -= a_delta) <= 0 && WaveAlive() < want && !Movement::Gliding() && (filmCam || !inAir)) {  // (none dropped in under you while you fly: the crash)
 					const int th = ThemeNowImpl();
 					const int fin = th >= 0 ? gen::kEvents[th].finale : -1;
 					const bool last = g_waveSpawned == g_waveSize - 1;
