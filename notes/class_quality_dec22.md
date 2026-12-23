@@ -33,4 +33,8 @@ Asked Dec 22: remake the ones he chose Skyrim's art for?; new armour for the thr
 - Plugin build 925606f (/mnt/user-data/outputs/ncp1.part00) and assets nca1.part00 (51 files: portal, ember cloak, Necromancer moves, grave rise, sounds). Install with the game closed, then see each in game.
 - To check first in game: the summon's climb (SetPosition with its AI off), hooks on the chest, the soul reaching the blade in first person, fed_fire on the scythe, the portal's throat drawing, frame rate with a wave of portals, the ember cloak.
 - Still from before: the Sunbeam's reach, the robe over the knee, stones and cracks on a slope; the silent close at the main menu (21:40); 34 files that differ from the repo.
-- Necromancer armour B: front (belt charms off), side, back, woman pictures sent - waiting on his OK, then the model (tools/magearmour.py's way), its cloak and shroud strips on cloth bones.
+- Necromancer armour B (views, tiers and bonuses approved 22:28): built - tools/necroarmour.py (cloth, plates), bonekit.py (the carved skull, rib and finger bones), necroparts.py (reel, look), shroudcloth.py (cloak 7 x 8
+  and front strips 4 x 6 on FSMP). Plugin build f4727bd2 has its bonuses, violet light, Tier II mist (shroud_mist) and records (the summoner set's 'hood' piece is its gauntlets now). Meshes (309 MB) and textures (154 MB)
+  exported, NOT installed, waiting on his Keep of the turntable. In game look at: the hood over hair and helmets off, finger bones in first person, the skull when the right arm is raised (scythe swings), strips over a raised knee,
+  the horns against the camera in third person.
+- To ask: Pack Leader Mead's extra summon slot does nothing for the six undead (4 out at most, his Dec 16 pick).
