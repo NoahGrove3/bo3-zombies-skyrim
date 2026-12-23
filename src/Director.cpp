@@ -28,6 +28,8 @@ namespace coa
 			float           lastDist{ -1 };
 			RE::NiPoint3    lastPos{};      // (Noah: "stuck on porches and behind houses") where it stood a few seconds ago
 			float           still{ 0 };     // seconds it has barely moved while out of reach
+			RE::NiPoint3    born{};         // (Dec 23) where it came out, to tell a spot nothing can walk away from
+			bool            bornSet{ false };
 			int             kick{ -1 };     // (Dec 23) which way it was roused when it stood still (-1 none yet)
 			bool            freed{ false }; // (its graph already set back once from the emerge's animation-driven state)
 			float           idleNear{ 0 };  // seconds it has stood by you without swinging (wedged in a rock or a pillar)
@@ -563,6 +565,14 @@ namespace coa
 			return std::abs(std::remainder(std::atan2(a_at.x - a_from.x, a_at.y - a_from.y) - g_side.yaw, 6.2831853f));
 		}
 		constexpr float kSideHalf = 1.05f;   // (60 degrees either way)
+		// (Dec 23, Riverwood: all four that came out at one spot behind a fence stood there till they were set down again) a spot one of them could
+		// not leave is not used again
+		std::vector<RE::NiPoint3> g_badSpots;
+		bool BadSpot(const RE::NiPoint3& a_at)
+		{
+			for (const auto& b : g_badSpots) if (std::hypot(b.x - a_at.x, b.y - a_at.y) < 260.0f && std::abs(b.z - a_at.z) < 200.0f) return true;
+			return false;
+		}
 		// room for a portal: solid level ground under its whole width, nothing over it, nothing standing in its mouth, its tunnel not buried in a wall
 		// close behind, and clear ground in front for them to walk out on toward you
 		bool PortalRoom(RE::TESObjectCELL* a_cell, const RE::NiPoint3& a_at, const RE::NiPoint3& a_toward)
@@ -589,18 +599,19 @@ namespace coa
 		// (no roof, table or shelf over it, room to stand), clear all round (no wall, rock or prop touching it), and not
 		// shut off from you by a wall (a clear line from your chest, or else from your feet's level)
 		// a_side: only from the wave's own side, with room for a portal, on open ground (a town's own points all taken or on another side of you)
-		std::optional<RE::NiPoint3> RandomClearSpot(RE::PlayerCharacter* a_player, bool a_side = false, int a_tries = 56)
+		std::optional<RE::NiPoint3> RandomClearSpot(RE::PlayerCharacter* a_player, bool a_side = false, int a_tries = 56, float a_half = kSideHalf)
 		{
 			auto* cell = a_player->GetParentCell();
 			if (!cell) return std::nullopt;
 			const auto pp = a_player->GetPosition();
 			for (int tryN = 0; tryN < a_tries; ++tryN) {
 				// (the wave's own side first, with room for a portal; then any side; at the last any clear floor ten metres off)
-				const float ang = a_side || tryN < 30 ? g_side.yaw + Uniform(-kSideHalf, kSideHalf) : Uniform(0.0f, 6.2832f), dist = Uniform(kPortalNear, 1950.0f);
+				const float ang = a_side || tryN < 30 ? g_side.yaw + Uniform(-a_half, a_half) : Uniform(0.0f, 6.2832f), dist = Uniform(kPortalNear, 1950.0f);
 				RE::NiPoint3 c{ pp.x + std::sin(ang) * dist, pp.y + std::cos(ang) * dist, pp.z };
 				const auto floor = WalkTop(cell, c, 160.0f);
 				if (!floor || std::abs(*floor - pp.z) > (a_side ? 150.0f : 220.0f)) continue;  // (another floor, a pit, a ledge)
 				c.z = *floor;
+				if (BadSpot(c)) continue;
 				if (float wh = 0; !cell->IsInteriorCell() && cell->GetWaterHeight(c, wh) && wh > c.z - 6.0f && wh < 1e6f) continue;   // (Dec 23: two came out in the river's bed below Riverwood and never found a way up)
 				if (float land = 0; a_side && (!RE::TES::GetSingleton()->GetLandHeight(c, land) || std::abs(land - c.z) > 24.0f || GroundKind(a_player, c, land) == 0)) continue;   // (in a town: the ground itself, never a roof or a porch)
 				if (RayBlocked(cell, c + RE::NiPoint3{ 0, 0, 12.0f }, c + RE::NiPoint3{ 0, 0, 200.0f })) continue;  // (something over it)
@@ -684,10 +695,14 @@ namespace coa
 				// ones stood where they came out) one of the town's own points when one near enough is free on the wave's side; else open ground there
 				const auto pn = a_player->GetPosition();
 				bool sideHas = false;
-				for (const auto* q : ok) if (!sideHas && q->GetDistance(pn) < 1950.0f && OffSide(pn, *q) < kSideHalf && !recentlyUsed(*q) && PortalRoom(a_player->GetParentCell(), *q, pn)) sideHas = true;
-				if (!sideHas) if (const auto spot = RandomClearSpot(a_player, true, 40)) {
-					used.emplace_back(*spot, nowU);
-					return *spot;
+				for (const auto* q : ok) if (!sideHas && !BadSpot(*q) && q->GetDistance(pn) < 1950.0f && OffSide(pn, *q) < kSideHalf && !recentlyUsed(*q) && PortalRoom(a_player->GetParentCell(), *q, pn)) sideHas = true;
+				if (!sideHas) {
+					auto spot = RandomClearSpot(a_player, true, 40);
+					if (!spot) spot = RandomClearSpot(a_player, true, 40, 1.7f);   // (houses all along that side: a little further round before one far off, where they'd lose you)
+					if (spot) {
+						used.emplace_back(*spot, nowU);
+						return *spot;
+					}
 				}
 				if (!ok.empty()) {
 					// (Noah: "hordes surround me instead of queuing up") the next one comes from the side the fewest are on now:
@@ -713,7 +728,7 @@ namespace coa
 						const float seen = inView ? (d < 2400.0f ? 0.08f : 0.4f) : (d < 2400.0f ? 1.6f : 1.0f);
 						// (Dec 2, his night: the dead raised 2,000-3,000 away stood still there "in combat" with you, never walking, and
 						// were set down again and again) the points within 1,800 strongly first; past 2,600 only when nothing nearer is free
-						const float nearW = d < 1800.0f ? 1.0f : d < 2600.0f ? 0.3f : d < 3200.0f ? 0.08f : 0.02f;
+						const float nearW = (d < 1950.0f ? 1.0f : d < 2300.0f ? 0.1f : d < 3200.0f ? 0.004f : 0.001f) * (BadSpot(*q) ? 0.01f : 1.0f);
 						// (Dec 23) all of a wave from about one side; a place too tight for a portal only when there is no other
 						const float side = OffSide(pp, *q) < kSideHalf ? 1.0f : OffSide(pp, *q) < 1.8f ? 0.04f : 0.004f;
 						const float roomy = PortalRoom(pcell, *q, pp) ? 1.0f : 0.05f;
@@ -4440,7 +4455,8 @@ namespace coa
 					const auto here = a->GetPosition();
 					if (std::hypot(here.x - s.lastPos.x, here.y - s.lastPos.y) < 70.0f) s.still += kStep;
 					else s.lastPos = here, s.still = 0;
-					if (IsRising(a.get())) s.lastPos = here, s.still = 0;
+					if (IsRising(a.get())) s.lastPos = here, s.still = 0, s.bornSet = false;
+					else if (!s.bornSet) s.born = here, s.bornSet = true;
 				}
 				// (Dec 23: half of those that stepped out stood where they came out, "in combat" with you, till they were set down again) what one that
 				// stands still is about, and it is roused one of four ways - the log tells which gets them walking
@@ -4507,6 +4523,10 @@ namespace coa
 							ac->Get3D() ? false : true, ac->Get3D() && ac->Get3D()->GetFlags().any(RE::NiAVObject::Flag::kHidden),
 							animDriven, bInJump, static_cast<int>(ac->AsActorState()->GetSitSleepState()), ac->AsActorValueOwner()->GetActorValue(RE::ActorValue::kSpeedMult),
 							here.z, a_player->GetPositionZ(), nav ? nav->GetFormEditorID() : "");
+					}
+					if (s.bornSet && !queued && s.born.GetDistance(a->GetPosition()) < 160.0f && !BadSpot(s.born) && g_badSpots.size() < 200) {
+						g_badSpots.push_back(s.born);
+						logger::info("night: nothing walks away from ({:.0f},{:.0f},{:.0f}) - not used again", s.born.x, s.born.y, s.born.z);
 					}
 					relocGap = 2.5f, s.stuck = 0, s.stall = 0, s.still = 0, s.idleNear = 0, s.lastDist = -1;  // (no more than one set down every 2.5 s)
 					// (Dec 20, the test at Riverwood: the wave's last one, caught between its two cells, was set down near you and stuck again
