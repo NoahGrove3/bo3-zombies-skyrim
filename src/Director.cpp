@@ -31,6 +31,7 @@ namespace coa
 			RE::NiPoint3    born{};         // (Dec 23) where it came out, to tell a spot nothing can walk away from
 			bool            bornSet{ false };
 			bool            walked{ false };
+			int             roused{ 0 };
 			float           stood{ 0 };     // seconds it has stood there
 			bool            freed{ false }; // (its graph already set back once from the emerge's animation-driven state)
 			float           idleNear{ 0 };  // seconds it has stood by you without swinging (wedged in a rock or a pillar)
@@ -616,7 +617,7 @@ namespace coa
 				if (BadSpot(c)) continue;
 				if (float wh = 0; !cell->IsInteriorCell() && cell->GetWaterHeight(c, wh) && wh > c.z - 6.0f && wh < 1e6f) continue;   // (Dec 23: two came out in the river's bed below Riverwood and never found a way up)
 				if (float land = 0; a_side && (!RE::TES::GetSingleton()->GetLandHeight(c, land) || std::abs(land - c.z) > 24.0f || GroundKind(a_player, c, land) == 0)) continue;   // (in a town: the ground itself, never a roof or a porch)
-				if (ways) if (const auto w = NavReach::Way(c); !w || *w > std::max(2600.0f, dist * 1.8f)) continue;   // (no way from there to you, or a long way about)
+				if (ways) if (const auto w = NavReach::Way(c); !w || *w > std::max(1900.0f, dist * 1.7f)) continue;   // (no way from there to you, or a long way about)
 				if (RayBlocked(cell, c + RE::NiPoint3{ 0, 0, 12.0f }, c + RE::NiPoint3{ 0, 0, 200.0f })) continue;  // (something over it)
 				bool tight = false;
 				for (int k = 0; k < 6 && !tight; ++k) {
@@ -699,7 +700,7 @@ namespace coa
 				const auto pn = a_player->GetPosition();
 				if (NavReach::Ready(a_player)) {   // (only those with a way to you, if there are any)
 					auto way = ok;
-					std::erase_if(way, [&](const RE::NiPoint3* q) { const auto w = NavReach::Way(*q); return !w || *w > 3400.0f; });
+					std::erase_if(way, [&](const RE::NiPoint3* q) { const auto w = NavReach::Way(*q); return !w || *w > 2500.0f; });
 					if (!way.empty()) ok = way;
 				}
 				bool sideHas = false;
@@ -857,6 +858,7 @@ namespace coa
 			bool            struck = false;
 			bool            beamed = false;   // (came down a red beam: stood where it waited, never "set back")
 			int             gate = 0;         // the portal it comes out of (Gate::id)
+			bool            awake = false;    // (Dec 23) its mind on already, unseen in the mouth
 			bool            stepping = false; // its turn: set in the portal's mouth, shown a moment later
 			int             squad = 0;        // the handful it was raised with (0: alone) - they share a portal however far apart they were set down
 		};
@@ -930,6 +932,9 @@ namespace coa
 			// (an elite lost its portal and the portal's warning with it) it still announces itself as it claws up
 			if (g_elites.contains(a_a->GetFormID())) Forms::PlayAt(gen::Sound::champ_telegraph, a_a);
 		}
+		// (Dec 23, 14:53: "solve the zombies standing still bug") timed in his game: every one stood about two seconds in the mouth of its portal before its
+		// first step - Skyrim's own time to take up a fight and draw. So each is woken and set on you while it is still unseen, and shows as it sets off
+		constexpr float    kWakeBefore = 1.15f;
 		constexpr float    kRiseDepth = 115.0f, kRiseTime = 1.5f, kSoulFallSecs = 0.8f, kRedBeamFall = 0.62f;   // (Dec 22: it steps out of its portal 0.62 s after the tear begins)   // (Dec 17: the beam strikes in 0.4 s; the dead show a second after)   // (Noah: "make the enemy spawn in a second after the beam touches the ground" - it lands 1 s after the call; 3 s in all)
 		void StartRise(RE::Actor* a_actor, RE::PlayerCharacter* a_player)
 		{
@@ -1122,7 +1127,7 @@ namespace coa
 								int waiting = 0;
 								for (const auto& o : g_risers) if (&o != &r && o.anim == 0 && o.squad && o.squad == r.squad) ++waiting;
 								const int most = std::min(kGateMost, g->count + waiting);
-								r.struck = r.stepping = true, r.t = 0, r.delay = kRedBeamFall;
+								r.struck = r.stepping = true, r.t = 0, r.delay = kRedBeamFall + kWakeBefore * 0.5f;
 								g->next = 1e6f;
 								// (Dec 23) you walked up to where it was to open: it opens somewhere else
 								if (auto* pc = RE::PlayerCharacter::GetSingleton(); pc && std::hypot(pc->GetPositionX() - g->mouth.x, pc->GetPositionY() - g->mouth.y) < 700.0f) {
@@ -1141,7 +1146,7 @@ namespace coa
 								bool clear = true;
 								if (auto l = g->last.get(); l && !l->IsDead() && !l->IsDisabled()) clear = std::hypot(l->GetPositionX() - g->mouth.x, l->GetPositionY() - g->mouth.y) > 58.0f;
 								if (clear || g->t >= g->next + 0.8f) {   // (one that stands in the way: the next steps out beside it)
-									r.struck = r.stepping = true, r.t = 0, r.delay = 0.28f;
+									r.struck = r.stepping = true, r.t = 0, r.delay = kWakeBefore;
 									g->next = 1e6f;
 									auto to = g->mouth;
 									if (auto* pc = RE::PlayerCharacter::GetSingleton()) {
@@ -1154,11 +1159,24 @@ namespace coa
 									PlaceSolid(a.get(), to);
 								}
 							}
-							shows = r.stepping && r.t >= r.delay;
+							if (r.stepping && !r.awake && r.t >= 0.1f && !a->IsDead()) {
+								r.awake = true;
+								FreeFromEmerge(a.get());
+								a->SetCollision(true);
+								a->EnableAI(true);
+								if (auto* pc = RE::PlayerCharacter::GetSingleton()) {
+									const auto d = pc->GetPosition() - a->GetPosition();
+									a->SetAngle({ 0.0f, 0.0f, std::atan2(d.x, d.y) });
+									SafeCombat(a, pc);
+									a->DrawWeaponMagicHands(true);
+								}
+							}
+							// (it shows as it takes its first step, or when its time is up)
+							shows = r.stepping && (r.t >= r.delay || (r.awake && r.t >= 0.5f && std::hypot(a->GetPositionX() - g->mouth.x, a->GetPositionY() - g->mouth.y) > 12.0f + (r.delay > kWakeBefore ? 0.0f : 60.0f)));
 							if (!r.stepping && r.t > 14.0f) shows = true;   // (never left waiting: its turn never came)
 							if (shows || a->IsDead()) {
 								if (r.stepping) Gun::HeavePortal(g->portal);   // (Dec 23: the mouth heaves as one comes through)
-								if (r.stepping) g->next = g->t + Uniform(0.35f, 0.6f);
+								if (r.stepping) g->next = g->t + Uniform(0.05f, 0.25f);
 								g->last = r.h;
 								if (static int told = 0; told++ < 40) logger::info("riser: {:08X} {} steps out of portal {} ({:.1f} s after it opened)", a->GetFormID(), a->GetName(), g->id, g->t);
 							}
@@ -1173,14 +1191,13 @@ namespace coa
 						// settled under the floor) set back on its floor as it shows, then solid
 						a->SetCollision(true);   // (never off now; kept for one that was)
 						if (r.hidden) a->SetAlpha(0.0f), ShowRiser(a.get(), true), r.hidden = false;   // (now in sight - at nothing, to fade in)
-						if (!a->IsDead()) FreeFromEmerge(a.get());   // (no graph left mid-animation: it moves as it fades in)
-						a->EnableAI(true);
-						if (auto* pc = RE::PlayerCharacter::GetSingleton(); pc && !a->IsDead()) {
+						if (!a->IsDead() && !r.awake) FreeFromEmerge(a.get());   // (no graph left mid-animation: it moves as it fades in)
+						if (!r.awake) a->EnableAI(true);
+						if (auto* pc = RE::PlayerCharacter::GetSingleton(); pc && !a->IsDead() && !r.awake) {
 							const auto d = pc->GetPosition() - a->GetPosition();
 							a->SetAngle({ 0.0f, 0.0f, std::atan2(d.x, d.y) });
 							EndCombat(a);
 							SafeCombat(a, pc);
-							if ((a->GetFormID() & 1) == 0) a->DrawWeaponMagicHands(true), a->NotifyAnimationGraph("InstantEquipAnim");   // (Dec 23, tried on every other one: its weapon in hand at once, not drawn for seconds standing in the mouth)
 						}
 						if (g_elites.contains(a->GetFormID())) Forms::PlayAt(gen::Sound::champ_telegraph, a.get());
 						r.anim = 9, r.t = 0, r.delay = 0.0f, r.beamed = true;   // (it fades in at once, over 0.6 s)
@@ -4440,17 +4457,28 @@ namespace coa
 					const auto here = a->GetPosition();
 					if (std::hypot(here.x - s.lastPos.x, here.y - s.lastPos.y) < 70.0f) s.still += kStep;
 					else s.lastPos = here, s.still = 0;
-					if (IsRising(a.get())) s.lastPos = here, s.still = 0, s.bornSet = false, s.walked = false, s.stood = 0;
+					if (IsRising(a.get())) s.lastPos = here, s.still = 0, s.bornSet = false, s.walked = false, s.stood = 0, s.roused = 0;
 					else if (!s.bornSet) s.born = here, s.bornSet = true;
 				}
 				if (s.bornSet && !s.walked) {   // (how long each stood where it came out: the log tells)
 					s.stood += kStep;
-					if (s.born.GetDistance(a->GetPosition()) > 45.0f || s.stood > 6.0f) {
+					// (four of thirty-seven stood "in combat" with you, weapon never drawn: the fight they were given had not taken) given it again
+					if (s.stood >= 2.2f && s.roused < 2 && s.still >= 1.4f && s.stood >= 2.2f * static_cast<float>(s.roused + 1) - 0.8f * static_cast<float>(s.roused) && a->IsAIEnabled()) {
+						++s.roused;
+						EndCombat(a);
+						a->EvaluatePackage(true, false);
+						Tasks::Later(0.3f, [h = a->GetHandle()] {
+							auto b = h.get();
+							auto* pc = RE::PlayerCharacter::GetSingleton();
+							if (b && pc && !b->IsDead() && !b->IsDisabled() && b->Is3DLoaded()) SafeCombat(b, pc), b->DrawWeaponMagicHands(true);
+						});
+					}
+					if (s.born.GetDistance(a->GetPosition()) > 25.0f || s.stood > 6.0f) {
 						s.walked = true;
 						if (static int told = 0; told++ < 120) {
 							const auto w = NavReach::Way(s.born);
-							logger::info("walk: {:08X} {} {} {:.1f} s after it came out ({:.0f} away, way {:.0f}, drawn {} at once {})", a->GetFormID(), gen::kEnemies[s.enemy].id, s.stood > 6.0f ? "STILL STANDS" : "set off", s.stood, dist, w ? *w : -1.0f,
-								a->AsActorState()->IsWeaponDrawn(), (a->GetFormID() & 1) == 0);
+							logger::info("walk: {:08X} {} {} {:.1f} s after it came out ({:.0f} away, way {:.0f}, drawn {})", a->GetFormID(), gen::kEnemies[s.enemy].id, s.stood > 6.0f ? "STILL STANDS" : "set off", s.stood, dist, w ? *w : -1.0f,
+								a->AsActorState()->IsWeaponDrawn());
 						}
 					}
 				}
