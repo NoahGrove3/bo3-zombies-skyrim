@@ -318,7 +318,7 @@ void GraveRise(const RE::NiPoint3& a_at, float a_size, std::function<RE::Actor*(
 // ---- the cursed portal (Dec 22, 19:30, his pick "Cursed portal"): a ragged tear of green opens in the air, one of the dead comes out of it, it snaps shut; an elite's or a boss's red and bigger
 namespace
 {
-	struct CursedPortal { Piece tear, ground, vortex, deep, orbit; float spin = 0, near = 0, heave = -9.0f; int heaves = 0; RE::NiPoint3 at; RE::NiMatrix3 r; float t = 0, size = 1; bool red = false; unsigned did = 0; float hold = 1.75f, lit = 0; unsigned id = 0; };   // (hold: how long it stands open - Dec 23, as long as the dead keep coming out of it)
+	struct CursedPortal { Piece tear, ground, vortex, deep, orbit; float heave = -9.0f; int heaves = 0; RE::NiPoint3 at; RE::NiMatrix3 r; float t = 0, size = 1; bool red = false; unsigned did = 0; float hold = 1.75f, lit = 0; unsigned id = 0; };   // (hold: how long it stands open - Dec 23, as long as the dead keep coming out of it)
 	unsigned g_portalIds = 0;
 	std::vector<std::unique_ptr<CursedPortal>> g_portals;
 	constexpr float kPortOpen = 0.34f, kPortHold = 1.75f, kPortShut = 0.13f;
@@ -360,15 +360,15 @@ namespace
 				// (Dec 23, 12:07: "some more oomf while it's sitting there open and enemies popping out of it ... look like a real portal") each one through
 				// throws the mouth wider for a moment, brighter with it; inside, two wound sheets of arms turn at their own pace, made round and laid on the
 				// mouth's shape; broken stone rides round it (tools/deadportal.py: the same numbers)
-				const float hq = q - o.heave, hv = hq >= 0 && hq < 2 ? 0.17f * std::exp(-hq * 5.5f) * std::cos(hq * 13) : 0.0f, near = hq > -0.2f && hq < 2 ? std::exp(-std::abs(hq) * 4) : 0.0f;
+				const float hq = q - o.heave, hv = hq >= 0 && hq < 2 ? 0.17f * std::exp(-hq * 5.5f) * std::cos(hq * 13) : 0.0f, stir = hq > -0.2f && hq < 2 ? std::exp(-std::abs(hq) * 4) : 0.0f;
 				for (int i = 0; i < 3; ++i) m.entry[i][0] *= 1 + hv, m.entry[i][2] *= 1 + hv * 0.6f;
-				o.tear.Light(std::min(1.0f, q * 9) * (1 + 0.55f * near));
+				o.tear.Light(std::min(1.0f, q * 9) * (1 + 0.55f * stir));
 				o.tear.Place(o.at, m, z);
 				RE::NiMatrix3 rnd = m;   // (from round to the mouth's own oval: 44 and 86 over 60)
 				for (int i = 0; i < 3; ++i) rnd.entry[i][0] *= 44.0f / 60.0f, rnd.entry[i][2] *= 86.0f / 60.0f;
 				const RE::NiPoint3 mid = o.at + m * RE::NiPoint3{ 0, 0, 78.0f * z };
 				auto spin = [](float a) { RE::NiMatrix3 y; const float c = std::cos(a), s = std::sin(a); y.entry[0][0] = c, y.entry[0][1] = 0, y.entry[0][2] = s, y.entry[1][0] = 0, y.entry[1][1] = 1, y.entry[1][2] = 0, y.entry[2][0] = -s, y.entry[2][1] = 0, y.entry[2][2] = c; return y; };
-				const float lit = std::min(1.0f, q * 5) * (1 + 0.5f * near);
+				const float lit = std::min(1.0f, q * 5) * (1 + 0.5f * stir);
 				o.vortex.Light(lit), o.deep.Light(lit);
 				o.vortex.Place(mid, rnd * spin(std::remainder(1.5f * q, 6.2831853f)), z), o.deep.Place(mid, rnd * spin(std::remainder(2.7f * q, 6.2831853f)), z);
 				const float g0 = std::clamp((q - 0.25f) / 0.7f, 0.0f, 1.0f), grown = g0 * g0 * (3 - 2 * g0), end = std::clamp((q - o.hold + 0.25f) / 0.3f, 0.0f, 1.0f);
