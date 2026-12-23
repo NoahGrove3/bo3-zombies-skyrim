@@ -35,6 +35,7 @@ jobs:
         run: |
           # (each step stops the build when it fails: PowerShell goes on past a failed program, so a broken preflight went unseen)
           python tools/preflight.py; if ($LASTEXITCODE) { exit 1 }
+          python tools/bonecheck.py; if ($LASTEXITCODE) { exit 1 }
           python tools/gen.py; if ($LASTEXITCODE) { exit 1 }
           python tools/gen_esp.py; if ($LASTEXITCODE) { exit 1 }
           git diff --exit-code src/Generated.h data/CurseOfAlduin.esp

@@ -380,7 +380,7 @@ def write(path, rig, shapes, tier, part, cape=False):
     for b in used: g = rig.nodes[rig.names[b]]['g']; L.append(f'bone {rig.names[b]}| ' + ' '.join(f'{x:.6f}' for x in g[10:] + g[1:10]))
     if cape:                                              # (Dec 22: the cloak's own cloth bones, each column a chain under the upper back; the file FSMP reads)
         nb = len(used); L += [f'bone {n}| ' + ' '.join(f'{x:.6f}' for x in (*p, 1, 0, 0, 0, 1, 0, 0, 0, 1)) for n, p in zip(K.NAMES, K.GRID)] + [f'under {nb + i} {re_[rig.ix[p]] if isinstance(p, str) else nb + p}' for i, p in enumerate(K.parents())] + ['compact', f'extra HDT Skinned Mesh Physics Object|{K.XMLPATH}']; re_.update({len(rig.names) + i: nb + i for i in range(len(K.NAMES))})
-    for s in shapes:
+    for s in [y for x in shapes for y in split(x)]:
         gl = f" glow={TXD}{s['sheet']}_g{3 if tier == 3 else 1}.dds emit={EMIT} emitmult=1.7" if tier else ''; L.append(f"shape {s['name']} diffuse={TXD}{s['sheet']}_d{(0, 1, 1, 3)[tier] or ''}.dds normal={TXD}{s['sheet']}_n.dds{gl} spec=.5 gloss=42" + (' alpha=test' if s['cut'] else ''))
         w = s['bw']; L += [' '.join([f'v {a[0]:.4f} {a[1]:.4f} {a[2]:.4f} {t[0]:.6f} {t[1]:.6f} {n[0]:.4f} {n[1]:.4f} {n[2]:.4f}'] + [f'{re_[b]} {x:.4f}' for b, x in zip(bi, bw) if x > 0]) for a, t, n, bi, bw in zip(s['V'], s['UV'], s['N'], s['bi'], w)]; L += [f't {a} {b} {c}' for a, b, c in s['F']]
     j = W / 'rig.job'; j.write_text('\n'.join(L) + '\n'); r = subprocess.run(['/home/claude/tools/rigwrite', str(j)], capture_output=True, text=True); assert r.returncode == 0, r.stderr
@@ -395,6 +395,19 @@ def capeshapes(rig, geo, L_):
     hid = lambda nm, V, F, bi, bw: dict(name=nm, sheet='cuirass', cut=False, V=np.asarray(V, float), UV=np.zeros((len(V), 2)), N=np.tile([0, -1., 0], (len(V), 1)), F=np.asarray(F), bi=np.asarray(bi), bw=np.asarray(bw, float))
     for nm, _, V, F in K.hidden_shapes(): gi, gw = K.hidden_weights(nm, V); o.append(hid(nm, V, F, gi + n, gw))
     for nm, (V, F, B, *_) in K.hidden_body().items(): o.append(hid(nm, V, F, [[rig.ix[b]] for b in B], [[1.]] * len(B)))
+    return o
+MAXB = 76
+def split(s):
+    """(Dec 22, 20:45: his game crashed drawing the Battle-mage's robe - 84 bones on one shape; Skyrim's buffer holds 80) a shape on too many bones cut in two, front and back or side from side,
+    its vertices along the cut in both with the same normals and weights, so nothing shows"""
+    if len(np.unique(s['bi'][s['bw'] > 0])) <= MAXB: return [s]
+    best = None; c = s['V'][s['F']].mean(1)
+    for ax in (0, 1):
+        for q in (.35, .4, .45, .5, .55, .6, .65):
+            m = c[:, ax] > np.quantile(c[:, ax], q); k = [len(np.unique(s['bi'][u][s['bw'][u] > 0])) for u in (np.unique(s['F'][m]), np.unique(s['F'][~m]))]
+            if best is None or max(k) < best[0]: best = (max(k), m, k)
+    o = []
+    for i, m in enumerate((best[1], ~best[1])): f = s['F'][m]; u = np.unique(f); r = np.zeros(len(s['V']), int); r[u] = np.arange(len(u)); o += split(dict(s, name=s['name'] + ('' if i == 0 else 'B'), F=r[f], **{k: s[k][u] for k in ('V', 'UV', 'N', 'bi', 'bw')}))
     return o
 GROUP = dict(cloak='Cloak', skirt='Cloth', skirt_under='Cloth', mantle='Cloth', hood='Hood')
 def nifs():
