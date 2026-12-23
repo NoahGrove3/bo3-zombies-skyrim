@@ -268,7 +268,7 @@ void GraveRise(const RE::NiPoint3& a_at, float a_size, std::function<RE::Actor*(
 	Sfx(gen::Sound::sx_nc_grave, &g, 1.0f, 0.12f);
 	Begin(-0.22f, Pieces(Piece("grave_ground", false), Piece("grave_fire", false), Piece("grave_mound", false), Piece("grave_mist", false)), [=](Show& s, float a_delta) {
 		const float a = s.t, e = 1.0f - std::pow(1.0f - std::clamp((a + 0.22f) / 0.24f, 0.0f, 1.0f), 3.0f), c = std::clamp((a - 2.3f) / 0.6f, 0.0f, 1.0f);
-		if (s.At(1, 0.0f)) Smoke("grave_burst", g, a_size, 2.6f), ThrowStones(g, 300.0f, a_size), Shake(0.22f, g, 0.3f), FlashLight(gen::kLightVoid, g + RE::NiPoint3{ 0, 0, 34.0f }, 0.8f, 1.4f, 1.1f);
+		if (s.At(1, 0.0f)) Smoke("grave_burst", g, a_size, 2.6f), ThrowStones(g, 300.0f, a_size), Shake(0.22f, g, 0.3f), FlashLight(gen::kLightVoid, g + RE::NiPoint3{ 0, 0, 34.0f }, 0.8f, 0.7f, 1.1f);
 		if (s.At(2, 0.62f)) ThrowStones(g, 170.0f, a_size), Shake(0.08f, g, 0.15f);
 		if (c < 1) s.p[0].Light((0.17f * std::exp(-std::max(0.0f, a) * 1.1f) + 0.05f) * (1 - c)), s.p[0].Place(g + RE::NiPoint3{ 0, 0, 1.0f }, lie * Yaw(yaw), (0.05f + 0.95f * e) * (1 - 0.98f * c * c) * a_size);
 		else if (s.At(3, 0)) s.p[0].Gone();

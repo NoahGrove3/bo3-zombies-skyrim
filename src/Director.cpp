@@ -28,6 +28,7 @@ namespace coa
 			float           lastDist{ -1 };
 			RE::NiPoint3    lastPos{};      // (Noah: "stuck on porches and behind houses") where it stood a few seconds ago
 			float           still{ 0 };     // seconds it has barely moved while out of reach
+			int             kick{ -1 };     // (Dec 23) which way it was roused when it stood still (-1 none yet)
 			bool            freed{ false }; // (its graph already set back once from the emerge's animation-driven state)
 			float           idleNear{ 0 };  // seconds it has stood by you without swinging (wedged in a rock or a pillar)
 			int             reburied{ 0 };  // (Dec 20) times it has been set down again near you for being stuck
@@ -556,7 +557,7 @@ namespace coa
 		// within 10m") never nearer than ten metres; and never all round you: the wave comes from one side - a third of the way round, chosen anew
 		// each wave - so there is always a way open behind you
 		constexpr float kPortalNear = 760.0f;   // (10 m is 700: a pace over it, as you may be walking toward it)
-		struct Side { int night = -1, wave = -1; float yaw = 0; } g_side;
+		struct Side { int night = -1, wave = -1; float yaw = 0; std::chrono::steady_clock::time_point at{}; } g_side;
 		float OffSide(const RE::NiPoint3& a_from, const RE::NiPoint3& a_at)   // (how far round from the wave's side it lies, 0 .. pi)
 		{
 			return std::abs(std::remainder(std::atan2(a_at.x - a_from.x, a_at.y - a_from.y) - g_side.yaw, 6.2831853f));
@@ -587,18 +588,21 @@ namespace coa
 		// and not in any objects - only clear spaces") a spot 7-25 m from you on the floor you stand on: open above it
 		// (no roof, table or shelf over it, room to stand), clear all round (no wall, rock or prop touching it), and not
 		// shut off from you by a wall (a clear line from your chest, or else from your feet's level)
-		std::optional<RE::NiPoint3> RandomClearSpot(RE::PlayerCharacter* a_player)
+		// a_side: only from the wave's own side, with room for a portal, on open ground (a town's own points all taken or on another side of you)
+		std::optional<RE::NiPoint3> RandomClearSpot(RE::PlayerCharacter* a_player, bool a_side = false, int a_tries = 56)
 		{
 			auto* cell = a_player->GetParentCell();
 			if (!cell) return std::nullopt;
 			const auto pp = a_player->GetPosition();
-			for (int tryN = 0; tryN < 56; ++tryN) {
+			for (int tryN = 0; tryN < a_tries; ++tryN) {
 				// (the wave's own side first, with room for a portal; then any side; at the last any clear floor ten metres off)
-				const float ang = tryN < 30 ? g_side.yaw + Uniform(-kSideHalf, kSideHalf) : Uniform(0.0f, 6.2832f), dist = Uniform(kPortalNear, 1950.0f);
+				const float ang = a_side || tryN < 30 ? g_side.yaw + Uniform(-kSideHalf, kSideHalf) : Uniform(0.0f, 6.2832f), dist = Uniform(kPortalNear, 1950.0f);
 				RE::NiPoint3 c{ pp.x + std::sin(ang) * dist, pp.y + std::cos(ang) * dist, pp.z };
 				const auto floor = WalkTop(cell, c, 160.0f);
-				if (!floor || std::abs(*floor - pp.z) > 220.0f) continue;  // (another floor, a pit, a ledge)
+				if (!floor || std::abs(*floor - pp.z) > (a_side ? 150.0f : 220.0f)) continue;  // (another floor, a pit, a ledge)
 				c.z = *floor;
+				if (float wh = 0; !cell->IsInteriorCell() && cell->GetWaterHeight(c, wh) && wh > c.z - 6.0f && wh < 1e6f) continue;   // (Dec 23: two came out in the river's bed below Riverwood and never found a way up)
+				if (float land = 0; a_side && (!RE::TES::GetSingleton()->GetLandHeight(c, land) || std::abs(land - c.z) > 24.0f || GroundKind(a_player, c, land) == 0)) continue;   // (in a town: the ground itself, never a roof or a porch)
 				if (RayBlocked(cell, c + RE::NiPoint3{ 0, 0, 12.0f }, c + RE::NiPoint3{ 0, 0, 200.0f })) continue;  // (something over it)
 				bool tight = false;
 				for (int k = 0; k < 6 && !tight; ++k) {
@@ -607,7 +611,7 @@ namespace coa
 					tight = RayBlocked(cell, mid, mid + RE::NiPoint3{ std::cos(a) * 55.0f, std::sin(a) * 55.0f, 0 });
 				}
 				if (tight) continue;
-				if (tryN < 46 && !PortalRoom(cell, c, pp)) continue;
+				if ((a_side || tryN < 46) && !PortalRoom(cell, c, pp)) continue;
 				if (RayBlocked(cell, pp + RE::NiPoint3{ 0, 0, 90.0f }, c + RE::NiPoint3{ 0, 0, 90.0f }) &&
 					RayBlocked(cell, pp + RE::NiPoint3{ 0, 0, 30.0f }, c + RE::NiPoint3{ 0, 0, 30.0f })) continue;  // (behind a wall)
 				if (Party::FriendDistance(c) < 400.0f) continue;
@@ -623,7 +627,19 @@ namespace coa
 		}
 		RE::NiPoint3 SpawnSpot(RE::PlayerCharacter* a_player)
 		{
-			if (g_side.wave != g_wave || g_side.night != g_current) g_side = { g_current, g_wave, a_player->GetAngleZ() + Uniform(-2.2f, 2.2f) };   // (a new wave, a new side: seldom straight behind you)
+			// (a new wave, a new side: seldom straight behind you; a trial's or a quest's dead come with no wave to count by, so a side lasts two minutes at most)
+			if (g_side.wave != g_wave || g_side.night != g_current || std::chrono::steady_clock::now() - g_side.at > std::chrono::seconds(120)) {
+				float best = 0;
+				int   most = -1;
+				for (int k = 0; k < 5 && most < 3; ++k) {   // (a side with open ground on it: the first of five that has plenty, else the best of them)
+					g_side = { g_current, g_wave, a_player->GetAngleZ() + Uniform(-2.2f, 2.2f), std::chrono::steady_clock::now() };
+					int n = 0;
+					for (int i = 0; i < 3; ++i) if (RandomClearSpot(a_player, true, 8)) ++n;
+					if (n > most) most = n, best = g_side.yaw;
+				}
+				g_side.yaw = best;
+				if (static int told = 0; told++ < 30) logger::info("night: from {:.0f} degrees of you now ({} of 3 open)", std::remainder(best - a_player->GetAngleZ(), 6.2831853f) * 57.2958f, most);
+			}
 			const bool  interior = a_player->GetParentCell() && a_player->GetParentCell()->IsInteriorCell();
 			const auto& ring = interior ? R.spawnRingInterior : R.spawnRingExterior;
 			// (Noah: "I have placed all my city echo altars and enemy spawn points within cities") in a city the dead climb
@@ -657,6 +673,22 @@ namespace coa
 						ok.push_back(&p);
 					}
 				}
+				static std::vector<std::pair<RE::NiPoint3, std::chrono::steady_clock::time_point>> used;
+				const auto nowU = std::chrono::steady_clock::now();
+				std::erase_if(used, [&](const auto& u) { return nowU - u.second > std::chrono::milliseconds(2500); });
+				const auto recentlyUsed = [&](const RE::NiPoint3& q) {
+					for (const auto& u : used) if (std::hypot(u.first.x - q.x, u.first.y - q.y) < 350.0f) return true;
+					return false;
+				};
+				// (Dec 23, Riverwood by night 7: its ten points lie all round you, most of them 2,400-3,100 off, so the wave came from every side and the far
+				// ones stood where they came out) one of the town's own points when one near enough is free on the wave's side; else open ground there
+				const auto pn = a_player->GetPosition();
+				bool sideHas = false;
+				for (const auto* q : ok) if (!sideHas && q->GetDistance(pn) < 1950.0f && OffSide(pn, *q) < kSideHalf && !recentlyUsed(*q) && PortalRoom(a_player->GetParentCell(), *q, pn)) sideHas = true;
+				if (!sideHas) if (const auto spot = RandomClearSpot(a_player, true, 40)) {
+					used.emplace_back(*spot, nowU);
+					return *spot;
+				}
 				if (!ok.empty()) {
 					// (Noah: "hordes surround me instead of queuing up") the next one comes from the side the fewest are on now:
 					// the dead round you counted in eight directions, each spawn point weighted against its own
@@ -683,19 +715,12 @@ namespace coa
 						// were set down again and again) the points within 1,800 strongly first; past 2,600 only when nothing nearer is free
 						const float nearW = d < 1800.0f ? 1.0f : d < 2600.0f ? 0.3f : d < 3200.0f ? 0.08f : 0.02f;
 						// (Dec 23) all of a wave from about one side; a place too tight for a portal only when there is no other
-						const float side = OffSide(pp, *q) < kSideHalf ? 1.0f : OffSide(pp, *q) < 1.8f ? 0.12f : 0.01f;
+						const float side = OffSide(pp, *q) < kSideHalf ? 1.0f : OffSide(pp, *q) < 1.8f ? 0.04f : 0.004f;
 						const float roomy = PortalRoom(pcell, *q, pp) ? 1.0f : 0.05f;
 						wts.push_back(side * roomy * seen * nearW / (1.0f + 0.35f * static_cast<float>(crowd[bin(*q)])));  // (the near ones first)
 					}
 					// (Noah: "they spawn on top of each other") a spot just used rests a few seconds, and each one is set
 					// where none of the dead already stands: tried round its point until it is clear by a body's width
-					static std::vector<std::pair<RE::NiPoint3, std::chrono::steady_clock::time_point>> used;
-					const auto nowU = std::chrono::steady_clock::now();
-					std::erase_if(used, [&](const auto& u) { return nowU - u.second > std::chrono::milliseconds(2500); });
-					const auto recentlyUsed = [&](const RE::NiPoint3& q) {
-						for (const auto& u : used) if (std::hypot(u.first.x - q.x, u.first.y - q.y) < 350.0f) return true;
-						return false;
-					};
 					// (Noah: "the enemies spawn one at a time from each spawn point") a portal still open (the last 2.5 s) takes no
 					// other: only when every point is busy does the least loaded one take a second
 					bool anyFree = false;
@@ -929,6 +954,30 @@ namespace coa
 			static int told = 0;
 			if (told++ < 40) logger::info("riser: {:08X} {} rises by {} (at {:.0f} over its floor, 3D {})", a_a->GetFormID(), a_a->GetName(), a_how, a_a->GetPositionZ() - a_r.floorZ, a_a->Is3DLoaded());
 		}
+		void Rouse(RE::Actor* a_a, RE::PlayerCharacter* a_player, int a_way)
+		{
+			if (static int told = 0; told++ < 80) {
+				const auto& rt = a_a->GetActorRuntimeData();
+				auto* cc = rt.combatController;
+				auto* st = cc ? cc->state : nullptr;
+				float speed = 0, dir = 0;
+				bool  drawn = false;
+				a_a->GetGraphVariableFloat("Speed", speed);
+				a_a->GetGraphVariableFloat("Direction", dir);
+				a_a->GetGraphVariableBool("IsEquipping", drawn);
+				auto* as = a_a->AsActorState();
+				logger::info("rouse: {:08X} {} stands {:.0f} away, way {} | process {} | combat inactive {} ignoring {} stopped {} started {} | you detected {} lost {} | walking {} running {} | speed {:.0f} equipping {} drawn {} | sees you {}",
+					a_a->GetFormID(), a_a->GetName(), a_a->GetPosition().GetDistance(a_player->GetPosition()), a_way,
+					rt.currentProcess ? static_cast<int>(rt.currentProcess->processLevel.get()) : -1, cc && cc->inactive, cc && cc->ignoringCombat, cc && cc->stoppedCombat, cc && cc->startedCombat,
+					st && st->isDetected, st && st->targetLost, as->IsWalking(), as->IsRunning(), speed, drawn, as->IsWeaponDrawn(), a_a->RequestDetectionLevel(a_player));
+			}
+			switch (a_way) {
+			case 0: a_a->EvaluatePackage(true, true); break;
+			case 1: EndCombat(a_a), SafeCombat(a_a, a_player); break;
+			case 2: a_a->MoveToNearestNavmesh(); break;
+			default: break;   // (left alone, to compare)
+			}
+		}
 		void Resurface(RE::Actor* a_a, RE::PlayerCharacter* a_player)
 		{
 			std::erase_if(g_risers, [&](const Riser& r) { return r.h.get().get() == a_a; });
@@ -1080,6 +1129,7 @@ namespace coa
 								if (auto* pc = RE::PlayerCharacter::GetSingleton(); pc && std::hypot(pc->GetPositionX() - g->mouth.x, pc->GetPositionY() - g->mouth.y) < 700.0f) {
 									auto to = SpawnSpot(pc);
 									if (std::hypot(pc->GetPositionX() - to.x, pc->GetPositionY() - to.y) >= 700.0f) {
+										to.z -= R.spawnHeightOffset;   // (SpawnSpot gives a point a little over the floor)
 										if (const auto f = WalkTop(pc->GetParentCell(), to, 60.0f); f && std::abs(*f - to.z) < 80.0f) to.z = *f;
 										if (static int told = 0; told++ < 20) logger::info("riser: you were too near portal {} - it opens at ({:.0f},{:.0f},{:.0f}) instead", g->id, to.x, to.y, to.z);
 										g->mouth = to, r.floorZ = to.z;
@@ -4392,6 +4442,20 @@ namespace coa
 					else s.lastPos = here, s.still = 0;
 					if (IsRising(a.get())) s.lastPos = here, s.still = 0;
 				}
+				// (Dec 23: half of those that stepped out stood where they came out, "in combat" with you, till they were set down again) what one that
+				// stands still is about, and it is roused one of four ways - the log tells which gets them walking
+				if (!boss && !caster && dist > 400.0f && atYou < 3 && a->IsInCombat()) {
+					if (s.kick < 0 && s.still >= 1.2f) {
+						s.kick = static_cast<int>(a->GetFormID() % 4);
+						Rouse(a.get(), a_player, s.kick);
+					} else if (s.kick >= 0 && s.kick < 10 && s.still == 0) {
+						if (static int told = 0; told++ < 80) logger::info("rouse: {:08X} way {} - walking again", a->GetFormID(), s.kick);
+						s.kick += 10;
+					} else if (s.kick >= 0 && s.kick < 10 && s.still >= 4.0f) {
+						if (static int told = 0; told++ < 80) logger::info("rouse: {:08X} way {} - still stands", a->GetFormID(), s.kick);
+						s.kick += 20;
+					}
+				}
 				// (Noah: "the spawn frequency and locations" - the log: one of the dead set back down every second or two) slower to
 				// call one stuck, and never where you are looking: only one out of your sight is taken back to a spawn point
 				const bool queued = atYou >= 3 && dist < 900.0f;   // (behind the crowd at you: waiting its turn, not caught)
@@ -5080,15 +5144,24 @@ namespace coa
 			// breath of each other, near one another, are a handful and share a portal
 			static auto last = std::chrono::steady_clock::now() - std::chrono::seconds(9);
 			static int  hand = 0, count = 0;
-			static RE::NiPoint3 first;
+			static RE::NiPoint3 first, asked;
 			const auto now = std::chrono::steady_clock::now();
+			RE::NiPoint3 at = a_at;
+			const auto  away = std::hypot(a_at.x - p->GetPositionX(), a_at.y - p->GetPositionY());
 			if (!a_elite && !a_quiet) {
-				if (hand == 0 || count >= kGateMost || now - last > std::chrono::milliseconds(800) || first.GetDistance(a_at) > 1500.0f) hand = ++g_squadIds, count = 0, first = a_at;
+				if (hand == 0 || count >= kGateMost || now - last > std::chrono::milliseconds(800) || asked.GetDistance(a_at) > 1500.0f) {
+					hand = ++g_squadIds, count = 0, asked = first = a_at;
+					// (Dec 23: these were raised in a ring round the altar, so round you) from the one side, ten metres off, as the night's own are
+					if (!a_base && away < 2500.0f) first = SpawnSpot(p), first.z -= R.spawnHeightOffset;
+				}
+				if (!a_base) at = count == 0 ? first : BesideSpot(p, first).value_or(first);
 				last = now, ++count;
 				g_raisingSquad = hand;
 			}
+			if (a_elite && !a_base && !a_quiet && away < kPortalNear) at = SpawnSpot(p);
+			g_spotBaseSet = false;
 			g_spawnBase = a_base;
-			const bool ok = row && SpawnOne(p, static_cast<int>(*row), &a_at);
+			const bool ok = row && SpawnOne(p, static_cast<int>(*row), &at);
 			g_spawnBase = 0, g_raisingSquad = 0;
 			if (!ok) {
 				return {};
