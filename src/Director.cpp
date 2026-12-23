@@ -1007,6 +1007,7 @@ namespace coa
 				if (auto* w = a_player->GetWorldspace()) t.lastKnownLoc.space = w;
 				else if (auto* k = a_player->GetParentCell()) t.lastKnownLoc.space = k;
 				t.lastKnownTimeStamp.timeStamp = RE::AITimer::QTimer();
+				g->searchState = 0;
 				return was;
 			}
 			return fmt::format("you are none of its {} targets", g->targets.size());
@@ -4371,6 +4372,12 @@ namespace coa
 			for (auto& c : g_alive) {
 				auto ca = c.handle.get();
 				if (ca && !ca->IsDead() && !ca->IsDisabled() && ca->Is3DLoaded() && ca->GetPosition().GetDistance(a_player->GetPosition()) < 330.0f) ++atYou;
+			}
+			// (Dec 23, 17:00, his game: "detect -11, known false, lost true, search 1" - every one that came out far off had lost you before it ever saw
+			// you, and stood searching) five times a second each one's fight is told where you are again
+			if (static float sense = 0.0f; (sense -= a_delta) <= 0) {
+				sense = 0.2f;
+				for (auto& s : g_alive) if (auto a = s.handle.get(); gen::kEnemies[s.enemy].forceCombat && a && !a->IsDead() && !a->IsDisabled() && a->Is3DLoaded() && a->IsAIEnabled()) KnowPlayer(a.get(), a_player);
 			}
 			for (auto& s : g_alive) {
 				if (!gen::kEnemies[s.enemy].forceCombat || (s.combatRetry -= a_delta) > 0) {
