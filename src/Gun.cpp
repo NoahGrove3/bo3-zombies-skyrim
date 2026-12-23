@@ -2525,6 +2525,12 @@ namespace coa
 			const float v[6]{ a_rx, a_ry, a_rz, a_ox, a_oy, a_oz };
 			for (int i = 0; i < 6; ++i) Props::g_pistolPose[i] = v[i];
 		}
+		float BodyDist(RE::Actor* a_a, const RE::NiPoint3& a_at)
+		{
+			const RE::NiPoint3 f = a_a->GetPosition();
+			const float z = std::clamp(a_at.z, f.z + 10.0f, f.z + 120.0f);
+			return std::max(0.0f, RE::NiPoint3{ f.x, f.y, z }.GetDistance(a_at) - 25.0f);
+		}
 		std::vector<RE::Actor*> LineHurt(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_radius, float a_share)
 		{
 			std::vector<RE::Actor*> out;

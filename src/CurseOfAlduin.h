@@ -1025,7 +1025,7 @@ namespace coa
 		void                  MageSun(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_grown, bool a_struck, float a_delta);
 		void                  MageSunOff(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);
 		void                  MageSunSear(RE::Actor* a_f);
-		void                  MageSunScorch(const RE::NiPoint3& a_at);
+		void                  MageSunScorch(const RE::NiPoint3& a_at, float a_size);
 		void                  MageOverGather(int a_left, int a_right, float a_secs, std::function<RE::NiPoint3(bool)> a_palm);
 		void                  MageOverFly(int a_a, int a_b, const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir, float a_speed, std::shared_ptr<bool> a_over);
 		void                  MageOverBlast(const RE::NiPoint3& a_at, const RE::NiPoint3& a_dir, int a_a, int a_b, float a_radius);
@@ -1047,7 +1047,7 @@ namespace coa
 		void                  DoomTwinStand(std::function<bool()> a_on);
 		RE::NiPoint3          DoomFloor(const RE::NiPoint3& a_at);   // the ground there, whatever body stands on it
 		void                  DoomReset();
-		void                  DoomCloak(bool a_on);   // black smoke off the Doomcaller's cloak (told every frame)
+		void                  SetMist(const char* a_fx);   // a class set's mist off its cloak or robe (told every frame)
 		void                  DoomTwinSwing(bool a_power, DoomHitFn a_hit);
 		void                  SerpentCast(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir);
 		void                  SerpentBite(const RE::NiPoint3& a_at, bool a_coil);
@@ -1083,6 +1083,7 @@ namespace coa
 		void                  Sfx(gen::Sound a_s, const RE::NiPoint3* a_at, float a_vol = 1.0f, float a_gap = 0.0f);   // (Dec 15) an ElevenLabs sound, at most once a_gap s (no point: 2D)   // (Dec 15) a beam's start led on by your own movement so it stays on the hand
 		RE::NiPoint3          ViewmodelToWorld(const RE::NiPoint3& a_at);   // a point on the first-person arms where it shows on screen in the world's view
 		void                  DevPistolPose(float a_rx, float a_ry, float a_rz, float a_ox, float a_oy, float a_oz);   // (the Flask Lock Pistol in the hand: its turn in degrees and offset, tuned in game)
+		float BodyDist(RE::Actor* a_a, const RE::NiPoint3& a_at);   // from a point to the nearest of a body, its girth taken off
 		std::vector<RE::Actor*> LineHurt(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_radius, float a_share);   // every one of the dead along a line struck (share of one's health); those struck
 		bool                  SkyBeam(const RE::NiPoint3& a_at, float a_secs, bool a_white = false);   // Mysticism's Sunbeam down out of the sky onto a point (false: not installed - the sunlit pillar instead)
 		// (Noah, Nov 27: the preview's effects exactly in the game) one of the workshop's own effects, baked (tools/fxbake.py): played once at a

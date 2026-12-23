@@ -795,13 +795,16 @@ void DoomTwinSwing(bool a_power, std::function<void(const RE::NiPoint3&, const R
 	});
 }
 
-void DoomCloak(bool a_on)
+// a set's own mist about its cloak or robe (told every frame which, or none)
+void SetMist(const char* a_fx)
 {
 	static Piece pc;
+	static std::string on;
 	auto* p = RE::PlayerCharacter::GetSingleton();
-	const bool show = a_on && p && p->Is3DLoaded() && !FirstPerson() && !p->IsDead();
+	const bool show = a_fx && p && p->Is3DLoaded() && !FirstPerson() && !p->IsDead();
 	if (!show) { if (pc.own.obj) pc.Gone(), pc = Piece{}; return; }
-	if (!pc.own.obj) pc = Piece("cloak_smoke", false);
+	if (pc.own.obj && on != a_fx) pc.Gone(), pc = Piece{};
+	if (!pc.own.obj) pc = Piece(a_fx, false), on = a_fx;
 	const float z = p->GetAngleZ();
 	pc.Place(p->GetPosition(), Before({}, { std::sin(z), std::cos(z), 0 }).r, p->GetScale());
 }

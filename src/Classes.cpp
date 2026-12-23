@@ -472,7 +472,9 @@ namespace coa::Classes
 			for (auto h : Director::AliveHandles()) {
 				auto a = h.get();
 				if (!a || a->IsDead()) continue;
-				if (const float d = a->GetPosition().GetDistance(a_at); d < a_r) v.push_back({ d, a.get() });
+				// (Noah, Dec 22, 19:30: "the area of damage ... is the size of the visual") from the nearest of its body, feet to head, not from its feet:
+				// what the effect is seen to touch, it hurts (Gun::BodyDist, as every blast of ours measures)
+				if (const float d = Gun::BodyDist(a.get(), a_at); d < a_r) v.push_back({ d, a.get() });
 			}
 			std::sort(v.begin(), v.end(), [](auto& x, auto& y) { return x.first < y.first; });
 			std::vector<RE::Actor*> out;
@@ -6214,19 +6216,22 @@ namespace coa::Classes
 		static bool done = false;
 		if (done) return;
 		done = true;
-		if (!::GetModuleHandleW(L"hdtsmp64.dll")) { logger::info("classes: no FSMP - the Doomcaller's cloak hangs on Skyrim's own bones"); return; }
+		if (!::GetModuleHandleW(L"hdtsmp64.dll")) { logger::info("classes: no FSMP - the sets' cloaks and robes hang on Skyrim's own bones"); return; }
 		auto* dh = RE::TESDataHandler::GetSingleton();
 		int n = 0;
-		for (int t = 0; t < 4 && dh; ++t) {
-			auto* aa = dh->LookupForm<RE::TESObjectARMA>(gen::kClassSetLook[3][0][t], gen::kPlugin);
+		// (and, his 18:08: "Make sure the cloths like robes or capes have physics on all the class armor sets" - the Battle-mage's robe and cuffs,
+		// tools/robecloth.py)
+		static constexpr std::pair<int, const char*> kCloth[] = { { 3, "doomcaller" }, { 1, "battlemage" } };
+		for (const auto& [set, dir] : kCloth) for (int t = 0; t < 4 && dh; ++t) {
+			auto* aa = dh->LookupForm<RE::TESObjectARMA>(gen::kClassSetLook[set][0][t], gen::kPlugin);
 			if (!aa) continue;
 			for (int s = 0; s < 2; ++s) {
-				const std::string path = fmt::format("CurseOfAlduin\\armour\\doomcaller\\cloth\\cuirass_{}_t{}_1.nif", s ? "f" : "m", t);
+				const std::string path = fmt::format("CurseOfAlduin\\armour\\{}\\cloth\\cuirass_{}_t{}_1.nif", dir, s ? "f" : "m", t);
 				if (RE::BSResourceNiBinaryStream f("meshes\\" + path); !f.good()) continue;
 				aa->bipedModels[s].SetModel(path.c_str()), ++n;
 			}
 		}
-		logger::info("classes: the Doomcaller's cloak on cloth physics ({} of 8 meshes)", n);
+		logger::info("classes: the sets' cloaks and robes on cloth physics ({} of 16 meshes)", n);
 	}
 	// (Noah: "the appearance of the armor sets needs to change each upgraded tier" - "Worn to legendary", the hood too) each
 	// piece of the class's set wears its tier's look (Base worn, I its colour, II new trims, III glowing): its addon swapped
@@ -6372,7 +6377,7 @@ namespace coa::Classes
 				const int ti = std::clamp(at, 1, 3) - 1;
 				// (Dec 22, seen in his game: over the Doomcaller's black leather it read as polished silver and drowned the runes - that set's own
 				// light, his approved look, is all it wears)
-				auto* want = on && c != 3 ? dh->LookupForm<RE::TESEffectShader>(gen::kArmShimmer[ti][col], gen::kPlugin) : nullptr;
+				auto* want = on && c != 3 && c != 1 ? dh->LookupForm<RE::TESEffectShader>(gen::kArmShimmer[ti][col], gen::kPlugin) : nullptr;
 				std::vector<RE::NiAVObject*> nodes;
 				if (want) {
 					const auto set = SetForms(c, 0);

@@ -87,7 +87,7 @@ void ShoutThorns(int a_t, float a_mult, const Facing2& a_w)
 	auto hit = std::make_shared<std::unordered_set<RE::FormID>>();
 	Gun::DoomThorns(a_w.at, a_w.fwd, kN[a_t], a_t >= 3 ? 3.0f : 1.25f, [=](int k, const RE::NiPoint3& at) {
 		int n = 0;
-		for (auto* f : NearFoes(at, 95.0f, 10)) {
+		for (auto* f : NearFoes(at, 75.0f, 10)) {
 			if (!hit->insert(f->GetFormID()).second) continue;
 			ShoutHurt(f, share, kThorns);
 			if (n++ < 2) Gun::DoomThornBite(f);

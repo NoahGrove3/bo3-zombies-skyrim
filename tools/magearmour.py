@@ -207,6 +207,7 @@ def shape(name, V, sex='m', wt=1.):
 D.shape = shape
 D.GROUP = dict(robe='Robe', star='Star', cowl='Cloth', collar='Cloth', sleeve='Sleeve', sleeve_r='Sleeve', panel='Panel', panel_r='Panel')
 import robecloth; D.CLOTH, D.SETNAME, D.CLOTHXML = robecloth, 'battlemage', 'BattlemageRobe.xml'
+D.EMIT, D.PALE = '0.34,0.62,1.0', (150, 190, 236)                          # (Tier I: "its runes and stars glow blue")
 _weigh = D.Rig.weigh
 def weigh(s, part, V):
     n = part['name'].replace('_r', ''); as_ = lambda src, nm='x': _weigh(s, dict(part, src=src, name=nm), V)
@@ -221,6 +222,10 @@ D.Rig.weigh = weigh
 if __name__ == '__main__':
     if 'bake' in sys.argv: D.bake()
     if 'gnd' in sys.argv: D.gnd('battlemage')
+    if 'mist' in sys.argv:                                                      # (Tier II: "blue mist + fine sparks off the robe") feet at the origin, facing +y; pushed along by src/DoomFx.inl SetMist
+        import robecloth as K_; from doommoves import sysd, psys; r = np.random.default_rng(21); z_ = 18 + 84 * r.random(700) ** 1.5; q_ = r.uniform(-1, 1, 700); P_ = np.array([K_.at(a, b) for a, b in zip(q_, z_)]); P_[:, :2] *= 1.05
+        BL, DP = (.46, .68, 1.), (.16, .34, .92)
+        psys('robe_mist', [sysd('PSYS_mist', 'mist', P_, 26, (2.2, .5), (7.5, 2.4), (5, 3), 5., DP, .34, 1.1, (0, 0, 1), None, (.3, .5), (.5, 1.9)), sysd('PSYS_mote', 'mote', P_, 60, (1.7, .5), (.30, .10), (9, 5), 9., BL, 1.0, 1.9, None, None, (.2, .5), (1, .4))])
     if 'textures' in sys.argv: D.textures()
     if 'nif' in sys.argv: D.nifs()
     if 'cape' in sys.argv: D.cape()

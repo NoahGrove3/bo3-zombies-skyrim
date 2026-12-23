@@ -2178,9 +2178,9 @@ CS_GND = {
     ('summoner', 'robes'): ('Clothes\\Necromancer\\NecromancerRobesGND.nif', 'Clothes\\Necromancer\\NecromancerRobesGND.nif'),
     ('summoner', 'hood'): ('Clothes\\MageApprentice\\MageAppHoodGND.nif', 'Clothes\\MageApprentice\\MageAppHood_F_GND.nif'),
     ('summoner', 'boots'): ('Clothes\\Necromancer\\NecromancerBootsGND.nif', 'Clothes\\Necromancer\\NecromancerBootsGND.nif'),
-    ('destruction', 'robes'): ('Clothes\\Archmage\\M\\ArchmageRobesGND.nif', 'Clothes\\Archmage\\F\\ArchmageRobesF_GND.nif'),
-    ('destruction', 'hood'): ('Clothes\\MageApprentice\\MageAppHoodGND.nif', 'Clothes\\MageApprentice\\MageAppHood_F_GND.nif'),
-    ('destruction', 'boots'): ('Clothes\\Archmage\\M\\ArchmageBootsGND.nif', 'Clothes\\Archmage\\F\\ArchmageBootsF_GND.nif'),
+    ('destruction', 'cuirass'): ('CurseOfAlduin\\armour\\battlemage\\cuirass_gnd.nif',) * 2,
+    ('destruction', 'gauntlets'): ('CurseOfAlduin\\armour\\battlemage\\gauntlets_gnd.nif',) * 2,
+    ('destruction', 'boots'): ('CurseOfAlduin\\armour\\battlemage\\boots_gnd.nif',) * 2,
     ('alchemist', 'cuirass'): ('DLC02\\Armor\\ChitinLight\\CuirassGND.nif', 'DLC02\\Armor\\ChitinLight\\CuirassGND.nif'),
     ('alchemist', 'gauntlets'): ('DLC02\\Armor\\ChitinLight\\GauntletsGND.nif', 'DLC02\\Armor\\ChitinLight\\GauntletsGND.nif'),
     ('alchemist', 'boots'): ('DLC02\\Armor\\ChitinLight\\BootsGND.nif', 'DLC02\\Armor\\ChitinLight\\BootsGND.nif'),
@@ -2188,22 +2188,27 @@ CS_GND = {
     ('spellsword', 'gauntlets'): ('CurseOfAlduin\\armour\\doomcaller\\gauntlets_gnd.nif',) * 2,
     ('spellsword', 'boots'): ('CurseOfAlduin\\armour\\doomcaller\\boots_gnd.nif',) * 2,
 }
+# (Dec 22, evening: the Battle-mage Set from his picture B, tools/magearmour.py - a robe with its plates, bracers with gloves, greaved boots) its records keep
+# their ids (a save's own pieces stay): 'robes' wears the new cuirass meshes, 'hood' is the gauntlets now
+CS_AS = {('destruction', 'robes'): 'cuirass', ('destruction', 'hood'): 'gauntlets'}
+CS_FULL = ('spellsword', 'destruction')                                       # (sets that cover the whole body and bring their own first-person gloves)
 for _c, _ps in CLASS_SET.items():
-    for _p in _ps:
+    for _p0 in _ps:
+        _p = CS_AS.get((_c, _p0), _p0)
         for _t in range(4):
-            _d = {'spellsword': 'doomcaller'}.get(_c, _c)   # (Dec 22: the Doomcaller Set, tools/doomarmour.py)
+            _d = {'spellsword': 'doomcaller', 'destruction': 'battlemage'}.get(_c, _c)   # (Dec 22: the Doomcaller Set, tools/doomarmour.py)
             m = lambda sx: z(f'CurseOfAlduin\\armour\\{_d}\\{_p}_{sx}_t{_t}_1.nif')
             # (2026-11-23: the forearm unseen in first person) a robe or cuirass is seen in first person through Skyrim's own
             # first-person piece in the tier's look (tools/armoursets.py first_person); the rest keep their own model
-            fp = (lambda sx: z(f'CurseOfAlduin\\armour\\{_d}\\{_p}_{sx}_1p_t{_t}_1.nif')) if CS_SLOT[_p] == 1 << 2 or (_d == 'doomcaller' and _p == 'gauntlets') else m
-            recs['ARMA'].append(record('ARMA', fid('ARMA', f'ca_{_c}_{_p}_t{_t}'), [
+            fp = (lambda sx: z(f'CurseOfAlduin\\armour\\{_d}\\{_p}_{sx}_1p_t{_t}_1.nif')) if CS_SLOT[_p] == 1 << 2 or (_c in CS_FULL and _p == 'gauntlets') else m
+            recs['ARMA'].append(record('ARMA', fid('ARMA', f'ca_{_c}_{_p0}_t{_t}'), [
                 sub('EDID', z(f'COA_CS_{_c}_{_p}_T{_t}AA')), sub('BOD2', struct.pack('<II', ((1 << (CS_OWN_SLOT[(_c, _p)] - 30)) if (_c, _p) in CS_OWN_SLOT else CS_AA_SLOT.get(_p, CS_SLOT[_p])) | CS_EXTRA_SLOT.get((_c, _p), 0), 0)), sub('RNAM', struct.pack('<I', 0x19)),
                 sub('DNAM', bytes.fromhex('000002020000001700000000')),
                 sub('MOD2', m('m')), sub('MOD3', m('f')), sub('MOD4', fp('m')), sub('MOD5', fp('f'))] + [sub('MODL', struct.pack('<I', r)) for r in UW_RACES]))
         # (Noah, Nov 26 night: "Still makes my body invisible" - NakedTorso carried in the cuirass did not bring the body back) a
         # piece on its own slot claims only that slot, never the body's: the body stays the skin's, as if nothing were worn there
-        addons = [fid('ARMA', f'ca_{_c}_{_p}_t0')] + ([NAKED_TORSO] if CS_SLOT[_p] == 1 << 2 and (_c, _p) not in CS_OWN_SLOT and _c != 'spellsword' else [])   # (the Doomcaller's cuirass covers the whole body)
-        recs['ARMO'].append(record('ARMO', fid('ARMO', f'ca_{_c}_{_p}'), [
+        addons = [fid('ARMA', f'ca_{_c}_{_p0}_t0')] + ([NAKED_TORSO] if CS_SLOT[_p] == 1 << 2 and (_c, _p) not in CS_OWN_SLOT and _c not in CS_FULL else [])   # (the Doomcaller's cuirass covers the whole body)
+        recs['ARMO'].append(record('ARMO', fid('ARMO', f'ca_{_c}_{_p0}'), [
             sub('EDID', z(f'COA_CS_{_c}_{_p}')), sub('OBND', bytes(12)), sub('FULL', z(f'{CS_NAME[_c]} Set {_p.title()}')),
             sub('MOD2', z(CS_GND[(_c, _p)][0])), sub('MOD4', z(CS_GND[(_c, _p)][1])),
             sub('BOD2', struct.pack('<II', ((1 << (CS_OWN_SLOT[(_c, _p)] - 30)) if (_c, _p) in CS_OWN_SLOT else CS_SLOT[_p]) | CS_EXTRA_SLOT.get((_c, _p), 0), 0)), sub('RNAM', struct.pack('<I', 0x19)),

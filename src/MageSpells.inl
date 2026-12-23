@@ -243,14 +243,14 @@ void MageSunSear(RE::Actor* a_f)
 	Sfx(gen::Sound::sx_mg_sun_sear, &c, 0.8f, 0.25f);
 	Smoke("sun_burn", a_f->GetPosition(), 1.0f, 1.8f);
 }
-void MageSunScorch(const RE::NiPoint3& a_at)
+void MageSunScorch(const RE::NiPoint3& a_at, float a_size)
 {
 	RE::NiPoint3 g;
 	if (!Ground(a_at + RE::NiPoint3{ 0, 0, 20.0f }, g)) return;
-	Begin(0.0f, Pieces(Piece("sun_scorch", false), Piece("sun_flames", false)), [g, y = Rnd(0, 6.28f)](Show& s, float) {
+	Begin(0.0f, Pieces(Piece("sun_scorch", false), Piece("sun_flames", false)), [g, a_size, y = Rnd(0, 6.28f)](Show& s, float) {
 		const float b = std::min(1.0f, s.t / 0.22f) * std::clamp((2.0f - s.t) / 0.4f, 0.0f, 1.0f);
-		s.p[0].Light(0.7f * b), s.p[0].Place(g + RE::NiPoint3{ 0, 0, 1.0f }, Yaw(y), 0.35f + 0.65f * std::min(1.0f, s.t / 0.12f));
-		s.p[1].Light(b), s.p[1].Place(g, Yaw(y * 2) * Tall(0.05f + 0.95f * b), 1.0f);
+		s.p[0].Light(0.7f * b), s.p[0].Place(g + RE::NiPoint3{ 0, 0, 1.0f }, Yaw(y), a_size * (0.35f + 0.65f * std::min(1.0f, s.t / 0.12f)));
+		s.p[1].Light(b), s.p[1].Place(g, Yaw(y * 2) * Tall(0.05f + 0.95f * b), a_size);
 		return s.t < 2.0f;
 	});
 }

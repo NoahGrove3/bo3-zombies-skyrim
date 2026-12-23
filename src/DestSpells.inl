@@ -164,7 +164,7 @@ void VoidTear(const RE::NiPoint3& a_at, int a_t, float a_mult, float a_reach)
 	const auto now = std::chrono::steady_clock::now();
 	if (now < openUntil) {
 		Gun::RiftFizzle(a_at);
-		for (auto* f : NearFoes(a_at, 160.0f, 8)) { DestHurt(f, 0.25f * AlchPow(a_t) * a_mult); LayShadow(f, a_t); }
+		for (auto* f : NearFoes(a_at, 110.0f, 8)) { DestHurt(f, 0.25f * AlchPow(a_t) * a_mult); LayShadow(f, a_t); }
 		return;
 	}
 	openUntil = now + std::chrono::milliseconds(static_cast<int>((legend ? 5.0f : 3.0f) * 1000.0f) + 300);
@@ -286,7 +286,7 @@ bool DestCast(RE::FormID a_spell)
 	const int ok2 = oh ? DestKindOf(oh->GetFormID()) : -1;
 	if (!both && ok2 >= 0 && ok2 != k && !kDestHeld[ok2]) {
 		if (g_destPending.kind == ok2 && g_destPending.wait > 0 && g_destPending.other < 0) { g_destPending.other = k; g_destPending.wait = 0.0f; return true; }
-		g_destPending = { k, 0.2f, 1, -1 };
+		g_destPending = { k, 0.35f, 1, -1 };   // (Dec 22, his game: a fifth of a second was too tight to let both go together)
 		return true;
 	}
 	if (!both) { DestLoose(k, false); return true; }
@@ -384,7 +384,7 @@ void DestHeld(float a_delta)
 		sunOn = true;
 		if ((sunHurt -= a_delta) <= 0) {
 			sunHurt = 0.1f;
-			const auto struck = Gun::LineHurt(from, to, 70.0f * reach, 0.04f * AlchPow(t) * mult);   // (40% of a zombie's health a second)
+			const auto struck = Gun::LineHurt(from, to, 22.0f * reach, 0.04f * AlchPow(t) * mult);   // (40% of a zombie's health a second)
 			for (auto* f : struck) LayBurn(f);   // (Dec 20, his pick: the Sunbeam burns - Burning 4 s)
 			if (!struck.empty()) {
 				sunHit = 0.2f;
@@ -392,10 +392,11 @@ void DestHeld(float a_delta)
 				for (auto* f : struck) if (auto& u = seared[f->GetFormID()]; u < g_alchClock) u = g_alchClock + 1.6f, Gun::MageSunSear(f);
 			}
 		}
-		if (t >= 3 && (scorch -= a_delta) <= 0) {   // (Legendary, his pick: it scorches the ground where it ends)
+		// (Dec 22, his game: while the beam still grew its end was at your feet, and the ground burned there)
+		if (t >= 3 && sunLen > 0.97f * full && (scorch -= a_delta) <= 0) {   // (Legendary, his pick: it scorches the ground where it ends)
 			scorch = 0.5f;
-			Gun::MageSunScorch(to);
-			g_alchPatches.push_back({ to, 0.0f, 2.0f, 0.0f, 150.0f * reach, t, kFireSalts, mult });
+			Gun::MageSunScorch(to, 1.45f * reach);
+			g_alchPatches.push_back({ to, 0.0f, 2.0f, 0.0f, 120.0f * reach, t, kFireSalts, mult });
 		}
 	} else {
 		if (sunOn) sunOn = false, sunLen = 0, Gun::MageSunOff(sunFrom, sunEnd);
