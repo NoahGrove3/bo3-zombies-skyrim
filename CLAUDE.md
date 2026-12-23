@@ -1810,3 +1810,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **Physics seen working in the game; damage the size of its visual (Dec 22, 19:30):** "Also make sure the armor has physics on the parts that would make sense to move with the player like a cape or robe is actually
   working in the Skyrim game. Also make sure the area of damage on spells and abilities is the size of the visual animation of it." - every set's cloth checked on film in his game, not only in the preview; every spell's and
   ability's hurt radius/length the same as what is drawn.
+  Built and tested in his game (Dec 22, evening): all six hand orbs, Chain Lightning, Overcharge and the Doomcaller's cape seen working; the Battle-mage Set (tools/magearmour.py, robecloth.py) seen on film with its robe
+  trailing at a run and billowing on a jump. Found there: 84 bones on one shape crashed the game the moment the robe was drawn (Skyrim holds 80) - heavy shapes are cut in two and tools/bonecheck.py stops any build that breaks
+  the limit; the robe read as plain black (lifted to a visible midnight blue); the bracers were a smear in first person (tools/magebracer.py engraves them clean). **Always look at armour in first person too.** Waiting on his
+  Keep / change: the cursed portal (tools/deadportal.py) and the dragon-souls cloak (tools/dragonsouls.py), both previews only - not in the game.
