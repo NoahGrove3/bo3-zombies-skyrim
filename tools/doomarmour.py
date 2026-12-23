@@ -482,7 +482,8 @@ def cape():
         y = 180 - (28 + 30 * np.sin(t * .42)) if yaw is None else yaw; h = np.degrees(CAMH[f]); im = A.view([x[0] for x in O] + [floor], y - h, res, at=(0, 0, 66 + Q['up'][f] * .5), dist=400., fov=30., pitch=7., bg=(112, 117, 124), expo=1.75)
         im = im.copy(); k = next((n for a, b, n in K.MOVES if a <= t < b), ''); cv2.putText(im, k, (54, 84), cv2.FONT_HERSHEY_TRIPLEX, 1.4, (240, 242, 244), 2, cv2.LINE_AA); return im
     CAMH = cv2.GaussianBlur(Q['hd'].astype(np.float64)[:, None], (1, 181), 0, sigmaY=34, borderType=cv2.BORDER_REPLICATE)[:, 0]
-    if 'shots' in sys.argv: cv2.imwrite(str(W / 'cape.png'), np.vstack([np.hstack([frame(int(x * 60), res=(640, 720)) for x in r_]) for r_ in ((1., 1.9, 2.6), (3.6, 6.2, 8.6), (10., 12., 14.1))]))
+    if 'front' in sys.argv: cv2.imwrite(str(W / 'cape_front.png'), np.vstack([np.hstack([frame(int(x * 60), yaw=y_, res=(640, 720)) for x in (1.9, 2.05, 6.2, 6.35)]) for y_ in (25, 80)]))
+    elif 'shots' in sys.argv: cv2.imwrite(str(W / 'cape.png'), np.vstack([np.hstack([frame(int(x * 60), res=(640, 720)) for x in r_]) for r_ in ((1., 1.9, 2.6), (3.6, 6.2, 8.6), (10., 12., 14.1))]))
     else:
         pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '60', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(W / 'cape.t.mp4')], stdin=subprocess.PIPE)
         for f in range(len(Q['t'])): pr.stdin.write(frame(f).tobytes())

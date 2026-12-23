@@ -4,25 +4,32 @@ import numpy as np, cv2, doomarmour as D, bonekit as K, necroparts as NP
 W = D.W; NP.W = W; D.SHEETS['bone'] = (2048, 1024); TILE = [(1036, 8), (1284, 8), (1532, 8), (1780, 8)]; TW, TH = 240, 700
 NP.SOFT = ('hood', 'cowl', 'shawl', 'cloakb', 'skirtf', 'sidec', 'gamb', 'sleeve', 'legs', 'strap')
 PROF = [(0, .02), (0, .70), (.035, .92), (.10, 1.), (.60, 1.), (.68, .88), (.73, .60), (.76, .52), (.79, .74), (.825, .74), (.84, .56), (.85, .56), (.93, .50), (.985, .46), (1., .30), (1., .02)]      # (along the vial, its radius: foot, belly, neck, lip, cork)
+def seats(sex, wt):
+    """(Dec 23: "a bunch of floating parts") where each vial sits: evenly along the bandolier as it is worn, square across it, its side against the leather -> [(foot, axis, length, out, side)]"""
+    import alcharmour as A; P = next(p for p in A.pieces() if p['name'] == 'strap')['P']; m, n = P.shape[:2]; V = A.shape('strap', P.reshape(-1, 3), sex, wt).reshape(m, n, 3); C = V[m // 2]; o = []; d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[m // 2], axis=0), axis=1))]
+    for L_, fr in ((A.VF, 1), (A.VB, 0)):
+        near = lambda q: (lambda h, z: d[np.argmin(np.hypot(P[m // 2][:, 0] - h, P[m // 2][:, 2] - z) + 99 * ((P[m // 2][:, 1] > 0) != bool(fr)))])((-1 if fr else 1) * (q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2)
+        s0, s1 = near(L_[0]), near(L_[-1]); s1 = s0 + (s1 - s0 + d[-1] / 2) % d[-1] - d[-1] / 2
+        for s_ in np.linspace(s0, s1, len(L_)):
+            at = lambda v, ds=0.: np.array([np.interp((s_ + ds) % d[-1], d, V[int(round(v)), :, c]) for c in range(3)]); a, b = at(1), at(m - 2); a, b = (a, b) if a[2] > b[2] else (b, a); ax = (a - b) / np.linalg.norm(a - b); t = at(m // 2, .8) - at(m // 2, -.8); u = np.cross(ax, t); u /= np.linalg.norm(u); u *= np.sign(u @ (C[np.argmin(np.abs(d - s_ % d[-1]))] * [1, 1, 0]))
+            sag = max(0., (at(m // 2) - (a + b) / 2) @ u); mid = (a + b) / 2 + u * (sag + .98); o.append((mid - ax * 2.65, ax, 5.5, u, np.cross(u, ax)))
+    return o
+def _grid(P, n, u, vv, name, two=False):
+    h, w = P.shape[:2]; j = np.arange(h * w).reshape(h, w); f = np.stack([j[:-1, :-1], j[1:, :-1], j[1:, 1:], j[:-1, 1:]], -1).reshape(-1, 4); F = np.vstack([f[:, [0, 1, 2]], f[:, [0, 2, 3]]]); V, N = P.reshape(-1, 3), n.reshape(-1, 3)
+    if (np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]) * N[F[:, 0]]).sum() < 0: F = F[:, ::-1]
+    return dict(name=name, piece='bone', V=V, F=F, UV=np.dstack([u, vv]).reshape(-1, 2), N=N, src='cuirass', two=False, alpha=False)
 def vials(sex, wt, light=True):
-    import alcharmour as A; o = []; q = np.array(PROF); nt = 12 if light else 20; t = np.linspace(-np.pi, np.pi, nt + 1); sw, sh = D.SHEETS['bone']
-    for i, (a, b) in enumerate([(*v, 1) for v in A.VF] + [(*v, 0) for v in A.VB]) if 0 else enumerate([(v, 1) for v in A.VF] + [(v, 0) for v in A.VB]):
-        (top, bot), fr = a, b; pt = lambda h, z, k: np.array([-h if fr else h, A.onbody(-h if fr else h, z, k, bool(fr)), z]); T_, B_ = pt(*top, 1.75), pt(*bot, 2.05); ax = T_ - B_; L = np.linalg.norm(ax); ax /= L; o_ = np.array([0, 1. if fr else -1., 0]); o_ -= ax * (o_ @ ax); o_ /= np.linalg.norm(o_); s = np.cross(o_, ax); R = .98
-        ph = t; C = B_ + ax * (q[:, :1] * L * 1.06); P = C[:, None] + (np.cos(ph)[None, :, None] * o_ + np.sin(ph)[None, :, None] * s) * (q[:, 1] * R)[:, None, None]
-        n = D.gnorm(P); n = n if (n * (P - C[:, None])).sum() > 0 else -n; v = np.interp(np.arange(len(q)), [0, len(q) - 1], [0, 1]); d = np.r_[0, np.cumsum(np.hypot(np.diff(q[:, 0]) * L, np.diff(q[:, 1]) * R))]; v = 1 - q[:, 0] * .97 - .015; x, y = TILE[i % 4]; u, vv = np.meshgrid((x + .5 + np.linspace(0, 1, nt + 1) * (TW - 1)) / sw, (y + .5 + v * (TH - 1)) / sh)
-        h, w = P.shape[:2]; j = np.arange(h * w).reshape(h, w); f = np.stack([j[:-1, :-1], j[1:, :-1], j[1:, 1:], j[:-1, 1:]], -1).reshape(-1, 4); F = np.vstack([f[:, [0, 1, 2]], f[:, [0, 2, 3]]]); V, N = P.reshape(-1, 3), n.reshape(-1, 3)
-        if (np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]) * N[F[:, 0]]).sum() < 0: F = F[:, ::-1]
-        o.append(dict(name=f'vial{i}', piece='bone', V=A.shape(f'vial{i}', V, sex, wt), F=F, UV=np.dstack([u, vv]).reshape(-1, 2), N=N, src='cuirass', two=False, alpha=False))
+    o = []; q = np.array(PROF); nt = 12 if light else 20; t = np.linspace(-np.pi, np.pi, nt + 1); sw, sh = D.SHEETS['bone']
+    for i, (B_, ax, L, o_, s) in enumerate(seats(sex, wt)):
+        C = B_ + ax * (q[:, :1] * L * 1.06); P = C[:, None] + (np.cos(t)[None, :, None] * o_ + np.sin(t)[None, :, None] * s) * (q[:, 1] * .98)[:, None, None]; n = D.gnorm(P); n = n if (n * (P - C[:, None])).sum() > 0 else -n
+        v = 1 - q[:, 0] * .97 - .015; x, y = TILE[i % 4]; u, vv = np.meshgrid((x + .5 + np.linspace(0, 1, nt + 1) * (TW - 1)) / sw, (y + .5 + v * (TH - 1)) / sh); o.append(_grid(P, n, u, vv, f'vial{i}'))
     return o
 def loops(sex, wt):
-    """each vial held by its own leather loop round its middle"""
-    import alcharmour as A; o = []; t = np.linspace(-1.9, 1.9, 13); sw, sh = D.SHEETS['bone']
-    for i, (a, fr) in enumerate([(v, 1) for v in A.VF] + [(v, 0) for v in A.VB]):
-        (top, bot) = a; pt = lambda h, z, k: np.array([-h if fr else h, A.onbody(-h if fr else h, z, k, bool(fr)), z]); T_, B_ = pt(*top, 1.75), pt(*bot, 2.05); ax = T_ - B_; L = np.linalg.norm(ax); ax /= L; o_ = np.array([0, 1. if fr else -1., 0]); o_ -= ax * (o_ @ ax); o_ /= np.linalg.norm(o_); s = np.cross(o_, ax)
-        C = B_ + ax * L * np.array([.30, .32, .46, .48])[:, None]; r = np.array([1.0, 1.10, 1.10, 1.0]) * 1.0; P = C[:, None] + (np.cos(t)[None, :, None] * o_ + np.sin(t)[None, :, None] * s * np.where(np.abs(t) > 1.5, 1.35, 1.)[None, :, None]) * r[:, None, None]; n = D.gnorm(P); n = n if (n * (P - C[:, None])).sum() > 0 else -n
-        u, vv = np.meshgrid((1040 + np.linspace(0, 1, 13) * 900) / sw, (730 + np.linspace(0, 1, 4) * 60) / sh); j = np.arange(52).reshape(4, 13); f = np.stack([j[:-1, :-1], j[1:, :-1], j[1:, 1:], j[:-1, 1:]], -1).reshape(-1, 4); F = np.vstack([f[:, [0, 1, 2]], f[:, [0, 2, 3]]]); V, N = P.reshape(-1, 3), n.reshape(-1, 3)
-        if (np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]) * N[F[:, 0]]).sum() < 0: F = F[:, ::-1]
-        o.append(dict(name=f'vialL{i}', piece='bone', V=A.shape(f'vialL{i}', V, sex, wt), F=F, UV=np.dstack([u, vv]).reshape(-1, 2), N=N, src='cuirass', two=False, alpha=False))
+    """each vial held by its own leather loop round its middle, its two ends sewn down on the strap"""
+    o = []; t = np.linspace(-1.9, 1.9, 17); sw, sh = D.SHEETS['bone']; X = np.where(np.abs(t) > 1.45, np.sin(t) * (1 + (np.abs(t) - 1.45) * 1.5), np.sin(t)); Y = np.where(np.abs(t) > 1.45, np.maximum(np.cos(t), -.99) - (np.abs(t) - 1.45) * 1.3, np.cos(t))
+    for i, (B_, ax, L, o_, s) in enumerate(seats(sex, wt)):
+        C = B_ + ax * L * np.array([.30, .32, .46, .48])[:, None]; r = np.array([1.0, 1.10, 1.10, 1.0]); P = C[:, None] + (Y[None, :, None] * o_ + X[None, :, None] * s) * r[:, None, None]; n = D.gnorm(P); n = n if (n * (P - C[:, None])).sum() > 0 else -n
+        u, vv = np.meshgrid((1040 + np.linspace(0, 1, 17) * 900) / sw, (730 + np.linspace(0, 1, 4) * 60) / sh); o.append(_grid(P, n, u, vv, f'vialL{i}'))
     return o
 def serpent(sex, wt):
     import alcharmour as A; Z = np.load(W / 'serpent.npz'); V, F, N = np.array([-15., -5., 107]) + (Z['V'].astype(float) - [-15., -5., 107]) * 1.07 + [-1.5, 0, 2.3], Z['F'].astype(int), Z['N'].astype(float); sw, sh = D.SHEETS['bone']
@@ -34,13 +41,13 @@ def handplate(sex):
     n = NP.nodes(sex); o = []; at = lambda b: np.array(n[b]['g'][10:13]); HV = D.hands(sex, 1)[0]; sw, sh = D.SHEETS['bone']; k = 1. if sex == 'm' else .9
     for S, sg in (('R', 1), ('L', -1)):
         W0, a, b, m = [at(f'NPC {S} {q}') for q in (f'Hand [{S}Hnd]', f'Finger10 [{S}F10]', f'Finger40 [{S}F40]', f'Finger20 [{S}F20]')]; al = (a + b) / 2 - W0; Ln = np.linalg.norm(al); al /= Ln; ac = a - b; ac -= al * (ac @ al); ac /= np.linalg.norm(ac); up = np.cross(al, ac); up *= np.sign(up[0] * sg)
-        v = np.linspace(-.12, 1.02, 16); u = np.linspace(-1, 1, 15); hw = 3.35 * k * np.interp(v, [-.12, .3, .9, 1.02], [.88, 1, .98, .90]); c0 = W0 + (a + b) / 2 * 0
+        v = np.linspace(-.12, 1.02, 16); u = np.linspace(-1, 1, 15); hw = 2.95 * k * np.interp(v, [-.12, .3, .9, 1.02], [.88, 1, .98, .90]); c0 = W0 + (a + b) / 2 * 0
         P = np.array([[W0 + al * (v_ * Ln + .55 * (1 - abs(u_)) * (v_ > .9) * k) + ac * (u_ * w_ + .15) for u_ in u] for v_, w_ in zip(v, hw)]); lift = np.zeros(P.shape[:2])
         for i in range(P.shape[0]):
             for j in range(P.shape[1]): d = HV - P[i, j]; h = d @ up; l = np.linalg.norm(d - h[:, None] * up, axis=1); q = (l < 1.5) & (np.abs(h) < 3.2); lift[i, j] = h[q].max() if q.any() else np.nan
-        from scipy.ndimage import generic_filter; f = np.where(np.isnan(lift), np.nanmedian(lift), lift); f = cv2.dilate(f.astype(np.float32), np.ones((3, 5))); f = cv2.GaussianBlur(np.maximum(f, np.nanmax(f, 0)[None] * .6 + f * .4).astype(np.float32), (0, 0), 1.6, borderType=cv2.BORDER_REPLICATE); P = P + up * (f + .42)[..., None]
+        from scipy.ndimage import generic_filter; f = np.where(np.isnan(lift), np.nanmedian(lift), lift); f = cv2.dilate(f.astype(np.float32), np.ones((3, 3))); f = cv2.GaussianBlur(f, (0, 0), 1.3, borderType=cv2.BORDER_REPLICATE); f = f - (.55 * np.abs(u) ** 3)[None]; P = P + up * (f + .26)[..., None]
         nn = D.gnorm(P); nn = nn if (nn @ up).sum() > 0 else -nn; x, y, w, h_ = HP; U, V_ = np.meshgrid((x + 1 + (u if sg else -u) * .5 * (w - 2) + .5 * (w - 2)) / sw, (y + 1 + np.linspace(0, 1, 16) * (h_ - 2)) / sh); i = np.arange(240).reshape(16, 15); q = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4); F = np.vstack([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]); V, N, UV = P.reshape(-1, 3), nn.reshape(-1, 3), np.dstack([U, V_]).reshape(-1, 2)
-        for L in (i[0], i[-1], i[:, 0], i[:, -1]): b_ = len(V); V = np.vstack([V, V[L], V[L] - up * .55]); N = np.vstack([N, N[L], N[L]]); rim = np.array([(x + 14) / sw, (y + 6) / sh]); w_ = np.linspace(0, 1, len(L))[:, None] * [40 / sw, 0]; UV = np.vstack([UV, rim + w_, rim + w_ + [0, 5 / sh]]); a_ = np.arange(len(L) - 1); kk = len(L); F = np.vstack([F, np.c_[b_ + a_, b_ + a_ + 1, b_ + kk + a_ + 1], np.c_[b_ + a_, b_ + kk + a_ + 1, b_ + kk + a_]])
+        for L in (i[0], i[-1], i[:, 0], i[:, -1]): b_ = len(V); V = np.vstack([V, V[L], V[L] - up * .75]); N = np.vstack([N, N[L], N[L]]); rim = np.array([(x + 14) / sw, (y + 6) / sh]); w_ = np.linspace(0, 1, len(L))[:, None] * [40 / sw, 0]; UV = np.vstack([UV, rim + w_, rim + w_ + [0, 5 / sh]]); a_ = np.arange(len(L) - 1); kk = len(L); F = np.vstack([F, np.c_[b_ + a_, b_ + a_ + 1, b_ + kk + a_ + 1], np.c_[b_ + a_, b_ + kk + a_ + 1, b_ + kk + a_]])
         if (np.cross(V[F[:392, 1]] - V[F[:392, 0]], V[F[:392, 2]] - V[F[:392, 0]]) @ up).sum() < 0: F = F[:, ::-1]
         o.append(dict(name=f'handplate{S}', piece='bone', V=V, F=F, UV=UV, N=N, src='cuirass', two=False, alpha=False, bone=f'NPC {S} Hand [{S}Hnd]', nif='gauntlets'))
     return o
@@ -48,7 +55,7 @@ _g = NP._g
 def geometry(sex='m', wt=1., light=True):
     G = _g(sex, wt, light)
     for g in G:                                                                # (his left sleeve stops low under the serpent, so its open jaws have air in them)
-        if g['name'] == 'sleeve_r': V = g['V']; k = V[:, 2] > 97; V[k, 2] = 97 + (V[k, 2] - 97) * .36
+        if g['name'] == 'sleeve_r': V = g['V']; k = V[:, 2] > 98.5; V[k, 2] = 98.5 + (V[k, 2] - 98.5) * .36
     return G + [serpent(sex, wt)] + vials(sex, wt, light) + loops(sex, wt) + handplate(sex)
 D.geometry = NP.geometry = geometry
 def vialtile(sd):

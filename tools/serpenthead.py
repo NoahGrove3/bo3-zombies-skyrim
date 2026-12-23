@@ -5,8 +5,8 @@ import bonekit as K
 from bonekit import smin, smax, ell, cone, path, noise, grad
 Y0 = -5.
 def loc(P): return np.stack([-P[..., 0], P[..., 1] - Y0, P[..., 2]], -1)          # (out from the shoulder, forward, up)
-FANGS = [((19.8, 1.6, 106.9), (20.7, 1.7, 105.2), (20.35, 1.6, 103.5), .66), ((20.9, .5, 106.7), (21.2, .5, 105.6), (21.05, .5, 105.), .26), ((18.7, 2.0, 106.5), (18.9, 2.1, 105.5), (18.8, 2.05, 104.9), .32), ((17.4, 2.35, 106.3), (17.6, 2.4, 105.5), (17.5, 2.4, 105.), .28),
-         ((19.4, .85, 101.2), (19.9, .85, 102.3), (19.7, .8, 103.2), .46), ((18.4, 1.75, 101.9), (18.6, 1.8, 102.8), (18.6, 1.8, 103.2), .28), ((17.2, 2.1, 102.4), (17.3, 2.15, 103.2), (17.3, 2.1, 103.5), .26)]
+FANGS = [((19.8, 1.6, 107.0), (20.75, 1.7, 105.3), (20.1, 1.55, 102.7), .40), ((20.9, .5, 106.8), (21.2, .5, 105.8), (21.0, .5, 104.9), .16), ((18.7, 2.0, 106.7), (18.95, 2.1, 105.6), (18.75, 2.05, 104.5), .20), ((17.4, 2.35, 106.5), (17.6, 2.4, 105.6), (17.45, 2.4, 104.7), .18),
+         ((19.4, .85, 101.0), (19.95, .85, 102.4), (19.6, .8, 103.9), .28), ((18.4, 1.75, 101.7), (18.65, 1.8, 102.8), (18.55, 1.8, 103.7), .18), ((17.2, 2.1, 102.2), (17.35, 2.15, 103.2), (17.3, 2.1, 103.9), .17)]      # (Dec 23: "make its fangs sharper because they look really thick right now")
 def solid(P):
     p = loc(P); u, v, z = p[..., 0], p[..., 1], p[..., 2]; Q = np.stack([u, np.abs(v), z], -1); q = np.stack([u, v * .92, 108 + (z - 108) * 1.12], -1)
     d = ell(Q, (13.6, 0, 107.4), (4.4, 4.7, 4.3)); d = smin(d, path(q, [(14, 0, 109.), (17.4, 0, 108.9), (20.4, 0, 108.1), (21., 0, 107.6)], [3.5, 2.75, 1.95, 1.3]), 1.0)
@@ -18,7 +18,7 @@ def solid(P):
     d = smax(d, -np.minimum(ell(Q, (19.2, 0, 104.2), (4.9, 2.25, 2.0)), ell(Q, (16.2, 0, 104.4), (2.6, 2.7, 1.35))), .35)
     d = smax(d, -ell(Q, (16.4, 3.0, 109.15), (1.05, .8, .72)), .2); d = smin(d, ell(Q, (16.35, 2.45, 109.1), (.72, .62, .6)), .06)
     d = smin(d, path(np.stack([u, v * .55, z], -1), [(15., 0, 103.0), (17.8, 0, 102.6), (19.4, 0, 103.1)], [.6, .5, .15]), .25)                                # tongue
-    for a, b, c, r in FANGS: d = smin(d, path(Q, [a, b, c], [r, r * .72, .03]), .12)
+    for a, b, c, r in FANGS: d = smin(d, path(Q, [a, b, c], [r, r * .55, .008]), .07)
     # the collar: a great scalloped leaf behind the head, coming up to a point
     bow = .030 * (z - 107) ** 2 + .035 * v ** 2; c_ = u - (9.7 + bow * .55); r_ = np.hypot(v / 7.3, (z - 106.6) / 6.9); rim = .16 * np.cos(np.arctan2(v, z - 106.6) * 7); col = smax(np.abs(c_) - (.42 + .30 * np.exp(-((r_ - .95) / .06) ** 2)), (r_ - 1 - .06 * rim) * 6.6, .3); d = smin(d, col, .9)
     sp = path(np.stack([(u - (10.2 + .10 * (z - 110))) * 2.2, v, z], -1) , [(0, 0, 110.4), (0, 0, 112.6), (0, -.2, 115.6)], [2.7, 1.5, .03]) * .55; d = smin(d, sp, .7)
@@ -26,11 +26,11 @@ def solid(P):
     hem = 100.4 + 1.1 * np.abs(np.sin(np.arctan2(v, u - 13) * 3.2)); cap = np.abs(ell(Q, (12.4, -1.4, 102.6), (6.1, 7.2, 6.2))) - .42; cap = smax(cap, hem - z, .3); cap = smax(cap, v - 2.6 + .5 * np.abs(z - 104), .4); cap = smax(cap, 9.2 - u, .3); d = smin(d, cap, .5)
     # scales and veins, raised
     f = np.clip((z - 100) / 3, 0, 1) * np.clip((19 - u) / 3, 0, 1); a_ = np.arctan2(np.abs(v), z - 104.4) * 6.4; b_ = (u - 9) * .92; return d - .11 * f * (np.abs(np.sin(np.pi * (a_ + b_) * .5)) ** .5 * np.abs(np.sin(np.pi * (a_ - b_) * .5)) ** .5 - .4)
-def carve(res=1024, step=.22):
+def carve(res=1024, step=.15):
     from skimage.measure import marching_cubes; import xatlas, trimesh, alcharmour as A, doomarmour as D
     lo, hi = np.array([-23.4, Y0 - 8.4, 97.6]), np.array([-7.6, Y0 + 8.4, 116.4]); n = np.ceil((hi - lo) / step).astype(int); ax = [lo[c] + step * np.arange(n[c]) for c in range(3)]; d = np.stack([solid(np.stack(np.meshgrid([x], ax[1], ax[2], indexing='ij'), -1))[0] for x in ax[0]]); V, F, _, _ = marching_cubes(d.astype(np.float32), 0); V = V * step + lo
     for _ in range(3): g = grad(solid, V); V = V - g / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-9) * np.clip(solid(V), -.1, .1)[:, None]
-    T = trimesh.Trimesh(V, F, process=True); T = max(T.split(only_watertight=False), key=lambda c: len(c.faces)); V, F = np.array(T.vertices), np.array(T.faces); import fast_simplification as fs; V, F = fs.simplify(V.astype(np.float32), F.astype(np.int32), target_count=22000); V = V.astype(float)
+    T = trimesh.Trimesh(V, F, process=True); T = max(T.split(only_watertight=False), key=lambda c: len(c.faces)); V, F = np.array(T.vertices), np.array(T.faces); import fast_simplification as fs; V, F = fs.simplify(V.astype(np.float32), F.astype(np.int32), target_count=30000); V = V.astype(float)
     if (np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]) * grad(solid, V)[F[:, 0]]).sum() < 0: F = F[:, ::-1]
     at = xatlas.Atlas(); at.add_mesh(V.astype(np.float32), F.astype(np.uint32)); co, po = xatlas.ChartOptions(), xatlas.PackOptions(); co.max_iterations = 3; po.resolution = res; po.padding = 5; po.bilinear = True; at.generate(co, po); vm, F2, UV = at[0]; V2 = V[vm]; F2 = F2.astype(int); g = grad(solid, V2); N = g / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-9)
     px = UV * res; Pm, Tm, Bm, Nm = [np.zeros((res, res, 3)) for _ in range(4)]; cov = np.zeros((res, res), bool)
@@ -48,7 +48,7 @@ def carve(res=1024, step=.22):
     hs = -7. + v * np.interp(np.abs(v), [0, 3, 7], [1.05, .95, .93]); F_, S_, B_ = q3('front', u, z), q3('side', hs, z - .3), q3('back', -u * 1.0 - .2, z - .6); ero = {n: cv2.GaussianBlur(cv2.erode(D.bgmatte(n), np.ones((7, 7))), (0, 0), 1.2) for n in ('front', 'side', 'back')}; mt = lambda n, h, zz: np.clip(tapm(ero[n], n, h, zz) * 1.6 - .6, 0, 1); tapm = lambda M, n, h, zz: (lambda c: cv2.remap(M, r1(c[1] + h * c[0]), r1(c[2] - zz * c[0]), cv2.INTER_LINEAR).reshape(-1)[:len(h)])(A.CAL[n]); fr = fr * mt('front', u, z); sd = sd * mt('side', hs, z - .3); bk = bk * mt('back', -u * 1.0 - .2, z - .6) * (u > 10.6); W_ = np.stack([fr, sd * 1.15, bk]); s = W_.sum(0) + 1e-6
     m = noise(P, .5, 60) * .5 + noise(P, 1.3, 61) * .35 + noise(P, 4., 62) * .2; gm = np.clip(.62 + .35 * m, 0, 1)[:, None]; mk = (np.array([.185, .215, .150]) * gm + np.array([.105, .165, .215]) * (1 - gm)) * (1 + .2 * m)[:, None]
     seen = np.clip(s * 3.2, 0, 1)[:, None]; mix = lambda i: sum((W_[k][:, None] if i == 0 else W_[k]) * q[i] for k, q in enumerate((F_, S_, B_))) / (s[:, None] if i == 0 else s); c = mix(0) * seen + mk * (1 - seen)
-    fang = np.min([path(np.stack([u, np.abs(v), z], -1), [a, b, e], [r, r * .72, .03]) for a, b, e, r in FANGS], 0); fk = np.clip(1 - fang / .12, 0, 1)[:, None]; c = c * (1 - fk) + np.array([.42, .62, .74]) * (.75 + .25 * noise(P, 2., 64))[:, None] * fk
+    fang = np.min([path(np.stack([u, np.abs(v), z], -1), [a, b, e], [r, r * .55, .008]) for a, b, e, r in FANGS], 0); fk = np.clip(1 - fang / .12, 0, 1)[:, None]; c = c * (1 - fk) + np.array([.42, .62, .74]) * (.75 + .25 * noise(P, 2., 64))[:, None] * fk
     eye = np.clip(1.25 - np.sqrt(((u - 16.35) / .72) ** 2 + ((np.abs(v) - 2.6) / .7) ** 2 + ((z - 109.1) / .6) ** 2), 0, .35)[:, None] / .35; slit = np.exp(-((u - 16.45) / .10) ** 2)[:, None]; c = c * (1 - eye) + (np.array([.08, .46, .80]) * (1 - .9 * slit)) * eye
     hole = np.clip(.62 - ao, 0, .62)[:, None] / .62; c = c * (1 - .72 * hole ** 1.5) * (.75 + .25 * ao)[:, None]; run, trm = mix(1) * seen[:, 0], mix(2) * seen[:, 0]; run = np.maximum(run * (1 - fk[:, 0]), eye[:, 0] * (1 - .8 * slit[:, 0]))
     L = np.zeros((res, res), np.float32); D_, NM, R, E_ = np.zeros((res, res, 3), np.float32), np.tile(np.float32([0, 0, 1]), (res, res, 1)), np.zeros((res, res), np.float32), np.zeros((res, res), np.float32); D_[cov] = np.clip(c, 0, 1); R[cov] = np.clip(run, 0, 1); E_[cov] = np.clip(trm, 0, 1)
