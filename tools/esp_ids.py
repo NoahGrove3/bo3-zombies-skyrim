@@ -197,7 +197,7 @@ def echo_ids(S):
     ids += [('ACTI', 'rel_door_in'), ('ACTI', 'rel_door_out')] + [('ACTI', 'rel_ped_' + w['id']) for w in E['wonders']]
     ids += [('STAT', 'rel_room'), ('STAT', 'rel_relic'), ('STAT', 'rel_brazier'), ('STAT', 'rel_banner'), ('ACTI', 'rel_portal')] + [('STAT', 'rel_gem_' + w['id']) for w in E['wonders']]
     ids += [('LIGH', 'rel_blue'), ('LIGH', 'rel_warm'), ('LIGH', 'rel_relic'), ('LIGH', 'tablet_lamp'), ('ARTO', 'armaura')]
-    ids += [('LIGH', 'fx_arcane'), ('LIGH', 'fx_void'), ('LIGH', 'fx_ghost')]   # (Dec 21: the light an effect throws on what's near - src/MageFx.inl)
+    ids += [('LIGH', 'fx_arcane'), ('LIGH', 'fx_void'), ('LIGH', 'fx_ghost')] + [('LIGH', 'fx_' + k) for k in ('fire', 'frost', 'shock', 'sun')]   # (Dec 21: the light an effect throws on what's near - src/MageFx.inl)
     # Stage 5: the Hall of the Awakened (the Reliquary once the curse is broken) and Alduin's Fang
     ids += [('ACTI', 'hall_' + k) for k in ('fang', 'robes', 'skull', 'endless', 'throne')]
     ids += [('STAT', 'hall_fang_show'), ('STAT', '1st_fang'), ('WEAP', 'fang')]

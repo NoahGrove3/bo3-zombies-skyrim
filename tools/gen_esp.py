@@ -623,7 +623,7 @@ for key, label, text, cast, cost, elem, hand, stream, at in DEST_SPELLS:
     # (Dec 11, his pick "Bigger and slower": the spear now ours, flown slower and larger - src/DestSpells.inl; the beam Lightning
     # Bolt's thicker one in place of Sparks')
     # (Dec 11, filmed: Lightning Bolt's beam drew nothing poured as a held spell - Chain Lightning's beam is laid by src/DestSpells.inl)
-    _native = {'chainlightning': 0x00034190, 'sunbeam': fid('PROJ', 'sunbeam_beam')}   # (Dec 11, his pick B from the reel: Skyrim's own Sparks beam; Dec 12 the Sunbeam Auriel's)
+    _native = {}   # (Dec 22: both beams ours, hung on the hand - src/MageSpells.inl; before:   # (Dec 11, his pick B from the reel: Skyrim's own Sparks beam; Dec 12 the Sunbeam Auriel's)
     struct.pack_into('<I', md, 72, _native.get(key) or fid('PROJ', 'castheld' if cast == 2 else 'castbolt')); struct.pack_into('<I', md, 76, 0)
     struct.pack_into('<I', md, 80, cast)
     struct.pack_into('<I', md, 84, 2)                  # aimed through a carrier with no model (Dec 11: the throw and hold animations)
@@ -2039,12 +2039,12 @@ for name, hx in T['weap_draugr_gs']['subs']:
     ws.append(sub(name, bytes(b)))
 recs['WEAP'].append(record('WEAP', fid('WEAP', 'fang'), ws))
 for key, col, radius in (('rel_blue', '5AA8FF', 620), ('rel_warm', 'FFD9A0', 1100), ('rel_relic', '6AB8FF', 700), ('lantern', 'FF9A4A', 700), ('tablet_lamp', 'FFEBD2', 240),
-                         ('fx_arcane', '6E90FF', 520), ('fx_void', '9A4CFF', 680), ('fx_ghost', '7CD0F4', 720)):  # (Noah: the Tablet "needs more lighting so you can see what you roll")  # (Noah, 2026-11-11: the Light Orb "radius to 10 meters around the player and make it slightly dimmer")  # (Noah: "a soft, warm light that makes everywhere around me visible, but not blindingly bright, within 15 meters")
+                         ('fx_arcane', '6E90FF', 520), ('fx_void', '9A4CFF', 680), ('fx_ghost', '7CD0F4', 720), ('fx_fire', 'FF8636', 720), ('fx_frost', '86C2FF', 620), ('fx_shock', '7CA4FF', 620), ('fx_sun', 'FFC46A', 620)):  # (Noah: the Tablet "needs more lighting so you can see what you roll")  # (Noah, 2026-11-11: the Light Orb "radius to 10 meters around the player and make it slightly dimmer")  # (Noah: "a soft, warm light that makes everywhere around me visible, but not blindingly bright, within 15 meters")
     data = bytearray(tsub('ligh', 'DATA')); c = int(col, 16)
     struct.pack_into('<I', data, 4, radius); struct.pack_into('<BBBB', data, 8, c >> 16, (c >> 8) & 255, c & 255, 0)
     # (the Light Orb: a steady light, no flicker. Its omnidirectional shadows (0x1000, added with the orb) went with the crash
     # that came after a while in a lamp-heavy interior (Dragonsreach, three times): a plain dynamic light, as the belt lantern's was)
-    if key in ('lantern', 'tablet_lamp', 'fx_arcane', 'fx_void', 'fx_ghost'): struct.pack_into('<I', data, 12, 0x1)
+    if key in ('lantern', 'tablet_lamp', 'fx_arcane', 'fx_void', 'fx_ghost', 'fx_fire', 'fx_frost', 'fx_shock', 'fx_sun'): struct.pack_into('<I', data, 12, 0x1)
     recs['LIGH'].append(record('LIGH', fid('LIGH', key), [sub('EDID', z('COA_' + key)), sub('OBND', tsub('ligh', 'OBND')), sub('DATA', bytes(data)), sub('FNAM', struct.pack('<f', 1.2 if key == 'lantern' else 0.65 if key == 'tablet_lamp' else 1.0))]))  # (soft: a warm fill, not a glare)
 
 # (Noah: "the belt lantern should be an equipable item like the book for battle mage classes - when unequipped it shouldn't

@@ -1016,6 +1016,19 @@ namespace coa
 		void                  ThrowStones(const RE::NiPoint3& a_at, float a_speed, float a_size);   // broken stone thrown out of the ground
 		void                  ThrowBack(const RE::NiPoint3& a_at, float a_radius, float a_mag);   // the dead thrown off their feet away from a point
 		void                  FlashLight(std::uint32_t a_ligh, const RE::NiPoint3& a_at, float a_life, float a_peak, float a_hold);   // a real light flaring (held a_hold s first)
+		// (Dec 22, src/MageSpells.inl) the Battle-mage's spells, as approved from their clips
+		void                  MageFireBlast(const RE::NiPoint3& a_at, float a_size, bool a_patch);
+		void                  MageIceHit(RE::Actor* a_f, const RE::NiPoint3& a_dir);
+		void                  MageIceTomb(RE::Actor* a_f, float a_secs, std::function<bool()> a_frozen);
+		void                  MageChain(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, const std::vector<std::pair<RE::ActorHandle, int>>& a_on, float a_delta);
+		void                  MageChainOff();
+		void                  MageSun(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_grown, bool a_struck, float a_delta);
+		void                  MageSunOff(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);
+		void                  MageSunSear(RE::Actor* a_f);
+		void                  MageSunScorch(const RE::NiPoint3& a_at);
+		void                  MageOverGather(int a_left, int a_right, float a_secs, std::function<RE::NiPoint3(bool)> a_palm);
+		void                  MageOverFly(int a_a, int a_b, const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir, float a_speed, std::shared_ptr<bool> a_over);
+		void                  MageOverBlast(const RE::NiPoint3& a_at, const RE::NiPoint3& a_dir, int a_a, int a_b, float a_radius);
 		// (Dec 22, src/DoomFx.inl) the Doomcaller's sword and shouts, as approved from their clips
 		using DoomHitFn = std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, const RE::NiMatrix3&)>;
 		void                  DoomAfterimage(DoomHitFn a_hit);   // the shadow's cut half a second after yours; a_hit(where it stands, ahead, its turn) as it bites

@@ -17882,6 +17882,319 @@
    "atten": 0,
    "loop": false,
    "use": "(Dec 22, approved with its clip) Shadow Twin: it stands up"
+  },
+  {
+   "id": "sx_mg_fire_cast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_fire_cast",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\fire_cast_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\fire_cast_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\fire_cast_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Fireball thrown"
+  },
+  {
+   "id": "sx_mg_fire_fly",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_fire_fly",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\fire_fly.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\fire_fly.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Fireball in flight"
+  },
+  {
+   "id": "sx_mg_fire_blast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_fire_blast",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\fire_blast_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\fire_blast_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\fire_blast_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Fireball bursts"
+  },
+  {
+   "id": "sx_mg_fire_patch",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_fire_patch",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\fire_patch.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\fire_patch.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) (Legendary) the ground burning"
+  },
+  {
+   "id": "sx_mg_ice_cast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_ice_cast",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\ice_cast_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\ice_cast_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\ice_cast_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Ice Lance thrown"
+  },
+  {
+   "id": "sx_mg_ice_hit",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_ice_hit",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\ice_hit_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\ice_hit_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\ice_hit_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) the lance goes through one"
+  },
+  {
+   "id": "sx_mg_ice_shatter",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_ice_shatter",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\ice_shatter_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\ice_shatter_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\ice_shatter_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) the frozen shattered"
+  },
+  {
+   "id": "sx_mg_ice_freeze",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_ice_freeze",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\ice_freeze.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\ice_freeze.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) frozen solid"
+  },
+  {
+   "id": "sx_mg_chain_strike",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_chain_strike",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\chain_strike_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\chain_strike_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\chain_strike_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) the first bolt"
+  },
+  {
+   "id": "sx_mg_chain_arc",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_chain_arc",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\chain_arc_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\chain_arc_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\chain_arc_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) a jump to the next"
+  },
+  {
+   "id": "sx_mg_chain_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_chain_loop",
+   "verify": [],
+   "space": "2d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\chain_loop.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\chain_loop.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 22, approved with its clip) held"
+  },
+  {
+   "id": "sx_mg_sun_start",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_sun_start",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sun_start.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sun_start.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) the beam leaves the palm"
+  },
+  {
+   "id": "sx_mg_sun_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_sun_loop",
+   "verify": [],
+   "space": "2d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sun_loop.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sun_loop.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 22, approved with its clip) held"
+  },
+  {
+   "id": "sx_mg_sun_sear",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_sun_sear",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\sun_sear.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\sun_sear.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) one burned through"
+  },
+  {
+   "id": "sx_mg_over_charge",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_over_charge",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\over_charge.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\over_charge.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) the two drawn together"
+  },
+  {
+   "id": "sx_mg_over_loose",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_over_loose",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\over_loose.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\over_loose.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) thrown"
+  },
+  {
+   "id": "sx_mg_over_blast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_mg_over_blast",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\over_blast.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\over_blast.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) the blast"
   }
  ]
 }

@@ -131,8 +131,10 @@ void Shatter(RE::Actor* a_a, int a_t, int a_depth)
 	if (!a_a || a_a->IsDead()) return;
 	g_frozen.erase(a_a->GetFormID());
 	const RE::NiPoint3 at = a_a->GetPosition();
-	Gun::QueueFx(FlaskFx(2, "shatter"), at + RE::NiPoint3{ 0, 0, 60.0f }, 0.8f, 0.0f, 1.0f, false);
-	Gun::BlastSound("frost", at, 0.8f);
+	if (a_t > 0) {   // (tier 0: Ice Lance's - its ice bursts as src/MageSpells.inl has it)
+		Gun::QueueFx(FlaskFx(2, "shatter"), at + RE::NiPoint3{ 0, 0, 60.0f }, 0.8f, 0.0f, 1.0f, false);
+		Gun::BlastSound("frost", at, 0.8f);
+	}
 	if (Director::IsGreat(a_a)) Gun::HurtOne(a_a, 2.0f);   // (a boss, a champion, a dragon: a heavy wound, not a shattering)
 	else Gun::HurtOne(a_a, 50.0f);
 	// (Legendary, his pick "Chain shatter": a shattering's ice shards shatter the frozen next to it)

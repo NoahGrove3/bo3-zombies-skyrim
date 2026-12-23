@@ -3095,6 +3095,27 @@
   "SNDR:sx_sh_maw_gulp": "0x78a",
   "SNDR:sx_sh_maw_bite": "0x78b",
   "SNDR:sx_sh_twin": "0x78c",
-  "EFSH:shaderim": "0x78d"
+  "EFSH:shaderim": "0x78d",
+  "SNDR:sx_mg_fire_cast": "0x78e",
+  "SNDR:sx_mg_fire_fly": "0x78f",
+  "SNDR:sx_mg_fire_blast": "0x790",
+  "SNDR:sx_mg_fire_patch": "0x791",
+  "SNDR:sx_mg_ice_cast": "0x792",
+  "SNDR:sx_mg_ice_hit": "0x793",
+  "SNDR:sx_mg_ice_shatter": "0x794",
+  "SNDR:sx_mg_ice_freeze": "0x795",
+  "SNDR:sx_mg_chain_strike": "0x796",
+  "SNDR:sx_mg_chain_arc": "0x797",
+  "SNDR:sx_mg_chain_loop": "0x798",
+  "SNDR:sx_mg_sun_start": "0x799",
+  "SNDR:sx_mg_sun_loop": "0x79a",
+  "SNDR:sx_mg_sun_sear": "0x79b",
+  "SNDR:sx_mg_over_charge": "0x79c",
+  "SNDR:sx_mg_over_loose": "0x79d",
+  "SNDR:sx_mg_over_blast": "0x79e",
+  "LIGH:fx_fire": "0x79f",
+  "LIGH:fx_frost": "0x7a0",
+  "LIGH:fx_shock": "0x7a1",
+  "LIGH:fx_sun": "0x7a2"
  }
 }
