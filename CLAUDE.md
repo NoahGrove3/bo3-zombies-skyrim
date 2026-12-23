@@ -1842,3 +1842,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   20% less damage, and the debuffs last 2 / 4 / 7 / 10 s longer.
   (15:02) "Awesome the portal looks much better now. Can you also make sure all of my mods sound effects and the base Skyrim sound effects are all controlled from the same settings audio sliders?" - the cleaned-up portal **approved**
   (a smooth ring of flowing green, no lightning, no spikes); every sound, ours, Skyrim's and other mods', under Skyrim's own sliders (Audio::OneTree: those that hung outside put under Effects).
+  (16:32) "Can you make sure the portal where enemies spawn from is 3D and visible 360 degrees so the back doesn't look terrible compared to the front" - its mouth always turns to whoever looks at it, its ground stays put; filmed from the
+  front and from behind, the same; the tunnel's far end closed (built, not installed yet). The standing-still zombies: they had lost sight of you - each is now told where you are five times a second; a Riverwood wave of 36 came out and none stood still.
+  (17:34) "Don't use my pc right now I'm going to game for a bit but I want you to keep working" - built and previewed here until he says. Waiting on his Keep: the Alchemist Set, and the sickle's **Acid Ball** and **Acid Shockwave** remade
+  (tools/acidspells.py, acidsounds.py: real glossy liquid - a heavy glob that bursts into drops and puddles; a knee-high wave rolling to 5 m), previews only, not in the game.
