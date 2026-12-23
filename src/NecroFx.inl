@@ -318,7 +318,7 @@ void GraveRise(const RE::NiPoint3& a_at, float a_size, std::function<RE::Actor*(
 // ---- the cursed portal (Dec 22, 19:30, his pick "Cursed portal"): a ragged tear of green opens in the air, one of the dead comes out of it, it snaps shut; an elite's or a boss's red and bigger
 namespace
 {
-	struct CursedPortal { Piece tear, ground, vortex, deep, orbit; float heave = -9.0f; int heaves = 0; RE::NiPoint3 at; RE::NiMatrix3 r; float t = 0, size = 1; bool red = false; unsigned did = 0; float hold = 1.75f, lit = 0; unsigned id = 0; };   // (hold: how long it stands open - Dec 23, as long as the dead keep coming out of it)
+	struct CursedPortal { Piece tear, ground, vortex, deep, orbit; float heave = -9.0f; int heaves = 0; RE::NiPoint3 at; RE::NiMatrix3 r, lie; float t = 0, size = 1; bool red = false; unsigned did = 0; float hold = 1.75f, lit = 0; unsigned id = 0; };   // (hold: how long it stands open - Dec 23, as long as the dead keep coming out of it)
 	unsigned g_portalIds = 0;
 	std::vector<std::unique_ptr<CursedPortal>> g_portals;
 	constexpr float kPortOpen = 0.34f, kPortHold = 1.75f, kPortShut = 0.13f;
@@ -331,6 +331,13 @@ namespace
 			const char*  c = o.red ? "r" : "g";
 			const auto   light = o.red ? gen::kLightBlood : gen::kLightCurse;
 			auto once = [&](int k, float w) { if (q < w || (o.did & (1u << k))) return false; o.did |= 1u << k; return true; };
+			// (Dec 23, his game filmed from the side: the tunnel behind the mouth showed from outside, like a horn lying in the air) its mouth
+			// always turns to whoever looks, so only ever the inside of it is seen; the broken ground under it stays as it lay
+			if (auto* cam = RE::PlayerCamera::GetSingleton(); cam && cam->cameraRoot) {
+				auto d = cam->cameraRoot->world.translate - o.at;
+				d.z = 0;
+				if (d.Length() > 40.0f) d.Unitize(), o.r = Spellcraft::Facing(d);
+			}
 			const RE::NiPoint3 fw{ o.r.entry[0][1], o.r.entry[1][1], 0.0f };
 			auto* pl = RE::PlayerCharacter::GetSingleton();
 			const float far_ = pl ? pl->GetPosition().GetDistance(o.at) : 0.0f, vol = std::clamp(1.15f - far_ / 2600.0f, 0.0f, 1.0f) * (o.red ? 0.95f : 0.55f);
@@ -377,7 +384,7 @@ namespace
 			if (q > 0.08f) {
 				const float e = 1.0f - std::pow(1.0f - std::clamp((q - 0.08f) / 0.3f, 0.0f, 1.0f), 3.0f), g = std::clamp((q - o.hold - 1.0f) / 0.6f, 0.0f, 1.0f);
 				o.ground.Light((q < o.hold ? 0.30f + 0.08f * std::sin(q * 5) + (q - o.heave < 2 && q >= o.heave ? 0.4f * std::exp(-(q - o.heave) * 4) : 0.0f) : 0.5f * std::exp(-(q - o.hold) * 1.6f)) * (1 - g));
-				o.ground.Place(o.at + RE::NiPoint3{ 0, 0, 1.0f }, LandLie(o.at, 60.0f * z) * o.r, z * (0.05f + 0.95f * e) * (1 - 0.98f * g * g));
+				o.ground.Place(o.at + RE::NiPoint3{ 0, 0, 1.0f }, LandLie(o.at, 60.0f * z) * o.lie, z * (0.05f + 0.95f * e) * (1 - 0.98f * g * g));
 			}
 		}
 		for (auto& o : g_portals) if (o->t > o->hold + 1.6f) o->tear.Gone(), o->ground.Gone(), o->vortex.Gone(), o->deep.Gone(), o->orbit.Gone();
@@ -441,7 +448,7 @@ unsigned OpenPortal(const RE::NiPoint3& a_at, const RE::NiPoint3& a_toward, bool
 	d.z = 0;
 	if (d.Length() < 1.0f) d = { 0, 1, 0 };
 	d.Unitize();
-	o->r = Spellcraft::Facing(d);
+	o->r = o->lie = Spellcraft::Facing(d);
 	o->at = a_at - d * (14.0f * o->size);   // (the body stands in its mouth, and walks out of it)
 	if (static int n = 0; n++ < 400) logger::info("portal: {} opens at ({:.0f},{:.0f},{:.0f})", a_great ? "red" : "green", a_at.x, a_at.y, a_at.z);
 	o->hold = kPortHold + a_longer, o->id = ++g_portalIds;
