@@ -49,6 +49,12 @@ def hidden_body():
     for b, p, r in BODY:
         n = f'CC_Doom_{int(round(r * 10))}'; V, F, B, _ = o.setdefault(n, ([], [], [], r)); k = len(V); V += [np.array(p) + d for d in np.array([(.5, 0, -.3), (-.25, .43, -.3), (-.25, -.43, -.3), (0, 0, .5)])]; F += [[k, k + 1, k + 2], [k, k + 1, k + 3], [k + 1, k + 2, k + 3], [k + 2, k, k + 3]]; B += [b] * 4
     return o
+GROUPS = ('Cloak',)
+def parents(): return [(r - 1) * C + c if r else SPINE for r in range(R) for c in range(C)]
+def kin(): return list(dict.fromkeys([SPINE] + [b for b, _, _ in BODY]))
+def cloth(name, V): return (share(V[:, 2]), *grid_weights(V)) if name.lower() == 'cloak' else None
+def hidden_shapes(): return [('CC_DoomCloth', 1, *hidden_cloth())]
+def hidden_weights(nm, V): return grid_weights(V)
 def xml(extra_bones):
     v3 = lambda t, x, y=None, z=None: f'<{t} x="{x:g}" y="{(x if y is None else y):g}" z="{(x if z is None else z):g}"/>'
     com = lambda z: f'<centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="{z:g}"/></centerOfMassTransform>'

@@ -1367,7 +1367,7 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 		}
 		const std::string shown = qtext.empty() ? std::string("ARE YOU SURE?") : TmUpper(qtext);
 		int ans = TmAsk(fg, size, askA, shown, "", cur, click && !g_partyOpen, in, askFocus);
-		if (const int d = g_devAnswer.exchange(-1); d >= 0) ans = d;   // (dev 'menuanswer')
+		if (const int d = g_devAnswer.exchange(-1); d >= 0) ans = d;   // (dev 'mainlist -1|-2')
 		if (ans >= 0) logger::info("menu: {} chosen on the question ({} ms after it came)", ans == 1 ? "yes" : "no", std::chrono::duration_cast<std::chrono::milliseconds>(tnow - asked).count());
 		if (ans >= 0 && tnow - asked > std::chrono::milliseconds(250)) asked = MenuAnswer(mv, ans == 1) ? tnow + std::chrono::seconds(2) : tnow;
 	} else {

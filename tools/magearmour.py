@@ -205,11 +205,25 @@ def shape(name, V, sex='m', wt=1.):
         return V
     return _shape(name, V, sex, wt)
 D.shape = shape
-D.GROUP = dict(robe='Robe', star='Robe_star', cowl='Cloth', sleeve='Sleeve', panel='Cloth')
+D.GROUP = dict(robe='Robe', star='Star', cowl='Cloth', collar='Cloth', sleeve='Sleeve', sleeve_r='Sleeve', panel='Panel', panel_r='Panel')
+import robecloth; D.CLOTH, D.SETNAME, D.CLOTHXML = robecloth, 'battlemage', 'BattlemageRobe.xml'
+_weigh = D.Rig.weigh
+def weigh(s, part, V):
+    n = part['name'].replace('_r', ''); as_ = lambda src, nm='x': _weigh(s, dict(part, src=src, name=nm), V)
+    if n == 'robe':                                                              # (over the shoulders with the back and chest; below the belt Skyrim's own skirt bones where there is no cloth physics)
+        b = as_('mantle') ; c = as_('cuirass'); u = np.clip((V[:, 2] - 92) / 8, 0, 1)[:, None]; b = b * u + c * (1 - u); k = np.clip((V[:, 2] - 72) / 12, 0, 1)[:, None]; return b * k + as_('skirt') * (1 - k)
+    if n == 'panel': k = np.clip((V[:, 2] - 70) / 8, 0, 1)[:, None]; return as_('cuirass') * k + as_('skirt') * (1 - k)
+    if n == 'tasset': q = as_('cuirass'); q = np.repeat(q[V[:, 2] > 74].mean(0)[None], len(V), 0); k = np.clip((V[:, 2] - 66) / 10, 0, 1)[:, None]; return q * k + as_('skirt') * (1 - k) * .5 + q * (1 - k) * .5
+    if n == 'star': return np.repeat(as_('cuirass').mean(0)[None], len(V), 0)
+    if n in ('cowl', 'collar'): return as_('mantle')
+    return _weigh(s, part, V)
+D.Rig.weigh = weigh
 if __name__ == '__main__':
     if 'bake' in sys.argv: D.bake()
     if 'gnd' in sys.argv: D.gnd('battlemage')
     if 'textures' in sys.argv: D.textures()
+    if 'nif' in sys.argv: D.nifs()
+    if 'cape' in sys.argv: D.cape()
     if 'look' in sys.argv or 'close' in sys.argv:
         import armview as A; from PIL import Image; import json
         T = {pc: (cv2.cvtColor(cv2.imread(str(W / f'{pc}_d.png'), -1), cv2.COLOR_BGRA2RGBA), cv2.imread(str(W / f'{pc}_n.png'))[..., ::-1].copy()) for pc in D.SHEETS}; V_ = ROOT / 'build/vanilla/meshes/actors/character/character assets'

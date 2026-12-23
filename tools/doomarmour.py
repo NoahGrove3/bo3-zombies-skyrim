@@ -359,10 +359,12 @@ class Rig:
         if name.startswith('brooch'): q = np.repeat(q.mean(0)[None], len(V), 0)
         if k == 'hood': up_ = np.clip((V[:, 2] - 113) / 7, 0, 1)[:, None]; q = q * (1 - up_) + one('NPC Head [Head]') * up_
         return q
+import doomcape as CLOTH                                         # (which cloth: another set gives its own - tools/robecloth.py)
+SETNAME = 'doomcaller'; CLOTHXML = 'DoomcallerCloak.xml'
 TXD = 'textures\\CurseOfAlduin\\armour\\doomcaller\\'
 def textures():
     from PIL import Image; sys.argv = sys.argv[:1]; sys.path.insert(0, str(ROOT / 'tools')); from assets import write_dds_mips
-    D = ROOT / 'assets/fx/Textures/CurseOfAlduin/armour/doomcaller'; D.mkdir(parents=True, exist_ok=True)
+    D = ROOT / 'assets/fx/Textures/CurseOfAlduin/armour' / SETNAME; D.mkdir(parents=True, exist_ok=True)
     for pc in SHEETS:
         c = cv2.cvtColor(cv2.imread(str(W / f'{pc}_d.png'), -1), cv2.COLOR_BGRA2RGBA); n = cv2.cvtColor(cv2.imread(str(W / f'{pc}_n.png')), cv2.COLOR_BGR2RGB); L = cv2.GaussianBlur(c[..., :3].mean(2).astype(np.float32) / 255, (0, 0), 1); sp_ = (np.clip(.12 + 1.15 * L, 0, .9) * 255).astype(np.uint8); cut = pc in ('cuirass', 'hood')
         write_dds_mips(Image.fromarray(c if cut else c[..., :3]), D / f'{pc}_d.dds', 'DXT5' if cut else 'DXT1'); write_dds_mips(Image.fromarray(np.dstack([n, sp_])), D / f'{pc}_n.dds', 'DXT5')
@@ -373,10 +375,10 @@ def textures():
             m = np.clip(cv2.resize(q, (c.shape[1], c.shape[0]), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255 * 1.25, 0, 1)[..., None]; q2 = c.copy(); q2[..., :3] = c[..., :3] * (1 - m) + np.array([196, 214, 232], np.float32) * m
             write_dds_mips(Image.fromarray(q2 if cut else q2[..., :3]), D / f'{pc}_{k}.dds', 'DXT5' if cut else 'DXT1')
 def write(path, rig, shapes, tier, part, cape=False):
-    import subprocess, doomcape as K; path.parent.mkdir(parents=True, exist_ok=True); L = [f'template x', f'out {path}']; used = sorted({b for s in shapes for b in np.unique(s['bi']) if b < len(rig.names)} | ({rig.ix[K.SPINE]} | {rig.ix[b] for b, _, _ in K.BODY} if cape else set())); re_ = {b: i for i, b in enumerate(used)}
+    import subprocess; K = CLOTH; path.parent.mkdir(parents=True, exist_ok=True); L = [f'template x', f'out {path}']; used = sorted({b for s in shapes for b in np.unique(s['bi']) if b < len(rig.names)} | ({rig.ix[b] for b in K.kin()} if cape else set())); re_ = {b: i for i, b in enumerate(used)}
     for b in used: g = rig.nodes[rig.names[b]]['g']; L.append(f'bone {rig.names[b]}| ' + ' '.join(f'{x:.6f}' for x in g[10:] + g[1:10]))
     if cape:                                              # (Dec 22: the cloak's own cloth bones, each column a chain under the upper back; the file FSMP reads)
-        nb = len(used); L += [f'bone {n}| ' + ' '.join(f'{x:.6f}' for x in (*p, 1, 0, 0, 0, 1, 0, 0, 0, 1)) for n, p in zip(K.NAMES, K.GRID)] + [f'under {nb + i} {nb + i - K.C if i >= K.C else re_[rig.ix[K.SPINE]]}' for i in range(K.C * K.R)] + ['compact', f'extra HDT Skinned Mesh Physics Object|{K.XMLPATH}']; re_.update({len(rig.names) + i: nb + i for i in range(K.C * K.R)})
+        nb = len(used); L += [f'bone {n}| ' + ' '.join(f'{x:.6f}' for x in (*p, 1, 0, 0, 0, 1, 0, 0, 0, 1)) for n, p in zip(K.NAMES, K.GRID)] + [f'under {nb + i} {re_[rig.ix[p]] if isinstance(p, str) else nb + p}' for i, p in enumerate(K.parents())] + ['compact', f'extra HDT Skinned Mesh Physics Object|{K.XMLPATH}']; re_.update({len(rig.names) + i: nb + i for i in range(K.C * K.R)})
     for s in shapes:
         gl = f" glow={TXD}{s['sheet']}_g{3 if tier == 3 else 1}.dds emit=0.80,0.92,1.0 emitmult=1.7" if tier else ''; L.append(f"shape {s['name']} diffuse={TXD}{s['sheet']}_d{(0, 1, 1, 3)[tier] or ''}.dds normal={TXD}{s['sheet']}_n.dds{gl} spec=.5 gloss=42" + (' alpha=test' if s['cut'] else ''))
         w = s['bw']; L += [' '.join([f'v {a[0]:.4f} {a[1]:.4f} {a[2]:.4f} {t[0]:.6f} {t[1]:.6f} {n[0]:.4f} {n[1]:.4f} {n[2]:.4f}'] + [f'{re_[b]} {x:.4f}' for b, x in zip(bi, bw) if x > 0]) for a, t, n, bi, bw in zip(s['V'], s['UV'], s['N'], s['bi'], w)]; L += [f't {a} {b} {c}' for a, b, c in s['F']]
@@ -384,18 +386,18 @@ def write(path, rig, shapes, tier, part, cape=False):
     t = path.with_suffix('.part.nif'); subprocess.run(['/home/claude/tools/setpart', str(path), str(t), str(part)], check=True, capture_output=True); t.replace(path); subprocess.run(['/home/claude/tools/zerobounds', str(path)], check=True, capture_output=True)
 def capeshapes(rig, geo, L_):
     """the cuirass's shapes again, the cloak's hanging part on the cloth's bones, and the hidden shapes that keep it off the body"""
-    import doomcape as K; o = []; n = len(rig.names)
+    K = CLOTH; o = []; n = len(rig.names)
     for s in L_:
-        if s['name'] == 'Cloak':
-            h = K.share(s['V'][:, 2])[:, None]; gi, gw = K.grid_weights(s['V']); bi, bw = np.hstack([s['bi'], gi + n]), np.hstack([s['bw'] * (1 - h), gw * h]); k = np.argsort(-bw, 1)[:, :4]; bi, bw = np.take_along_axis(bi, k, 1), np.take_along_axis(bw, k, 1); bw = np.where(bw < .004, 0, bw); s = dict(s, bi=bi, bw=bw / bw.sum(1, keepdims=True))
+        if s['name'] in K.GROUPS:
+            h, gi, gw = K.cloth(s['name'], s['V']); h = h[:, None]; bi, bw = np.hstack([s['bi'], gi + n]), np.hstack([s['bw'] * (1 - h), gw * h]); k = np.argsort(-bw, 1)[:, :4]; bi, bw = np.take_along_axis(bi, k, 1), np.take_along_axis(bw, k, 1); bw = np.where(bw < .004, 0, bw); s = dict(s, bi=bi, bw=bw / bw.sum(1, keepdims=True))
         o.append(s)
     hid = lambda nm, V, F, bi, bw: dict(name=nm, sheet='cuirass', cut=False, V=np.asarray(V, float), UV=np.zeros((len(V), 2)), N=np.tile([0, -1., 0], (len(V), 1)), F=np.asarray(F), bi=np.asarray(bi), bw=np.asarray(bw, float))
-    V, F = K.hidden_cloth(); gi, gw = K.grid_weights(V); o.append(hid('CC_DoomCloth', V, F, gi + n, gw))
-    for nm, (V, F, B, _) in K.hidden_body().items(): o.append(hid(nm, V, F, [[rig.ix[b]] for b in B], [[1.]] * len(B)))
+    for nm, _, V, F in K.hidden_shapes(): gi, gw = K.hidden_weights(nm, V); o.append(hid(nm, V, F, gi + n, gw))
+    for nm, (V, F, B, *_) in K.hidden_body().items(): o.append(hid(nm, V, F, [[rig.ix[b]] for b in B], [[1.]] * len(B)))
     return o
 GROUP = dict(cloak='Cloak', skirt='Cloth', skirt_under='Cloth', mantle='Cloth', hood='Hood')
 def nifs():
-    OUT = ROOT / 'assets/fx/Meshes/CurseOfAlduin/armour/doomcaller'; PART = dict(cuirass=32, gauntlets=33, boots=37)
+    OUT = ROOT / 'assets/fx/Meshes/CurseOfAlduin/armour' / SETNAME; PART = dict(cuirass=32, gauntlets=33, boots=37)
     for sex in 'mf':
         rig = Rig(sex)
         for wt in (1, 0):
@@ -419,7 +421,7 @@ def nifs():
                 if 'cloth' not in sys.argv:
                     for t in range(4): write(OUT / f'{nm_}_t{t}_{wt}.nif', rig, shapes, t, PART.get(pc, 32 if pc == '1p' else 33))
                 if pc == 'cuirass':
-                    import doomcape as K; X = capeshapes(rig, geo, shapes); ex = sorted({rig.names[b] for s in X if s['name'] == 'Cloak' for b in np.unique(s['bi'][s['bw'] > 0]) if b < len(rig.names)}); D = ROOT / 'assets/fx/SKSE/Plugins/hdtSkinnedMeshConfigs/CurseOfAlduin'; D.mkdir(parents=True, exist_ok=True); (D / 'DoomcallerCloak.xml').write_bytes(K.xml(ex).encode()); print('cloak bones', ex)
+                    K = CLOTH; X = capeshapes(rig, geo, shapes); ex = sorted({rig.names[b] for s in X if s['name'] in K.GROUPS for b in np.unique(s['bi'][s['bw'] > 0]) if b < len(rig.names)}); D = ROOT / 'assets/fx/SKSE/Plugins/hdtSkinnedMeshConfigs/CurseOfAlduin'; D.mkdir(parents=True, exist_ok=True); (D / CLOTHXML).write_bytes(K.xml(ex).encode()); print('cloak bones', ex)
                     for t in range(4): write(OUT / 'cloth' / f'{nm_}_t{t}_{wt}.nif', rig, X, t, 32, cape=True)
                 print(nm_, wt, [(s['name'], len(s['V']), len(s['F']), len(np.unique(s['bi']))) for s in shapes], flush=True)
 def gnd(set_='doomcaller'):
@@ -437,6 +439,37 @@ def gnd(set_='doomcaller'):
                 L += ['t %d %d %d' % tuple(x) for x in r[g['F']]]
             assert b < 65000, (pc, nm, b)
         j = W / 'gnd.job'; j.write_text('\n'.join(L) + '\n'); print(subprocess.run(['/home/claude/tools/fxwrite', str(j)], capture_output=True, text=True, check=True).stdout.strip())
+def cape():
+    # (Dec 22: the cloak's physics, seen on the suit before it goes in the game - tools/doomcape.py)
+    import armview as A, subprocess, os; from PIL import Image; K = CLOTH
+    T = {pc: (cv2.cvtColor(cv2.imread(str(W / f'{pc}_d.png'), -1), cv2.COLOR_BGRA2RGBA), cv2.imread(str(W / f'{pc}_n.png'))[..., ::-1].copy()) for pc in SHEETS}
+    rig = Rig('m'); geo = geometry('m', 1); Q = K.simulate(rig.nodes); ix = {n: i for i, n in enumerate(Q['names'])}; col = np.array([ix[n] for n in rig.names]); O = []
+    def put(V, F, UV, N, tex, nrm, q, grid=None, **k): s = A.Shape(V, F, UV, tex, nrm, N=N, **k); b = np.argsort(-q, 1)[:, :4]; w = np.take_along_axis(q, b, 1); O.append((s, np.c_[V, np.ones(len(V))], N, UV, b, w / w.sum(1, keepdims=True), grid))
+    for g in geo:
+        q = rig.weigh(g, g['V']); gr = None
+        cw = K.cloth(g['name'], g['V'])
+        if cw: gr = (cw[1], cw[2], cw[0])
+        put(g['V'], g['F'], g['UV'], g['N'], *T[g['piece']], q, gr)
+    hv, hf, hu, hn, hi = hands('m'); Wt, nm = hand_weights('m', 1); q = np.zeros((len(hv), len(rig.names))); [q.__setitem__((slice(None), rig.ix[n]), q[:, rig.ix[n]] + Wt[hi, k]) for k, n in enumerate(nm)]; put(hv, hf, hu, hn, *T['gauntlets'], q)
+    for V, F, UV in skin_shapes(ROOT / 'build/vanilla/meshes/actors/character/character assets/malehead.nif').values(): q = np.zeros((len(V), len(rig.names))); q[:, rig.ix['NPC Head [Head]']] = 1; put(V, F, UV, A.normals(V, F), np.asarray(Image.open(ROOT / 'build/ngt/g/MaleHead.dds').convert('RGB')), None, q, rough=.15)
+    n_ = 64; gx = np.linspace(-1500, 1500, n_ + 1); gv = np.array([(x, y, 0) for y in gx for x in gx], float); a = np.arange((n_ + 1) ** 2).reshape(n_ + 1, -1); f_ = np.stack([a[:-1, :-1], a[:-1, 1:], a[1:, 1:], a[1:, :-1]], -1).reshape(-1, 4); f_ = np.vstack([f_[:, [0, 1, 2]], f_[:, [0, 2, 3]]])
+    c_ = cv2.GaussianBlur(np.random.default_rng(2).normal(0, 1, (512, 512)).astype(np.float32), (0, 0), 3); t_ = np.clip(92 + 60 * c_ / c_.std() * .22, 0, 255); t_[:3] = t_[:, :3] = 62; gt = np.repeat(t_[..., None], 3, 2).astype(np.uint8); floor = A.Shape(gv, f_, gv[:, :2] / 100, gt, rough=.05, N=np.tile([0, 0, 1.], (len(gv), 1)))
+    floor.t.repeat_x = floor.t.repeat_y = True
+    def frame(f, yaw=None, res=(1920, 1080)):
+        M = Q['M'][f].copy(); G = Q['G'][f].copy(); o = np.array([*Q['p'][f], 0]); M[:, :3, 3] -= o; G[:, :3, 3] -= o
+        for s, V, N, UV, b, w, gr in O:
+            m = M[col[b]]; X = np.einsum('ni,nijk,nk->nj', w, m[..., :3, :], V); Y = np.einsum('ni,nijk,nk->nj', w, m[..., :3, :3], N)
+            if gr: gi, gw, h = gr; mg = G[gi]; X = X * (1 - h[:, None]) + np.einsum('ni,nijk,nk->nj', gw, mg[..., :3, :], V) * h[:, None]; Y = Y * (1 - h[:, None]) + np.einsum('ni,nijk,nk->nj', gw, mg[..., :3, :3], N) * h[:, None]
+            s.b.write(np.hstack([X, Y / (np.linalg.norm(Y, axis=1, keepdims=True) + 1e-9), UV]).astype('f4').tobytes())
+        q = o[:2] % 100; v = gv - [*q, 0]; floor.b.write(np.hstack([v, np.tile([0, 0, 1.], (len(v), 1)), gv[:, :2] / 100]).astype('f4').tobytes()); t = Q['t'][f]
+        y = 180 - (28 + 30 * np.sin(t * .42)) if yaw is None else yaw; h = np.degrees(CAMH[f]); im = A.view([x[0] for x in O] + [floor], y - h, res, at=(0, 0, 66 + Q['up'][f] * .5), dist=400., fov=30., pitch=7., bg=(112, 117, 124), expo=1.75)
+        im = im.copy(); k = next((n for a, b, n in K.MOVES if a <= t < b), ''); cv2.putText(im, k, (54, 84), cv2.FONT_HERSHEY_TRIPLEX, 1.4, (240, 242, 244), 2, cv2.LINE_AA); return im
+    CAMH = cv2.GaussianBlur(Q['hd'].astype(np.float64)[:, None], (1, 181), 0, sigmaY=34, borderType=cv2.BORDER_REPLICATE)[:, 0]
+    if 'shots' in sys.argv: cv2.imwrite(str(W / 'cape.png'), np.vstack([np.hstack([frame(int(x * 60), res=(640, 720)) for x in r_]) for r_ in ((1., 1.9, 2.6), (3.6, 6.2, 8.6), (10., 12., 14.1))]))
+    else:
+        pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '60', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(W / 'cape.t.mp4')], stdin=subprocess.PIPE)
+        for f in range(len(Q['t'])): pr.stdin.write(frame(f).tobytes())
+        pr.stdin.close(); pr.wait(); os.replace(W / 'cape.t.mp4', W / 'cape.mp4')
 if __name__ == '__main__':
     if 'gnd' in sys.argv: gnd()
     if 'textures' in sys.argv: textures()
@@ -494,32 +527,4 @@ if __name__ == '__main__':
             out = W / 'reel.mp4'; pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(W / 'reel.t.mp4')], stdin=subprocess.PIPE)
             for i in range(4 * SEC * FPS): pr.stdin.write(frame(i / FPS).tobytes())
             pr.stdin.close(); pr.wait(); os.replace(W / 'reel.t.mp4', out)
-    if 'cape' in sys.argv:                                # (Dec 22: the cloak's physics, seen on the suit before it goes in the game - tools/doomcape.py)
-        import armview as A, doomcape as K, subprocess, os; from PIL import Image
-        T = {pc: (cv2.cvtColor(cv2.imread(str(W / f'{pc}_d.png'), -1), cv2.COLOR_BGRA2RGBA), cv2.imread(str(W / f'{pc}_n.png'))[..., ::-1].copy()) for pc in SHEETS}
-        rig = Rig('m'); geo = geometry('m', 1); Q = K.simulate(rig.nodes); ix = {n: i for i, n in enumerate(Q['names'])}; col = np.array([ix[n] for n in rig.names]); O = []
-        def put(V, F, UV, N, tex, nrm, q, grid=None, **k): s = A.Shape(V, F, UV, tex, nrm, N=N, **k); b = np.argsort(-q, 1)[:, :4]; w = np.take_along_axis(q, b, 1); O.append((s, np.c_[V, np.ones(len(V))], N, UV, b, w / w.sum(1, keepdims=True), grid))
-        for g in geo:
-            q = rig.weigh(g, g['V']); gr = None
-            if g['name'] == 'cloak': h = K.share(g['V'][:, 2]); gr = (*K.grid_weights(g['V']), h)
-            put(g['V'], g['F'], g['UV'], g['N'], *T[g['piece']], q, gr)
-        hv, hf, hu, hn, hi = hands('m'); Wt, nm = hand_weights('m', 1); q = np.zeros((len(hv), len(rig.names))); [q.__setitem__((slice(None), rig.ix[n]), q[:, rig.ix[n]] + Wt[hi, k]) for k, n in enumerate(nm)]; put(hv, hf, hu, hn, *T['gauntlets'], q)
-        for V, F, UV in skin_shapes(ROOT / 'build/vanilla/meshes/actors/character/character assets/malehead.nif').values(): q = np.zeros((len(V), len(rig.names))); q[:, rig.ix['NPC Head [Head]']] = 1; put(V, F, UV, A.normals(V, F), np.asarray(Image.open(ROOT / 'build/ngt/g/MaleHead.dds').convert('RGB')), None, q, rough=.15)
-        n_ = 64; gx = np.linspace(-1500, 1500, n_ + 1); gv = np.array([(x, y, 0) for y in gx for x in gx], float); a = np.arange((n_ + 1) ** 2).reshape(n_ + 1, -1); f_ = np.stack([a[:-1, :-1], a[:-1, 1:], a[1:, 1:], a[1:, :-1]], -1).reshape(-1, 4); f_ = np.vstack([f_[:, [0, 1, 2]], f_[:, [0, 2, 3]]])
-        c_ = cv2.GaussianBlur(np.random.default_rng(2).normal(0, 1, (512, 512)).astype(np.float32), (0, 0), 3); t_ = np.clip(92 + 60 * c_ / c_.std() * .22, 0, 255); t_[:3] = t_[:, :3] = 62; gt = np.repeat(t_[..., None], 3, 2).astype(np.uint8); floor = A.Shape(gv, f_, gv[:, :2] / 100, gt, rough=.05, N=np.tile([0, 0, 1.], (len(gv), 1)))
-        floor.t.repeat_x = floor.t.repeat_y = True
-        def frame(f, yaw=None, res=(1920, 1080)):
-            M = Q['M'][f].copy(); G = Q['G'][f].copy(); o = np.array([*Q['p'][f], 0]); M[:, :3, 3] -= o; G[:, :3, 3] -= o
-            for s, V, N, UV, b, w, gr in O:
-                m = M[col[b]]; X = np.einsum('ni,nijk,nk->nj', w, m[..., :3, :], V); Y = np.einsum('ni,nijk,nk->nj', w, m[..., :3, :3], N)
-                if gr: gi, gw, h = gr; mg = G[gi]; X = X * (1 - h[:, None]) + np.einsum('ni,nijk,nk->nj', gw, mg[..., :3, :], V) * h[:, None]; Y = Y * (1 - h[:, None]) + np.einsum('ni,nijk,nk->nj', gw, mg[..., :3, :3], N) * h[:, None]
-                s.b.write(np.hstack([X, Y / (np.linalg.norm(Y, axis=1, keepdims=True) + 1e-9), UV]).astype('f4').tobytes())
-            q = o[:2] % 100; v = gv - [*q, 0]; floor.b.write(np.hstack([v, np.tile([0, 0, 1.], (len(v), 1)), gv[:, :2] / 100]).astype('f4').tobytes()); t = Q['t'][f]
-            y = 180 - (28 + 30 * np.sin(t * .42)) if yaw is None else yaw; h = np.degrees(CAMH[f]); im = A.view([x[0] for x in O] + [floor], y - h, res, at=(0, 0, 66 + Q['up'][f] * .5), dist=400., fov=30., pitch=7., bg=(112, 117, 124), expo=1.75)
-            im = im.copy(); k = next((n for a, b, n in K.MOVES if a <= t < b), ''); cv2.putText(im, k, (54, 84), cv2.FONT_HERSHEY_TRIPLEX, 1.4, (240, 242, 244), 2, cv2.LINE_AA); return im
-        CAMH = cv2.GaussianBlur(Q['hd'].astype(np.float64)[:, None], (1, 181), 0, sigmaY=34, borderType=cv2.BORDER_REPLICATE)[:, 0]
-        if 'shots' in sys.argv: cv2.imwrite(str(W / 'cape.png'), np.vstack([np.hstack([frame(int(x * 60), res=(640, 720)) for x in r_]) for r_ in ((1., 1.9, 2.6), (3.6, 6.2, 8.6), (10., 12., 14.1))]))
-        else:
-            pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '60', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(W / 'cape.t.mp4')], stdin=subprocess.PIPE)
-            for f in range(len(Q['t'])): pr.stdin.write(frame(f).tobytes())
-            pr.stdin.close(); pr.wait(); os.replace(W / 'cape.t.mp4', W / 'cape.mp4')
+    if 'cape' in sys.argv: cape()
