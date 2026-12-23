@@ -6270,6 +6270,7 @@ namespace coa::Classes
 		if (done) return;
 		done = true;
 		PrecisionGuard::Install();
+		PrecisionHits::Install();
 		if (!::GetModuleHandleW(L"hdtsmp64.dll")) { logger::info("classes: no FSMP - the sets' cloaks and robes hang on Skyrim's own bones"); return; }
 		auto* dh = RE::TESDataHandler::GetSingleton();
 		int n = 0;

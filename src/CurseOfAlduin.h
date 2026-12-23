@@ -143,6 +143,7 @@ namespace coa
 		if (a_cost <= 50.0f) return std::max(1, static_cast<int>(std::lround(a_cost)));
 		return static_cast<int>(std::lround(std::min(150.0f, 50.0f + (a_cost - 50.0f) * 0.19f)));
 	}
+	namespace PrecisionHits { void Install(); }   // (Dec 23) a blow by one already put away is called off (src/PrecisionHits.cpp)
 	// (Dec 23) our work on the actors and Skyrim's sight job take turns (src/SightGuard.cpp): held for as long as this stands
 	namespace SightGuard
 	{
