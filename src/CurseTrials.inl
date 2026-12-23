@@ -149,12 +149,14 @@ std::optional<RE::NiPoint3> TrialSpot(RE::PlayerCharacter* a_p, const RE::NiPoin
 	return std::nullopt;
 }
 void Alive(std::vector<RE::ActorHandle>& a_v) { std::erase_if(a_v, [](const RE::ActorHandle& h) { auto a = h.get(); return !a || a->IsDead() || a->IsDisabled(); }); }
-void RiseNear(RE::PlayerCharacter* a_p, const RE::NiPoint3& a_at, float a_min, float a_max, bool a_elite, std::vector<RE::ActorHandle>& a_into, bool a_quiet = false)
+void RiseNear(RE::PlayerCharacter* a_p, const RE::NiPoint3& a_at, float a_min, float a_max, bool a_elite, std::vector<RE::ActorHandle>& a_into, bool a_quiet = false, int a_n = 1)
 {
 	const float a = Rand01() * 6.2832f, r = a_min + (a_max - a_min) * Rand01();
 	const auto w = Walkable(a_p, a_at + RE::NiPoint3{ std::cos(a) * r, std::sin(a) * r, 0.0f }, 500.0f);
 	if (!w) return;
-	if (auto h = Director::RaiseTrial(*w + RE::NiPoint3{ 0, 0, 40.0f }, a_elite, 0, a_quiet); h) a_into.push_back(h);
+	for (int i = 0; i < a_n; ++i) {   // (Dec 23: more than one come together, by one portal)
+		if (auto h = Director::RaiseTrial(*w + RE::NiPoint3{ i * 24.0f, (i % 2) * 40.0f, 40.0f }, a_elite, 0, a_quiet); h) a_into.push_back(h);
+	}
 }
 RE::TESEffectShader* Violet() { return RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kSoulPurple, gen::kPlugin); }
 RE::ObjectRefHandle MarkerAt(RE::PlayerCharacter* a_p, const RE::NiPoint3& a_at)
@@ -324,8 +326,8 @@ void TickDefend(RE::PlayerCharacter* a_p, int a_z, int a_kind, const RE::NiPoint
 	R.t += a_dt;
 	Alive(R.foes);
 	if ((R.spawnT -= a_dt) <= 0.0f) {
-		R.spawnT = 1.8f;
-		if (R.foes.size() < 10) RiseNear(a_p, a_c, 1500.0f, 2300.0f, false, R.foes);
+		R.spawnT = 5.4f;   // (three at a time by one portal: as many a minute as one each 1.8 s)
+		if (R.foes.size() < 10) RiseNear(a_p, a_c, 1500.0f, 2300.0f, false, R.foes, false, std::min(3, 10 - static_cast<int>(R.foes.size())));
 	}
 	// the dead sent for the stone - not for you, unless you stand in their way
 	if ((R.pathT -= a_dt) <= 0.0f) {
@@ -388,9 +390,9 @@ void TickStones(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 	pc.cool = in ? 1.0f : 0.0f;
 	R.aux = in ? R.aux + a_dt : std::max(0.0f, R.aux - 0.66f * a_dt);
 	if ((pc.spawnT -= a_dt) <= 0.0f) {
-		pc.spawnT = 2.5f;
+		pc.spawnT = 7.5f;   // (three at a time)
 		Alive(R.foes);
-		if (R.foes.size() < 8) RiseNear(a_p, pc.at, 800.0f, 1300.0f, false, R.foes);
+		if (R.foes.size() < 8) RiseNear(a_p, pc.at, 800.0f, 1300.0f, false, R.foes, false, std::min(3, 8 - static_cast<int>(R.foes.size())));
 		Gun::FxBlastSized("light", pc.at + RE::NiPoint3{ 0, 0, 200.0f }, 0.5f);
 	}
 	if (in && (R.callT -= a_dt) <= 0.0f) R.callT = 3.0f, Director::Noise(3.0f);

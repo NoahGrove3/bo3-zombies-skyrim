@@ -245,6 +245,13 @@ namespace coa
 				Gun::DevMagOff(a != "off", x, y, z);
 				return;
 			}
+			if (cmd == "handful") {   // handful <n> [dist]: that many raised together before you, by one portal
+				int n = 4;
+				float d = 700.0f;
+				in >> n >> d;
+				Director::DevHandful(n, d);
+				return;
+			}
 			if (cmd == "slay" && player) {
 				int n = 5;
 				in >> n;

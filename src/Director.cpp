@@ -1043,8 +1043,8 @@ namespace coa
 								if (static int told = 0; told++ < 20) logger::info("riser: {:08X} {} opens a portal at ({:.0f},{:.0f},{:.0f}), {} to come", a->GetFormID(), a->GetName(), g->mouth.x, g->mouth.y, g->mouth.z, most);
 							} else if (!r.struck && g->t >= g->next) {
 								bool clear = true;
-								if (auto l = g->last.get(); l && !l->IsDead() && !l->IsDisabled()) clear = std::hypot(l->GetPositionX() - g->mouth.x, l->GetPositionY() - g->mouth.y) > 70.0f;
-								if (clear || g->t >= g->next + 1.3f) {   // (one that stands in the way: the next steps out beside it)
+								if (auto l = g->last.get(); l && !l->IsDead() && !l->IsDisabled()) clear = std::hypot(l->GetPositionX() - g->mouth.x, l->GetPositionY() - g->mouth.y) > 58.0f;
+								if (clear || g->t >= g->next + 0.8f) {   // (one that stands in the way: the next steps out beside it)
 									r.struck = r.stepping = true, r.t = 0, r.delay = 0.28f;
 									g->next = 1e6f;
 									auto to = g->mouth;
@@ -4864,6 +4864,22 @@ namespace coa
 			}
 			logger::warn("dev: no enemy row '{}'", a_row);
 		}
+		// (dev: handful <n> [dist]) n of the common dead raised together before you, by one portal
+		void DevHandful(int a_n, float a_dist)
+		{
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			if (!p) return;
+			const float z = p->GetAngleZ();
+			const RE::NiPoint3 at = p->GetPosition() + RE::NiPoint3{ std::sin(z) * a_dist, std::cos(z) * a_dist, 0 };
+			g_raisingSquad = ++g_squadIds;
+			int up = 0;
+			for (int i = 0; i < std::clamp(a_n, 1, kGateMost); ++i) {
+				const RE::NiPoint3 q = at + RE::NiPoint3{ 70.0f * static_cast<float>(i % 3), 70.0f * static_cast<float>(i / 3), 0 };
+				if (const auto row = PickEnemy(); row && SpawnOne(p, static_cast<int>(*row), &q)) g_alive.back().extra = true, ++up;
+			}
+			g_raisingSquad = 0;
+			logger::info("dev: a handful of {} raised", up);
+		}
 		void DevSpawnAt(std::string_view a_row, const RE::NiPoint3& a_at, float a_yawDeg)
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
@@ -5012,9 +5028,20 @@ namespace coa
 			}
 			std::optional<SummonScope> summon;
 			if (a_elite) summon.emplace();  // (a trial's elite steps out of a portal)
+			// (Dec 23: his "a handful of zombies that walk out" - a quest's or a trial's dead too, not only the waves') those raised within a
+			// breath of each other, near one another, are a handful and share a portal
+			static auto last = std::chrono::steady_clock::now() - std::chrono::seconds(9);
+			static int  hand = 0, count = 0;
+			static RE::NiPoint3 first;
+			const auto now = std::chrono::steady_clock::now();
+			if (!a_elite && !a_quiet) {
+				if (hand == 0 || count >= kGateMost || now - last > std::chrono::milliseconds(800) || first.GetDistance(a_at) > 1500.0f) hand = ++g_squadIds, count = 0, first = a_at;
+				last = now, ++count;
+				g_raisingSquad = hand;
+			}
 			g_spawnBase = a_base;
 			const bool ok = row && SpawnOne(p, static_cast<int>(*row), &a_at);
-			g_spawnBase = 0;
+			g_spawnBase = 0, g_raisingSquad = 0;
 			if (!ok) {
 				return {};
 			}

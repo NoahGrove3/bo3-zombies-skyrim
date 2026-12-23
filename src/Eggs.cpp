@@ -1462,13 +1462,14 @@ namespace coa::Eggs
 					}
 					std::erase_if(g_live.foes, [](const RE::ActorHandle& h) { auto a = h.get(); return !a || a->IsDead() || a->IsDisabled(); });
 					if ((g_live.holdT -= a_dt) <= 0 && g_live.foes.size() < 6) {
-						g_live.holdT = 2.5f;
+						g_live.holdT = 7.5f;   // (Dec 23: three together, by one portal, where one came every 2.5 s)
 						static std::mt19937 rr{ std::random_device{}() };
 						std::uniform_real_distribution<float> u(0.0f, 1.0f);
 						const float a = u(rr) * 6.2832f, r = 900.0f + 500.0f * u(rr);
 						const auto  spot = Walkable(a_p, pp + RE::NiPoint3{ std::cos(a) * r, std::sin(a) * r, 0 }, 500.0f);
 						if (spot) {
-							if (auto h = Director::RaiseTrial(*spot, false); h) g_live.foes.push_back(h);
+							for (int i = static_cast<int>(std::min<std::size_t>(3, 6 - g_live.foes.size())); i > 0; --i)
+								if (auto h = Director::RaiseTrial(*spot + RE::NiPoint3{ i * 24.0f, 0, 0 }, false); h) g_live.foes.push_back(h);
 						}
 					}
 					break;  // (OnUndeadDeath and OnClassKill count them)
