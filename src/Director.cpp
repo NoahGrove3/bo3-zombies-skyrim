@@ -986,16 +986,41 @@ namespace coa
 		// (Noah, Dec 23, 14:53: "Please solve the zombies standing still bug") one that stands still with you well out of its reach, in your sight or not:
 		// its mind has stopped - "in combat" with you, ready to walk, its feet never moving - and nothing given to it wakes it but being put away and
 		// brought back. So it is, where it stands, a pace or two along its own way to you, in a breath of the curse's smoke, and it comes on
+		// (Dec 23, 16:45) and the likely why of it: Skyrim's fighters only walk at one they can still sense. One that came out far off, with you standing quiet
+		// behind a house, loses you - its fight goes to a search, a few steps here, a stand there. The night's dead always know where you are: what each
+		// one's group knows of you is kept fresh. Says what it knew before
+		std::string KnowPlayer(RE::Actor* a_a, RE::PlayerCharacter* a_player)
+		{
+			auto* c = a_a ? a_a->GetActorRuntimeData().combatController : nullptr;
+			auto* g = c ? c->combatGroup : nullptr;
+			if (!g || !a_player) return "no fight";
+			const auto me = a_player->GetHandle();
+			RE::BSWriteLockGuard guard(g->lock);
+			if (g->targets.size() > 64) return "?";
+			for (auto& t : g->targets) {
+				if (t.targetHandle != me) continue;
+				auto was = fmt::format("detect {} known {} lost {} search {} last seen {:.0f} off, {:.1f} s ago", t.detectLevel, t.flags.any(RE::CombatTarget::Flags::kTargetKnown), t.flags.any(RE::CombatTarget::Flags::kTargetLost), g->searchState,
+					t.lastKnownLoc.pos.GetDistance(a_player->GetPosition()), RE::AITimer::QTimer() - t.lastKnownTimeStamp.timeStamp);
+				t.flags.set(RE::CombatTarget::Flags::kTargetKnown), t.flags.reset(RE::CombatTarget::Flags::kTargetLost);
+				t.detectLevel = std::max(t.detectLevel, 40);
+				t.lastKnownLoc.pos = a_player->GetPosition();
+				if (auto* w = a_player->GetWorldspace()) t.lastKnownLoc.space = w;
+				else if (auto* k = a_player->GetParentCell()) t.lastKnownLoc.space = k;
+				t.lastKnownTimeStamp.timeStamp = RE::AITimer::QTimer();
+				return was;
+			}
+			return fmt::format("you are none of its {} targets", g->targets.size());
+		}
 		void Renew(RE::Actor* a_a, RE::PlayerCharacter* a_player)
 		{
 			const auto here = a_a->GetPosition();
 			RE::NiPoint3 to = here;
 			if (NavReach::Ready(a_player)) if (const auto step = NavReach::Step(here, 110.0f); step && step->GetDistance(here) < 420.0f) to = *step;
 			if (const auto f = WalkTop(a_player->GetParentCell(), to, 70.0f); f && std::abs(*f - to.z) < 80.0f) to.z = *f + 6.0f;
-			if (static int told = 0; told++ < 60) logger::info("renew: {:08X} {} stood still {:.0f} away - brought back {:.0f} further on (cell {},{} stands in {},{}; you {},{}; Skyrim says a way {}, way {:.0f})", a_a->GetFormID(), a_a->GetName(), here.GetDistance(a_player->GetPosition()), to.GetDistance(here),
+			if (static int told = 0; told++ < 60) logger::info("renew: {:08X} {} stood still {:.0f} away - brought back {:.0f} further on (cell {},{} stands in {},{}; you {},{}; Skyrim says a way {}, way {:.0f}; {})", a_a->GetFormID(), a_a->GetName(), here.GetDistance(a_player->GetPosition()), to.GetDistance(here),
 				[&] { auto* c = a_a->GetParentCell(); auto* x = c ? c->GetCoordinates() : nullptr; return x ? static_cast<int>(x->cellX) : -999; }(), [&] { auto* c = a_a->GetParentCell(); auto* x = c ? c->GetCoordinates() : nullptr; return x ? static_cast<int>(x->cellY) : -999; }(),
 				static_cast<int>(std::floor(here.x / 4096.0f)), static_cast<int>(std::floor(here.y / 4096.0f)), static_cast<int>(std::floor(a_player->GetPositionX() / 4096.0f)), static_cast<int>(std::floor(a_player->GetPositionY() / 4096.0f)),
-				a_a->CanNavigateToPosition(here, a_player->GetPosition(), 2.0f, 35.0f), NavReach::Way(here).value_or(-1.0f));
+				a_a->CanNavigateToPosition(here, a_player->GetPosition(), 2.0f, 35.0f), NavReach::Way(here).value_or(-1.0f), KnowPlayer(a_a, a_player));
 			Gun::PsysFxAt("CurseOfAlduin\\fx\\seal_emerge.nif", here, 0.75f, 0.0f, 3.0f);
 			EndCombat(a_a);
 			a_a->EnableAI(false);
@@ -4502,6 +4527,10 @@ namespace coa
 					else s.lastPos = here, s.still = 0;
 					if (IsRising(a.get())) s.lastPos = here, s.still = 0, s.bornSet = false, s.walked = false, s.stood = 0, s.roused = 0;
 					else if (!s.bornSet) s.born = here, s.bornSet = true;
+				}
+				if (!IsRising(a.get()) && a->IsInCombat()) {
+					const auto was = KnowPlayer(a.get(), a_player);
+					if (static int told = 0; was.find("lost true") != std::string::npos && told++ < 40) logger::info("sense: {:08X} {} had lost you, {:.0f} away: {}", a->GetFormID(), gen::kEnemies[s.enemy].id, dist, was);
 				}
 				if (s.bornSet && !s.walked) {   // (how long each stood where it came out: the log tells)
 					s.stood += kStep;
