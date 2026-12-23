@@ -365,7 +365,7 @@ namespace Spellcraft
 	}
 	// a world hit along a segment (stopped by walls and ground), as a fraction 0..1, or >1 for none
 	std::string g_lastHitWhat;
-	float WorldHit(const RE::NiPoint3& a, const RE::NiPoint3& b)
+	float WorldHit(const RE::NiPoint3& a, const RE::NiPoint3& b, int a_depth = 0)
 	{
 		auto* player = RE::PlayerCharacter::GetSingleton();
 		auto* world = player->GetParentCell() ? player->GetParentCell()->GetbhkWorld() : nullptr;
@@ -390,6 +390,17 @@ namespace Spellcraft
 			const auto layer = static_cast<int>(pick.rayOutput.rootCollidable->GetCollisionLayer());
 			auto* ref = RE::TESHavokUtilities::FindCollidableRef(*pick.rayOutput.rootCollidable);
 			g_lastHitWhat = fmt::format("layer {} {} {:08X}", layer, ref && ref->GetName() ? ref->GetName() : "-", ref ? ref->GetFormID() : 0u);
+			// (Dec 22, his game: the Sunbeam ended a metre from the hand in an open meadow, its scorch at your feet - the ray had met the spell's own
+			// projectile, hung there by the pour) nothing that flies, and nothing of your own body, is a wall: past it, and on
+			const bool flies = layer == static_cast<int>(RE::COL_LAYER::kProjectile) || layer == static_cast<int>(RE::COL_LAYER::kSpell) || layer == static_cast<int>(RE::COL_LAYER::kConeProjectile) ||
+			                   layer == static_cast<int>(RE::COL_LAYER::kWeapon) || (ref && (ref == player || ref->As<RE::Projectile>()));
+			const float len = (b - a).Length(), at = len * pick.rayOutput.hitFraction;
+			if (static int n = 0; at < 160.0f && n < 24) ++n, logger::info("ray: met {} at {:.0f} of {:.0f}{}", g_lastHitWhat, at, len, flies ? " - passed" : "");
+			if (flies && a_depth < 5 && at + 14.0f < len) {
+				const float on = (at + 14.0f) / len, f = WorldHit(a + (b - a) * on, b, a_depth + 1);
+				return f <= 1.0f ? on + f * (1.0f - on) : 2.0f;
+			}
+			if (flies) return 2.0f;
 		}
 		return pick.rayOutput.HasHit() ? pick.rayOutput.hitFraction : 2.0f;
 	}
