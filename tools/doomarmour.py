@@ -361,13 +361,14 @@ class Rig:
         return q
 import doomcape as CLOTH                                         # (which cloth: another set gives its own - tools/robecloth.py)
 EMIT, PALE = '0.80,0.92,1.0', (196, 214, 232)                     # its light, and the pale paint under it
+MATTE = None                                                      # (a set's own: how much of the shine each colour keeps)
 SETNAME = 'doomcaller'; CLOTHXML = 'DoomcallerCloak.xml'
 TXD = 'textures\\CurseOfAlduin\\armour\\doomcaller\\'
 def textures():
     from PIL import Image; sys.argv = sys.argv[:1]; sys.path.insert(0, str(ROOT / 'tools')); from assets import write_dds_mips
     D = ROOT / 'assets/fx/Textures/CurseOfAlduin/armour' / SETNAME; D.mkdir(parents=True, exist_ok=True)
     for pc in SHEETS:
-        c = cv2.cvtColor(cv2.imread(str(W / f'{pc}_d.png'), -1), cv2.COLOR_BGRA2RGBA); n = cv2.cvtColor(cv2.imread(str(W / f'{pc}_n.png')), cv2.COLOR_BGR2RGB); L = cv2.GaussianBlur(c[..., :3].mean(2).astype(np.float32) / 255, (0, 0), 1); sp_ = np.clip(.12 + 1.15 * L, 0, .9); q_ = cv2.GaussianBlur(c[..., :3].astype(np.float32), (0, 0), 2); sp_ = sp_ * (1 - .88 * np.clip((q_[..., 2] - q_[..., 0] * 1.25 - 2) / 10, 0, 1)) if SETNAME == 'battlemage' else sp_; sp_ = (sp_ * 255).astype(np.uint8);   # (Dec 22, his game: the blue wool shone grey like wet leather)
+        c = cv2.cvtColor(cv2.imread(str(W / f'{pc}_d.png'), -1), cv2.COLOR_BGRA2RGBA); n = cv2.cvtColor(cv2.imread(str(W / f'{pc}_n.png')), cv2.COLOR_BGR2RGB); L = cv2.GaussianBlur(c[..., :3].mean(2).astype(np.float32) / 255, (0, 0), 1); sp_ = np.clip(.12 + 1.15 * L, 0, .9); q_ = cv2.GaussianBlur(c[..., :3].astype(np.float32), (0, 0), 2); sp_ = sp_ * (1 - .88 * np.clip((q_[..., 2] - q_[..., 0] * 1.25 - 2) / 10, 0, 1)) if SETNAME == 'battlemage' else sp_ * MATTE(q_, pc) if MATTE else sp_; sp_ = (sp_ * 255).astype(np.uint8);   # (Dec 22, his game: the blue wool shone grey like wet leather)
         cut = pc in ('cuirass', 'hood')
         write_dds_mips(Image.fromarray(c if cut else c[..., :3]), D / f'{pc}_d.dds', 'DXT5' if cut else 'DXT1'); write_dds_mips(Image.fromarray(np.dstack([n, sp_])), D / f'{pc}_n.dds', 'DXT5')
         r, e = [cv2.resize(cv2.imread(str(W / f'{pc}_{k}.png'), 0), None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA) for k in ('rune', 'edge')]
@@ -418,13 +419,13 @@ def nifs():
         for wt in (1, 0):
             geo = geometry(sex, wt); ref = geometry(sex, 1) if not wt else geo; grp = {}
             for g, g1 in zip(geo, ref):
-                q = rig.weigh(g1, g1['V']); bi = np.argsort(-q, 1)[:, :4]; bw = np.take_along_axis(q, bi, 1); bw[bw < .012] = 0; bw /= bw.sum(1, keepdims=True); pc = 'cuirass' if g['piece'] == 'hood' else g['piece']; key = (pc, GROUP.get(g['name'], 'Armour'), g['piece']); grp.setdefault(key, []).append((g, bi, bw))
+                q = rig.weigh(g1, g1['V']); bi = np.argsort(-q, 1)[:, :4]; bw = np.take_along_axis(q, bi, 1); bw[bw < .012] = 0; bw /= bw.sum(1, keepdims=True); pc = g.get('nif') or ('cuirass' if g['piece'] in ('hood', 'bone') else g['piece']); key = (pc, GROUP.get(g['name'], 'Bone' if g['piece'] == 'bone' else 'Armour'), g['piece']); grp.setdefault(key, []).append((g, bi, bw))
                 if g['name'] in ('sleeve', 'sleeve_r'): k = g['V'][:, 2] < 101; keep = k[g['F']].all(1); f = g['F'][keep]; u = np.unique(f); r = np.zeros(len(k), int); r[u] = np.arange(len(u)); grp.setdefault(('1p', 'Armour', 'cuirass'), []).append((dict(g, V=g['V'][u], UV=g['UV'][u], N=g['N'][u], F=r[f]), bi[u], bw[u]))
             for fp in (0, 1):
                 hv, hf, hu, hn, hi = hands(sex, wt, bool(fp)); Wt, nm = hand_weights(sex, wt, bool(fp)); q = np.zeros((len(hv), len(rig.names)));
                 for k, n in enumerate(nm): q[:, rig.ix[n]] += Wt[hi, k]
                 bi = np.argsort(-q, 1)[:, :4]; bw = np.take_along_axis(q, bi, 1); bw /= np.maximum(bw.sum(1, keepdims=True), 1e-6); u = np.unique(hf); r = np.zeros(len(hv), int); r[u] = np.arange(len(u)); H = (dict(V=hv[u], F=r[hf], UV=hu[u], N=hn[u]), bi[u], bw[u])
-                if fp: grp[('g1p', 'Armour', 'gauntlets')] = [x for x in grp[('gauntlets', 'Armour', 'gauntlets')][:-1]] + [H]
+                if fp: grp[('g1p', 'Armour', 'gauntlets')] = [x for x in grp[('gauntlets', 'Armour', 'gauntlets')][:-1]] + [H]; grp.update({('g1p', *k[1:]): L for k, L in list(grp.items()) if k[0] == 'gauntlets' and k[2] != 'gauntlets'})
                 else: grp[('gauntlets', 'Armour', 'gauntlets')].append(H)
             for pc in ('cuirass', 'gauntlets', 'boots', '1p', 'g1p'):
                 shapes = []
@@ -444,8 +445,8 @@ def gnd(set_='doomcaller'):
     unskinned, turned to face you, its middle at the origin (before: Skyrim's Nightingale pieces)"""
     import subprocess; OUT = ROOT / f'assets/fx/Meshes/CurseOfAlduin/armour/{set_}'; OUT.mkdir(parents=True, exist_ok=True); geo = geometry('m', 1); hv, hf, hu, hn, _ = hands(); geo.append(dict(name='hands', piece='gauntlets', V=hv, F=hf, UV=hu, N=hn))
     for pc in ('cuirass', 'gauntlets', 'boots'):
-        G = [g for g in geo if (g['piece'] if g['piece'] != 'hood' else 'cuirass') == pc]; used = np.vstack([g['V'][np.unique(g['F'])] for g in G]); mid = (used.min(0) + used.max(0)) / 2; L = [f"out {OUT / f'{pc}_gnd.nif'}"]; grp = {}
-        for g in G: grp.setdefault((GROUP.get(g['name'], 'Armour'), g['piece']), []).append(g)
+        G = [g for g in geo if (g.get('nif') or ('cuirass' if g['piece'] in ('hood', 'bone') else g['piece'])) == pc]; used = np.vstack([g['V'][np.unique(g['F'])] for g in G]); mid = (used.min(0) + used.max(0)) / 2; L = [f"out {OUT / f'{pc}_gnd.nif'}"]; grp = {}
+        for g in G: grp.setdefault((GROUP.get(g['name'], 'Bone' if g['piece'] == 'bone' else 'Armour'), g['piece']), []).append(g)
         for (nm, sheet), gs in grp.items():
             L.append(f'shape {nm} tex={TXD}{sheet}_d.dds ntex={TXD}{sheet}_n.dds blend=lit spec=.5 gloss=42' + (' cut=1' if nm != 'Armour' else '')); b = 0
             for g in gs:

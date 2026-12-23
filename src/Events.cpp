@@ -1334,6 +1334,7 @@ namespace coa
 						auto&      b = beat[ally->GetFormID()];
 						const auto now = std::chrono::steady_clock::now();
 						if (beat.size() > 300) beat.clear();
+						if (Kit::ArmourTier(0) >= 3 && Classes::Get() == 0) tierMult *= 1.25f;   // (Dec 22, his: the Necromancer Set, Legendary - your summons hit a quarter harder)
 						if (!mySummon || now - b >= std::chrono::milliseconds(550)) {  // (Noah: "my summons should deal more damage": 0.55x a blade, every 0.55 s)
 							b = now;
 							if (mySummon) NoteStruck(z, true);
@@ -1355,8 +1356,7 @@ namespace coa
 						// (the Summoner review: every summon fell in a dozen blows whatever its rung) a higher pact takes its blows better
 						int best = 1;
 						for (int i : Arcana::Carried()) if (Arcana::ClassOf(i) == 0) best = std::max(best, Arcana::RungOf(i));
-						const float hurt = sav->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.08f / (1.0f + 0.35f * static_cast<float>(best - 1)) * (big ? 2.0f : 1.0f) * Settings::UndeadDamageMult() *
-						                   (Kit::ArmourTier(0) >= 1 && Classes::Get() == 0 ? 0.8f : 1.0f);  // (the Arcane Conjurer's robes, Tier I: your summons take a fifth less)
+						const float hurt = sav->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.08f / (1.0f + 0.35f * static_cast<float>(best - 1)) * (big ? 2.0f : 1.0f) * Settings::UndeadDamageMult();
 						sav->DamageActorValue(RE::ActorValue::kHealth, hurt);
 						if (sav->GetActorValue(RE::ActorValue::kHealth) <= 0 && !sm->IsDead()) {
 							Tasks::Add([h = sm->GetHandle(), k = z->GetHandle(), hurt] {

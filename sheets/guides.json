@@ -16,7 +16,7 @@
                     "title": "The Necromancer",
                     "paras": [
                         "A necromancer of the <b>College of Winterhold</b>: bone and shadow. Your summons fight for you - every kill they make is yours: Cursed Essence, progress and trials. <b>Signature - Raise the fallen:</b> 1 in 10 of the dead you kill rises on your side for 15 s, its eyes violet (it takes no summon slot).",
-                        "<b>You start with</b> the <b>Necromancer's Scythe</b> (two-handed - Tier I <b>Death Mark</b>: your light blows mark the dead for 10 s, and the marked take 25% more damage; Tier II <b>Soul Rip</b>: your heavy tears the soul from every marked one within 8 m - a quarter of a zombie's health - and each heals you 3%; Legendary <b>Soul-fed Blade</b>: ten souls ripped ignite the scythe in shadow for 8 s, and every hit marks and rips at once) and the <b>Necromancer Set</b> (Tier I your summons take a fifth less harm, Tier II one more summon slot, Tier III your summons' kills heal you). Collect them from your altar's Kit tab."
+                        "<b>You start with</b> the <b>Necromancer's Scythe</b> (two-handed - Tier I <b>Death Mark</b>: your light blows mark the dead for 10 s, and the marked take 25% more damage; Tier II <b>Soul Rip</b>: your heavy tears the soul from every marked one within 8 m - a quarter of a zombie's health - and each heals you 3%; Legendary <b>Soul-fed Blade</b>: ten souls ripped ignite the scythe in shadow for 8 s, and every hit marks and rips at once) and the <b>Necromancer Set</b> (Tier I your summons cost 10% less magicka, Tier II they last 15 s longer, Tier III they hit 25% harder). Collect them from your altar's Kit tab."
                     ]
                 },
                 {
@@ -31,7 +31,7 @@
                     "title": "Getting Stronger",
                     "paras": [
                         "<b>One curve for everything.</b> Every item in your kit climbs Base, <b>Tier I</b> (1.3 times its damage), <b>Tier II</b> (1.7 times), then <b>Legendary</b> (2.2 times), each tier with a power of its own. Prices: Tier I 4,000, Tier II 6,000 (needs 2 freed cities), Legendary 8,000 (4 cities); after night 10 every upgrade and Armory price is 3% higher each night. Your class's <b>armor set</b> is in your kit too: it starts at 5% damage reduction and every tier adds 5% (20% at Legendary), with a power of its own at each tier. As the set climbs it wraps you in an <b>aura</b> of your class's colour.",
-                        "<b>Summon slots</b> - how many summons you can have out at the same time. You start with <b>2</b>; the Pack Leader Mead adds one and your robes' Tier II one more - <b>4</b> at most. When every slot is full, a new summon replaces your oldest one."
+                        "<b>Summon slots</b> - how many summons you can have out at the same time. <b>4</b> at most. When all four are out, a new summon replaces your oldest one."
                     ]
                 },
                 {

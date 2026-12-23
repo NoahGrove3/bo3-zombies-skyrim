@@ -754,7 +754,6 @@ namespace coa::Classes
 			// Tier III: a kill from 30 m or more puts stamina back
 			if (p && !p->IsDead()) {
 				auto* av = p->AsActorValueOwner();
-				if (how == 0 && c == coffer::kSummoner && Kit::ArmourTier(c) >= 3) av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.02f);
 			}
 			// (the Battle-mage Set, Tier II: each spell kill gives back a little magicka)
 			if (p && !p->IsDead() && how == 1 && c == coffer::kDestruction && Kit::ArmourTier(c) >= 2) {
@@ -1227,7 +1226,6 @@ namespace coa::Classes
 			// summoner armor upgrade") 2, the Mead one more, the robes' Tier II one more - no more from freed cities
 			cap = 2;
 			if (Perks::Live(gen::kPerk_packleader)) ++cap;  // (Pack Leader Mead)
-			if (Kit::ArmourTier(coffer::kSummoner) >= 2) ++cap;   // (the Arcane Conjurer's robes, Tier II)
 		}
 		for (int n = 2; n <= 8; ++n) {
 			auto* perk = dh->LookupForm<RE::BGSPerk>(gen::kSummonCapPerks[n - 2], gen::kPlugin);
@@ -4612,7 +4610,7 @@ namespace coa::Classes
 			"Legendary: a shattering's ice shatters the frozen beside it.", "Legendary: at the end the shards fly out, each through a line of the dead.",
 			"Legendary: the rift implodes with a heavy blow.", "Legendary: a second, stronger shout a moment later." };
 		static const Card kSets[] = {
-			{ "Necromancer Set", "The Necromancer's robes.", { "Tier I: your summons take 20% less harm.", "Tier II: you can hold one more summon.", "Tier III: your summons' kills heal you." } },
+			{ "Necromancer Set", "The Necromancer's blackened iron, torn violet shroud, rib-bone collar and horned skull.", { "Tier I: your summons cost 10% less magicka.", "Tier II: your summons last 15 s longer.", "Tier III: your summons hit 25% harder." } },
 			{ "Battle-mage Set", "The Battle-mage's midnight robe, engraved steel and star-carved plates.", { "Tier I: your spells cost 10% less magicka.", "Tier II: each spell kill gives back 4% of your magicka.", "Tier III: Overcharge hits 25% harder." } },
 			{ "Alchemist Set", "The Alchemist's armour. Every debuff you lay on the dead lasts longer: 2 s at Base.", { "Tier I: debuffs last 4 s longer.", "Tier II: debuffs last 7 s longer.", "Tier III: debuffs last 10 s longer." } },
 			{ "Doomcaller Set", "The Doomcaller's black leather, hood and torn cloak.", { "Tier I: your shouts recharge 10% faster.", "Tier II: each kill of your sword takes 3 s off a shout instead of 2.", "Tier III: your shouts recharge 25% faster." } },
@@ -5593,7 +5591,7 @@ namespace coa::Classes
 				if (!a_spell) g_soulPending = std::max(0, g_soulPending - 1);
 				auto* pc = RE::PlayerCharacter::GetSingleton();
 				if (!pc || pc->IsDead()) return;
-				if (auto* c = RaiseAlly(pc, base, at, kCatSecs, hp, 12)) {
+				if (auto* c = RaiseAlly(pc, base, at, kCatSecs + SetSummonSecs(), hp, 12)) {
 					*who = c->GetHandle();
 					c->SetScale(kCatScale);
 					c->AsActorValueOwner()->SetActorValue(RE::ActorValue::kAttackDamageMult, kCatStrength);   // (its own blows, three times their weight)
@@ -6166,7 +6164,7 @@ namespace coa::Classes
 		using S = RE::BGSBipedObjectForm::BipedObjectSlot;
 		for (int c = 0; c < 4; ++c) {
 			for (auto* a : SetForms(c, 0)) {
-				const char* part = (a->HasPartOf(S::kBody) || a->HasPartOf(static_cast<S>(1u << 28))) ? (c <= 1 ? "Robes" : "Cuirass") : (a->HasPartOf(S::kHead) || a->HasPartOf(S::kHair)) ? "Hood" : a->HasPartOf(S::kHands) ? "Gauntlets" : a->HasPartOf(S::kFeet) ? (c == 3 ? "Sabatons" : "Boots") : "Piece";
+				const char* part = (a->HasPartOf(S::kBody) || a->HasPartOf(static_cast<S>(1u << 28))) ? (c == 1 ? "Robes" : "Cuirass") : (a->HasPartOf(S::kHead) || a->HasPartOf(S::kHair)) ? "Hood" : a->HasPartOf(S::kHands) ? "Gauntlets" : a->HasPartOf(S::kFeet) ? (c == 3 ? "Sabatons" : "Boots") : "Piece";
 				a->fullName = fmt::format("{} {}", kSet[c], part);
 			}
 		}
@@ -6225,7 +6223,7 @@ namespace coa::Classes
 		int n = 0;
 		// (and, his 18:08: "Make sure the cloths like robes or capes have physics on all the class armor sets" - the Battle-mage's robe and cuffs,
 		// tools/robecloth.py)
-		static constexpr std::pair<int, const char*> kCloth[] = { { 3, "doomcaller" }, { 1, "battlemage" } };
+		static constexpr std::pair<int, const char*> kCloth[] = { { 3, "doomcaller" }, { 1, "battlemage" }, { 0, "necromancer" } };
 		for (const auto& [set, dir] : kCloth) for (int t = 0; t < 4 && dh; ++t) {
 			auto* aa = dh->LookupForm<RE::TESObjectARMA>(gen::kClassSetLook[set][0][t], gen::kPlugin);
 			if (!aa) continue;
@@ -6235,7 +6233,7 @@ namespace coa::Classes
 				aa->bipedModels[s].SetModel(path.c_str()), ++n;
 			}
 		}
-		logger::info("classes: the sets' cloaks and robes on cloth physics ({} of 16 meshes)", n);
+		logger::info("classes: the sets' cloaks and robes on cloth physics ({} of 24 meshes)", n);
 	}
 	// (Noah: "the appearance of the armor sets needs to change each upgraded tier" - "Worn to legendary", the hood too) each
 	// piece of the class's set wears its tier's look (Base worn, I its colour, II new trims, III glowing): its addon swapped
@@ -6381,7 +6379,7 @@ namespace coa::Classes
 				const int ti = std::clamp(at, 1, 3) - 1;
 				// (Dec 22, seen in his game: over the Doomcaller's black leather it read as polished silver and drowned the runes - that set's own
 				// light, his approved look, is all it wears)
-				auto* want = on && c != 3 && c != 1 ? dh->LookupForm<RE::TESEffectShader>(gen::kArmShimmer[ti][col], gen::kPlugin) : nullptr;
+				auto* want = on && c == 2 ? dh->LookupForm<RE::TESEffectShader>(gen::kArmShimmer[ti][col], gen::kPlugin) : nullptr;
 				std::vector<RE::NiAVObject*> nodes;
 				if (want) {
 					const auto set = SetForms(c, 0);

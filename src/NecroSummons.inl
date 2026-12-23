@@ -8,6 +8,8 @@
 enum NecroKind : int { kWolves, kDraugr, kGhost, kWrathman, kBonelord, kDragonPriest, kNecroKinds };
 constexpr const char* kNecroName[kNecroKinds] = { "Spectral Wolves", "Raise Draugr", "Ghost Warrior", "Wrathman", "Bonelord", "Dragon Priest" };
 constexpr float kNecroSecs = 60.0f;
+// (Dec 22, 22:28, his: the Necromancer Set, Tier II) every summon of yours lasts 15 s longer
+float SetSummonSecs() { return Get() == coffer::kSummoner && Kit::ArmourTier(coffer::kSummoner) >= 2 ? 15.0f : 0.0f; }
 
 void CallCat(RE::PlayerCharacter* p, bool a_spell);   // (below: the Bonelord's rise - Mihail's Bone Colossus in violet fire)
 
@@ -59,7 +61,7 @@ RE::Actor* NecroRaise(RE::PlayerCharacter* p, int a_k, int a_t, const RE::NiPoin
 	// the A" over them: no activate prompt - its name and health stand over its head instead, Hud's summon plates)
 	a->SetActivationBlocked(true);
 	if (auto* xf = a->extraList.GetByType<RE::ExtraFlags>()) xf->flags.set(RE::ExtraFlags::Flag::kBlockActivateText);
-	g_ownSummons.push_back({ a->GetHandle(), kNecroSecs });   // (its time, and its end, the Summoner's own: TickSummons, EndThrall)
+	g_ownSummons.push_back({ a->GetHandle(), kNecroSecs + SetSummonSecs() });   // (its time, and its end, the Summoner's own: TickSummons, EndThrall)
 	g_necro.push_back({ a->GetHandle(), a_k });
 	return a;
 }
@@ -85,7 +87,7 @@ bool NecroCast(RE::FormID a_spell)
 			g_necro.erase(g_necro.begin());
 		}
 		CallCat(p, true);   // (Dec 16: one of the spell's beside the greatblade's own)
-		g_bonelordUntil = g_necroClock2 + 90.0f;   // (Noah, Dec 15: 90 s)
+		g_bonelordUntil = g_necroClock2 + 90.0f + SetSummonSecs();   // (Noah, Dec 15: 90 s)
 		logger::info("necromancer: the Bonelord called (tier {})", t);
 		return true;
 	}

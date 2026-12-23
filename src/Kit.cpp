@@ -645,7 +645,8 @@ namespace coa::Kit
 	float AuraCostMult()
 	{
 		// (the Battle-mage Set; Noah, Dec 22: "those bonuses are good") spells cost 10% less magicka from Tier I
-		const int t = Cls() == 1 ? ArmourTier(1) : -1;
+		// (and, his 22:28: the Necromancer Set, Tier I - his summons 10% less)
+		const int t = Cls() == 1 || Cls() == 0 ? ArmourTier(Cls()) : -1;
 		return (PartyHas(1) ? 0.9f : 1.0f) * (t >= 1 ? 0.9f : 1.0f);
 	}
 	float AuraMeleeTaken() { return PartyHas(3) ? 0.9f : 1.0f; }
@@ -688,7 +689,7 @@ namespace coa::Kit
 		const float breath = 0.5f + 0.5f * std::sin(clock * 2.1f);   // (one breath every three seconds)
 		const float k = 0.5f + 0.7f * breath + 1.4f * flare;
 		int worn = -1;
-		bool doom = false, mage = false;
+		bool doom = false, mage = false, necro = false;
 		static constexpr const char* kCls[4] = { "\\summoner\\", "\\destruction\\", "\\alchemist\\", "\\doomcaller\\" };
 		for (const bool first : { false, true }) {
 			auto* root = p->Get3D(first);
@@ -709,13 +710,17 @@ namespace coa::Kit
 					if (lp->emissiveColor && lp->emissiveMult > 0.01f) lp->emissiveMult = 1.15f * (0.55f + 0.45f * breath + 0.9f * flare), mage = true;
 					return RE::BSVisit::BSVisitControl::kContinue;
 				}
+				if (path.find("\\armour\\necromancer\\") != std::string::npos) {   // (Dec 22, the Necromancer Set: its knotwork and the skull's eyes, and at Legendary its rims and hems, violet)
+					if (lp->emissiveColor && lp->emissiveMult > 0.01f) lp->emissiveMult = 1.7f * (0.5f + 0.5f * breath + 0.9f * flare), necro = true;
+					return RE::BSVisit::BSVisitControl::kContinue;
+				}
 				if (path.find("curseofalduin\\armour\\") == std::string::npos || !path.ends_with("_t3.dds")) return RE::BSVisit::BSVisitControl::kContinue;
 				for (int c = 0; c < 4; ++c) if (path.find(kCls[c]) != std::string::npos) worn = c;
 				lp->emissiveMult = 1.6f * k;   // (its own glow, 1.6, as tools/armoursets.py made it)
 				return RE::BSVisit::BSVisitControl::kContinue;
 			});
 		}
-		Gun::SetMist(doom && Cls() == 3 && ArmourTier(3) >= 2 ? "cloak_smoke" : mage && Cls() == 1 && ArmourTier(1) >= 2 ? "robe_mist" : nullptr);   // (their Tier II: black smoke off the cloak; blue mist and fine sparks off the robe)
+		Gun::SetMist(doom && Cls() == 3 && ArmourTier(3) >= 2 ? "cloak_smoke" : mage && Cls() == 1 && ArmourTier(1) >= 2 ? "robe_mist" : necro && Cls() == 0 && ArmourTier(0) >= 2 ? "shroud_mist" : nullptr);   // (their Tier II: black smoke off the cloak; blue mist and fine sparks off the robe)
 		if ((check -= a_delta) > 0) return;
 		check = 1.0f;
 		auto* pl = RE::ProcessLists::GetSingleton();

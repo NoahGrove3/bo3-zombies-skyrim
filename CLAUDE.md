@@ -1824,4 +1824,5 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   blade; Soul-fed Blade ghost fire over the scythe's whole blade; the summons climb out of the split ground in place of Skyrim's portal - waiting on his Keep.
   (Dec 22, 22:09) "1. Dragonborn Cloak is approved. 2. all approved. 3. B 4. All approved." - the ember cloak, Death Mark, Soul Rip, Soul-fed Blade, the summons' rise and the cursed portal **approved** (the game must match the
   clips); the Necromancer's armour **B** (references/necromancer/armor_front_b.png: blackened iron with burial knotwork, a collar of rib bones, a horned skull shoulder, torn violet shroud cloth, a ragged cloak).
-
+  (Dec 22, 22:28) the Necromancer armour's four views **approved** (no belt charms or straps); its tiers the **same steps as the others** (Base plain; Tier I the runes glow violet; Tier II violet mist off the cloak;
+  Legendary the edges glow); its bonuses **approved**: 5 / 10 / 15 / 20% less damage, Tier I summons cost 10% less magicka, Tier II summons last 15 s longer, Legendary summons hit 25% harder.
