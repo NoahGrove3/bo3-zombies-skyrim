@@ -763,8 +763,50 @@ namespace coa
 			float           built = 0;       // seconds its body has been in
 			bool            struck = false;
 			bool            beamed = false;   // (came down a red beam: stood where it waited, never "set back")
+			int             gate = 0;         // the portal it comes out of (Gate::id)
+			bool            stepping = false; // its turn: set in the portal's mouth, shown a moment later
 		};
 		std::vector<Riser> g_risers;
+		// (Noah, Dec 23, 00:15: "make it so the portal summons a handful of zombies that walk out instead of one per portal") one portal for up
+		// to five of the common dead raised close together: they wait unseen round it, and one after another is set in its mouth and walks out
+		// of it; it stays open until the last is through. Elites and bosses keep a red one each
+		struct Gate
+		{
+			int              id = 0, count = 0;      // (count: how many it was opened for so far)
+			RE::NiPoint3     mouth;                  // where they step out (on the floor)
+			float            t = 0, next = 0, busy = 0;   // its clock; when the next may come; the last moment it had anyone left
+			unsigned         portal = 0;             // Gun::OpenPortal's
+			RE::ActorHandle  last;                   // the one just out: the next waits till it has walked clear
+			bool             great = false;
+		};
+		constexpr int     kGateMost = 5;
+		constexpr float   kGateReach = 520.0f;
+		std::vector<Gate> g_gates;
+		int               g_gateIds = 0;
+		Gate* GateOf(int a_id)
+		{
+			for (auto& g : g_gates) if (g.id == a_id) return &g;
+			return nullptr;
+		}
+		// the portal one of the dead comes by, once its body is in: one open near it with room, or a new one where it stands
+		int JoinGate(RE::Actor* a_a, float a_floor, bool a_great)
+		{
+			const RE::NiPoint3 at{ a_a->GetPositionX(), a_a->GetPositionY(), a_floor };
+			if (!a_great) {
+				Gate* best = nullptr;
+				for (auto& g : g_gates) {
+					if (g.great || g.count >= kGateMost || g.t > 5.0f || g.t - g.busy > 0.4f || std::abs(g.mouth.z - a_floor) > 90.0f) continue;
+					const float d = std::hypot(g.mouth.x - at.x, g.mouth.y - at.y);
+					if (d < kGateReach && (!best || d < std::hypot(best->mouth.x - at.x, best->mouth.y - at.y)) &&
+						!RayBlocked(a_a->GetParentCell(), at + RE::NiPoint3{ 0, 0, 90.0f }, g.mouth + RE::NiPoint3{ 0, 0, 90.0f })) best = &g;   // (never through a wall)
+				}
+				if (best) return ++best->count, best->id;
+			}
+			Gate g;
+			g.id = ++g_gateIds, g.count = 1, g.mouth = at, g.great = a_great;
+			g_gates.push_back(g);
+			return g.id;
+		}
 		// (Noah: "I want there to be like dust and debris coming from where they're clawing up from, like dirt") where one of
 		// the dead breaks the ground: the earth bursts (the draugr's own grave burst) and a cloud of dust and grit rolls off it
 		void RiseDirt(RE::Actor* a_a, const RE::NiPoint3& a_at)
@@ -879,6 +921,8 @@ namespace coa
 		}
 		void TickRisers(float a_delta)
 		{
+			for (auto& g : g_gates) g.t += a_delta;
+			std::erase_if(g_gates, [](const Gate& g) { return g.t - g.busy > 1.0f; });
 			for (auto& r : g_risers) {
 				auto a = r.h.get();
 				// (Noah's crash: a freed city crumbled the dead as they rose, and one stepping out of its portal was sent after
@@ -941,7 +985,8 @@ namespace coa
 							r.anim = 5, r.delay = 0.6f;
 							continue;
 						}
-						r.anim = 4, r.delay = Uniform(0.0f, 0.3f);   // (a crowd's beams never all at once)
+						r.gate = JoinGate(a.get(), r.floorZ, great);
+						r.anim = 4, r.delay = 0.0f;
 						continue;
 					}
 					if (r.t < 6.0f) continue;   // (its body not built yet: it waits, unseen)
@@ -957,14 +1002,50 @@ namespace coa
 					continue;
 				}
 				if (r.anim == 4 || r.anim == 5) {  // the red beam / the red bolt: it shows in the flash, and hunts at once
-					if (r.anim == 4 && !r.struck && r.t >= r.delay) {
-						r.struck = true;
-						const bool great = Director::IsBoss(a.get()) || g_elites.contains(a->GetFormID());
-						if (auto* pc = RE::PlayerCharacter::GetSingleton()) Gun::OpenPortal({ a->GetPositionX(), a->GetPositionY(), r.floorZ }, pc->GetPosition(), great);   // (Dec 22: the cursed portal, its mouth toward you)
-						if (static int told = 0; told++ < 20) logger::info("riser: {:08X} {} arrives by a portal at ({:.0f},{:.0f},{:.0f})", a->GetFormID(), a->GetName(), a->GetPositionX(), a->GetPositionY(), r.floorZ);
+					// (Dec 23) its turn at the portal: the first opens it and steps out where it stood; each after it is set in the mouth, still
+					// unseen and asleep, once the one before has walked clear, and shows a moment later
+					bool shows = r.anim == 5 && r.t >= r.delay + 0.05f;
+					if (r.anim == 4) {
+						auto* g = GateOf(r.gate);
+						if (!g) shows = r.t >= 0.5f;   // (its portal gone: it only fades in where it is)
+						else {
+							g->busy = g->t;
+							Gun::HoldPortal(g->portal, 0.75f);
+							if (!r.struck && g->portal == 0 && g->next <= 0.0f) {   // the first
+								int near = 0;
+								for (const auto& o : g_risers) if (auto oa = &o != &r && o.anim == 0 ? o.h.get() : nullptr; oa && oa->GetPosition().GetDistance(g->mouth) < kGateReach) ++near;
+								const int most = std::min(kGateMost, g->count + near);
+								r.struck = r.stepping = true, r.t = 0, r.delay = kRedBeamFall;
+								g->next = 1e6f;
+								if (auto* pc = RE::PlayerCharacter::GetSingleton()) g->portal = Gun::OpenPortal(g->mouth, pc->GetPosition(), g->great, g->great ? 0.0f : 0.75f * static_cast<float>(most - 1));   // (Dec 22: the cursed portal, its mouth toward you)
+								if (static int told = 0; told++ < 20) logger::info("riser: {:08X} {} opens a portal at ({:.0f},{:.0f},{:.0f}), {} to come", a->GetFormID(), a->GetName(), g->mouth.x, g->mouth.y, g->mouth.z, most);
+							} else if (!r.struck && g->t >= g->next) {
+								bool clear = true;
+								if (auto l = g->last.get(); l && !l->IsDead() && !l->IsDisabled()) clear = std::hypot(l->GetPositionX() - g->mouth.x, l->GetPositionY() - g->mouth.y) > 70.0f;
+								if (clear || g->t >= g->next + 1.3f) {   // (one that stands in the way: the next steps out beside it)
+									r.struck = r.stepping = true, r.t = 0, r.delay = 0.28f;
+									g->next = 1e6f;
+									auto to = g->mouth;
+									if (auto* pc = RE::PlayerCharacter::GetSingleton()) {
+										auto d = pc->GetPosition() - to;
+										const float n = std::max(1.0f, std::hypot(d.x, d.y)), side = clear ? Uniform(-16.0f, 16.0f) : (Uniform(0.0f, 1.0f) < 0.5f ? -58.0f : 58.0f);
+										to.x += -d.y / n * side, to.y += d.x / n * side;
+									}
+									r.floorZ = g->mouth.z;
+									to.z += 6.0f;
+									PlaceSolid(a.get(), to);
+								}
+							}
+							shows = r.stepping && r.t >= r.delay;
+							if (!r.stepping && r.t > 14.0f) shows = true;   // (never left waiting: its turn never came)
+							if (shows || a->IsDead()) {
+								if (r.stepping) g->next = g->t + Uniform(0.35f, 0.6f);
+								g->last = r.h;
+								if (static int told = 0; told++ < 40) logger::info("riser: {:08X} {} steps out of portal {} ({:.1f} s after it opened)", a->GetFormID(), a->GetName(), g->id, g->t);
+							}
+						}
 					}
-					const float shows = r.anim == 4 ? r.delay + kRedBeamFall : r.delay + 0.05f;
-					if (((r.anim == 5 || r.struck) && r.t >= shows) || a->IsDead()) {
+					if (shows || a->IsDead()) {
 						// (Noah: "they are half way into the ground then teleport to the surface then start moving ... make the enemies
 						// fade in when they spawn so its not instant") still unseen as it's set on its floor; it fades in over the next
 						// 0.6 s, a moment after the move has been made (anim 9)
@@ -1117,7 +1198,7 @@ namespace coa
 					a->EnableAI(true);
 				}
 			}
-			g_risers.clear();
+			g_risers.clear(), g_gates.clear();
 		}
 
 		// (Noah: "stop the shield bashing - run straight at me instead of hesitating a few feet away and strafing") a
@@ -1486,6 +1567,31 @@ namespace coa
 			g_summoned.insert(actor->GetFormID());
 			StartRise(actor, a_player);
 			return true;
+		}
+
+		// (Dec 23) the handful being raised now: how many are left of how many, and where the first stands
+		struct Squad { int left = 0, size = 0; float waited = 0; bool placed = false; RE::NiPoint3 at; };
+		Squad g_squad;
+		// clear floor beside the first of a handful, on its level, nothing between them, a body's width from everyone
+		std::optional<RE::NiPoint3> BesideSpot(RE::PlayerCharacter* a_player, const RE::NiPoint3& a_by)
+		{
+			auto* cell = a_player->GetParentCell();
+			if (!cell) return std::nullopt;
+			for (int n = 0; n < 16; ++n) {
+				const float ang = Uniform(0.0f, 6.2832f), r = 95.0f + 12.0f * static_cast<float>(n);
+				RE::NiPoint3 q{ a_by.x + std::cos(ang) * r, a_by.y + std::sin(ang) * r, a_by.z };
+				const auto floor = WalkTop(cell, q, 70.0f);
+				if (!floor || std::abs(*floor - a_by.z) > 60.0f) continue;
+				q.z = *floor;
+				if (RayBlocked(cell, a_by + RE::NiPoint3{ 0, 0, 70.0f }, q + RE::NiPoint3{ 0, 0, 70.0f })) continue;
+				bool clear = q.GetDistance(a_player->GetPosition()) > 260.0f;
+				for (const auto& z : g_alive) {
+					if (!clear) break;
+					if (auto za = z.handle.get(); za && !za->IsDead() && std::hypot(za->GetPositionX() - q.x, za->GetPositionY() - q.y) < 75.0f) clear = false;
+				}
+				if (clear) return q;
+			}
+			return std::nullopt;
 		}
 
 		bool IsOurs(RE::Actor* a) { return a && g_ours.contains(a->GetFormID()); }
@@ -3055,8 +3161,31 @@ namespace coa
 							++g_waveSpawned;
 							Hud::Banner(std::string(gen::kEnemies[fin].label) + " leads them!", 3.0f);
 						}
-					} else if (SpawnOne(a_player)) {
-						++g_waveSpawned;
+					} else {
+						// (Noah, Dec 23: "a handful of zombies that walk out instead of one per portal") the dead rise three to five together, beside one
+						// another, a breath apart (one body built at a time), and share a portal (JoinGate). The night's count, how many walk at once
+						// and how many rise a minute are as they were: the pause after a handful is as long as they'd have taken one by one. With no
+						// room for a handful it waits, 4 s at most, for more of them to fall
+						if (g_squad.left <= 0) {
+							const int remain = g_waveSize - g_waveSpawned - (fin >= 0 && !g_finaleSpawned ? 1 : 0), room = want - WaveAlive();
+							const int size = std::max(1, std::min(static_cast<int>(Uniform(3.0f, 5.999f)), remain));
+							if (room < std::min(size, 3) && (g_squad.waited += a_delta) < 4.0f) return;
+							g_squad = { std::min(size, room), std::min(size, room), 0.0f, false, {} };
+						}
+						if (g_squad.placed && g_squad.at.GetDistance(a_player->GetPosition()) > 3500.0f) g_squad.placed = false;   // (you have gone elsewhere meanwhile)
+						const auto pick = PickEnemy();
+						const bool great = pick && (gen::kEnemies[*pick].elite || gen::kEnemies[*pick].bossEvery > 0);   // (it comes alone, by its own red one)
+						std::optional<RE::NiPoint3> beside = g_squad.placed && !great ? BesideSpot(a_player, g_squad.at) : std::nullopt;
+						if (pick && SpawnOne(a_player, static_cast<int>(*pick), beside ? &*beside : nullptr)) {
+							++g_waveSpawned;
+							if (!great && !beside && !g_alive.empty()) if (auto a = g_alive.back().handle.get()) g_squad.at = a->GetPosition(), g_squad.placed = true;   // (the first, or no room beside it: the rest gather here)
+						}
+						if (--g_squad.left > 0) {
+							g_spawnTimer = 0.12f;
+							return;
+						}
+						g_spawnTimer = SpawnDelay(g_current) * static_cast<float>(g_squad.size) / std::max(0.25f, boost);
+						return;
 					}
 					g_spawnTimer = SpawnDelay(g_current) / std::max(0.25f, boost);
 				}
@@ -4453,7 +4582,7 @@ namespace coa
 			g_pause = 0;
 			// (the audit: a hazard pending at the load erupted at the old spot on the first night's tick)
 			g_hazards.clear(), g_purge.clear(), g_bossNight = false, g_fading.clear(), g_settle.clear(), g_fx.clear(), g_roused.clear();
-			g_spawnMarks.clear(), g_spotBaseSet = false;
+			g_spawnMarks.clear(), g_spotBaseSet = false, g_squad = {};
 			EndEvent();
 			Undead::Reset();
 			Curse::Reset();

@@ -1826,3 +1826,6 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   clips); the Necromancer's armour **B** (references/necromancer/armor_front_b.png: blackened iron with burial knotwork, a collar of rib bones, a horned skull shoulder, torn violet shroud cloth, a ragged cloak).
   (Dec 22, 22:28) the Necromancer armour's four views **approved** (no belt charms or straps); its tiers the **same steps as the others** (Base plain; Tier I the runes glow violet; Tier II violet mist off the cloak;
   Legendary the edges glow); its bonuses **approved**: 5 / 10 / 15 / 20% less damage, Tier I summons cost 10% less magicka, Tier II summons last 15 s longer, Legendary summons hit 25% harder.
+- **A handful through each portal (Dec 23, 00:15):** "can you make it so the portal summons a handful of zombies that walk out instead of one per portal" - three to five of the common dead share one
+  green portal: it stays open while they walk out one after another, then snaps shut (src/Director.cpp Gate, JoinGate, Squad). The night's count, how many walk at once and how many rise a minute unchanged; elites and
+  bosses keep a red one each. (The rot-seal's dead still come out of its own green smoke.)

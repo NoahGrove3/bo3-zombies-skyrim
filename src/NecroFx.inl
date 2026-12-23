@@ -304,7 +304,8 @@ void GraveRise(const RE::NiPoint3& a_at, float a_size, std::function<RE::Actor*(
 // ---- the cursed portal (Dec 22, 19:30, his pick "Cursed portal"): a ragged tear of green opens in the air, one of the dead comes out of it, it snaps shut; an elite's or a boss's red and bigger
 namespace
 {
-	struct CursedPortal { Piece tear, ground; RE::NiPoint3 at; RE::NiMatrix3 r; float t = 0, size = 1; bool red = false; unsigned did = 0; };
+	struct CursedPortal { Piece tear, ground; RE::NiPoint3 at; RE::NiMatrix3 r; float t = 0, size = 1; bool red = false; unsigned did = 0; float hold = 1.75f, lit = 0; unsigned id = 0; };   // (hold: how long it stands open - Dec 23, as long as the dead keep coming out of it)
+	unsigned g_portalIds = 0;
 	std::vector<std::unique_ptr<CursedPortal>> g_portals;
 	constexpr float kPortOpen = 0.34f, kPortHold = 1.75f, kPortShut = 0.13f;
 	void TickPortals(float a_delta)
@@ -324,17 +325,18 @@ namespace
 			if (once(0, 0.0f)) {
 				if (vol > 0.03f) Sfx(o.red ? gen::Sound::sx_portal_open_great : gen::Sound::sx_portal_open, &o.at, vol, gap);
 				Burst(o.red ? "portal_open_r" : "portal_open_g", o.at, o.r, 0.85f * z, 1.12f * z, 0.24f, 1.0f);
-				FlashLight(light, o.at + fw * 34.0f * z + RE::NiPoint3{ 0, 0, 78.0f * z }, 0.4f, 1.4f, kPortHold - 0.2f);
+				FlashLight(light, o.at + fw * 34.0f * z + RE::NiPoint3{ 0, 0, 78.0f * z }, 0.4f, 1.4f, o.hold - 0.2f), o.lit = o.hold - 0.2f;
 			}
+			else if (q >= o.lit && q < o.hold - 0.3f) FlashLight(light, o.at + fw * 34.0f * z + RE::NiPoint3{ 0, 0, 78.0f * z }, 0.4f, 1.0f, 0.8f), Smoke(o.red ? "portal_fog_r" : "portal_fog_g", o.at, z, 1.6f, fw), o.lit = q + 0.8f;   // (held open past what it was opened for)
 			if (once(1, 0.10f)) { Smoke(o.red ? "portal_burst_r" : "portal_burst_g", o.at, z, 1.8f, fw); if (o.red) Shake(0.25f, o.at, 0.3f); if (vol > 0.03f) Sfx(gen::Sound::sx_portal_breath, &o.at, vol, gap); }
-			if (once(2, 0.12f)) Smoke(o.red ? "portal_fog_r" : "portal_fog_g", o.at, z, kPortHold + 0.6f, fw);
-			if (once(3, kPortHold - 0.1f) && vol > 0.03f) Sfx(o.red ? gen::Sound::sx_portal_snap_great : gen::Sound::sx_portal_snap, &o.at, vol, gap);
-			if (once(4, kPortHold + kPortShut * 0.6f)) Burst(o.red ? "portal_snap_r" : "portal_snap_g", o.at, o.r, 0.85f * z, 1.15f * z, 0.34f, 1.0f), Smoke("portal_dust", o.at, z, 1.8f);
-			if (once(5, kPortHold + 0.06f) && o.red) Shake(0.3f, o.at, 0.25f);
+			if (once(2, 0.12f)) Smoke(o.red ? "portal_fog_r" : "portal_fog_g", o.at, z, o.hold + 0.6f, fw);
+			if (once(3, o.hold - 0.1f) && vol > 0.03f) Sfx(o.red ? gen::Sound::sx_portal_snap_great : gen::Sound::sx_portal_snap, &o.at, vol, gap);
+			if (once(4, o.hold + kPortShut * 0.6f)) Burst(o.red ? "portal_snap_r" : "portal_snap_g", o.at, o.r, 0.85f * z, 1.15f * z, 0.34f, 1.0f), Smoke("portal_dust", o.at, z, 1.8f);
+			if (once(5, o.hold + 0.06f) && o.red) Shake(0.3f, o.at, 0.25f);
 			(void)c;
 			// how open it stands: a crack, thrown wide past its size, breathing, then shut to a line
-			if (q < kPortHold + kPortShut) {
-				const float u = std::clamp((q - 0.05f) / kPortOpen, 0.0f, 1.0f), cl = std::clamp((q - kPortHold) / kPortShut, 0.0f, 1.0f);
+			if (q < o.hold + kPortShut) {
+				const float u = std::clamp((q - 0.05f) / kPortOpen, 0.0f, 1.0f), cl = std::clamp((q - o.hold) / kPortShut, 0.0f, 1.0f);
 				float x = 1.0f - std::pow(1.0f - u, 3.0f) * std::cos(u * 7), h = 0.55f + 0.45f * std::clamp(q / 0.16f, 0.0f, 1.0f);
 				if (u >= 1) x *= 1 + 0.035f * std::sin(q * 9);
 				x = std::max(0.02f, x * (1 - cl * cl)), h *= 1 + 0.06f * cl;
@@ -345,23 +347,28 @@ namespace
 				o.tear.Place(o.at, m, z);
 			} else if (once(6, 0)) o.tear.Gone();
 			if (q > 0.08f) {
-				const float e = 1.0f - std::pow(1.0f - std::clamp((q - 0.08f) / 0.3f, 0.0f, 1.0f), 3.0f), g = std::clamp((q - kPortHold - 1.0f) / 0.6f, 0.0f, 1.0f);
-				o.ground.Light((q < kPortHold ? 0.5f : 0.5f * std::exp(-(q - kPortHold) * 1.6f)) * (1 - g));
+				const float e = 1.0f - std::pow(1.0f - std::clamp((q - 0.08f) / 0.3f, 0.0f, 1.0f), 3.0f), g = std::clamp((q - o.hold - 1.0f) / 0.6f, 0.0f, 1.0f);
+				o.ground.Light((q < o.hold ? 0.5f : 0.5f * std::exp(-(q - o.hold) * 1.6f)) * (1 - g));
 				o.ground.Place(o.at + RE::NiPoint3{ 0, 0, 1.0f }, LandLie(o.at, 60.0f * z) * o.r, z * (0.05f + 0.95f * e) * (1 - 0.98f * g * g));
 			}
 		}
-		for (auto& o : g_portals) if (o->t > kPortHold + 1.6f) o->tear.Gone(), o->ground.Gone();
-		std::erase_if(g_portals, [](const auto& o) { return o->t > kPortHold + 1.6f; });
+		for (auto& o : g_portals) if (o->t > o->hold + 1.6f) o->tear.Gone(), o->ground.Gone();
+		std::erase_if(g_portals, [](const auto& o) { return o->t > o->hold + 1.6f; });
 	}
 }
-bool OpenPortal(const RE::NiPoint3& a_at, const RE::NiPoint3& a_toward, bool a_great)
+void HoldPortal(unsigned a_id, float a_secs)   // (kept open at least this much longer)
+{
+	if (!a_id) return;
+	for (auto& o : g_portals) if (o->id == a_id && o->t < o->hold) o->hold = std::max(o->hold, o->t + a_secs);
+}
+unsigned OpenPortal(const RE::NiPoint3& a_at, const RE::NiPoint3& a_toward, bool a_great, float a_longer)
 {
 	auto* pl = RE::PlayerCharacter::GetSingleton();
-	if (!pl || g_portals.size() >= 16 || pl->GetPosition().GetDistance(a_at) > 7000.0f) return false;   // (a flood of them, or too far to be seen: that one only fades in)
+	if (!pl || g_portals.size() >= 16 || pl->GetPosition().GetDistance(a_at) > 7000.0f) return 0;   // (a flood of them, or too far to be seen: that one only fades in)
 	auto o = std::make_unique<CursedPortal>();
 	const char* t = a_great ? "portal_r" : "portal_g";
 	o->tear = Piece(t, false), o->ground = Piece(a_great ? "portal_ground_r" : "portal_ground_g", false), o->red = a_great, o->size = a_great ? 1.42f : 1.0f;
-	if (!o->tear.own.obj) return false;
+	if (!o->tear.own.obj) return 0;
 	RE::NiPoint3 d = a_toward - a_at;
 	d.z = 0;
 	if (d.Length() < 1.0f) d = { 0, 1, 0 };
@@ -369,8 +376,10 @@ bool OpenPortal(const RE::NiPoint3& a_at, const RE::NiPoint3& a_toward, bool a_g
 	o->r = Spellcraft::Facing(d);
 	o->at = a_at - d * (14.0f * o->size);   // (the body stands in its mouth, and walks out of it)
 	if (static int n = 0; n++ < 12) logger::info("portal: {} opens at ({:.0f},{:.0f},{:.0f})", a_great ? "red" : "green", a_at.x, a_at.y, a_at.z);
+	o->hold = kPortHold + a_longer, o->id = ++g_portalIds;
+	const unsigned id = o->id;
 	g_portals.push_back(std::move(o));
-	return true;
+	return id;
 }
 
 void TickNecroFx(float a_delta) { TickMarks(a_delta), TickSouls(a_delta), TickFed(a_delta), TickPortals(a_delta); }

@@ -1098,7 +1098,8 @@ namespace coa
 		void                  FireCyclone(const RE::NiPoint3& a_from, const RE::NiPoint3& a_fwd, float a_dist, float a_life, float a_share, std::function<void(RE::Actor*)> a_touch, std::function<void(const RE::NiPoint3&)> a_burst);  // a tornado of violet fire carried along the ground
 		void                  RedStrike(const RE::NiPoint3& a_at);                 // (elites and bosses arrive) a blood-red bolt of lightning onto the ground
 		// (Dec 22, src/NecroFx.inl) the cursed portal each of the night's dead arrives by (red and bigger for elites and bosses), and the Necromancer's moves, as approved
-		bool                  OpenPortal(const RE::NiPoint3& a_at, const RE::NiPoint3& a_toward, bool a_great);
+		unsigned              OpenPortal(const RE::NiPoint3& a_at, const RE::NiPoint3& a_toward, bool a_great, float a_longer = 0.0f);   // the night's dead arrive (Dec 22); a_longer: seconds it stands open past one arrival's; 0 when none was opened
+		void                  HoldPortal(unsigned a_id, float a_secs);
 		void                  NecroMarkOn(RE::Actor* a_a, float a_secs);   // Death Mark's three hooks, for so long
 		void                  NecroMarkOff(RE::Actor* a_a);
 		void                  NecroRipSoul(RE::Actor* a_a);   // its soul wrenched out and into the scythe
