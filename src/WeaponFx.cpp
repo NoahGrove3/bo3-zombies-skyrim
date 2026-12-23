@@ -839,7 +839,23 @@ namespace coa::WeaponFx
 					clock[a_view == 1][hand] += a_dt;
 					const float t = clock[a_view == 1][hand];
 					const auto psysAll = HandPsys(p->Get3D(a_view == 1), hand == 1);
+					// (Dec 23, 16:44, his game filmed: a blinding green clump round the fist and a green line from it to the sky after a change of view) a
+					// system unseen for a while - the other view's copy, a tier's put away - lives all that time at once when it is seen again: its
+					// particles all born together and flown off. It starts afresh instead
+					static std::unordered_map<RE::NiAVObject*, std::chrono::steady_clock::time_point> seen;
+					const auto nowS = std::chrono::steady_clock::now();
+					if (seen.size() > 600) seen.clear();
 					for (auto* ch : psysAll) {
+						if (!ch->GetAppCulled()) {
+							auto [it, fresh] = seen.try_emplace(ch, nowS);
+							if (fresh || nowS - it->second > std::chrono::milliseconds(300)) {
+								RE::BSVisit::TraverseScenegraphGeometries(ch, [](RE::BSGeometry* g) {
+									if (auto* ps = netimmerse_cast<RE::NiParticleSystem*>(g)) ps->resetSystem = true;
+									return RE::BSVisit::BSVisitControl::kContinue;
+								});
+							}
+							it->second = nowS;
+						}
 						// (Dec 21, the diagnostic: a held system's bound sat at radius 0 - the engine skips what it doesn't draw, so a system that
 						// starts empty is never drawn and never run; the cloak, drawn always, ran) every held system drawn always, like the cloak
 						(void)t;
