@@ -1797,3 +1797,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   From the first clip and pictures (Dec 22, 18:07): the remade **Fireball** (tools/magespells.py, magefire.py, magesounds.py) "Keep the fireball it looks great" - **approved**, the game must match the clip;
   the Battle-mage's armour **B** (references/battlemage/armor_front_b.png: midnight robe with wide gold knotwork, engraved steel breastplate, star-carved shoulder plates, the long open robe).
   (18:08) "Make sure the cloths like robes or capes have physics on all the class armor sets": every class set's robes, capes, skirts and wide sleeves on cloth bones the Doomcaller cape's way (tools/doomcape.py, FSMP; plain meshes without FSMP).
+  From the four clips and armour views (Dec 22, 18:57): Ice Lance, Chain Lightning, Sunbeam and Overcharge "keep them but the hand visuals around or in the palm of the players hands should look closer to skyrim
+  casting a calmer orb of energy or elements around and in the hands. there needs to match the animations I have in my mod in game on skyrim. Give the effect preview less screen shake" - so in the HANDS only, a calm
+  orb of the element held in the palm is what he wants (the "no orbs" rule stays for everything else), it follows the mod's own casting animations (Goetia, Dynamic Random Spell Idle), and every spell shakes the
+  screen less. The armour's side, back and woman views **approved**; its tiers **the same steps as the Doomcaller's** (Base plain; Tier I its runes and stars glow blue; Tier II blue mist and fine sparks off the robe;
+  Legendary the edges glow); its bonuses **approved**: 5 / 10 / 15 / 20% less damage, Tier I spells cost 10% less magicka, Tier II each spell kill gives back a little magicka, Legendary Overcharge hits 25% harder.

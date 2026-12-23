@@ -68,19 +68,20 @@ ALCH_SPELLS = [
 # Alchemist", unlocks "As listed") as ALCH_SPELLS: key, name, card, cast (1 tap, 2 held), magicka, element, hand art, stream, cities
 # (Noah, Dec 11: Deathbell's hand his pick "Dark poison wisps" - Skyrim's reanimate wisps, the soul-trap orb gone)
 # (Noah, Dec 11: each its own hand art - Fireball, Ice Lance and Void Rift no longer share the Alchemist's)
+# (Noah, Dec 22, 18:57: "a calmer orb of energy or elements around and in the hands") every hand art ours: tools/magehands.py
 DEST_SPELLS = [
     ('fireball', 'Fireball', 'Hurl a ball of fire that bursts 3 m round where it strikes. Burning: fire damage for 4 s. Legendary: leaves a burning patch for 3 s.', 1, 30, 'fire',
-     'magic\\fireball01handeffects.nif', '', -1),   # (Noah, Dec 21, 20:52: "use the Skyrim spells for that" - Fireball's own hand. Before: Dec 15, Fire Storm's art "sits at my wrist" - its flames run up the forearm: our own fire held in the palm, real Skyrim flames and embers - tools/fxlib.py)
+     'CurseOfAlduin\\fx\\hand_fire.nif', '', -1),   # (Noah, Dec 21, 20:52: "use the Skyrim spells for that" - Fireball's own hand. Before: Dec 15, Fire Storm's art "sits at my wrist" - its flames run up the forearm: our own fire held in the palm, real Skyrim flames and embers - tools/fxlib.py)
     ('icelance', 'Ice Lance', 'Throw a lance of ice that pierces a line of the dead. Slowed for 10 s. Legendary: one already slowed freezes solid 2 s; the next hit shatters it.', 1, 26, 'frost',
-     'magic\\frostbolthandfx01.nif', '', 2),
+     'CurseOfAlduin\\fx\\hand_frost.nif', '', 2),
     ('chainlightning', 'Chain Lightning', 'Hold to pour lightning into the dead ahead, arcing on to two more (four at Legendary). Shocked while it holds.', 2, 16, 'shock',
-     'magic\\shockhandeffects.nif', '', 4),
+     'CurseOfAlduin\\fx\\hand_shock.nif', '', 4),
     ('arcanemissiles', 'Arcane Missiles', 'Loose three missiles of arcane magicka that seek out the nearest of the dead. Legendary: five, and each kill gives a little magicka back.', 1, 24, 'arcane',
-     'magic\\absorbbluehandfx01.nif', '', 6),
+     'CurseOfAlduin\\fx\\hand_arcane.nif', '', 6),
     ('sunbeam', 'Sunbeam', 'Hold to pour a beam of sunlight through the dead ahead. Legendary: it scorches the ground where it ends.', 2, 18, 'sun',
-     'magic\\fxlightspellhandeffects.nif', '', 8),
+     'CurseOfAlduin\\fx\\hand_sun.nif', '', 8),
     ('voidrift', 'Void Rift', 'Open a rift of the void where you aim; it drags the dead within 4 m in for 3 s, then implodes. Legendary: twice as big, holding them 5 s.', 1, 40, 'arcane',
-     'magic\\paralyzemasshandeffects.nif', '', 9),   # (Dec 11, his pick C from the reel)
+     'CurseOfAlduin\\fx\\hand_void.nif', '', 9),
 ]
 
 

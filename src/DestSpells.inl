@@ -201,6 +201,7 @@ void DestLoose(int a_k, bool a_dual)
 	}
 	logger::info("destruction: {} (tier {}{})", kDestName[a_k], t, a_dual ? ", both hands" : "");
 }
+float g_orbGone[2] = { 9.0f, 9.0f };   // (left, right) seconds since the spell left that hand (DestHands)
 bool DestCast(RE::FormID a_spell)
 {
 	const int k = DestKindOf(a_spell);
@@ -210,6 +211,8 @@ bool DestCast(RE::FormID a_spell)
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	auto* sp = DestSpell(k);
 	const bool both = p && sp && p->GetEquippedObject(true) == sp && p->GetEquippedObject(false) == sp;
+	if (both) g_orbGone[0] = g_orbGone[1] = 0;
+	else g_orbGone[h_left(a_spell, p) ? 0 : 1] = 0;   // (the orb leaves with it: DestHands)
 	// (Noah, Dec 12: the Battle-mage's signature, his pick "Overcharge" - built Dec 15) two different tap spells, one in each hand, cast
 	// together: they fuse - both loose at once, each half again as strong and a quarter wider, in one flare of both
 	auto* oh = p ? p->GetEquippedObject(h_left(a_spell, p) ? false : true) : nullptr;
@@ -422,22 +425,35 @@ void DestRetire(float a_delta)
 	if (n) logger::info("destruction: {} of the old Destruction spells taken from the Battle-mage (only the six stay)", n);
 }
 
+// (Noah, Dec 22, 18:57: "a calmer orb of energy or elements around and in the hands ... match the animations I have in my mod") each spell's
+// orb, cupped in the palm (tools/magehands.py, its "Orb" node): at rest it is calm; it swells as the cast charges or is held, leaves with
+// the spell at the throw, and gathers again. It hangs on the hand itself, so it goes wherever the casting animations take it.
+void DestHands(float a_delta)
+{
+	static float size[2] = { 1.0f, 1.0f };
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p || !p->Is3DLoaded()) return;
+	for (int h = 0; h < 2; ++h) {
+		g_orbGone[h] += a_delta;
+		auto* eq = p->GetEquippedObject(h == 0);
+		if (!eq || DestKindOf(eq->GetFormID()) < 0) { size[h] = 0.2f; continue; }
+		auto*       c = p->GetMagicCaster(h == 0 ? RE::MagicSystem::CastingSource::kLeftHand : RE::MagicSystem::CastingSource::kRightHand);
+		const bool  busy = c && c->state.get() != RE::MagicCaster::State::kNone;
+		const float want = g_orbGone[h] < 0.12f ? 0.12f : busy ? 1.45f : 1.0f, rate = g_orbGone[h] < 0.12f ? 30.0f : g_orbGone[h] < 1.2f ? 3.2f : 5.0f;
+		size[h] += (want - size[h]) * std::min(1.0f, a_delta * rate);
+		for (bool first : { false, true }) {
+			auto* root = p->Get3D(first);
+			auto* node = root ? root->GetObjectByName(h == 0 ? "NPC L MagicNode [LMag]" : "NPC R MagicNode [RMag]") : nullptr;
+			if (auto* orb = node ? node->GetObjectByName("Orb") : nullptr) orb->local.scale = size[h];
+		}
+	}
+}
+
 void TickDestSpells(float a_delta)
 {
 	DestPatch();
 	DestRetire(a_delta);
-	// (Noah, Dec 14, D4: "Void Rift: hand effect light blue") the hand holding Void Rift: its spell art laid on our violet ramp (Dec 21: black and violet)
-	if (static float every = 0; (every -= a_delta) <= 0) {
-		every = 0.1f;
-		auto* p = RE::PlayerCharacter::GetSingleton();
-		auto* vr = DestSpell(kVoidRift);
-		if (p && vr) for (int h = 0; h < 2; ++h) {
-			if (p->GetEquippedObject(h == 0) != vr) continue;
-			for (bool first : { false, true }) if (auto* root = p->Get3D(first)) {
-				if (auto* node = root->GetObjectByName(h == 0 ? "NPC L MagicNode [LMag]" : "NPC R MagicNode [RMag]")) Gun::TintPal(node, "textures\\CurseOfAlduin\\fx\\pal_purple.dds", false);
-			}
-		}
-	}
+	DestHands(a_delta);
 	if (g_destPending.kind >= 0 && (g_destPending.wait -= a_delta) <= 0) {
 		const int k = g_destPending.kind, o = g_destPending.other;
 		const bool dual = g_destPending.casts >= 2;
