@@ -13,6 +13,7 @@ namespace coa::NavReach
 		{
 			RE::NiPoint3 a, b, c, mid;
 			float        dist;
+			int          next = -1;   // the triangle after it on the way to you
 		};
 		std::vector<Node> g_nodes;       // every triangle you can be reached from, and how long the walk is
 		RE::NiPoint3      g_from{};
@@ -68,6 +69,7 @@ namespace coa::NavReach
 			}
 			if (sm < 0 || best > 480.0f) return;
 			std::vector<float> dist(total, 1e9f);
+			std::vector<int>   from(total, -1), node(total, -1);   // (the triangle it was reached from; its place among the reached)
 			using Q = std::tuple<float, int, int>;
 			std::priority_queue<Q, std::vector<Q>, std::greater<Q>> q;
 			dist[base[sm] + st] = 0, q.push({ 0.0f, sm, st });
@@ -78,7 +80,9 @@ namespace coa::NavReach
 				if (d > dist[base[mi] + t]) continue;
 				const auto* m = meshes[mi];
 				const auto  c = mid(m, t);
-				g_nodes.push_back({ at(m, t, 0), at(m, t, 1), at(m, t, 2), c, d });
+				const int self = static_cast<int>(base[mi]) + t;
+				node[self] = static_cast<int>(g_nodes.size());
+				g_nodes.push_back({ at(m, t, 0), at(m, t, 1), at(m, t, 2), c, d, from[self] >= 0 ? node[from[self]] : -1 });
 				const auto& tri = m->triangles[t];
 				for (int e = 0; e < 3; ++e) {
 					const auto n = tri.triangles[e];
@@ -94,7 +98,7 @@ namespace coa::NavReach
 					}
 					if (nt >= static_cast<int>(meshes[nm]->triangles.size()) || meshes[nm]->triangles[nt].triangleFlags.any(RE::BSNavmeshTriangle::TriangleFlag::kDeleted)) continue;
 					const float nd = d + c.GetDistance(mid(meshes[nm], nt));
-					if (nd < kFar && nd < dist[base[nm] + nt]) dist[base[nm] + nt] = nd, q.push({ nd, nm, nt });
+					if (nd < kFar && nd < dist[base[nm] + nt]) dist[base[nm] + nt] = nd, from[base[nm] + nt] = self, q.push({ nd, nm, nt });
 				}
 			}
 			g_ok = g_nodes.size() > 12;   // (you stand on a scrap of it, joined to nothing: no use as a guide)
@@ -122,5 +126,26 @@ namespace coa::NavReach
 			if (in && std::abs(z - a_at.z) < 75.0f) return n.dist;
 		}
 		return std::nullopt;
+	}
+	std::optional<RE::NiPoint3> Step(const RE::NiPoint3& a_at, float a_far)
+	{
+		int best = -1;
+		float bd = 260.0f;
+		for (int i = 0; i < static_cast<int>(g_nodes.size()); ++i) {
+			const auto& n = g_nodes[i];
+			if (std::abs(n.mid.x - a_at.x) > 700.0f || std::abs(n.mid.y - a_at.y) > 700.0f || std::abs(n.mid.z - a_at.z) > 160.0f) continue;
+			bool in = false;
+			const float z = HeightAt(n.a, n.b, n.c, a_at.x, a_at.y, in, 0.02f);
+			const float d = in && std::abs(z - a_at.z) < 75.0f ? 0.0f : 20.0f + std::hypot(n.mid.x - a_at.x, n.mid.y - a_at.y);
+			if (d < bd) bd = d, best = i;
+		}
+		if (best < 0) return std::nullopt;
+		float gone = 0;
+		auto  at = a_at;
+		for (int k = 0; k < 40 && gone < a_far && g_nodes[best].next >= 0; ++k) {
+			best = g_nodes[best].next;
+			gone += at.GetDistance(g_nodes[best].mid), at = g_nodes[best].mid;
+		}
+		return gone > 1.0f ? std::optional(at) : std::nullopt;
 	}
 }

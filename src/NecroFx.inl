@@ -443,7 +443,7 @@ unsigned OpenPortal(const RE::NiPoint3& a_at, const RE::NiPoint3& a_toward, bool
 	d.Unitize();
 	o->r = Spellcraft::Facing(d);
 	o->at = a_at - d * (14.0f * o->size);   // (the body stands in its mouth, and walks out of it)
-	if (static int n = 0; n++ < 12) logger::info("portal: {} opens at ({:.0f},{:.0f},{:.0f})", a_great ? "red" : "green", a_at.x, a_at.y, a_at.z);
+	if (static int n = 0; n++ < 400) logger::info("portal: {} opens at ({:.0f},{:.0f},{:.0f})", a_great ? "red" : "green", a_at.x, a_at.y, a_at.z);
 	o->hold = kPortHold + a_longer, o->id = ++g_portalIds;
 	const unsigned id = o->id;
 	g_portals.push_back(std::move(o));

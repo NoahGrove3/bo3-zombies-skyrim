@@ -151,6 +151,7 @@ namespace coa
 	{
 		bool                 Ready(RE::PlayerCharacter* a_player);
 		std::optional<float> Way(const RE::NiPoint3& a_at);
+		std::optional<RE::NiPoint3> Step(const RE::NiPoint3& a_at, float a_far);   // a place that far along the way from there to you
 	}
 	namespace SightGuard
 	{

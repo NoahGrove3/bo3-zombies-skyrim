@@ -32,6 +32,7 @@ namespace coa
 			bool            bornSet{ false };
 			bool            walked{ false };
 			int             roused{ 0 };
+			float           renewed{ 0 };   // seconds before it may be brought back again
 			float           stood{ 0 };     // seconds it has stood there
 			bool            freed{ false }; // (its graph already set back once from the emerge's animation-driven state)
 			float           idleNear{ 0 };  // seconds it has stood by you without swinging (wedged in a rock or a pillar)
@@ -981,6 +982,45 @@ namespace coa
 		{
 			static int told = 0;
 			if (told++ < 40) logger::info("riser: {:08X} {} rises by {} (at {:.0f} over its floor, 3D {})", a_a->GetFormID(), a_a->GetName(), a_how, a_a->GetPositionZ() - a_r.floorZ, a_a->Is3DLoaded());
+		}
+		// (Noah, Dec 23, 14:53: "Please solve the zombies standing still bug") one that stands still with you well out of its reach, in your sight or not:
+		// its mind has stopped - "in combat" with you, ready to walk, its feet never moving - and nothing given to it wakes it but being put away and
+		// brought back. So it is, where it stands, a pace or two along its own way to you, in a breath of the curse's smoke, and it comes on
+		void Renew(RE::Actor* a_a, RE::PlayerCharacter* a_player)
+		{
+			const auto here = a_a->GetPosition();
+			RE::NiPoint3 to = here;
+			if (NavReach::Ready(a_player)) if (const auto step = NavReach::Step(here, 110.0f); step && step->GetDistance(here) < 420.0f) to = *step;
+			if (const auto f = WalkTop(a_player->GetParentCell(), to, 70.0f); f && std::abs(*f - to.z) < 80.0f) to.z = *f + 6.0f;
+			if (static int told = 0; told++ < 60) logger::info("renew: {:08X} {} stood still {:.0f} away - brought back {:.0f} further on", a_a->GetFormID(), a_a->GetName(), here.GetDistance(a_player->GetPosition()), to.GetDistance(here));
+			Gun::PsysFxAt("CurseOfAlduin\\fx\\seal_emerge.nif", here, 0.75f, 0.0f, 3.0f);
+			EndCombat(a_a);
+			a_a->EnableAI(false);
+			const auto h = a_a->GetHandle();
+			Tasks::Later(0.18f, [h, to] {
+				auto a = h.get();
+				if (!a || a->IsDead() || a->IsDeleted() || a->IsDisabled()) return;
+				a->Disable();
+				Tasks::Later(0.3f, [h, to] {
+					auto b = h.get();
+					if (!b || b->IsDead() || b->IsDeleted()) return;
+					b->SetPosition(to, true);
+					b->Enable(false);
+					Tasks::Later(0.45f, [h] {
+						auto c = h.get();
+						auto* pc = RE::PlayerCharacter::GetSingleton();
+						if (!c || !pc || c->IsDead() || c->IsDisabled() || c->IsDeleted()) return;
+						c->EnableAI(true);
+						if (!c->Is3DLoaded()) return;
+						c->MoveToNearestNavmesh();
+						c->SetCollision(true);
+						const auto d = pc->GetPosition() - c->GetPosition();
+						c->SetAngle({ 0.0f, 0.0f, std::atan2(d.x, d.y) });
+						SafeCombat(c, pc);
+						c->DrawWeaponMagicHands(true);
+					});
+				});
+			});
 		}
 		void Resurface(RE::Actor* a_a, RE::PlayerCharacter* a_player)
 		{
@@ -4486,6 +4526,7 @@ namespace coa
 				// call one stuck, and never where you are looking: only one out of your sight is taken back to a spawn point
 				const bool queued = atYou >= 3 && dist < 900.0f;   // (behind the crowd at you: waiting its turn, not caught)
 				const bool pinned = !boss && !caster && !queued && dist > 260.0f && s.still >= 5.0f;
+				if (queued) s.still = 0;   // (its turn has not come)
 				if (!boss && !queued && dist > 400.0f && s.lastDist >= 0 && dist > s.lastDist - 30.0f) s.stuck += kStep;
 				else s.stuck = 0;
 				bool inView = false;
@@ -4498,6 +4539,14 @@ namespace coa
 				}
 				// (filming: in the free camera your body isn't updated and the dead can't always reach it - each one called stuck was
 				// reburied and came again, over and over, "less of them spawning") no reburials while the free camera is out
+				// (Dec 23) three seconds on its feet and going nowhere: brought back where it is; if it stands again it is set down afresh, as before
+				s.renewed = std::max(0.0f, s.renewed - kStep);
+				if (!boss && !caster && !queued && !g_bodyStall && s.renewed <= 0 && s.still >= 3.0f && dist > 300.0f && a->IsInCombat() && a->AsActorState()->GetAttackState() == RE::ATTACK_STATE_ENUM::kNone &&
+					!Undead::IsDancing(a.get()) && !Classes::Gilded(a.get()) && a->AsActorValueOwner()->GetActorValue(RE::ActorValue::kParalysis) <= 0 && !a->IsBleedingOut() && !a->IsInMidair()) {
+					Renew(a.get(), a_player);
+					s.renewed = 9.0f, s.still = 0, s.stuck = 0, s.stall = 0, s.lastDist = -1;
+					continue;
+				}
 				const bool filming = RE::PlayerCamera::GetSingleton() && RE::PlayerCamera::GetSingleton()->IsInFreeCameraMode();
 				if (filming || g_bodyStall) s.still = 0, s.stuck = 0;   // (Dec 3: nor while Skyrim gives no bodies - a set-down takes its body away)
 				if (!filming && pinned && !s.freed && FreeFromEmerge(a.get())) {
