@@ -50,3 +50,4 @@ Asked Dec 22: remake the ones he chose Skyrim's art for?; new armour for the thr
 ## Dec 23, 01:06 - stopped for the night (his "Stop here for now")
 - Portals with a handful each (src/Director.cpp Gate/JoinGate/Squad): build 051aee4 installed. Only the first seconds of one night seen: a portal opened for ONE and one came out. Next: film a wave in Riverwood, check three to five share a portal (log "riser: ... opens a portal ... N to come", "steps out of portal"), then show him the clip.
 - Waiting on his answers: the Necromancer armour, Soul Rip on the just-dead (A/B), Pack Leader Mead (A/B/C). Then the Alchemist.
+- The log at closing: four portals in a row opened for ONE each (two at the same spot) - the grouping does not work yet. Find why the squad's size or BesideSpot/JoinGate gives one (log the size, room and each refusal).
