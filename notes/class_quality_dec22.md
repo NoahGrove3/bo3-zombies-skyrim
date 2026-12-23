@@ -61,3 +61,11 @@ Asked Dec 22: remake the ones he chose Skyrim's art for?; new armour for the thr
 - load2.sh now stops when no save came up (a `tp` at the main menu starts a new game; it wrote one checkpoint, moved to My Games\...\_to_delete\stray_dec23).
 - Dev: `bytes <rva> <len>` (the running game's code, for reading a crash), `sight` (the guard's counts); the crash log says what our frame was at and what the registers' records held.
 - Alchemist armour designs A and B (references/alchemist/armor_sheet_a / _b.png) sent, waiting on his pick.
+
+## Dec 23, 13:50 - the new portals and the summons in his game (build b377add installed, game closed)
+- Portal look approved from its preview (12:24) and seen in game. Placement: >= 700 units from you, a wave's portals within about a third of the way round, renewed each wave (or after 2 minutes: quests and trials have no wave).
+  Towns: the hand-placed points are used when one is near and on that side, else open ground there (RandomClearSpot a_side); quest and trial dead too (RaiseTrial). A relocated portal used to hang 120 up.
+- Found: half of those that stepped out in Riverwood stood still and were set down again (17 of 40 before, 7 of 40 after). Far ones (2,300+) lose you at once; some spots have no way out (g_badSpots remembers them for the session).
+  Still in the log for this: "rouse:" lines (Rouse(), four ways compared) - remove when no longer needed; no way tried got them walking by itself.
+- Summons: on the ground aimed at a zombie (wolves, Bonelord). Not tried at a wall or on a steep slope. The rise's light halved after that clip (not seen since).
+- Alchemist armour B views (references/alchemist/armor_front/side/back/woman.png) sent 13:33: waiting on views, tiers, bonuses.
