@@ -46,3 +46,7 @@ Asked Dec 22: remake the ones he chose Skyrim's art for?; new armour for the thr
 - Not seen: the set on a woman, a red boss portal, the Ghost Warrior, the Bonelord, the Sunbeam's reach, stones and cracks on slopes.
 - The game takes no key or mouse input from the dev channel unless its window is in front (click into it first).
 - Waiting on his Keep: the Necromancer Set's model (its meshes and textures are not committed until then).
+
+## Dec 23, 01:06 - stopped for the night (his "Stop here for now")
+- Portals with a handful each (src/Director.cpp Gate/JoinGate/Squad): build 051aee4 installed. Only the first seconds of one night seen: a portal opened for ONE and one came out. Next: film a wave in Riverwood, check three to five share a portal (log "riser: ... opens a portal ... N to come", "steps out of portal"), then show him the clip.
+- Waiting on his answers: the Necromancer armour, Soul Rip on the just-dead (A/B), Pack Leader Mead (A/B/C). Then the Alchemist.
