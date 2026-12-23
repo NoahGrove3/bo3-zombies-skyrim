@@ -38,3 +38,11 @@ Asked Dec 22: remake the ones he chose Skyrim's art for?; new armour for the thr
   exported, NOT installed, waiting on his Keep of the turntable. In game look at: the hood over hair and helmets off, finger bones in first person, the skull when the right arm is raised (scythe swings), strips over a raised knee,
   the horns against the camera in third person.
 - To ask: Pack Leader Mead's extra summon slot does nothing for the six undead (4 out at most, his Dec 16 pick).
+
+## Dec 23, 00:45 - tested in his game (build 1da304d installed)
+- **Load crash found and fixed:** Precision's one list of swing trails is added to from the animation threads with no lock; two swings in the same instant broke it (3 of 3 loads of his save). src/Classes.cpp PrecisionGuard lets its listener in one thread at a time. The save loads since (3 of 3), a Riverwood night ran 80-94 fps with no crash.
+- Seen working: the Necromancer Set worn by a man (cloth at a run, jump, strafe; first-person finger bones), Death Mark's hooks, Soul Rip, Soul-fed Blade, four of the six summons out of the ground (wolves, draugr, Wrathman, Dragon Priest), green portals at night.
+- Changed after seeing it: bracers engraved clean (tools/necrobracer.py), violet deeper and cooler, glow calmer, a summon let go falls to violet soul shreds (was a red blast), your draugr no longer shout.
+- Not seen: the set on a woman, a red boss portal, the Ghost Warrior, the Bonelord, the Sunbeam's reach, stones and cracks on slopes.
+- The game takes no key or mouse input from the dev channel unless its window is in front (click into it first).
+- Waiting on his Keep: the Necromancer Set's model (its meshes and textures are not committed until then).
