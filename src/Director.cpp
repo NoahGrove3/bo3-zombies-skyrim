@@ -4541,7 +4541,7 @@ namespace coa
 				// reburied and came again, over and over, "less of them spawning") no reburials while the free camera is out
 				// (Dec 23) three seconds on its feet and going nowhere: brought back where it is; if it stands again it is set down afresh, as before
 				s.renewed = std::max(0.0f, s.renewed - kStep);
-				if (!boss && !caster && !queued && !g_bodyStall && s.renewed <= 0 && s.still >= 3.0f && dist > 300.0f && a->IsInCombat() && a->AsActorState()->GetAttackState() == RE::ATTACK_STATE_ENUM::kNone &&
+				if (!boss && !caster && !queued && !g_bodyStall && s.renewed <= 0 && s.still >= 3.0f && dist > 300.0f && a->IsAIEnabled() && a->IsInCombat() && a->AsActorState()->GetAttackState() == RE::ATTACK_STATE_ENUM::kNone &&
 					!Undead::IsDancing(a.get()) && !Classes::Gilded(a.get()) && a->AsActorValueOwner()->GetActorValue(RE::ActorValue::kParalysis) <= 0 && !a->IsBleedingOut() && !a->IsInMidair()) {
 					Renew(a.get(), a_player);
 					s.renewed = 9.0f, s.still = 0, s.stuck = 0, s.stall = 0, s.lastDist = -1;
