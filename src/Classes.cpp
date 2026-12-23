@@ -6210,6 +6210,52 @@ namespace coa::Classes
 		for (auto* a : want) GiveItem(p, a, p->GetItemCount(a) > 0 ? 0 : 1, a_wear);
 		logger::info("classes: {} - {} (tier {}) given{}", Name(a_cls), ArmourSetName(a_cls, a_tier), a_tier, a_wear ? ", worn" : "");
 	}
+	// (Dec 22, 23:40, four launches: the game crashed or froze four seconds after his save came up) Precision keeps one list of weapon trails
+	// for the whole game and adds to it from the game's animation threads with no lock: two of the dead beginning a swing in the same instant
+	// break it - and a night here is full of them. Its listener is let in one thread at a time (never held longer than 20 ms, so it can't lock up)
+	namespace PrecisionGuard
+	{
+		using Sink = RE::BSTEventSink<RE::BSAnimationGraphEvent>;
+		using Src = RE::BSTEventSource<RE::BSAnimationGraphEvent>;
+		using Fn = RE::BSEventNotifyControl (*)(Sink*, const RE::BSAnimationGraphEvent*, Src*);
+		Fn                          g_was = nullptr;
+		std::recursive_timed_mutex  g_one;
+		RE::BSEventNotifyControl One(Sink* a_s, const RE::BSAnimationGraphEvent* a_e, Src* a_src)
+		{
+			std::unique_lock l(g_one, std::chrono::milliseconds(20));
+			return g_was(a_s, a_e, a_src);
+		}
+		// its class's own table found by its name in the module (its type descriptor -> its locator -> the table), so any version of it is found
+		void Install()
+		{
+			auto* mod = reinterpret_cast<const std::uint8_t*>(::GetModuleHandleW(L"Precision.dll"));
+			if (!mod) return;
+			const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(mod + reinterpret_cast<const IMAGE_DOS_HEADER*>(mod)->e_lfanew);
+			auto over = [&](std::size_t a_step, std::size_t a_size, auto a_is) -> const std::uint8_t* {
+				const auto* sec = IMAGE_FIRST_SECTION(nt);
+				for (int i = 0; i < nt->FileHeader.NumberOfSections; ++i, ++sec) {
+					if ((sec->Characteristics & IMAGE_SCN_MEM_EXECUTE) || !(sec->Characteristics & IMAGE_SCN_MEM_READ) || sec->Misc.VirtualSize < a_size) continue;
+					const auto* b = mod + sec->VirtualAddress;
+					for (std::size_t o = 0; o + a_size <= sec->Misc.VirtualSize; o += a_step) if (a_is(b + o)) return b + o;
+				}
+				return nullptr;
+			};
+			static constexpr char kName[] = ".?AVPrecisionHandler@@";
+			const auto* name = over(8, sizeof(kName), [&](const std::uint8_t* p) { return std::memcmp(p, kName, sizeof(kName)) == 0; });
+			if (!name) { logger::warn("precision: its handler not found - left as it is"); return; }
+			const auto type = static_cast<std::uint32_t>(name - 0x10 - mod);
+			const auto* col = over(4, 24, [&](const std::uint8_t* p) {
+				const auto* d = reinterpret_cast<const std::uint32_t*>(p);
+				return d[0] == 1 && d[1] == 0 && d[3] == type && d[5] == static_cast<std::uint32_t>(p - mod);
+			});
+			const auto* slot = col ? over(8, 24, [&](const std::uint8_t* p) { return *reinterpret_cast<const std::uint8_t* const*>(p) == col; }) : nullptr;
+			if (!slot) { logger::warn("precision: its handler's table not found - left as it is"); return; }
+			REL::Relocation<std::uintptr_t> vt{ reinterpret_cast<std::uintptr_t>(slot + 8) };
+			g_was = reinterpret_cast<Fn>(*reinterpret_cast<const std::uintptr_t*>(slot + 16));
+			vt.write_vfunc(0x1, reinterpret_cast<std::uintptr_t>(&One));
+			logger::info("precision: its swings let in one thread at a time (table +{:X}, was +{:X})", static_cast<std::size_t>(slot + 8 - mod), reinterpret_cast<const std::uint8_t*>(g_was) - mod);
+		}
+	}
 	// (Noah, Dec 22: "make the cape on the doomcaller armor have real physics when the player is moving around") the Doomcaller's
 	// cuirass has a second set of meshes whose cloak hangs on cloth bones (tools/doomcape.py; SKSE/Plugins/hdtSkinnedMeshConfigs/CurseOfAlduin/
 	// DoomcallerCloak.xml): worn where FSMP is there to move them - without it the plain ones stay, so it is asked of no one
@@ -6218,6 +6264,7 @@ namespace coa::Classes
 		static bool done = false;
 		if (done) return;
 		done = true;
+		PrecisionGuard::Install();
 		if (!::GetModuleHandleW(L"hdtsmp64.dll")) { logger::info("classes: no FSMP - the sets' cloaks and robes hang on Skyrim's own bones"); return; }
 		auto* dh = RE::TESDataHandler::GetSingleton();
 		int n = 0;
