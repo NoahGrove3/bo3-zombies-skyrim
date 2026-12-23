@@ -59,6 +59,7 @@ RE::NiMatrix3 AboutAxis(RE::NiPoint3 u, float a)
 	m.entry[2][0] = u.z * u.x * k - u.y * s, m.entry[2][1] = u.z * u.y * k + u.x * s, m.entry[2][2] = c + u.z * u.z * k;
 	return m;
 }
+RE::NiMatrix3 CloakTurn(const RE::NiPoint3& a_u, float a_a) { return AboutAxis(a_u, a_a); }
 float Rnd(float a, float b) { return a + (b - a) * (static_cast<float>(std::rand() % 10001) / 10000.0f); }
 
 // (Dec 22, his game: on a hillside the thrown stones came to rest at the blast's own height, hanging in the air, and the cracked earth lay level with half of it off the

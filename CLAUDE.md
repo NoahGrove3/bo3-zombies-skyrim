@@ -1817,3 +1817,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Later that night (Dec 22, 21:40): "I'm gonna game for a bit, so don't use my PC, but let's keep building stuff" - built and previewed off his PC until he says. The orange particles circling him are the old
   Dragonborn Cloak's embers (its dragon-souls replacement is a preview, waiting on his Keep). The Sunbeam ending a metre from the hand was its ray meeting the spell's own projectile - fixed, installed, not yet seen in game.
   From the Maw's clip: thrown stones hung in the air on a hillside and the ground cracks lay level and stayed black in mid-air - both now follow the land (src/MageFx.inl LandLie, OnLand), not yet seen in game.
+  (Dec 22, 21:53) "I like the current Dragonborn cloak with the embers instead of the dragon souls, but just enhance the current one. So make it 4K, nothing blurry. And it should look really high quality. It
+  shouldn't be distracting or get in the way of seeing what's going on. The clothing physics look really well done. Good job." - the dragon souls **dropped**; the embers remade as real solid flakes of char and splinters
+  on a 4096 sheet (tools/embercloak.py, fx/embercloak.nif; flown by src/Gun.cpp TickLightOrb: slower, calmer, none before your eyes in first person); the class sets' cloth physics **approved**.
+  The Necromancer's scythe moves remade, previews only (tools/necrospells.py, necrosounds.py): Death Mark three bone hooks in the chest bound by a soul thread; Soul Rip the dead one's own soul dragged out of its body into the
+  blade; Soul-fed Blade ghost fire over the scythe's whole blade; the summons climb out of the split ground in place of Skyrim's portal - waiting on his Keep.
+

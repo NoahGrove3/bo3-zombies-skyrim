@@ -2723,8 +2723,8 @@ namespace coa
 		// and the lantern's real light (shadow-casting, 15 m) carried inside it
 		// (Noah, Dec 5: the cloak "should look like fire embers around the player that move based on the direction the player moves like a
 		// soft attach") each of the cloak's sparks flown on its own in the world (tools/dragoncloak.py: e00_bb .. e47_bb)
-		constexpr int kCloakEmbers = 48;
-		struct CloakEmber { RE::NiPoint3 at, vel; float age = 0, life = 0, size = 0, flick = 0; RE::NiAVObject* node = nullptr; };
+		constexpr int kCloakEmbers = 72, kCloakFlakes = 46;   // (tools/embercloak.py: the flakes of char first, then the splinters)
+		struct CloakEmber { RE::NiPoint3 at, vel, ax{ 0, 0, 1 }; float age = 0, life = 0, size = 0, flick = 0, turn = 0, up = 0, spin = 0; RE::NiAVObject* node = nullptr; };
 		struct LightOrb { Spellcraft::Fx fx; RE::NiPointer<RE::NiLight> light; bool want = false; float t = 0; RE::NiPoint3 at; bool placed = false; float lightFade = 0;
 			std::array<CloakEmber, kCloakEmbers> em{}; RE::NiAVObject* emFor = nullptr; RE::NiPoint3 last{}; bool emSet = false; };
 		LightOrb g_orb;
@@ -3509,6 +3509,7 @@ namespace coa
 				}
 			}
 		}
+		RE::NiMatrix3 CloakTurn(const RE::NiPoint3& a_u, float a_a);   // (AboutAxis, src/MageFx.inl)
 		void TickLightOrb(float a_delta)
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
@@ -3520,7 +3521,7 @@ namespace coa
 			if (!g_orb.fx.obj) {
 				// (Noah, Nov 29: the Light Orb became the Dragonborn Cloak - "a player aura of light embers of fire not dense enough to
 				// blind vision": tools/dragoncloak.py, embers drifting up round you from your feet to your shoulders)
-				g_orb.fx = Spellcraft::Fx{ Spellcraft::LoadPath("CurseOfAlduin\\fx\\dragoncloak.nif") };
+				g_orb.fx = Spellcraft::Fx{ Spellcraft::LoadPath("CurseOfAlduin\\fx\\embercloak.nif") };
 				if (!g_orb.fx.obj) return;
 			}
 			// (hung loose in the scene it was dropped by the renderer in third person) it rides your body's own root, drawn
@@ -3545,16 +3546,20 @@ namespace coa
 				g_orb.last = here;
 				if (jump) moved = {};
 				auto rnd = [] { return static_cast<float>(std::rand()) / static_cast<float>(RAND_MAX); };
+				// (Noah, Dec 22, 21:53: "I like the current Dragonborn cloak with the embers ... just enhance the current one. So make it 4K, nothing blurry ... It
+				// shouldn't be distracting or get in the way of seeing") real embers now, solid flakes and splinters (tools/embercloak.py, the same flight): slower and
+				// calmer, each turning over as it rises; in first person born farther out and low, so none hangs before your eyes
+				const bool own = Spellcraft::FirstPerson();
 				auto born = [&](CloakEmber& e, bool a_anyAge) {
-					const float a = rnd() * 2.0f * RE::NI_PI, r = 16.0f + 26.0f * std::sqrt(rnd());
-					e.at = here + RE::NiPoint3{ std::cos(a) * r, std::sin(a) * r, 6.0f + rnd() * 120.0f };
-					// (rising, and a slow turn round you)
-					const float sw = (rnd() - 0.5f) * 30.0f;
-					e.vel = RE::NiPoint3{ -std::sin(a) * sw + (rnd() - 0.5f) * 8.0f, std::cos(a) * sw + (rnd() - 0.5f) * 8.0f, 22.0f + rnd() * 26.0f };
-					e.life = 1.3f + rnd() * 1.6f;
+					const float a = rnd() * 2.0f * RE::NI_PI, r = own ? 38.0f + 24.0f * std::sqrt(rnd()) : 20.0f + 26.0f * std::sqrt(rnd());
+					e.at = here + RE::NiPoint3{ std::cos(a) * r, std::sin(a) * r, 4.0f + rnd() * (own ? 66.0f : 90.0f) };
+					e.turn = (rnd() - 0.5f) * 18.0f, e.up = 9.0f + rnd() * 10.0f;
+					e.life = 2.6f + rnd() * 2.0f;
 					e.age = a_anyAge ? rnd() * e.life : 0.0f;
-					e.size = 1.1f + rnd() * 1.0f;   // (Dec 6, Noah: "very small particle effects instead of those colored orbs" - at 3.6-7 with their glow they read as orbs)
+					e.size = rnd();
 					e.flick = rnd() * 6.28f;
+					e.ax = RE::NiPoint3{ rnd() - 0.5f, rnd() - 0.5f, rnd() - 0.45f };
+					e.spin = (0.7f + rnd() * 1.4f) * (rnd() < 0.5f ? -1.0f : 1.0f);
 				};
 				// (Noah, Dec 6: "when I'm running, the particles look like a wall behind me, and then they disappear and then start from my
 				// character. Don't make the lingering particles ... stay there until I stop. They should just disappear") each ember stays
@@ -3565,20 +3570,26 @@ namespace coa
 				for (auto& e : g_orb.em) {
 					if (jump || e.age >= e.life) {
 						born(e, jump);
-						e.life *= 1.0f - 0.55f * runK;
+						e.life *= 1.0f - 0.5f * runK;
 					}
 					e.age += a_delta;
+					{
+						const float ox = e.at.x - here.x, oy = e.at.y - here.y, f = std::max(1.0f, std::hypot(ox, oy));
+						e.vel = { -oy / f * e.turn + 5.0f * std::sin(t * 1.1f + e.flick), ox / f * e.turn + 5.0f * std::cos(t * 0.9f + e.flick * 1.7f), e.up * (1.0f + 0.25f * std::sin(t * 1.6f + e.flick)) };
+					}
 					e.at += e.vel * a_delta;
-					e.vel.z += 6.0f * a_delta;
 					const RE::NiPoint3 off = e.at - here;
 					const float flat = std::hypot(off.x, off.y);
-					const float nearK = std::clamp(1.0f - (flat - 55.0f) / 55.0f, 0.0f, 1.0f);   // (left behind past ~55: gone by ~110)
+					const float nearK = std::clamp(1.0f - (flat - 60.0f) / 50.0f, 0.0f, 1.0f);   // (left behind past ~60: gone by 110)
 					if (nearK <= 0.0f) e.age = e.life;   // (reborn on you next frame)
 					if (auto* n = e.node) {
 						const float k = std::clamp(e.age / std::max(0.01f, e.life), 0.0f, 1.0f);
-						const float glow = std::pow(std::sin(RE::NI_PI * k), 0.7f) * (0.8f + 0.2f * std::sin(t * 11.0f + e.flick)) * nearK;
+						const bool  chip = &e - g_orb.em.data() < kCloakFlakes;
+						// (drawn as it burns down: grown in over its first seventh, eaten away at the end - never faded, so its edge stays hard)
+						const float size = (chip ? 0.85f + 0.85f * e.size : 1.1f + 0.9f * e.size) * std::min(1.0f, k * 7.0f) * (1.0f - k * k * k) * nearK;
 						n->local.translate = off;
-						n->local.scale = std::max(0.001f, e.size * glow);
+						n->local.rotate = chip ? CloakTurn(e.ax, t * e.spin + e.flick) : Spellcraft::Facing(e.vel);
+						n->local.scale = std::max(0.001f, size);
 					}
 				}
 				g_orb.emSet = true;
