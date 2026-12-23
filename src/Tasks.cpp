@@ -21,7 +21,7 @@ namespace coa
 		void Add(std::function<void()> a_task)
 		{
 			if (auto* ti = SKSE::GetTaskInterface()) {
-				ti->AddTask(std::move(a_task));
+				ti->AddTask([f = std::move(a_task)] { SightGuard::Turn turn; f(); });
 			} else {
 				Queue(std::move(a_task));
 			}
@@ -93,6 +93,7 @@ namespace coa
 				run.swap(g_queue);
 			}
 			for (auto& t : run) {
+				SightGuard::Turn turn;
 				t();
 			}
 		}

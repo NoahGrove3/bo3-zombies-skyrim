@@ -199,6 +199,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 	coa::Events::InstallMenuWatch();
 	coa::Events::InstallLoadGuard();
 	coa::GrassGuard::Install();
+	coa::SightGuard::Install();
 	coa::Net::PatchTogether();  // (Skyrim Together loads us through SKSE: its menu must learn to follow the party here too)
 	coa::Watchdog::Start(true);  // (SKSE loads plugins on the game's main thread)
 	return true;

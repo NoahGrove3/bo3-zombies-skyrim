@@ -2323,11 +2323,7 @@ namespace coa::Classes
 					}
 					if (m) {
 						if (cur.get() != m.get() && SummonMayEngage(s, m.get())) {
-							if (auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton()) {
-								const auto hd = vm->GetObjectHandlePolicy()->GetHandleForObject(s->GetFormType(), s);
-								RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> none;
-								vm->DispatchMethodCall(hd, "Actor", "StartCombat", RE::MakeFunctionArguments(static_cast<RE::Actor*>(m.get())), none);
-							}
+							SafeCombat(s, m.get());
 						}
 						continue;
 					}
@@ -2343,11 +2339,7 @@ namespace coa::Classes
 						if (const float d = z->GetPosition().GetDistance(s->GetPosition()); d < bestD) bestD = d, best = z.get();
 					}
 					if (best && SummonMayEngage(s, best)) {
-						if (auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton()) {
-							const auto hd = vm->GetObjectHandlePolicy()->GetHandleForObject(s->GetFormType(), s);
-							RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> none;
-							vm->DispatchMethodCall(hd, "Actor", "StartCombat", RE::MakeFunctionArguments(static_cast<RE::Actor*>(best)), none);
-						}
+						SafeCombat(s, best);
 					}
 				}
 			}

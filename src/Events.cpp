@@ -440,9 +440,11 @@ namespace coa
 					return;
 				}
 				try {
+					SightGuard::Turn turn;   // (never beside Skyrim's sight job: src/SightGuard.cpp)
 					using Perf::Scope;
 					static std::uint64_t frames = 0;
 					Perf::Report(++frames);
+					if (frames % 7200 == 0) logger::info("{}", SightGuard::Report());
 					T("save");
 					{ Scope q(Perf::kSave); Save::Guard(); DevTools::RunQueuedInGame(); }
 					T("intro");

@@ -143,6 +143,20 @@ namespace coa
 		if (a_cost <= 50.0f) return std::max(1, static_cast<int>(std::lround(a_cost)));
 		return static_cast<int>(std::lround(std::min(150.0f, 50.0f + (a_cost - 50.0f) * 0.19f)));
 	}
+	// (Dec 23) our work on the actors and Skyrim's sight job take turns (src/SightGuard.cpp): held for as long as this stands
+	namespace SightGuard
+	{
+		struct Turn
+		{
+			Turn();
+			~Turn();
+			Turn(const Turn&) = delete;
+			Turn& operator=(const Turn&) = delete;
+			bool held = false;
+		};
+		void        Install();
+		std::string Report();
+	}
 	// (the crash of 2 Nov: a straggler moved under the ground - disabled for its move - was sent into combat: StartCombat on an
 	// actor with no 3D / process reads null) combat started only on an actor that is really there
 	inline void SafeCombat(RE::Actor* a_actor, RE::Actor* a_target)
@@ -156,6 +170,7 @@ namespace coa
 		// when the game takes its tasks, with none of those jobs at work
 		if (auto* ti = SKSE::GetTaskInterface()) {
 			ti->AddTask([h = a_actor->GetHandle(), t = a_target->GetHandle()] {
+				SightGuard::Turn turn;
 				auto a = h.get();
 				auto b = t.get();
 				if (!a || !b || a->IsDisabled() || b->IsDisabled() || a->IsDeleted() || b->IsDeleted() || !a->Is3DLoaded() || a->IsDead() || b->IsDead()) return;
@@ -170,6 +185,7 @@ namespace coa
 		if (!a_actor) return;
 		if (auto* ti = SKSE::GetTaskInterface()) {
 			ti->AddTask([h = a_actor->GetHandle()] {
+				SightGuard::Turn turn;
 				if (auto a = h.get(); a && !a->IsDeleted() && a->GetActorRuntimeData().currentProcess) a->StopCombat();   // (one just put away too: its fight must end or it is never let go)
 			});
 		}

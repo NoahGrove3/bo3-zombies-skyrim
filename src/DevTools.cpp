@@ -245,6 +245,7 @@ namespace coa
 				Gun::DevMagOff(a != "off", x, y, z);
 				return;
 			}
+			if (cmd == "sight") { logger::info("dev: {}", SightGuard::Report()); return; }
 			if (cmd == "bytes") {   // bytes <offset> <length>: that stretch of the running game's code, for reading a crash (hex, beside our log)
 				std::size_t rva = 0, len = 256;
 				in >> std::hex >> rva >> len;
