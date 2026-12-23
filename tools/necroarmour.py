@@ -226,10 +226,11 @@ def paint(p):
         f = N[..., 1] / (np.hypot(N[..., 0], N[..., 1]) + 1e-6); V[0] = ('front', hF, np.clip(.5 + f * 1.6, 0, 1)); V[1] = ('back', hB, np.clip(.5 - f * 1.6, 0, 1))
         if p['name'] in ('cloak', 'skirtf') or p['name'].startswith('tasset'): V = [(n, a, np.ones_like(f)) for n, a, _ in V[:2]]
     if p['quad'] is not None:
-        G = up(p['par'], w, h); s_ = np.clip(.02 + G[..., 0] * .95, 0, 1); v_ = np.clip(G[..., 1], .05, .985); ln = lambda q: [np.interp(s_, np.linspace(0, 1, len(q)), [k[c] for k in q]) for c in (0, 1)]; (bh, bz_), (th_, tz) = ln(p['quad'][0]), ln(p['quad'][1]); V = [('front', th_ + (bh - th_) * v_, np.ones((h, w), np.float32))]; zq = tz + (bz_ - tz) * v_
+        G = up(p['par'], w, h); s_ = np.clip(.02 + G[..., 0] * .95, 0, 1); v_ = np.clip(G[..., 1], .05, .985); ln = lambda q: [np.interp(s_, np.linspace(0, 1, len(q)), [k[c] for k in q]) for c in (0, 1)]; (bh, bz_), (th_, tz) = ln(p['quad'][0]), ln(p['quad'][1]); V = [(p.get('qn', 'front'), th_ + (bh - th_) * v_, np.ones((h, w), np.float32))]; zq = tz + (bz_ - tz) * v_
+    if p.get('qmap'): G = up(p['par'], w, h); a_, zq = p['qmap'](np.clip(G[..., 0], .01, .99), np.clip(G[..., 1], .01, .99)); V = [(p.get('qn', 'front'), a_, np.ones((h, w), np.float32))]
     C = np.zeros((h, w, 3), np.float32); S = np.zeros((h, w), np.float32); Dp, Rn, Tr = [np.zeros((h, w), np.float32) for _ in range(3)]
     for n, a, f in V:
-        a, zp = p['warp'][n](a, z) if n in p['warp'] else (a, z if p['quad'] is None else zq); a, zp = np.broadcast_to(a, z.shape).astype(np.float32), np.broadcast_to(zp, z.shape).astype(np.float32); m = np.broadcast_to(p['masks'][n](a, zp), a.shape).astype(np.float32)
+        a, zp = p['warp'][n](a, z) if n in p['warp'] else (a, z if p['quad'] is None and not p.get('qmap') else zq); a, zp = np.broadcast_to(a, z.shape).astype(np.float32), np.broadcast_to(zp, z.shape).astype(np.float32); m = np.broadcast_to(p['masks'][n](a, zp), a.shape).astype(np.float32)
         if not m.any(): continue
         m = m * (cv2.erode(pick(bgmatte(n), n, a, zp), np.ones((5, 5))) > .9); m = cv2.GaussianBlur(cv2.erode(m, np.ones((7, 7))), (0, 0), 3.5); k = m * (np.clip(f, .02, 1) ** (5 if not p.get('every') else 2) if n != p['prim'] else np.clip(f - .25, 0, 1) * 4) + (m * .05 * np.clip((9.5 - z) / 1.5, 0, 1) * np.clip((np.abs(N[..., 0]) - .42) / .3, 0, 1) if p['name'] == 'boots' and n == 'side' else 0)
         C += D.tap(n, a, zp) * k[..., None]; Dp += D.tap(n, a, zp, 'd') * k; Rn += D.tap(n, a, zp, 'run') * k; Tr += D.tap(n, a, zp, 'trm') * k; S += k

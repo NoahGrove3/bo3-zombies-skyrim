@@ -72,12 +72,15 @@ def look():
         cv2.imwrite(str(W / f'look_{sx}.jpg'), np.hstack([A.view(S, y, (680, 1300), expo=1.45) for y in (0, 40, 90, 180)]), [1, 92])
         if 'close' in sys.argv: cv2.imwrite(str(W / f'close_{sx}.jpg'), np.vstack([np.hstack([A.view(S, y, (860, 760), at=(0, 0, 104), dist=150, expo=1.45) for y in (0, 50, 180)]), np.hstack([A.view(S, y, (860, 760), at=c, dist=d, expo=1.45) for y, c, d in ((0, (0, 0, 68), 150), (70, (0, 0, 68), 150), (30, (0, 0, 24), 150))])]), [1, 92])
         if 'zoom' in sys.argv: cv2.imwrite(str(W / f'zoom_{sx}.jpg'), np.hstack([A.view(S, y, (860, 900), at=c, dist=d, expo=1.45) for y, c, d in ((20, (12, 0, 108), 75), (90, (28, 0, 72), 60), (-30, (-8, 5, 100), 75))]), [1, 92])
+SMOKE, GLOW, EDGE, OVER = (104, 52, 150), (.62, .26, 1.), (.50, .22, .80), (.17, .075, .27)                  # (its mist, its light: another set gives its own)
+SUBS = ('Blackened iron, torn violet shroud, old bone', 'The knotwork and the skull\'s eyes glow violet', 'Violet mist drifts off the cloak', 'The torn hems and iron rims light up too')
+LOW, HIGH = ('cloak',), ('cowl', 'skull')
 def reel():
     """a man and a woman in it, one turn each tier"""
-    import armview as A, os; from PIL import Image; T = sheets(); sh = np.asarray(Image.open(ROOT / 'build/doomsword/smoke_sheet.png').convert('RGBA')).copy(); L_ = sh[..., :3].max(2).astype(np.float32) / 255; sh[..., :3] = np.clip((L_[..., None] * .5 + .5) * np.array([104, 52, 150]), 0, 255); who = {}
+    import armview as A, os; from PIL import Image; T = sheets(); sh = np.asarray(Image.open(ROOT / 'build/doomsword/smoke_sheet.png').convert('RGBA')).copy(); L_ = sh[..., :3].max(2).astype(np.float32) / 255; sh[..., :3] = np.clip((L_[..., None] * .5 + .5) * np.array(SMOKE), 0, 255); who = {}
     for sx in 'mf':
-        G, S = body(sx, T, 'rune'); _, E = body(sx, T, 'edge'); q = lambda n: next(g for g in G if g['name'] == n)['V']; c = q('cloak'); low = c[c[:, 2] < 66]; m = np.vstack([q('cowl'), q('skull'), q('cloak')[q('cloak')[:, 2] > 92]]); who[sx] = (S, E, low, m)
-    R_ = (960, 1080); SEC, FPS = 6, 60; names = ('BASE', 'TIER I', 'TIER II', 'LEGENDARY'); subs = ('Blackened iron, torn violet shroud, old bone', 'The knotwork and the skull\'s eyes glow violet', 'Violet mist drifts off the cloak', 'The torn hems and iron rims light up too'); r = np.random.default_rng(5); parts = {sx: [] for sx in 'mf'}
+        G, S = body(sx, T, 'rune'); _, E = body(sx, T, 'edge'); q = lambda n: next(g for g in G if g['name'] == n)['V']; c = np.vstack([q(k) for k in LOW]); low = c[c[:, 2] < 66]; m = np.vstack([q(k) for k in HIGH] + [c[c[:, 2] > 92]]); who[sx] = (S, E, low, m)
+    R_ = (960, 1080); SEC, FPS = 6, 60; names = ('BASE', 'TIER I', 'TIER II', 'LEGENDARY'); subs = SUBS; r = np.random.default_rng(5); parts = {sx: [] for sx in 'mf'}
     def step(sx, tier, dt):
         L, M = who[sx][2:]
         if tier >= 2:
@@ -90,8 +93,8 @@ def reel():
         for sx in 'mf':
             step(sx, tier, 1 / FPS); S, E, _, _ = who[sx]; kw = dict(yaw=yaw, res=R_, at=(0, -4, 68), dist=344., fov=25, pitch=4., bg=(112, 117, 124), expo=1.7); VP, e = A.view(S, cam=True, **kw); sm = None
             if parts[sx]: sm = np.array([[*q[0], q[4] * (.5 + 1.3 * q[2] / q[3]), .42 * min(1, q[2] / .5) * min(1, (q[3] - q[2]) / 1.2), q[5] + q[2] * 5, q[6] + q[2] * .15] for q in parts[sx]]); sm = sm[np.argsort(-np.linalg.norm(sm[:, :3] - e, axis=1))]
-            pul = .72 + .28 * np.sin(t * 2.2); im, g = A.over(S, VP, e, R_, (.62 * pul, .26 * pul, 1. * pul) if tier else (0, 0, 0), sm, sh, col=(.17, .075, .27))
-            if tier == 3: g = cv2.max(g, A.over(E, VP, e, R_, (.50, .22, .80))[1])
+            pul = .72 + .28 * np.sin(t * 2.2); im, g = A.over(S, VP, e, R_, tuple(k * pul for k in GLOW) if tier else (0, 0, 0), sm, sh, col=OVER)
+            if tier == 3: g = cv2.max(g, A.over(E, VP, e, R_, EDGE)[1])
             im = im.astype(np.float32) / 255
             if g is not None: g = g.astype(np.float32) / 255; add = g * 2.2 + cv2.GaussianBlur(g, (0, 0), 2.5) * .8 + cv2.resize(cv2.GaussianBlur(cv2.resize(g, None, fx=.25, fy=.25, interpolation=3), (0, 0), 4), R_) * .7; im = 1 - (1 - im) * np.exp(-add)
             ims.append(im)

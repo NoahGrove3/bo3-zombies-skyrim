@@ -178,7 +178,7 @@ def preview():
                     u = q - o; al = np.clip(u / .28, 0, 1); st = min(u, 1.1); d = -10 + 66 * st + 66 * max(0, u - 1.1); side = (-34, 40, -8, 62)[zi] * np.clip((u - .5) / 1.2, 0, 1.6); lean = .55 * np.exp(-((u - .42) / .26) ** 2) + .10; bob = 3 * np.abs(np.sin(u * 5)); rt = Rm @ [1., 0, 0]; pz = at + fw * d * sz + rt * side
                     if d > 330: continue
                     Z_ = body(Z[zi + (k == 'r') * 4], trs(pz + [0, 0, bob - 4 * np.exp(-((u - .45) / .2) ** 2)], Rm @ rotz(.10 * np.sin(u * 5)) @ tilt(-lean), sz)); so += [(b_[0], b_[1], tuple(np.array(b_[2]) * al), *b_[3:]) for b_ in Z_]; sh.append((pz[0], pz[1], 40 * sz, .7 * al))
-        reel.add(label(sc.frame(so, fxs, P, li, kick(ev, t), t, sh), *(('The cursed portal, remade', 'a turning tunnel you look down into; it heaves as each one comes out') if nm == 'g' else ('An elite or a boss', 'red, and bigger'))))
+        reel.add(label(sc.frame(so, fxs, P, li, kick(ev, t), t, sh), *(('The cursed portal, cleaned up', 'one smooth edge of flowing green; no lightning, no spikes') if nm == 'g' else ('An elite or a boss', 'red, and bigger'))))
     reel.end()
 if __name__ == '__main__':
     if 'make' in sys.argv: make()

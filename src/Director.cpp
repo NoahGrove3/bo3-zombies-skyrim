@@ -992,7 +992,10 @@ namespace coa
 			RE::NiPoint3 to = here;
 			if (NavReach::Ready(a_player)) if (const auto step = NavReach::Step(here, 110.0f); step && step->GetDistance(here) < 420.0f) to = *step;
 			if (const auto f = WalkTop(a_player->GetParentCell(), to, 70.0f); f && std::abs(*f - to.z) < 80.0f) to.z = *f + 6.0f;
-			if (static int told = 0; told++ < 60) logger::info("renew: {:08X} {} stood still {:.0f} away - brought back {:.0f} further on", a_a->GetFormID(), a_a->GetName(), here.GetDistance(a_player->GetPosition()), to.GetDistance(here));
+			if (static int told = 0; told++ < 60) logger::info("renew: {:08X} {} stood still {:.0f} away - brought back {:.0f} further on (cell {},{} stands in {},{}; you {},{}; Skyrim says a way {}, way {:.0f})", a_a->GetFormID(), a_a->GetName(), here.GetDistance(a_player->GetPosition()), to.GetDistance(here),
+				[&] { auto* c = a_a->GetParentCell(); auto* x = c ? c->GetCoordinates() : nullptr; return x ? static_cast<int>(x->cellX) : -999; }(), [&] { auto* c = a_a->GetParentCell(); auto* x = c ? c->GetCoordinates() : nullptr; return x ? static_cast<int>(x->cellY) : -999; }(),
+				static_cast<int>(std::floor(here.x / 4096.0f)), static_cast<int>(std::floor(here.y / 4096.0f)), static_cast<int>(std::floor(a_player->GetPositionX() / 4096.0f)), static_cast<int>(std::floor(a_player->GetPositionY() / 4096.0f)),
+				a_a->CanNavigateToPosition(here, a_player->GetPosition(), 2.0f, 35.0f), NavReach::Way(here).value_or(-1.0f));
 			Gun::PsysFxAt("CurseOfAlduin\\fx\\seal_emerge.nif", here, 0.75f, 0.0f, 3.0f);
 			EndCombat(a_a);
 			a_a->EnableAI(false);

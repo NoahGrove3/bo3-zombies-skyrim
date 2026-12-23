@@ -30,6 +30,17 @@ namespace coa::NavReach
 			a_in = u >= -a_slack && v >= -a_slack && w >= -a_slack;
 			return u * a.z + v * b.z + w * c.z;
 		}
+		// (Dec 23, 16:10: the dead that still stood all stood in the next cell over, one on its very border) two navmeshes can share an edge and still not
+		// be joined for Skyrim: its long ways are found on its own map of the meshes (NAVI), and where a mod's record there leaves a join out,
+		// nobody can cross it. Only a join both of them know counts
+		RE::NavMeshInfoMap* InfoMap() { auto* t = RE::TES::GetSingleton(); return t ? t->GetRuntimeData2().navMeshInfoMap : nullptr; }
+		int  Joined(RE::NavMeshInfoMap* a_map, std::uint32_t a_from, std::uint32_t a_to)   // 1 yes, 0 no, -1 not known
+		{
+			auto* i = a_map ? a_map->GetNavmeshInfo(a_from) : nullptr;
+			if (!i || (i->adjacentMeshCount && !i->adjacentMeshesArray)) return -1;
+			for (std::uint16_t k = 0; k < i->adjacentMeshCount; ++k) if (i->adjacentMeshesArray[k] == a_to) return 1;
+			return 0;
+		}
 		void Walk(RE::PlayerCharacter* a_player)
 		{
 			const auto t0 = std::chrono::steady_clock::now();
@@ -73,7 +84,9 @@ namespace coa::NavReach
 			using Q = std::tuple<float, int, int>;
 			std::priority_queue<Q, std::vector<Q>, std::greater<Q>> q;
 			dist[base[sm] + st] = 0, q.push({ 0.0f, sm, st });
-			int lost = 0;
+			int lost = 0, torn = 0;
+			auto* map = InfoMap();
+			std::unordered_map<std::uint64_t, int> joins;
 			while (!q.empty()) {
 				const auto [d, mi, t] = q.top();
 				q.pop();
@@ -94,6 +107,13 @@ namespace coa::NavReach
 						if (ex.type.get() != RE::EDGE_EXTRA_INFO_TYPE::kPortal) continue;
 						const auto it = byId.find(ex.portal.otherMeshID);
 						if (it == byId.end()) { ++lost; continue; }
+						const auto here = m->GetFormID(), there = static_cast<RE::FormID>(ex.portal.otherMeshID);
+						auto [j, fresh] = joins.try_emplace((static_cast<std::uint64_t>(here) << 32) | there, 1);
+						if (fresh) {
+							j->second = Joined(map, there, here);   // (the dead come the other way: from that one into this)
+							if (static int told = 0; j->second != 1 && told++ < 40) logger::info("ways: mesh {:08X} meets {:08X}, but Skyrim's own map says {} (back {})", there, here, j->second, Joined(map, here, there));
+						}
+						if (j->second == 0) { ++torn; continue; }
 						nm = it->second, nt = ex.portal.triangle;
 					}
 					if (nt >= static_cast<int>(meshes[nm]->triangles.size()) || meshes[nm]->triangles[nt].triangleFlags.any(RE::BSNavmeshTriangle::TriangleFlag::kDeleted)) continue;
@@ -103,7 +123,7 @@ namespace coa::NavReach
 			}
 			g_ok = g_nodes.size() > 12;   // (you stand on a scrap of it, joined to nothing: no use as a guide)
 			if (static int told = 0; told++ < 30)
-				logger::info("ways: {} of {} triangles lead to you ({} meshes, {} joins out of the loaded cells) in {:.1f} ms", g_nodes.size(), total, meshes.size(), lost,
+				logger::info("ways: {} of {} triangles lead to you ({} meshes, {} joins out of the loaded cells, {} edges Skyrim's map leaves out) in {:.1f} ms", g_nodes.size(), total, meshes.size(), lost, torn,
 					std::chrono::duration<float, std::milli>(std::chrono::steady_clock::now() - t0).count());
 		}
 	}
