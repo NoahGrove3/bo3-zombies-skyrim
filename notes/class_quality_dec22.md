@@ -69,3 +69,13 @@ Asked Dec 22: remake the ones he chose Skyrim's art for?; new armour for the thr
   Still in the log for this: "rouse:" lines (Rouse(), four ways compared) - remove when no longer needed; no way tried got them walking by itself.
 - Summons: on the ground aimed at a zombie (wolves, Bonelord). Not tried at a wall or on a steep slope. The rise's light halved after that clip (not seen since).
 - Alchemist armour B views (references/alchemist/armor_front/side/back/woman.png) sent 13:33: waiting on views, tiers, bonuses.
+
+## Dec 23, afternoon (14:53-17:15)
+- The portal's edges cleaned (approved 15:02). Filmed from the side the tunnel behind it showed from outside like a horn: its mouth now always turns to whoever looks (src/NecroFx.inl).
+- "Zombies standing still": the cause read from Skyrim's own fight records in game - one that came out far off had "lost" you before it ever saw you (detect -11, known false, lost true) and stood searching. Each
+  one's fight is told where you are five times a second (Director KnowPlayer); one that still stands 3 s is brought back where it is (Renew). Old way: 17 of 40 set down again.
+- Every sound under Skyrim's sliders (Audio::OneTree).
+- The Alchemist Set built and seen in his game (tools/alcharmour.py, serpenthead.py, alchparts.py, leafcloth.py): waiting on his Keep.
+- A weapon's particle systems that stood still (the other view's copy) lived all that time at once when seen again - a green clump at the fist, a line to the sky: they start from nothing now (src/WeaponFx.cpp).
+- Test notes: `takeoff` is the glider's take-off, not undressing; a "Dawn" save made in mid-air killed the test character at each load (moved to Saves\_to_delete\test_dec23).
+- Next: Acid Ball and Acid Shockwave looks and sounds, the six poisons' struck looks and Legendary layers (previews first).
