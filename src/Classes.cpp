@@ -32,6 +32,8 @@ namespace coa::Classes
 		// (src/ClassMoves.inl: each class's own Light, Heavy and Special - Noah's Nov 27 picks)
 		void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power);
 		void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src);
+		int  NecroSlots();   // (NecroSummons.inl)
+		void NecroFell(RE::Actor* a_dying, bool a_bySummon);   // (Dec 23: a marked one that has just died keeps its soul for the ripping 3 s)
 		void DoomKill(RE::TESForm* a_src);   // (src/DoomShouts.inl)
 		void ShoutKill(RE::Actor* a_dying);
 		void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w);
@@ -672,6 +674,7 @@ namespace coa::Classes
 	namespace { void RaiseFallen(RE::Actor* a_dying); void RisenLook(RE::Actor* a_a, float a_secs); }   // (Dec 18, below)
 	void OnKill(bool a_bySummon, RE::Actor* a_dying, RE::Actor* a_killer)
 	{
+		NecroFell(a_dying, a_bySummon);
 		if (auto* pc = RE::PlayerCharacter::GetSingleton(); pc && a_dying && !a_bySummon && (a_killer == pc || !a_killer)) {   // (Dec 14, E1/E2/I4: a little skill XP a kill)
 			RE::TESForm* by = nullptr;
 			if (auto it = g_lastHit.find(a_dying->GetFormID()); it != g_lastHit.end()) by = RE::TESForm::LookupByID(it->second);
@@ -918,7 +921,7 @@ namespace coa::Classes
 				for (int k = 8; k >= 2; --k) {
 					if (auto* perk = RE::TESDataHandler::GetSingleton()->LookupForm<RE::BGSPerk>(gen::kSummonCapPerks[k - 2], gen::kPlugin); perk && p->HasPerk(perk)) { cap = k; break; }
 				}
-				out.push_back(fmt::format("<b>Summon slots: {} of 4.</b> You start with 2; the Conjurer's Command Mead adds one, and your robes' Tier II one more.", cap));
+				out.push_back(fmt::format("<b>Summon slots: {}.</b> The Necromancer Set gives them: 1 at Base, 2 at Tier I, 3 at Tier II, 4 at Legendary. Pack Leader Mead adds one more.", cap));
 			}
 			break;
 		case coffer::kDestruction:
@@ -1224,8 +1227,9 @@ namespace coa::Classes
 		if (g_class.load() == coffer::kSummoner) {
 			// (Noah: "make the max minions 4, which include the starting 2 slots, the perk that increases it by 1 slot, and the
 			// summoner armor upgrade") 2, the Mead one more, the robes' Tier II one more - no more from freed cities
-			cap = 2;
-			if (Perks::Live(gen::kPerk_packleader)) ++cap;  // (Pack Leader Mead)
+			// (Noah, Dec 23: "+1 summon slot per upgrade starting at 1 base and max being 4 legendary and the perk can make it 5 total") the
+			// Necromancer Set's tier gives them, Pack Leader Mead one more
+			cap = NecroSlots();
 		}
 		for (int n = 2; n <= 8; ++n) {
 			auto* perk = dh->LookupForm<RE::BGSPerk>(gen::kSummonCapPerks[n - 2], gen::kPlugin);
@@ -4480,7 +4484,7 @@ namespace coa::Classes
 			// moves, as they unlock: Light at Tier I, Heavy at Tier II, Special at Tier III (his pick)
 			// (Dec 13: the Necromancer's scythe, his picture's model - its moves are the next build; until then the card says so)
 			{ "Necromancer's Scythe", "The Necromancer's scythe of bone and shadow, swung in two hands. Its moves wake as it is upgraded.",
-				{ "Tier I - Death Mark: your light blows mark the dead for 10 s; the marked take 25% more.", "Tier II - Soul Rip: your heavy tears the soul from every marked one within 8 m - a quarter of a zombie's health - and each heals you 3%.",
+				{ "Tier I - Death Mark: your light blows mark the dead for 10 s; the marked take 25% more.", "Tier II - Soul Rip: your heavy tears the soul from every marked one within 8 m, even those that died in the last 3 s - a quarter of a zombie's health - and each heals you 3%.",
 				  "Legendary - Soul-fed Blade: ten souls ripped ignite the scythe in shadow for 8 s; every hit marks and rips at once." } },
 			{ "Carian Wand", "The Battle-mage's wand, held in either hand. Hold attack to cast: a magic pebble, a fast crystal of starlight that strikes hard (twice a second).",
 				{ "Tier I - Ricochet Pebble: the pebble bounces from the one it strikes on to two more within 6 m.", "Tier II - Storm of Pebbles: four pebbles a second while held, each bouncing once.",
@@ -4610,7 +4614,7 @@ namespace coa::Classes
 			"Legendary: a shattering's ice shatters the frozen beside it.", "Legendary: at the end the shards fly out, each through a line of the dead.",
 			"Legendary: the rift implodes with a heavy blow.", "Legendary: a second, stronger shout a moment later." };
 		static const Card kSets[] = {
-			{ "Necromancer Set", "The Necromancer's blackened iron, torn violet shroud, rib-bone collar and horned skull.", { "Tier I: your summons cost 10% less magicka.", "Tier II: your summons last 15 s longer.", "Tier III: your summons hit 25% harder." } },
+			{ "Necromancer Set", "The Necromancer's blackened iron, torn violet shroud, rib-bone collar and horned skull. Its tier sets how many summons you can have out: 1 at Base.", { "Tier I: 2 summons out at once.", "Tier II: 3 summons out at once.", "Tier III: 4 summons out at once." } },
 			{ "Battle-mage Set", "The Battle-mage's midnight robe, engraved steel and star-carved plates.", { "Tier I: your spells cost 10% less magicka.", "Tier II: each spell kill gives back 4% of your magicka.", "Tier III: Overcharge hits 25% harder." } },
 			{ "Alchemist Set", "The Alchemist's armour. Every debuff you lay on the dead lasts longer: 2 s at Base.", { "Tier I: debuffs last 4 s longer.", "Tier II: debuffs last 7 s longer.", "Tier III: debuffs last 10 s longer." } },
 			{ "Doomcaller Set", "The Doomcaller's black leather, hood and torn cloak.", { "Tier I: your shouts recharge 10% faster.", "Tier II: each kill of your sword takes 3 s off a shout instead of 2.", "Tier III: your shouts recharge 25% faster." } },
@@ -5591,7 +5595,7 @@ namespace coa::Classes
 				if (!a_spell) g_soulPending = std::max(0, g_soulPending - 1);
 				auto* pc = RE::PlayerCharacter::GetSingleton();
 				if (!pc || pc->IsDead()) return;
-				if (auto* c = RaiseAlly(pc, base, at, kCatSecs + SetSummonSecs(), hp, 12)) {
+				if (auto* c = RaiseAlly(pc, base, at, kCatSecs, hp, 12)) {
 					*who = c->GetHandle();
 					c->SetScale(kCatScale);
 					c->AsActorValueOwner()->SetActorValue(RE::ActorValue::kAttackDamageMult, kCatStrength);   // (its own blows, three times their weight)
@@ -5601,6 +5605,15 @@ namespace coa::Classes
 				}
 			});
 			Gun::BlastSound("lightmassive", p->GetPosition(), 0.6f);
+		}
+		// (Dec 23: the summon slots) the spell's own Bonelord: is it still standing, and sent back when its place is wanted
+		bool SpellLordUp()
+		{
+			return std::ranges::any_of(g_soulWolves, [](const auto& e) { auto w = e.first.get(); return w && !w->IsDead() && !w->IsDisabled() && g_spellLords.contains(w->GetFormID()); });
+		}
+		void EndSpellLord()
+		{
+			for (auto& [h, age] : g_soulWolves) if (auto w = h.get(); w && !w->IsDead() && !w->IsDisabled() && g_spellLords.contains(w->GetFormID())) EndThrall(w.get());
 		}
 		void TickSoulcaller(float a_delta);
 	}

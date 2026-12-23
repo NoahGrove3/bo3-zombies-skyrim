@@ -645,8 +645,7 @@ namespace coa::Kit
 	float AuraCostMult()
 	{
 		// (the Battle-mage Set; Noah, Dec 22: "those bonuses are good") spells cost 10% less magicka from Tier I
-		// (and, his 22:28: the Necromancer Set, Tier I - his summons 10% less)
-		const int t = Cls() == 1 || Cls() == 0 ? ArmourTier(Cls()) : -1;
+		const int t = Cls() == 1 ? ArmourTier(Cls()) : -1;
 		return (PartyHas(1) ? 0.9f : 1.0f) * (t >= 1 ? 0.9f : 1.0f);
 	}
 	float AuraMeleeTaken() { return PartyHas(3) ? 0.9f : 1.0f; }

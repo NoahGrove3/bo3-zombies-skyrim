@@ -1,15 +1,18 @@
 // (Noah, Dec 15: "add ... the necromancer's 6 undead summons. And each class's signature ability" - his picks Dec 11 and 13) the
 // Necromancer's six undead, each one spell growing Base to Legendary (tools/esp_ids.py NECRO_SUMMONS): Spectral Wolves, Raise Draugr,
 // Ghost Warrior, Wrathman, Bonelord and Dragon Priest. A tap calls one up where you aim for 60 s, a stronger one each tier ("Both": its
-// creature or its strength), two at Legendary; 4 out at once (Dec 16, his: 4 at most). Its signature, Bound Pact: each kind
+// creature or its strength), two at Legendary, as many out as you have slots (NecroSlots). Its signature, Bound Pact: each kind
 // out lends you its gift (tools/esp_ids.py PACT - an ability of ours, given while one of that kind stands, taken when none does).
 // Included by Classes.cpp after SwordSpells.inl.
 
 enum NecroKind : int { kWolves, kDraugr, kGhost, kWrathman, kBonelord, kDragonPriest, kNecroKinds };
 constexpr const char* kNecroName[kNecroKinds] = { "Spectral Wolves", "Raise Draugr", "Ghost Warrior", "Wrathman", "Bonelord", "Dragon Priest" };
 constexpr float kNecroSecs = 60.0f;
-// (Dec 22, 22:28, his: the Necromancer Set, Tier II) every summon of yours lasts 15 s longer
-float SetSummonSecs() { return Get() == coffer::kSummoner && Kit::ArmourTier(coffer::kSummoner) >= 2 ? 15.0f : 0.0f; }
+// (Noah, Dec 23: "make the necromancer armor ability be the damage reduction like the others and +1 summon slot per upgrade starting at 1
+// base and max being 4 legendary and the perk can make it 5 total" - in place of the Dec 22 bonuses: cheaper, longer, harder)
+int NecroSlots() { return 1 + std::clamp(Kit::ArmourTier(coffer::kSummoner), 0, 3) + (Perks::Live(gen::kPerk_packleader) ? 1 : 0); }
+bool SpellLordUp();    // (below: the spell's own Bonelord)
+void EndSpellLord();
 
 void CallCat(RE::PlayerCharacter* p, bool a_spell);   // (below: the Bonelord's rise - Mihail's Bone Colossus in violet fire)
 
@@ -61,7 +64,7 @@ RE::Actor* NecroRaise(RE::PlayerCharacter* p, int a_k, int a_t, const RE::NiPoin
 	// the A" over them: no activate prompt - its name and health stand over its head instead, Hud's summon plates)
 	a->SetActivationBlocked(true);
 	if (auto* xf = a->extraList.GetByType<RE::ExtraFlags>()) xf->flags.set(RE::ExtraFlags::Flag::kBlockActivateText);
-	g_ownSummons.push_back({ a->GetHandle(), kNecroSecs + SetSummonSecs() });   // (its time, and its end, the Summoner's own: TickSummons, EndThrall)
+	g_ownSummons.push_back({ a->GetHandle(), kNecroSecs });   // (its time, and its end, the Summoner's own: TickSummons, EndThrall)
 	g_necro.push_back({ a->GetHandle(), a_k });
 	return a;
 }
@@ -80,18 +83,18 @@ bool NecroCast(RE::FormID a_spell)
 	const int t = NecroTier(k);
 	if (k == kBonelord) {   // (one at a time - the Greatblade's own rise)
 		if (g_bonelordUntil > g_necroClock2) { Hud::Banner("THE BONELORD STILL STANDS", 2.0f); return true; }
-		// (Dec 20, the full test: 5 out - the spell's Bonelord was never counted in the 4) it takes one of the 4 places: the oldest goes
+		// (Dec 20, the full test: 5 out - the spell's Bonelord was never counted in the 4) it takes one of your places: the oldest goes
 		std::erase_if(g_necro, [](const NecroUp& u) { auto a = u.who.get(); return !a || a->IsDead() || a->IsDisabled(); });
-		while (!g_necro.empty() && static_cast<int>(g_necro.size()) + 1 > 4) {
+		while (!g_necro.empty() && static_cast<int>(g_necro.size()) + 1 > NecroSlots()) {
 			if (auto a = g_necro.front().who.get()) EndThrall(a.get());
 			g_necro.erase(g_necro.begin());
 		}
 		CallCat(p, true);   // (Dec 16: one of the spell's beside the greatblade's own)
-		g_bonelordUntil = g_necroClock2 + 90.0f + SetSummonSecs();   // (Noah, Dec 15: 90 s)
+		g_bonelordUntil = g_necroClock2 + 90.0f;   // (Noah, Dec 15: 90 s)
 		logger::info("necromancer: the Bonelord called (tier {})", t);
 		return true;
 	}
-	const int want = t >= 3 ? 2 : 1;
+	const int want = std::min(t >= 3 ? 2 : 1, NecroSlots());   // (never two with one slot)
 	RE::NiPoint3 at = Gun::CrosshairPoint(1500.0f);
 	if (at.GetDistance(p->GetPosition()) > 1500.0f || at.GetDistance(p->GetPosition()) < 120.0f) {
 		const float yaw = p->GetAngleZ();
@@ -105,12 +108,14 @@ bool NecroCast(RE::FormID a_spell)
 		// (Dec 22, 22:09, approved) no portal now: the ground splits and it climbs out (src/NecroFx.inl GraveRise)
 		auto who = std::make_shared<RE::ActorHandle>();
 		Gun::GraveRise(to, 1.0f, [who] { return who->get().get(); });
-		Tasks::Later(0.15f, [k, t, to, who] {
+		Tasks::Later(0.15f, [k, t, to, who, want] {
 			auto* pc = RE::PlayerCharacter::GetSingleton();
 			if (!pc || pc->IsDead() || !pc->Is3DLoaded() || pc->GetPosition().GetDistance(to) > 6000.0f) return;   // (gone through a door meanwhile)
 			std::erase_if(g_necro, [](const NecroUp& u) { auto a = u.who.get(); return !a || a->IsDead() || a->IsDisabled(); });
-			// (Dec 16, his: "the max summons out at a time should be 4") 4 at most, Legendary too (a Legendary cast still calls two)
-			const int cap = g_bonelordUntil > g_necroClock2 ? 3 : 4;   // (the spell's Bonelord standing takes one place)
+			int cap = NecroSlots();
+			if (g_bonelordUntil > g_necroClock2) {   // (the spell's Bonelord standing takes one place; with no other it is sent back)
+				if (--cap < 1 || (cap < want && g_necro.empty())) EndSpellLord(), g_bonelordUntil = 0, ++cap;
+			}
 			while (!g_necro.empty() && static_cast<int>(g_necro.size()) + 1 > cap) {   // (the oldest goes)
 				if (auto a = g_necro.front().who.get()) EndThrall(a.get());
 				g_necro.erase(g_necro.begin());
@@ -148,4 +153,6 @@ void TickNecro(float a_delta)
 	if (!p || !p->Is3DLoaded()) return;
 	std::erase_if(g_necro, [](const NecroUp& u) { auto a = u.who.get(); return !a || a->IsDead() || a->IsDisabled(); });
 	NecroPact(p);
+	// (Dec 23: its place was held its full 90 s even when it fell) the spell's Bonelord down: its slot is free again
+	if (g_bonelordUntil > g_necroClock2 && g_necroClock2 > g_bonelordUntil - 87.0f && !SpellLordUp()) g_bonelordUntil = 0;
 }

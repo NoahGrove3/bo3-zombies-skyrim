@@ -1829,3 +1829,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **A handful through each portal (Dec 23, 00:15):** "can you make it so the portal summons a handful of zombies that walk out instead of one per portal" - three to five of the common dead share one
   green portal: it stays open while they walk out one after another, then snaps shut (src/Director.cpp Gate, JoinGate, Squad). The night's count, how many walk at once and how many rise a minute unchanged; elites and
   bosses keep a red one each. (The rot-seal's dead still come out of its own green smoke.)
+  (Dec 23, 09:09) "Necromancer armor is a keep and approved. Soul rip A. Pack leader Mead A. And make the necromancer armor ability be the damage reduction like the others and +1 summon slot per upgrade starting at
+  1 base and max being 4 legendary and the perk can make it 5 total." - the Necromancer Set **approved**; its bonuses now 5 / 10 / 15 / 20% less damage and **1 / 2 / 3 / 4 summon slots** (this replaces the cheaper, longer
+  and harder-hitting summons, and the flat 4), Pack Leader Mead one more, 5 at most (NecroSlots; the spell's Bonelord takes one, the greatblade's own and the risen dead none; a Legendary pair needs two slots); **Soul Rip**
+  also takes the soul of the marked who died in the last 3 s - the bone hooks stay in the body meanwhile - and a light blow that kills outright marks as it lands.

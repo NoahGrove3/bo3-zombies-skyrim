@@ -1102,6 +1102,7 @@ namespace coa
 		void                  HoldPortal(unsigned a_id, float a_secs);
 		void                  NecroMarkOn(RE::Actor* a_a, float a_secs);   // Death Mark's three hooks, for so long
 		void                  NecroMarkOff(RE::Actor* a_a);
+		void                  NecroMarkFallen(RE::Actor* a_a, float a_secs);   // (Dec 23) it died marked: the hooks hold its soul in it so much longer
 		void                  NecroRipSoul(RE::Actor* a_a);   // its soul wrenched out and into the scythe
 		void                  NecroFedOn(bool a_on);   // the Soul-fed Blade alight (told every frame)
 		void                  GraveRise(const RE::NiPoint3& a_at, float a_size, std::function<RE::Actor*()> a_who);   // a summon climbs out of the split ground

@@ -42,6 +42,10 @@ float g_necroClock = 0.0f;
 std::unordered_map<RE::FormID, float> g_deathMark;   // (Death Mark) each marked one: until when (g_necroClock)
 int g_fedSouls = 0;          // (Soul-fed Blade) souls ripped toward the next ignition
 float g_fedT = 0.0f;         // (Soul-fed Blade) seconds of the ignition left
+// (Noah, Dec 23, his pick A: "should Soul Rip also work on marked zombies that just died? Yes, ~3 s") the marked who have fallen: until when each
+// can still be ripped. A light blow of the scythe that kills outright marks as it lands
+constexpr float kFellSecs = 3.0f;
+std::vector<std::pair<RE::ActorHandle, float>> g_fellMarked;
 bool Marked(RE::Actor* a_a) { auto it = a_a ? g_deathMark.find(a_a->GetFormID()) : g_deathMark.end(); return it != g_deathMark.end() && it->second > g_necroClock; }
 void DeathMark(RE::Actor* a_a)
 {
@@ -56,8 +60,9 @@ void SoulRip(RE::PlayerCharacter* a_p, RE::Actor* a_a, float a_pw, int a_t)
 	if (!a_p || !a_a) return;
 	Eggs::OnSoulRip(a_a);   // (Dec 16: the Ossuary's soul harvest)
 	g_deathMark.erase(a_a->GetFormID());
+	std::erase_if(g_fellMarked, [a_a](const auto& e) { return e.first.get().get() == a_a; });
 	Gun::NecroRipSoul(a_a);   // (Dec 22: its own soul dragged out of it and into the blade - before the blow, which may fell it)
-	Gun::HurtOne(a_a, kRipShare * a_pw);
+	if (!a_a->IsDead()) Gun::HurtOne(a_a, kRipShare * a_pw);
 	if (auto* av = a_p->AsActorValueOwner()) {
 		const float maxHp = av->GetPermanentActorValue(RE::ActorValue::kHealth);
 		const float missing = std::max(0.0f, maxHp - av->GetActorValue(RE::ActorValue::kHealth));
@@ -68,6 +73,24 @@ void SoulRip(RE::PlayerCharacter* a_p, RE::Actor* a_a, float a_pw, int a_t)
 		Hud::Hint("Soul-fed Blade", 1.5f);
 		logger::info("moves: Soul-fed Blade - the scythe ignites for {:.0f} s", kFedSecs);
 	}
+}
+
+void NecroFell(RE::Actor* a_dying, bool a_bySummon)
+{
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p || !a_dying) return;
+	auto* w = p->GetEquippedObject(false);
+	if (!w || SwordClass(w) != 0 || std::clamp(Kit::TierOfWeapon(w), 0, 3) < kHeavyTier) { g_deathMark.erase(a_dying->GetFormID()); return; }
+	bool held = Marked(a_dying);
+	if (!held && !a_bySummon) {   // (cut down by the light blow that would have marked it)
+		RE::FormID src = 0;
+		bool power = false;
+		held = LastBlow(a_dying->GetFormID(), src, power, 0.6f) && !power && src == w->GetFormID();
+	}
+	g_deathMark.erase(a_dying->GetFormID());
+	if (!held) return;
+	g_fellMarked.emplace_back(a_dying->GetHandle(), g_necroClock + kFellSecs);
+	Gun::NecroMarkFallen(a_dying, kFellSecs);
 }
 
 // ---- the Bonelord's Greatblade (Noah, Dec 13 - the Necromancer's wonder; his pick "Every swing": its swings throw bone spikes up from
@@ -371,6 +394,14 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 			if (!pl) return;
 			int n = 0;
 			for (auto* f : NearFoes(pl->GetPosition(), kRipR, 24)) if (f && !f->IsDead() && Marked(f)) { SoulRip(pl, f, pw, t); ++n; }
+			// (and from the marked who have just fallen)
+			std::erase_if(g_fellMarked, [](const auto& e) { return e.second <= g_necroClock; });
+			const auto fell = g_fellMarked;
+			for (const auto& [h, till] : fell) {
+				auto a = h.get();
+				if (!a || a->IsDisabled() || !a->Is3DLoaded() || a->GetPosition().GetDistance(pl->GetPosition()) > kRipR) continue;
+				SoulRip(pl, a.get(), pw, t), ++n;
+			}
 			logger::info("moves: Soul Rip - {} soul(s) torn out (tier {}, {} toward the Soul-fed Blade)", n, t, g_fedSouls);
 		});
 		return;

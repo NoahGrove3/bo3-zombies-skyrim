@@ -106,7 +106,7 @@
       "effect": "summon_command",
       "value": 1,
       "potionModel": "Clutter\\Potions\\PotionResistMagicka50.nif",
-      "description": "You can have one more summon out at a time.",
+      "description": "One more summon slot: 5 out at once with a Legendary Necromancer Set.",
       "color": "9A6BFF",
       "verify": []
     },

@@ -17,7 +17,7 @@ namespace
 	float Tallness(RE::Actor* a_a) { return a_a ? std::clamp(a_a->GetHeight() / 128.0f, 0.6f, 2.4f) : 1.0f; }
 
 	// ---- Death Mark: three hooks of bone in its chest, bound by a thread of soul light
-	struct NecroMark { RE::ActorHandle who; Piece hooks, leak; float t = 0, secs = 10, rip = -1, turn = 0; };
+	struct NecroMark { RE::ActorHandle who; Piece hooks, leak; float t = 0, secs = 10, rip = -1, turn = 0; bool fallen = false; };
 	std::vector<std::unique_ptr<NecroMark>> g_nMarks;
 	// ---- Soul Rip: the soul itself, wrenched out and dragged to the blade
 	struct NecroSoul { Piece husk, shroud, stream; RE::NiPoint3 from; std::deque<RE::NiPoint3> path; float t = 0, size = 1; bool drunk = false; };
@@ -76,13 +76,27 @@ void NecroMarkOff(RE::Actor* a_a)
 	if (!a_a) return;
 	for (auto& m : g_nMarks) if (m->who.get().get() == a_a && m->rip < 0) m->rip = m->t;
 }
+// (Noah, Dec 23, his pick: Soul Rip takes the marked who have just died too) the hooks stay in the body, holding its soul, so much longer
+void NecroMarkFallen(RE::Actor* a_a, float a_secs)
+{
+	if (!a_a) return;
+	const auto h = a_a->GetHandle();
+	for (auto& m : g_nMarks) if (m->who == h) { m->rip = -1, m->fallen = true, m->secs = m->t + a_secs; return; }
+	NecroMarkOn(a_a, a_secs);
+	if (!g_nMarks.empty() && g_nMarks.back()->who == h) g_nMarks.back()->fallen = true;
+}
+RE::NiPoint3 BodyAt(RE::Actor* a_a)   // (its feet - or, fallen, a little under where its chest lies)
+{
+	if (a_a->IsDead()) if (auto* root = a_a->Get3D()) if (auto* n = root->GetObjectByName("NPC Spine2 [Spn2]")) return n->world.translate - RE::NiPoint3{ 0, 0, 20.0f };
+	return a_a->GetPosition();
+}
 void NecroRipSoul(RE::Actor* a_a)
 {
 	if (!a_a) return;
 	NecroMarkOff(a_a);
-	const float        k = Tallness(a_a);
-	const RE::NiPoint3 feet = a_a->GetPosition(), c = feet + RE::NiPoint3{ 0, 0, 84.0f * k };
-	Burst("soul_tear", feet + RE::NiPoint3{ 0, 0, 106.0f * k }, Yaw(Rnd(0, 6.28f)), 0.35f * k, 1.1f * k, 0.20f, 1.0f);
+	const float        k = Tallness(a_a), up = a_a->IsDead() ? 0.35f : 1.0f;
+	const RE::NiPoint3 feet = BodyAt(a_a), c = feet + RE::NiPoint3{ 0, 0, 84.0f * k * up };
+	Burst("soul_tear", feet + RE::NiPoint3{ 0, 0, 106.0f * k * up }, Yaw(Rnd(0, 6.28f)), 0.35f * k, 1.1f * k, 0.20f, 1.0f);
 	Smoke("soul_shreds", feet, k, 2.0f);
 	Sfx(gen::Sound::sx_nc_rip, &c, 1.0f, 0.06f);
 	FlashLight(gen::kLightVoid, c + RE::NiPoint3{ 0, 0, 10.0f }, 0.35f, 2.0f, 0.0f);
@@ -186,7 +200,7 @@ namespace
 			m.t += a_delta;
 			const float gone = m.rip >= 0 ? m.t - m.rip : -1.0f;
 			if (!a || !a->Is3DLoaded() || a->IsDisabled() || gone > 0.10f) { m.secs = -1; continue; }
-			if (m.rip < 0 && (m.t > m.secs || a->IsDead())) m.rip = m.t;   // (its time out, or it fell: the hooks let go)
+			if (m.rip < 0 && (m.t > m.secs || (a->IsDead() && !m.fallen))) m.rip = m.t;   // (its time out, or it fell: the hooks let go)
 			const float  k = Tallness(a.get()), e = 1.0f - std::pow(1.0f - std::clamp(m.t / 0.11f, 0.0f, 1.0f), 2.0f), pull = gone >= 0 ? std::clamp(gone / 0.10f, 0.0f, 1.0f) : 0.0f;
 			RE::NiPoint3 c = a->GetPosition() + RE::NiPoint3{ 0, 0, 106.0f * k };
 			if (auto* root = a->Get3D()) if (auto* n = root->GetObjectByName("NPC Spine2 [Spn2]")) c = n->world.translate + RE::NiPoint3{ 0, 0, 4.0f * k };
@@ -198,7 +212,7 @@ namespace
 			}
 			m.hooks.Light(e * (1 - pull));
 			m.hooks.Place(c, RE::NiMatrix3{}, k);
-			if (gone >= 0) m.leak.Pour(false); else m.leak.Place(a->GetPosition(), RE::NiMatrix3{}, k);
+			if (gone >= 0) m.leak.Pour(false); else m.leak.Place(BodyAt(a.get()), RE::NiMatrix3{}, k);
 		}
 		for (auto& m : g_nMarks) if (m->secs < 0) m->hooks.Gone(), m->leak.Gone();
 		std::erase_if(g_nMarks, [](const auto& m) { return m->secs < 0; });

@@ -521,6 +521,14 @@ namespace coa
 			world->PickObject(pick);
 			return pick.rayOutput.HasHit();
 		}
+		// a wall between two of the dead: the ray begins and ends clear of their own bodies (one from inside a body always met it)
+		bool WallBetween(RE::TESObjectCELL* a_cell, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to)
+		{
+			const auto d = a_to - a_from;
+			const float n = d.Length();
+			if (n < 110.0f) return false;
+			return RayBlocked(a_cell, a_from + d * (50.0f / n), a_to - d * (50.0f / n));
+		}
 		// (Dec 4, the play-test: a ray from your chest to one of the dead met your own body or the one it was aimed at - every one was
 		// "out of sight", so one called stuck was set down elsewhere even as you watched it) your eyes to one of the dead: your own body
 		// not counted, and anything within its own reach of the far end taken for the body itself
@@ -765,6 +773,7 @@ namespace coa
 			bool            beamed = false;   // (came down a red beam: stood where it waited, never "set back")
 			int             gate = 0;         // the portal it comes out of (Gate::id)
 			bool            stepping = false; // its turn: set in the portal's mouth, shown a moment later
+			int             squad = 0;        // the handful it was raised with (0: alone) - they share a portal however far apart they were set down
 		};
 		std::vector<Riser> g_risers;
 		// (Noah, Dec 23, 00:15: "make it so the portal summons a handful of zombies that walk out instead of one per portal") one portal for up
@@ -778,7 +787,9 @@ namespace coa
 			unsigned         portal = 0;             // Gun::OpenPortal's
 			RE::ActorHandle  last;                   // the one just out: the next waits till it has walked clear
 			bool             great = false;
+			int              squad = 0;              // the handful it is for
 		};
+		int               g_raisingSquad = 0;   // (the spawner: the handful the one being raised now belongs to)
 		constexpr int     kGateMost = 5;
 		constexpr float   kGateReach = 520.0f;
 		std::vector<Gate> g_gates;
@@ -789,21 +800,24 @@ namespace coa
 			return nullptr;
 		}
 		// the portal one of the dead comes by, once its body is in: one open near it with room, or a new one where it stands
-		int JoinGate(RE::Actor* a_a, float a_floor, bool a_great)
+		int JoinGate(RE::Actor* a_a, float a_floor, bool a_great, int a_squad)
 		{
+			// (Dec 23, the first test: one came out of each) a handful's own portal first: held open for them while their bodies come in, and
+			// each is set in its mouth, so where it was raised makes no difference
+			if (!a_great && a_squad) for (auto& g : g_gates) if (g.squad == a_squad && !g.great) return ++g.count, g.id;
 			const RE::NiPoint3 at{ a_a->GetPositionX(), a_a->GetPositionY(), a_floor };
-			if (!a_great) {
+			if (!a_great && !a_squad) {
 				Gate* best = nullptr;
 				for (auto& g : g_gates) {
 					if (g.great || g.count >= kGateMost || g.t > 5.0f || g.t - g.busy > 0.4f || std::abs(g.mouth.z - a_floor) > 90.0f) continue;
 					const float d = std::hypot(g.mouth.x - at.x, g.mouth.y - at.y);
 					if (d < kGateReach && (!best || d < std::hypot(best->mouth.x - at.x, best->mouth.y - at.y)) &&
-						!RayBlocked(a_a->GetParentCell(), at + RE::NiPoint3{ 0, 0, 90.0f }, g.mouth + RE::NiPoint3{ 0, 0, 90.0f })) best = &g;   // (never through a wall)
+						!WallBetween(a_a->GetParentCell(), at + RE::NiPoint3{ 0, 0, 90.0f }, g.mouth + RE::NiPoint3{ 0, 0, 90.0f })) best = &g;   // (never through a wall)
 				}
 				if (best) return ++best->count, best->id;
 			}
 			Gate g;
-			g.id = ++g_gateIds, g.count = 1, g.mouth = at, g.great = a_great;
+			g.id = ++g_gateIds, g.count = 1, g.mouth = at, g.great = a_great, g.squad = a_great ? 0 : a_squad;
 			g_gates.push_back(g);
 			return g.id;
 		}
@@ -841,6 +855,7 @@ namespace coa
 			float floor = at.z;  // (Noah: "some of them get stuck in the ground when spawning") the walkable top under it, if higher
 			if (const auto top = WalkTop(a_actor->GetParentCell(), at, 45.0f); top && *top > floor - 40.0f && *top < floor + 40.0f) floor = *top;
 			g_risers.push_back({ a_actor->GetHandle(), floor });
+			g_risers.back().squad = g_raisingSquad;
 			Undead::FreshStep(a_actor);
 			// (Noah, a third time: "the enemies are still spawning in the floor" - the log still had each sinking 50-90 into the
 			// ground: the body was sent 115 under the floor with its collision off - left from when the dead clawed up out of
@@ -921,13 +936,19 @@ namespace coa
 		}
 		void TickRisers(float a_delta)
 		{
-			for (auto& g : g_gates) g.t += a_delta;
+			for (auto& g : g_gates) {
+				g.t += a_delta;
+				if (!g.squad || g.t > 14.0f) continue;
+				// (a handful's bodies come in one after another: its portal stays open while any of them is still to come)
+				for (const auto& r : g_risers) if (r.squad == g.squad && (r.anim == 0 || r.anim == 4)) { g.busy = g.t; if (g.portal) Gun::HoldPortal(g.portal, 0.75f); break; }
+			}
 			std::erase_if(g_gates, [](const Gate& g) { return g.t - g.busy > 1.0f; });
 			for (auto& r : g_risers) {
 				auto a = r.h.get();
 				// (Noah's crash: a freed city crumbled the dead as they rose, and one stepping out of its portal was sent after
 				// you - StartCombat on a body already put away) a riser that was put away is let go
 				if (!a || a->IsDisabled() || a->IsDeleted()) {
+					if (static int told = 0; r.anim != 9 && told++ < 20) logger::info("riser: one of handful {} was put away before it came out", r.squad);
 					r.t = 99;
 					r.anim = 9;
 					r.hidden = false;
@@ -985,7 +1006,8 @@ namespace coa
 							r.anim = 5, r.delay = 0.6f;
 							continue;
 						}
-						r.gate = JoinGate(a.get(), r.floorZ, great);
+						r.gate = JoinGate(a.get(), r.floorZ, great, r.squad);
+						if (static int told = 0; told++ < 40) logger::info("riser: {:08X} {} has its body - handful {}, portal {}", a->GetFormID(), a->GetName(), r.squad, r.gate);
 						r.anim = 4, r.delay = 0.0f;
 						continue;
 					}
@@ -1013,7 +1035,7 @@ namespace coa
 							Gun::HoldPortal(g->portal, 0.75f);
 							if (!r.struck && g->portal == 0 && g->next <= 0.0f) {   // the first
 								int waiting = 0;
-								for (const auto& o : g_risers) if (auto oa = &o != &r && o.anim == 0 ? o.h.get() : nullptr; oa && oa->GetPosition().GetDistance(g->mouth) < kGateReach) ++waiting;
+								for (const auto& o : g_risers) if (&o != &r && o.anim == 0 && o.squad && o.squad == r.squad) ++waiting;
 								const int most = std::min(kGateMost, g->count + waiting);
 								r.struck = r.stepping = true, r.t = 0, r.delay = kRedBeamFall;
 								g->next = 1e6f;
@@ -1570,8 +1592,9 @@ namespace coa
 		}
 
 		// (Dec 23) the handful being raised now: how many are left of how many, and where the first stands
-		struct Squad { int left = 0, size = 0; float waited = 0; bool placed = false; RE::NiPoint3 at; };
+		struct Squad { int id = 0, left = 0, size = 0; float waited = 0; bool placed = false; RE::NiPoint3 at; };
 		Squad g_squad;
+		int   g_squadIds = 0;
 		// clear floor beside the first of a handful, on its level, nothing between them, a body's width from everyone
 		std::optional<RE::NiPoint3> BesideSpot(RE::PlayerCharacter* a_player, const RE::NiPoint3& a_by)
 		{
@@ -1583,7 +1606,7 @@ namespace coa
 				const auto floor = WalkTop(cell, q, 70.0f);
 				if (!floor || std::abs(*floor - a_by.z) > 60.0f) continue;
 				q.z = *floor;
-				if (RayBlocked(cell, a_by + RE::NiPoint3{ 0, 0, 70.0f }, q + RE::NiPoint3{ 0, 0, 70.0f })) continue;
+				if (WallBetween(cell, a_by + RE::NiPoint3{ 0, 0, 70.0f }, q + RE::NiPoint3{ 0, 0, 70.0f })) continue;
 				bool clear = q.GetDistance(a_player->GetPosition()) > 260.0f;
 				for (const auto& z : g_alive) {
 					if (!clear) break;
@@ -3170,13 +3193,20 @@ namespace coa
 							const int remain = g_waveSize - g_waveSpawned - (fin >= 0 && !g_finaleSpawned ? 1 : 0), room = want - WaveAlive();
 							const int size = std::max(1, std::min(static_cast<int>(Uniform(3.0f, 5.999f)), remain));
 							if (room < std::min(size, 3) && (g_squad.waited += a_delta) < 4.0f) return;
-							g_squad = { std::min(size, room), std::min(size, room), 0.0f, false, {} };
+							g_squad = { ++g_squadIds, std::min(size, room), std::min(size, room), 0.0f, false, {} };
+							if (static int told = 0; told++ < 20) logger::info("night {}: handful {} of {} ({} still to come this wave, {} up of {})", g_current, g_squad.id, g_squad.size, remain, WaveAlive(), want);
 						}
 						if (g_squad.placed && g_squad.at.GetDistance(a_player->GetPosition()) > 3500.0f) g_squad.placed = false;   // (you have gone elsewhere meanwhile)
 						const auto pick = PickEnemy();
 						const bool great = pick && (gen::kEnemies[*pick].elite || gen::kEnemies[*pick].bossEvery > 0);   // (it comes alone, by its own red one)
 						std::optional<RE::NiPoint3> beside = g_squad.placed && !great ? BesideSpot(a_player, g_squad.at) : std::nullopt;
-						if (pick && SpawnOne(a_player, static_cast<int>(*pick), beside ? &*beside : nullptr)) {
+						const bool room2 = beside.has_value();
+						if (!beside && g_squad.placed && !great) beside = g_squad.at + RE::NiPoint3{ Uniform(-45.0f, 45.0f), Uniform(-45.0f, 45.0f), 0 };   // (no clear floor beside it: it waits where the first stands, unseen, for its turn)
+						g_raisingSquad = great ? 0 : g_squad.id;
+						const bool up = pick && SpawnOne(a_player, static_cast<int>(*pick), beside ? &*beside : nullptr);
+						g_raisingSquad = 0;
+						if (static int told = 0; told++ < 40) logger::info("night: handful {}, {} left: {} {} ({})", g_squad.id, g_squad.left, pick ? gen::kEnemies[*pick].id : "none", up ? "raised" : "NOT raised", great ? "alone" : room2 ? "beside the first" : beside ? "on the first's spot" : "the first");
+						if (up) {
 							++g_waveSpawned;
 							if (!great && !beside && !g_alive.empty()) if (auto a = g_alive.back().handle.get()) g_squad.at = a->GetPosition(), g_squad.placed = true;   // (the first, or no room beside it: the rest gather here)
 						}

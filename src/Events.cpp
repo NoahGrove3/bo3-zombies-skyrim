@@ -1334,7 +1334,6 @@ namespace coa
 						auto&      b = beat[ally->GetFormID()];
 						const auto now = std::chrono::steady_clock::now();
 						if (beat.size() > 300) beat.clear();
-						if (Kit::ArmourTier(0) >= 3 && Classes::Get() == 0) tierMult *= 1.25f;   // (Dec 22, his: the Necromancer Set, Legendary - your summons hit a quarter harder)
 						if (!mySummon || now - b >= std::chrono::milliseconds(550)) {  // (Noah: "my summons should deal more damage": 0.55x a blade, every 0.55 s)
 							b = now;
 							if (mySummon) NoteStruck(z, true);
