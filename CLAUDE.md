@@ -1814,3 +1814,6 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   trailing at a run and billowing on a jump. Found there: 84 bones on one shape crashed the game the moment the robe was drawn (Skyrim holds 80) - heavy shapes are cut in two and tools/bonecheck.py stops any build that breaks
   the limit; the robe read as plain black (lifted to a visible midnight blue); the bracers were a smear in first person (tools/magebracer.py engraves them clean). **Always look at armour in first person too.** Waiting on his
   Keep / change: the cursed portal (tools/deadportal.py) and the dragon-souls cloak (tools/dragonsouls.py), both previews only - not in the game.
+  Later that night (Dec 22, 21:40): "I'm gonna game for a bit, so don't use my PC, but let's keep building stuff" - built and previewed off his PC until he says. The orange particles circling him are the old
+  Dragonborn Cloak's embers (its dragon-souls replacement is a preview, waiting on his Keep). The Sunbeam ending a metre from the hand was its ray meeting the spell's own projectile - fixed, installed, not yet seen in game.
+  From the Maw's clip: thrown stones hung in the air on a hillside and the ground cracks lay level and stayed black in mid-air - both now follow the land (src/MageFx.inl LandLie, OnLand), not yet seen in game.

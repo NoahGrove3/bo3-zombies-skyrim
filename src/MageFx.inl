@@ -61,15 +61,29 @@ RE::NiMatrix3 AboutAxis(RE::NiPoint3 u, float a)
 }
 float Rnd(float a, float b) { return a + (b - a) * (static_cast<float>(std::rand() % 10001) / 10000.0f); }
 
+// (Dec 22, his game: on a hillside the thrown stones came to rest at the blast's own height, hanging in the air, and the cracked earth lay level with half of it off the
+// ground) how the land lies round a point: the turn that lays a flat thing on it. A floor that isn't land (a bridge, a room) is level.
+bool OnLand(const RE::NiPoint3& a_at) { float z = 0; auto* tes = RE::TES::GetSingleton(); return tes && tes->GetLandHeight(a_at, z) && std::abs(z - a_at.z) < 45.0f; }
+RE::NiMatrix3 LandLie(const RE::NiPoint3& a_at, float a_r)
+{
+	RE::NiMatrix3 lie{};
+	if (!OnLand(a_at)) return lie;
+	float q[4]{};
+	for (int i = 0; i < 4; ++i) if (!RE::TES::GetSingleton()->GetLandHeight({ a_at.x + std::cos(i * 1.5708f) * a_r, a_at.y + std::sin(i * 1.5708f) * a_r, a_at.z }, q[i])) return lie;
+	const float gx = (q[0] - q[2]) / (2 * a_r), gy = (q[1] - q[3]) / (2 * a_r), g = std::hypot(gx, gy);
+	return g > 0.02f ? AboutAxis({ gy / g, -gx / g, 0 }, std::min(std::atan(g), 0.52f)) : lie;
+}
+
 // broken stone thrown up and out of the ground (fx/stone_burst.nif: fourteen, each on a node of its own), tumbling, bouncing once
 struct StoneBit { RE::NiPoint3 p, v, ax; float w = 0; };
-struct StoneThrow { WorldFx fx; RE::NiPoint3 at; float t = 0, size = 1; std::array<StoneBit, 14> s; };
+struct StoneThrow { WorldFx fx; RE::NiPoint3 at; float t = 0, size = 1; bool land = false; std::array<StoneBit, 14> s; };
 std::vector<StoneThrow> g_stones;
 void ThrowStones(const RE::NiPoint3& a_at, float a_speed, float a_size)
 {
 	if (g_stones.size() >= 4) return;
 	StoneThrow b{ WorldFx(VoidFx("stone_burst")), a_at, 0.0f, a_size };
 	if (!b.fx.ok) return;
+	b.land = OnLand(a_at);
 	for (auto& s : b.s) {
 		const float a = Rnd(0, 6.2832f), h = Rnd(0.3f, 1.0f);
 		s.p = { std::cos(a) * 14.0f, std::sin(a) * 14.0f, 4.0f }, s.v = { std::cos(a) * h * a_speed, std::sin(a) * h * a_speed, Rnd(0.6f, 1.5f) * a_speed };
@@ -85,8 +99,10 @@ void TickStones(float a_delta)
 		for (auto& s : b.s) {
 			s.v.z -= 980.0f * a_delta;
 			s.p += s.v * a_delta;
-			if (s.p.z < 4.0f) {
-				s.p.z = 4.0f;
+			float floor = 4.0f;   // (the ground where it comes down, not where it was thrown from)
+			if (float z = 0; b.land && s.v.z < 0.0f && RE::TES::GetSingleton()->GetLandHeight(b.at + s.p, z) && std::abs(z - b.at.z) < 500.0f) floor = z - b.at.z + 4.0f;
+			if (s.p.z < floor) {
+				s.p.z = floor;
 				s.v = { s.v.x * 0.45f, s.v.y * 0.45f, s.v.z * -0.32f }, s.w *= 0.55f;
 				if (std::abs(s.v.z) < 40.0f) s.v = {};
 			}
@@ -127,7 +143,14 @@ void SplitGround(const char* a_n, const RE::NiPoint3& a_at, float a_size, float 
 {
 	const auto n = g_grows.size();
 	GrowEx(VoidFx(a_n), a_at + RE::NiPoint3{ 0, 0, 1.0f }, Rnd(0, 6.2832f), 0.05f * a_size, a_size, a_open, a_hold + a_fade, a_hold * 0.6f, false);
-	if (g_grows.size() == n + 1) g_grows.back().shrink = a_fade;
+	if (g_grows.size() == n + 1) {
+		auto& g = g_grows.back();
+		g.shrink = a_fade;
+		const float c = std::cos(g.yaw), s = std::sin(g.yaw);
+		RE::NiMatrix3 y{};
+		y.entry[0][0] = c, y.entry[0][1] = -s, y.entry[1][0] = s, y.entry[1][1] = c;
+		g.turned = true, g.mat = LandLie(a_at, 90.0f * a_size) * y;
+	}
 }
 
 // ---- Arcane Missiles: the serpents ----

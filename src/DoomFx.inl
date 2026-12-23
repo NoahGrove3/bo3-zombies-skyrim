@@ -660,16 +660,7 @@ void DoomMaw(const RE::NiPoint3& a_at, float a_size, float a_open, bool a_hungry
 	Sfx(gen::Sound::sx_sh_maw_rise, &a_at, 1.0f);
 	const float yaw = Rnd(0, 6.28f);
 	// (Dec 22, his game: on a slope its low side stood up like a drum - the mouth now lies with the ground it opens in, 25 degrees at the most)
-	RE::NiMatrix3 lie{};
-	{
-		RE::NiPoint3 q[4]; bool ok = true;
-		const float  R = doom::kMawLip * a_size * 0.85f;
-		for (int i = 0; i < 4 && ok; ++i) ok = GroundUnder(a_at + RE::NiPoint3{ std::cos(i * kPi / 2) * R, std::sin(i * kPi / 2) * R, 90.0f }, 260.0f, q[i]);
-		if (ok) {
-			const float gx = std::clamp((q[0].z - q[2].z) / (2 * R), -0.47f, 0.47f), gy = std::clamp((q[1].z - q[3].z) / (2 * R), -0.47f, 0.47f), g = std::hypot(gx, gy);
-			if (g > 0.02f) lie = AboutAxis({ -gy / g, gx / g, 0 }, -std::min(std::atan(g), 0.44f));
-		}
-	}
+	const RE::NiMatrix3 lie = LandLie(a_at, doom::kMawLip * a_size * 0.85f);   // (from the land itself: a ray down could meet one of the dead standing there)
 	Begin(TU - 0.10f, Pieces(Piece("maw_body", true), Piece("maw_crack", false), Piece("maw_breath", false)), [=](Show& s, float) {
 		const float t = s.t, a = t - TU, k0 = a_size;
 		if (s.At(1, TU - 0.02f)) {
@@ -688,7 +679,7 @@ void DoomMaw(const RE::NiPoint3& a_at, float a_size, float a_open, bool a_hungry
 		}
 		if (s.At(4, TB + 0.75f)) Smoke("maw_dust", a_at, 0.45f * k0, 2.2f);
 		s.p[1].Light((0.20f * std::exp(-std::max(a, 0.0f) * 1.4f) + 0.06f) * (1 - Sm((t - TB - 0.7f) / 0.6f)));
-		s.p[1].Place(a_at + RE::NiPoint3{ 0, 0, 1.5f }, lie, std::min(1.0f, (a + 0.10f) * 7) * k0);
+		s.p[1].Place(a_at + RE::NiPoint3{ 0, 0, 1.5f }, lie, std::min(1.0f, (a + 0.10f) * 7) * k0 * (1 - Sm((t - TB - 0.55f) / 0.7f)));   // (its cracks close as it sinks: their black never fades by light alone)
 		if (t > TU + 0.4f && t < TB) s.p[2].Place(a_at, lie, k0);
 		else if (t >= TB && s.At(5, 0)) s.p[2].Pour(false);
 		const float sink = Sm((t - TB - 0.55f) / 0.65f);
