@@ -261,6 +261,12 @@ D.grade = grade
 D.SHEETS = {'cuirass': (4096, 4096), 'hood': (2048, 2048), 'bone': (2048, 1024), 'gauntlets': (2048, 2048), 'boots': (2048, 2560)}
 D.PLACE = {}
 _at = {}
+def tone(pc, c):
+    """(Dec 23, his game: in the sun the shroud paled to a dusty mauve, the hood lighter than the cloak) every violet cloth deeper and truer, the hood brought down to the cloak"""
+    if pc not in ('cuirass', 'hood'): return c
+    q = c[..., :3].astype(np.float32); L = q.mean(2, keepdims=True); v = np.clip((np.minimum(q[..., 0], q[..., 2]) - q[..., 1] - 2) / 6, 0, 1)[..., None]
+    d = (L + (q - L) * 1.75) * [.96, .86, 1.10] * (.70 if pc == 'hood' else .88); o = c.copy(); o[..., :3] = np.clip(q * (1 - v) + d * v, 0, 255); return o
+D.TONE = tone
 def pack(ps):
     """every part laid in its sheet, tallest first, each in the lowest place it fits (a skyline)"""
     for pc, (W_, H_) in D.SHEETS.items():
@@ -329,7 +335,7 @@ import shroudcloth; D.CLOTH, D.SETNAME, D.CLOTHXML = shroudcloth, 'necromancer',
 import necroparts
 if __name__ == '__main__':
     sys.modules['necroarmour'] = sys.modules['__main__']
-    if 'bake' in sys.argv: bake()
+    if 'bake' in sys.argv: bake(); import necrobracer; necrobracer.run(W)
     if 'textures' in sys.argv: D.textures()
     if 'nif' in sys.argv: D.nifs()
     if 'gnd' in sys.argv: D.gnd('necromancer')

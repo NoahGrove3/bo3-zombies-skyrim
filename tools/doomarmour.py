@@ -364,11 +364,12 @@ EMIT, PALE = '0.80,0.92,1.0', (196, 214, 232)                     # its light, a
 MATTE = None                                                      # (a set's own: how much of the shine each colour keeps)
 SETNAME = 'doomcaller'; CLOTHXML = 'DoomcallerCloak.xml'
 TXD = 'textures\\CurseOfAlduin\\armour\\doomcaller\\'
+TONE = None                                                # (a set's own last word on its colours, by sheet: tools/necroarmour.py)
 def textures():
     from PIL import Image; sys.argv = sys.argv[:1]; sys.path.insert(0, str(ROOT / 'tools')); from assets import write_dds_mips
     D = ROOT / 'assets/fx/Textures/CurseOfAlduin/armour' / SETNAME; D.mkdir(parents=True, exist_ok=True)
     for pc in SHEETS:
-        c = cv2.cvtColor(cv2.imread(str(W / f'{pc}_d.png'), -1), cv2.COLOR_BGRA2RGBA); n = cv2.cvtColor(cv2.imread(str(W / f'{pc}_n.png')), cv2.COLOR_BGR2RGB); L = cv2.GaussianBlur(c[..., :3].mean(2).astype(np.float32) / 255, (0, 0), 1); sp_ = np.clip(.12 + 1.15 * L, 0, .9); q_ = cv2.GaussianBlur(c[..., :3].astype(np.float32), (0, 0), 2); sp_ = sp_ * (1 - .88 * np.clip((q_[..., 2] - q_[..., 0] * 1.25 - 2) / 10, 0, 1)) if SETNAME == 'battlemage' else sp_ * MATTE(q_, pc) if MATTE else sp_; sp_ = (sp_ * 255).astype(np.uint8);   # (Dec 22, his game: the blue wool shone grey like wet leather)
+        c = cv2.cvtColor(cv2.imread(str(W / f'{pc}_d.png'), -1), cv2.COLOR_BGRA2RGBA); c = TONE(pc, c) if TONE else c; n = cv2.cvtColor(cv2.imread(str(W / f'{pc}_n.png')), cv2.COLOR_BGR2RGB); L = cv2.GaussianBlur(c[..., :3].mean(2).astype(np.float32) / 255, (0, 0), 1); sp_ = np.clip(.12 + 1.15 * L, 0, .9); q_ = cv2.GaussianBlur(c[..., :3].astype(np.float32), (0, 0), 2); sp_ = sp_ * (1 - .88 * np.clip((q_[..., 2] - q_[..., 0] * 1.25 - 2) / 10, 0, 1)) if SETNAME == 'battlemage' else sp_ * MATTE(q_, pc) if MATTE else sp_; sp_ = (sp_ * 255).astype(np.uint8);   # (Dec 22, his game: the blue wool shone grey like wet leather)
         cut = pc in ('cuirass', 'hood')
         write_dds_mips(Image.fromarray(c if cut else c[..., :3]), D / f'{pc}_d.dds', 'DXT5' if cut else 'DXT1'); write_dds_mips(Image.fromarray(np.dstack([n, sp_])), D / f'{pc}_n.dds', 'DXT5')
         r, e = [cv2.resize(cv2.imread(str(W / f'{pc}_{k}.png'), 0), None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA) for k in ('rune', 'edge')]

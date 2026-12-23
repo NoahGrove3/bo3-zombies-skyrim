@@ -711,7 +711,7 @@ namespace coa::Kit
 					return RE::BSVisit::BSVisitControl::kContinue;
 				}
 				if (path.find("\\armour\\necromancer\\") != std::string::npos) {   // (Dec 22, the Necromancer Set: its knotwork and the skull's eyes, and at Legendary its rims and hems, violet)
-					if (lp->emissiveColor && lp->emissiveMult > 0.01f) lp->emissiveMult = 1.7f * (0.5f + 0.5f * breath + 0.9f * flare), necro = true;
+					if (lp->emissiveColor && lp->emissiveMult > 0.01f) lp->emissiveMult = 1.05f * (0.55f + 0.45f * breath + 0.9f * flare), necro = true;
 					return RE::BSVisit::BSVisitControl::kContinue;
 				}
 				if (path.find("curseofalduin\\armour\\") == std::string::npos || !path.ends_with("_t3.dds")) return RE::BSVisit::BSVisitControl::kContinue;
