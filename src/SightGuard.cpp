@@ -33,6 +33,24 @@ namespace coa::SightGuard
 			}
 			static inline REL::Relocation<decltype(thunk)> func;
 		};
+		// one pair looked over. (The crash made again at will, Dec 23 10:51: the list had room for four watchers and held five, moved
+		// in memory while Skyrim stood in it - four summons and a horde fill it, and what a watcher does on seeing its target can add
+		// one more.) Room for more before it is walked: a watcher added then never moves the list
+		std::atomic<std::uint32_t> g_saved{ 0 };
+		struct Pair
+		{
+			static void thunk(RE::ActorKnowledge* a_k)
+			{
+				if (!a_k) return func(a_k);
+				auto&      l = a_k->listeners;
+				const auto cap = l.capacity();
+				if (!l.empty() && cap < l.size() + 12) l.reserve(l.size() + 24);
+				RE::NiPointer<RE::ActorKnowledge> keep(a_k);
+				func(a_k);
+				if (l.size() > cap) ++g_saved;   // (it would have moved)
+			}
+			static inline REL::Relocation<decltype(thunk)> func;
+		};
 	}
 	Turn::Turn()
 	{
@@ -60,13 +78,19 @@ namespace coa::SightGuard
 			logger::warn("sight guard: the sight job's call isn't where it was expected - no guard");
 			return;
 		}
+		// and in it the call for each pair (+0x2B)
+		const std::uintptr_t pat = want + 0x2B;
+		const auto*          pc = reinterpret_cast<const std::uint8_t*>(pat);
+		std::memcpy(&rel, pc + 1, 4);
+		const bool pair = pc[0] == 0xE8 && pat + 5 + static_cast<std::intptr_t>(rel) == REL::ID(42710).address();
 		SKSE::AllocTrampoline(512);  // (only the first call in the game sizes it: src/Events.cpp)
 		Look::func = SKSE::GetTrampoline().write_call<5>(at, Look::thunk);
+		if (pair) Pair::func = SKSE::GetTrampoline().write_call<5>(pat, Pair::thunk);
 		g_on = true;
-		logger::info("sight guard: on");
+		logger::info("sight guard: on{}", pair ? "" : " (each pair's call not found: turns only)");
 	}
 	std::string Report()
 	{
-		return fmt::format("sight guard: {} runs of the sight job, it waited for us {} times, we for it {}, gave up {}", g_runs.load(), g_theyWaited.load(), g_weWaited.load(), g_gaveUp.load());
+		return fmt::format("sight guard: {} runs of the sight job, it waited for us {} times, we for it {}, gave up {}; lists that would have moved under it: {}", g_runs.load(), g_theyWaited.load(), g_weWaited.load(), g_gaveUp.load(), g_saved.load());
 	}
 }
