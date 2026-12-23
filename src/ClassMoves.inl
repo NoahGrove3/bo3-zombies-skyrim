@@ -47,12 +47,8 @@ void DeathMark(RE::Actor* a_a)
 {
 	if (!a_a || a_a->IsDead()) return;
 	g_deathMark[a_a->GetFormID()] = g_necroClock + kMarkSecs;
-	{ const RE::NiPoint3 at = a_a->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }; Gun::Sfx(gen::Sound::sx_death_mark, &at, 0.7f, 0.2f); }   // (Dec 15)
 	Gun::MarkDebuff(a_a, Gun::kDebuffMark, kMarkSecs);   // (Dec 18: its own emblem, not the weakened)
-	// (Dec 13 on film: the Soulcaller's soulpurple lit the whole body bright pink-violet - a glowing figure) a thin dark-violet film with a
-	// cold rim, Skyrim's enchantment membrane (tools/gen_esp.py deathmark)
-	static auto* mark = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kDeathMarkShader, gen::kPlugin);
-	if (mark) a_a->ApplyEffectShader(mark, kMarkSecs);
+	Gun::NecroMarkOn(a_a, kMarkSecs);   // (Dec 22: three hooks of bone in its chest - src/NecroFx.inl)
 }
 // one marked soul torn out: the blow, the shadow wisp flying to you, your health back - and at Legendary a soul for the blade
 void SoulRip(RE::PlayerCharacter* a_p, RE::Actor* a_a, float a_pw, int a_t)
@@ -60,31 +56,8 @@ void SoulRip(RE::PlayerCharacter* a_p, RE::Actor* a_a, float a_pw, int a_t)
 	if (!a_p || !a_a) return;
 	Eggs::OnSoulRip(a_a);   // (Dec 16: the Ossuary's soul harvest)
 	g_deathMark.erase(a_a->GetFormID());
-	{ const RE::NiPoint3 at = a_a->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }; Gun::Sfx(gen::Sound::sx_soul_rip, &at, 0.85f, 0.12f); }   // (Dec 15)
-	// (its mark's film taken off with the soul)
-	static auto* mark = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kDeathMarkShader, gen::kPlugin);
-	if (mark)
-		if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
-			if (e && !e->finished && e->effectData == mark && e->target.get().get() == a_a) e->finished = true, e->lifetime = 0.0f;
-			return RE::BSContainer::ForEachResult::kContinue;
-		});
-	const RE::NiPoint3 from = Gun::FoeCentre(a_a);
+	Gun::NecroRipSoul(a_a);   // (Dec 22: its own soul dragged out of it and into the blade - before the blow, which may fell it)
 	Gun::HurtOne(a_a, kRipShare * a_pw);
-	Gun::Motes(6, a_a->GetPosition(), 0.35f, 0.8f);   // (fine void motes where the soul left it)
-	RE::NiPoint3 to = a_p->GetPosition() + RE::NiPoint3{ 0, 0, 95.0f };
-	RE::NiPoint3 d = to - from;
-	const float dist = d.Length();
-	if (dist > 30.0f) {
-		d.Unitize();
-		Gun::SlashSpec sl;
-		sl.model = "CurseOfAlduin\\fx\\necro_wisp.nif";
-		sl.trail = "CurseOfAlduin\\fx\\necro_wisptrail.nif", sl.trailEvery = 26.0f, sl.trailScale = 1.0f;
-		sl.from = from, sl.dir = d, sl.keepFrom = true, sl.roll = 0.0f;
-		sl.speed = 650.0f, sl.range = std::max(60.0f, dist - 20.0f), sl.radius = 1.0f;   // (Dec 13 on film: at 1100 it was gone in a tenth of a second)
-		sl.bolt = true, sl.stopOnHit = false, sl.throughWorld = true;
-		sl.scale = 1.0f, sl.damage = 0.0f, sl.share = 0.0f, sl.shatter = 0.0f;
-		Gun::Slash(sl);
-	}
 	if (auto* av = a_p->AsActorValueOwner()) {
 		const float maxHp = av->GetPermanentActorValue(RE::ActorValue::kHealth);
 		const float missing = std::max(0.0f, maxHp - av->GetActorValue(RE::ActorValue::kHealth));
@@ -669,6 +642,7 @@ void MovesTick(float a_dt)
 {
 	g_necroClock += a_dt;
 	if (g_fedT > 0.0f) g_fedT = std::max(0.0f, g_fedT - a_dt);
+	Gun::NecroFedOn(g_fedT > 0.0f);
 	if (static float sweep = 0; (sweep += a_dt) > 2.0f) { sweep = 0; std::erase_if(g_deathMark, [](const auto& e) { return e.second <= g_necroClock; }); }
 	if (g_familiarT > 0.0f) g_familiarT = std::max(0.0f, g_familiarT - a_dt);
 	auto* p = RE::PlayerCharacter::GetSingleton();

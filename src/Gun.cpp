@@ -4294,7 +4294,6 @@ namespace coa
 		void RedStrikeImpl(const RE::NiPoint3& a_at);
 		void RedBeamImpl(const RE::NiPoint3& a_at, bool a_great);
 		void SoulFallImpl(const RE::NiPoint3& a_at, float a_secs);
-		void RedBeam(const RE::NiPoint3& a_at, bool a_great) { RedBeamImpl(a_at, a_great); }
 		void RedStrike(const RE::NiPoint3& a_at) { RedStrikeImpl(a_at); }
 		void SoulFall(const RE::NiPoint3& a_at, float a_secs) { SoulFallImpl(a_at, a_secs); }
 		void Knock(RE::Actor* a_a, float a_mag) { if (a_a && !a_a->IsDead()) Stagger(a_a, a_mag); }
@@ -4324,6 +4323,7 @@ namespace coa
 #include "MageFx.inl"
 #include "DoomFx.inl"
 #include "MageSpells.inl"
+#include "NecroFx.inl"
 		void FireCyclone(const RE::NiPoint3& a_from, const RE::NiPoint3& a_fwd, float a_dist, float a_life, float a_share,
 			std::function<void(RE::Actor*)> a_touch, std::function<void(const RE::NiPoint3&)> a_burst)
 		{
@@ -5627,98 +5627,8 @@ namespace coa
 			Motes(5, a_at, 0.6f, 1.4f);
 			Audio::AtPoint(gen::Sound::hit_stormcaller, a_at, 0.0f, 0.7f);
 		}
-		// (Noah: "I want the normal enemies to be the sunbeam from the sky animation that we made ... but painted red instead of
-		// gold") the Sky Beam's bolt of light dropping out of the sky, its burst, its pillar and rising motes - all red, and kept
-		// small and short so a crowd of arrivals stays readable; about 0.4 s from the call to the strike (kRedBeamFall)
-		// (Noah: "remove the red explosion ... it should just be the beam that falls from the sky, and make it fall slower" - then,
-		// his clip: "it's not the beam. It's just an orb" and it "disappears before it hits the ground") a true beam: a thin
-		// column of red light whose tip drives down out of the sky to the ground over kRedBeamFall (eased: quick, then slowing
-		// as it nears), held a moment as the body appears in it, then gone - no burst, no ring
-		// (Noah: "It worked when we first added it. Can you go back to that ... But just remove the explosions when the beam is
-		// hitting the ground") the first red Sky Beam again: its bolt of light dropping out of the sky onto the point (through
-		// anything, the way the meteors fall), its pillar standing a moment and the motes rising - no burst where it lands
-		// (Noah: "remove the summon circle at the base of the red beam ... I just want it to be the light. The light should take 1
-		// second before it touches the ground coming from the sky. And then after it touches the ground for 1 second, the enemy
-		// will spawn and the beam should disappear from the ground to the sky in the last second. So in total, a 3-second
-		// animation time") the red light of the College's fire pillar alone (its coals, ground plane and swirling arms hidden,
-		// fxmap.ini red_beam.nif), upright and still: let down out of the sky over a second, standing a second, drawn back up
-		// over the last; Director brings the body out at 2 s
-		struct RedColumn { WorldFx fx; RE::NiPoint3 at; float t = 0; bool landed = false; float h = -1; WorldFx ground; bool great = false; bool rising = false; };
-		std::vector<RedColumn> g_redCols;
-		constexpr float kRedDrop = 0.4f, kRedStand = 1.0f, kRedLift = 2.5f,   // (Dec 17, 16:51: "come down a lot faster ... then slowly rise up"; 17:29: "slow it down a little bit")
-		                 kRedHigh = 1800.0f, kRedSize = 1.0f;   // (Dec 17: his night-beam picture - tools/trialpieces.py build_beam - at its own size)
-		void RedBeamImpl(const RE::NiPoint3& a_at, bool a_great)
-		{
-			if (g_redCols.size() >= 40) return;
-			// (Dec 17, round 3: his picture's beam - forked lightning up it, dark red smoke round it, its foot soft so it never shows a
-			// hard cut as it is drawn back up; the ground's cracks a model of their own that stays on the ground)
-			RedColumn c{ WorldFx(a_great ? "CurseOfAlduin\\fx\\night_beam.nif" : "CurseOfAlduin\\fx\\night_beam_green.nif"), a_at };
-			c.great = a_great;
-			if (!c.fx.ok) { if (static int n = 0; n++ < 4) logger::warn("redbeam: night_beam.nif has no look"); return; }
-			g_redCols.push_back(std::move(c));
-			// (Noah, Dec 3: "I want to change the enemy spawn sound effect to something more subtle" - his pick: the same sound, subtle) it
-			// was heard at full in your ears from every beam, wherever it fell, stacking as a wave came down: now from where the beam lands
-			// - soft nearby, fading to nothing by 40 m - and never two at once (one a second and a half at most)
-			if (auto* pl = RE::PlayerCharacter::GetSingleton()) {
-				static auto lastBeam = std::chrono::steady_clock::now() - std::chrono::seconds(10);
-				const float d = pl->GetPosition().GetDistance(a_at);
-				const float v = 0.35f * std::clamp(1.0f - (d - 400.0f) / 2400.0f, 0.0f, 1.0f);
-				if (v > 0.04f && std::chrono::steady_clock::now() - lastBeam > std::chrono::milliseconds(1500)) {
-					lastBeam = std::chrono::steady_clock::now();
-					Audio::Mine(gen::Sound::sx_beam_descend, a_at, v / std::clamp(1.0f - (d - 350.0f) / 2400.0f, 0.25f, 1.0f));   // (Mine's own fall-off undone: ours instead)
-				}
-			}
-			if (static int n = 0; n++ < 12) logger::info("redbeam: the red light comes down at ({:.0f},{:.0f},{:.0f})", a_at.x, a_at.y, a_at.z);
-		}
-		void TickRedColumns(float a_delta)
-		{
-			if (g_redCols.empty()) return;
-			static const RE::NiMatrix3 upright;
-			for (auto& c : g_redCols) {
-				c.t += a_delta;
-				float up = 0.0f;
-				RE::NiMatrix3 m = upright;
-				if (c.t < kRedDrop) {
-					const float f = c.t / kRedDrop;
-					up = kRedHigh * (1.0f - f) * (1.0f - f);   // (falling faster as it nears the ground)
-				} else if (c.t > kRedDrop + kRedStand) {
-					// (Noah: "instead of the beam as a whole lifting itself back up into the sky, can we make it stay at the ground
-					// level, but the bottom of the beam closes in on the top of the beam") its top held where it is, its foot drawn
-					// up into it: the column squeezed upward along its height alone
-					if (c.h < 0) {
-						c.h = 1800.0f;
-						if (auto* o = c.fx.Obj()) c.h = std::clamp(o->worldBound.center.z + o->worldBound.radius - c.at.z, 200.0f, 6000.0f);
-					}
-					const float f = std::min(1.0f, (c.t - kRedDrop - kRedStand) / kRedLift);
-					const float k = std::max(0.002f, 1.0f - f * f * (3.0f - 2.0f * f));
-					m.entry[2][2] = k;
-					up = c.h * (1.0f - k);
-				}
-				if (!c.landed && c.t >= kRedDrop) {
-					c.landed = true;
-					c.ground = WorldFx(c.great ? "CurseOfAlduin\\fx\\night_beam_ground.nif" : "CurseOfAlduin\\fx\\night_beam_ground_green.nif");
-					// (Noah: "give them like a beam impact sound effect that's not loud, very subtle") - (Dec 19) its own strike, made for
-					// him with ElevenLabs: the green's light, the red's (an elite's or a boss's) heavier
-					Audio::AtPoint(c.great ? gen::Sound::beam_strike_heavy : gen::Sound::beam_strike, c.at, 0.0f, c.great ? 0.5f : 0.3f);
-				}
-				if (!c.rising && c.t > kRedDrop + kRedStand) {   // (Dec 19) the slow lift back into the sky, soft - one at a time
-					c.rising = true;
-					static auto lastRise = std::chrono::steady_clock::now() - std::chrono::seconds(10);
-					auto* pl = RE::PlayerCharacter::GetSingleton();
-					if (pl && pl->GetPosition().GetDistance(c.at) < 2400.0f && std::chrono::steady_clock::now() - lastRise > std::chrono::milliseconds(1500)) {
-						lastRise = std::chrono::steady_clock::now();
-						Audio::AtPoint(gen::Sound::beam_rise, c.at + RE::NiPoint3{ 0, 0, 300.0f }, 0.0f, 0.2f);
-					}
-				}
-				c.fx.Place(c.at + RE::NiPoint3{ 0, 0, up }, m, kRedSize);
-				if (c.landed && c.ground.ok) {   // (its cracks close in on the middle as the column is drawn up)
-					const float g = c.t > kRedDrop + kRedStand ? std::max(0.05f, 1.0f - (c.t - kRedDrop - kRedStand) / kRedLift) : 1.0f;
-					c.ground.Place(c.at, upright, kRedSize * (0.3f + 0.7f * g));
-				}
-			}
-			for (auto& c : g_redCols) if (c.t >= kRedDrop + kRedStand + kRedLift) c.fx.Detach(), c.ground.Detach();
-			std::erase_if(g_redCols, [](const RedColumn& c) { return c.t >= kRedDrop + kRedStand + kRedLift; });
-		}
+		// (Dec 22, 22:09, his "All approved") the night's dead come by the cursed portal now: src/NecroFx.inl OpenPortal
+
 
 		struct SoulFallFx { RE::NiPoint3 from, to, last; float t = 0, dur = 0.7f, ember = 0; };
 		std::vector<SoulFallFx> g_soulFalls;
@@ -5802,7 +5712,6 @@ namespace coa
 			TickStorm(a_delta);
 			TickChains(a_delta);
 			TickSoulFalls(a_delta);
-			TickRedColumns(a_delta);
 			Props::TickGauntlet(a_delta);
 			Props::TickFang(a_delta);
 			TickZones(a_delta);
@@ -5858,6 +5767,7 @@ namespace coa
 			TickGrows(a_delta);
 			TickLights(a_delta), TickStones(a_delta);
 			TickDoom(a_delta);
+			TickNecroFx(a_delta);
 			TickOrbits(a_delta);
 			TickCyclones(a_delta);
 			TickLightOrb(a_delta);

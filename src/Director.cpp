@@ -789,7 +789,7 @@ namespace coa
 			// (an elite lost its portal and the portal's warning with it) it still announces itself as it claws up
 			if (g_elites.contains(a_a->GetFormID())) Forms::PlayAt(gen::Sound::champ_telegraph, a_a);
 		}
-		constexpr float    kRiseDepth = 115.0f, kRiseTime = 1.5f, kSoulFallSecs = 0.8f, kRedBeamFall = 1.4f;   // (Dec 17: the beam strikes in 0.4 s; the dead show a second after)   // (Noah: "make the enemy spawn in a second after the beam touches the ground" - it lands 1 s after the call; 3 s in all)
+		constexpr float    kRiseDepth = 115.0f, kRiseTime = 1.5f, kSoulFallSecs = 0.8f, kRedBeamFall = 0.62f;   // (Dec 22: it steps out of its portal 0.62 s after the tear begins)   // (Dec 17: the beam strikes in 0.4 s; the dead show a second after)   // (Noah: "make the enemy spawn in a second after the beam touches the ground" - it lands 1 s after the call; 3 s in all)
 		void StartRise(RE::Actor* a_actor, RE::PlayerCharacter* a_player)
 		{
 			if (!a_actor || g_risers.size() > 40) {
@@ -960,8 +960,8 @@ namespace coa
 					if (r.anim == 4 && !r.struck && r.t >= r.delay) {
 						r.struck = true;
 						const bool great = Director::IsBoss(a.get()) || g_elites.contains(a->GetFormID());
-						Gun::RedBeam({ a->GetPositionX(), a->GetPositionY(), r.floorZ }, great);
-						if (static int told = 0; told++ < 20) logger::info("riser: {:08X} {} arrives in a red beam at ({:.0f},{:.0f},{:.0f})", a->GetFormID(), a->GetName(), a->GetPositionX(), a->GetPositionY(), r.floorZ);
+						if (auto* pc = RE::PlayerCharacter::GetSingleton()) Gun::OpenPortal({ a->GetPositionX(), a->GetPositionY(), r.floorZ }, pc->GetPosition(), great);   // (Dec 22: the cursed portal, its mouth toward you)
+						if (static int told = 0; told++ < 20) logger::info("riser: {:08X} {} arrives by a portal at ({:.0f},{:.0f},{:.0f})", a->GetFormID(), a->GetName(), a->GetPositionX(), a->GetPositionY(), r.floorZ);
 					}
 					const float shows = r.anim == 4 ? r.delay + kRedBeamFall : r.delay + 0.05f;
 					if (((r.anim == 5 || r.struck) && r.t >= shows) || a->IsDead()) {
@@ -988,7 +988,7 @@ namespace coa
 				}
 				if (r.anim == 9) {  // risen: for two seconds more, anyone found sunk under the floor is set back on it
 					if (r.faded) {   // (fading in: unseen for the first 0.15 s - its move made - then to whole over 0.6 s)
-						const float al = std::clamp((r.t - r.delay) / 0.6f, 0.0f, 1.0f);
+						const float al = std::clamp((r.t - r.delay) / (r.beamed ? 0.28f : 0.6f), 0.0f, 1.0f);
 						a->SetAlpha(a->IsDead() ? 1.0f : al * al * (3.0f - 2.0f * al));
 						if (al >= 1.0f || a->IsDead()) r.faded = false;
 					}

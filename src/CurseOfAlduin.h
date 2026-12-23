@@ -1096,7 +1096,14 @@ namespace coa
 		void                  QueueFx(std::string a_path, const RE::NiPoint3& a_at, float a_scale, float a_delay, float a_life, bool a_flat);   // one of our effect models (or its effects-map stand-ins) set off at a point   // a cyclone of an element carried along the ground (FireCyclone's, any look)
 		void                  FireCyclone(const RE::NiPoint3& a_from, const RE::NiPoint3& a_fwd, float a_dist, float a_life, float a_share, std::function<void(RE::Actor*)> a_touch, std::function<void(const RE::NiPoint3&)> a_burst);  // a tornado of violet fire carried along the ground
 		void                  RedStrike(const RE::NiPoint3& a_at);                 // (elites and bosses arrive) a blood-red bolt of lightning onto the ground
-		void                  RedBeam(const RE::NiPoint3& a_at, bool a_great = false);   // (the night's dead arrive) the night beam - dark green, red for elites and bosses
+		// (Dec 22, src/NecroFx.inl) the cursed portal each of the night's dead arrives by (red and bigger for elites and bosses), and the Necromancer's moves, as approved
+		bool                  OpenPortal(const RE::NiPoint3& a_at, const RE::NiPoint3& a_toward, bool a_great);
+		void                  NecroMarkOn(RE::Actor* a_a, float a_secs);   // Death Mark's three hooks, for so long
+		void                  NecroMarkOff(RE::Actor* a_a);
+		void                  NecroRipSoul(RE::Actor* a_a);   // its soul wrenched out and into the scythe
+		void                  NecroFedOn(bool a_on);   // the Soul-fed Blade alight (told every frame)
+		void                  GraveRise(const RE::NiPoint3& a_at, float a_size, std::function<RE::Actor*()> a_who);   // a summon climbs out of the split ground
+		void                  NecroFxReset();
 		void                  SoulFall(const RE::NiPoint3& a_at, float a_secs);    // (elites and bosses arrive) a red falling star from the sky, landing in a_secs
 		void                  LightningArc(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_delay);  // a bolt of lightning between two points  // a meteor of ours (tools/meteorfx.py) falling from high above onto a point
 		void                  PurpleFire(const RE::NiPoint3& a_at, float a_scale, float a_delay, float a_life);

@@ -3116,6 +3116,19 @@
   "LIGH:fx_fire": "0x79f",
   "LIGH:fx_frost": "0x7a0",
   "LIGH:fx_shock": "0x7a1",
-  "LIGH:fx_sun": "0x7a2"
+  "LIGH:fx_sun": "0x7a2",
+  "LIGH:fx_curse": "0x7a3",
+  "LIGH:fx_blood": "0x7a4",
+  "SNDR:sx_nc_mark": "0x7a5",
+  "SNDR:sx_nc_rip": "0x7a6",
+  "SNDR:sx_nc_drink": "0x7a7",
+  "SNDR:sx_nc_fed": "0x7a8",
+  "SNDR:sx_nc_burn_loop": "0x7a9",
+  "SNDR:sx_nc_grave": "0x7aa",
+  "SNDR:sx_portal_open": "0x7ab",
+  "SNDR:sx_portal_breath": "0x7ac",
+  "SNDR:sx_portal_snap": "0x7ad",
+  "SNDR:sx_portal_open_great": "0x7ae",
+  "SNDR:sx_portal_snap_great": "0x7af"
  }
 }

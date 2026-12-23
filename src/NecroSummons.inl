@@ -100,8 +100,10 @@ bool NecroCast(RE::FormID a_spell)
 	for (int i = 0; i < want; ++i) {
 		const float yaw = p->GetAngleZ() + 1.5708f, s = want > 1 ? (i ? 90.0f : -90.0f) : 0.0f;
 		const RE::NiPoint3 to = at + RE::NiPoint3{ std::sin(yaw) * s, std::cos(yaw) * s, 0 };
-		Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", to, 1.1f, 0.0f, 2.2f, true);
-		Tasks::Later(0.6f, [k, t, to] {
+		// (Dec 22, 22:09, approved) no portal now: the ground splits and it climbs out (src/NecroFx.inl GraveRise)
+		auto who = std::make_shared<RE::ActorHandle>();
+		Gun::GraveRise(to, 1.0f, [who] { return who->get().get(); });
+		Tasks::Later(0.15f, [k, t, to, who] {
 			auto* pc = RE::PlayerCharacter::GetSingleton();
 			if (!pc || pc->IsDead() || !pc->Is3DLoaded() || pc->GetPosition().GetDistance(to) > 6000.0f) return;   // (gone through a door meanwhile)
 			std::erase_if(g_necro, [](const NecroUp& u) { auto a = u.who.get(); return !a || a->IsDead() || a->IsDisabled(); });
@@ -111,7 +113,7 @@ bool NecroCast(RE::FormID a_spell)
 				if (auto a = g_necro.front().who.get()) EndThrall(a.get());
 				g_necro.erase(g_necro.begin());
 			}
-			NecroRaise(pc, k, t, to);
+			if (auto* a = NecroRaise(pc, k, t, to)) *who = a->GetHandle();
 		});
 	}
 	logger::info("necromancer: {} (tier {}) - {} up", kNecroName[k], t, g_necro.size());

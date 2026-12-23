@@ -18195,6 +18195,211 @@
    "atten": 0,
    "loop": false,
    "use": "(Dec 22, approved with its clip) the blast"
+  },
+  {
+   "id": "sx_nc_mark",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_nc_mark",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_mark_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_mark_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_mark_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Death Mark: the hooks bite in"
+  },
+  {
+   "id": "sx_nc_rip",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_nc_rip",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_rip_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_rip_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_rip_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) Soul Rip: the soul torn out"
+  },
+  {
+   "id": "sx_nc_drink",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_nc_drink",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_drink_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_drink_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_drink_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) the blade drinks it"
+  },
+  {
+   "id": "sx_nc_fed",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_nc_fed",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_fed.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_fed.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) the Soul-fed Blade catches"
+  },
+  {
+   "id": "sx_nc_burn_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_nc_burn_loop",
+   "verify": [],
+   "space": "2d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_burn.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_burn.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 22, approved with its clip) it burns"
+  },
+  {
+   "id": "sx_nc_grave",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_nc_grave",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_grave_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_grave_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\necro_grave_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) a summon climbs out of the ground"
+  },
+  {
+   "id": "sx_portal_open",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_portal_open",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\portal_open_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\portal_open_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\portal_open_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) the cursed portal tears open"
+  },
+  {
+   "id": "sx_portal_breath",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_portal_breath",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\portal_breath_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\portal_breath_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\portal_breath_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) it breathes"
+  },
+  {
+   "id": "sx_portal_snap",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_portal_snap",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\portal_snap_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\portal_snap_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\portal_snap_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) it snaps shut"
+  },
+  {
+   "id": "sx_portal_open_great",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_portal_open_great",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\portal_open_great.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\portal_open_great.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) an elite's or a boss's opens"
+  },
+  {
+   "id": "sx_portal_snap_great",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_portal_snap_great",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\portal_snap_great.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\portal_snap_great.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 22, approved with its clip) and shuts"
   }
  ]
 }

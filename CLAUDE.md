@@ -1822,4 +1822,6 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   on a 4096 sheet (tools/embercloak.py, fx/embercloak.nif; flown by src/Gun.cpp TickLightOrb: slower, calmer, none before your eyes in first person); the class sets' cloth physics **approved**.
   The Necromancer's scythe moves remade, previews only (tools/necrospells.py, necrosounds.py): Death Mark three bone hooks in the chest bound by a soul thread; Soul Rip the dead one's own soul dragged out of its body into the
   blade; Soul-fed Blade ghost fire over the scythe's whole blade; the summons climb out of the split ground in place of Skyrim's portal - waiting on his Keep.
+  (Dec 22, 22:09) "1. Dragonborn Cloak is approved. 2. all approved. 3. B 4. All approved." - the ember cloak, Death Mark, Soul Rip, Soul-fed Blade, the summons' rise and the cursed portal **approved** (the game must match the
+  clips); the Necromancer's armour **B** (references/necromancer/armor_front_b.png: blackened iron with burial knotwork, a collar of rib bones, a horned skull shoulder, torn violet shroud cloth, a ragged cloak).
 

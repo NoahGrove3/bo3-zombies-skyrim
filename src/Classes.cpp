@@ -1982,6 +1982,7 @@ namespace coa::Classes
 		// faction, in yours; when its time is up it crumbles back into the dark
 		static auto* PlayerFaction() { static auto* f = RE::TESForm::LookupByID<RE::TESFaction>(0x00000DB1); return f; }
 #include "WyrmHorn.inl"
+		bool IsBonelordUp(RE::Actor* a_a);   // (one of the Bone Colossi: up out of its own grave)
 		bool IsNecroUp(RE::Actor* a_a);   // (NecroSummons.inl: one of the Necromancer's six)
 		void EndThrall(RE::Actor* a)
 		{
@@ -2102,7 +2103,7 @@ namespace coa::Classes
 				}
 				auto open = [](RE::Actor* a) {
 					if (!a || a->IsDead() || a->IsDisabled() || !a->Is3DLoaded() || !seen.insert(a->GetFormID()).second) return;
-					if (!IsNecroUp(a)) Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", a->GetPosition(), 1.1f, 0.0f, 2.0f, true);   // (Dec 21: the six came out of theirs already)
+					if (!IsNecroUp(a) && !IsBonelordUp(a)) Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", a->GetPosition(), 1.1f, 0.0f, 2.0f, true);   // (Dec 21: the six came out of theirs already)
 					std::string n = a->GetName() ? a->GetName() : "";
 					for (auto& ch : n) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
 					auto has = [&](const char* w) { return n.find(w) != std::string::npos; };
@@ -5445,6 +5446,7 @@ namespace coa::Classes
 		// (Noah: "Each wolf needs one enemy you've killed while gathering souls") the cast held, its beam tears at the dead along
 		// your aim; each of them that dies while you still hold it gives a soul (up to 8), shown under the crosshair
 		std::vector<std::pair<RE::ActorHandle, float>> g_soulWolves;   // the pride: seconds since each was called
+		bool IsBonelordUp(RE::Actor* a_a) { return a_a && std::ranges::any_of(g_soulWolves, [a_a](const auto& w) { return w.first.get().get() == a_a; }); }
 		int g_soulPending = 0;   // a cat let go and about to be made
 		// (Dec 16, his: "this wonder should also allow 2 Bonelords at once if using the summon spell bonelord but only 1 max if not from
 		// the wonder") the ones the Necromancer's Bonelord spell raised: one of those beside the greatblade's own one
@@ -5584,13 +5586,15 @@ namespace coa::Classes
 			// first, and the cat steps out of it as it turns
 			// (Noah, Nov 27 test: "no purple spawn portal for the cat" - set off as a burst with no lifetime, it was gone the frame it came)
 			// laid on the ground for 2.5 s with its own animation set going
-			Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", at, 1.3f, 0.0f, 2.5f, true);
+			auto who = std::make_shared<RE::ActorHandle>();
+			Gun::GraveRise(at, 1.8f, [who] { return who->get().get(); });   // (Dec 22: out of the split ground, as the six)
 			Gun::BlastSound("giantslam", at, 0.8f);   // (the Bonelord heaves up out of the ground)
-			Tasks::Later(0.7f, [base, at, hp, dmg, a_spell] {
+			Tasks::Later(0.15f, [base, at, hp, dmg, a_spell, who] {
 				if (!a_spell) g_soulPending = std::max(0, g_soulPending - 1);
 				auto* pc = RE::PlayerCharacter::GetSingleton();
 				if (!pc || pc->IsDead()) return;
 				if (auto* c = RaiseAlly(pc, base, at, kCatSecs, hp, 12)) {
+					*who = c->GetHandle();
 					c->SetScale(kCatScale);
 					c->AsActorValueOwner()->SetActorValue(RE::ActorValue::kAttackDamageMult, kCatStrength);   // (its own blows, three times their weight)
 					g_soulWolves.push_back({ c->GetHandle(), 0.0f });

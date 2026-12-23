@@ -518,7 +518,7 @@ namespace coa
 				}
 				at += RE::NiPoint3{ std::sin(yaw) * 450.0f, std::cos(yaw) * 450.0f, 0.0f };
 				if (const auto g = Director::GroundUnder(player->GetParentCell(), at + RE::NiPoint3{ 0, 0, 300.0f })) at.z = *g;
-				Gun::RedBeam(at);
+				Gun::OpenPortal(at, RE::PlayerCharacter::GetSingleton()->GetPosition(), std::rand() % 4 == 0);
 				logger::info("dev: beamtest at ({:.0f},{:.0f},{:.0f})", at.x, at.y, at.z);
 			} else if (cmd == "priest" && player) {  // priest [town index]: that city's Dragon Priest rises 900 before you (trailer filming; default Markarth)
 				int t = 4;

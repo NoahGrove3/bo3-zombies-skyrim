@@ -381,6 +381,7 @@ void TickDoomcaller(float a_delta)
 			g_doom = DoomState{};
 			g_shoutOn.clear();
 			Gun::DoomReset();
+			Gun::NecroFxReset();
 			Director::LoseYou(false);
 			if (p) if (auto* av = p->AsActorValueOwner(); av->GetActorValue(RE::ActorValue::kInvisibility) == 1.0f) av->SetActorValue(RE::ActorValue::kInvisibility, 0.0f);
 		}
