@@ -187,7 +187,9 @@ def paint(p):
 D.paint = paint
 def grade(c):
     """his colours kept - midnight blue, old gold, dark steel - a little deeper, since Skyrim lights them brighter than the pictures were"""
-    c = np.clip(c, 0, 1); L = L_(c)[..., None]; return np.clip(c * (.74 + .24 * np.clip(L * 1.6, 0, 1)), 0, 1)
+    c = np.clip(c, 0, 1); L = L_(c)[..., None]; o = np.clip(c * (.74 + .24 * np.clip(L * 1.6, 0, 1)), 0, 1)
+    # (Dec 22, his game: the robe read as plain black) the blue cloth, and only that, lifted to a midnight blue you can see by day and by torchlight (c is blue first)
+    b = np.clip((c[..., :1] - c[..., 2:3] * 1.12) / .03, 0, 1) * np.clip((.30 - L) / .10, 0, 1); return np.clip(o * (1 - b) + (o * [1.50, 1.28, 1.12] + [.010, .005, .002]) * b, 0, 1)
 D.grade = grade
 D.SHEETS = {'cuirass': (4096, 4096), 'gauntlets': (2048, 2048), 'boots': (2048, 2560)}
 D.PLACE = dict(robe=(4, 4), cowl=(2816, 4), tunic=(2816, 716), collar=(2816, 1818), buckle=(2816, 2080), star=(3328, 2080), brooch=(2816, 2342), sleeve=(4, 2316), legs=(1216, 2316), tasset=(1928, 2316), panel=(2360, 2602), plate1=(4, 3228), plate2=(776, 3228), plate3=(1548, 3360))
@@ -207,7 +209,7 @@ def shape(name, V, sex='m', wt=1.):
 D.shape = shape
 D.GROUP = dict(robe='Robe', star='Star', cowl='Cloth', collar='Cloth', sleeve='Sleeve', sleeve_r='Sleeve', panel='Panel', panel_r='Panel')
 import robecloth; D.CLOTH, D.SETNAME, D.CLOTHXML = robecloth, 'battlemage', 'BattlemageRobe.xml'
-D.EMIT, D.PALE = '0.34,0.62,1.0', (150, 190, 236)                          # (Tier I: "its runes and stars glow blue")
+D.EMIT, D.PALE = '0.34,0.62,1.0', (84, 142, 232)                          # (Tier I: "its runes and stars glow blue")
 _weigh = D.Rig.weigh
 def weigh(s, part, V):
     n = part['name'].replace('_r', ''); as_ = lambda src, nm='x': _weigh(s, dict(part, src=src, name=nm), V)
@@ -220,7 +222,7 @@ def weigh(s, part, V):
     return _weigh(s, part, V)
 D.Rig.weigh = weigh
 if __name__ == '__main__':
-    if 'bake' in sys.argv: D.bake()
+    if 'bake' in sys.argv: D.bake(); import magebracer; magebracer.run(W)
     if 'gnd' in sys.argv: D.gnd('battlemage')
     if 'mist' in sys.argv:                                                      # (Tier II: "blue mist + fine sparks off the robe") feet at the origin, facing +y; pushed along by src/DoomFx.inl SetMist
         import robecloth as K_; from doommoves import sysd, psys; r = np.random.default_rng(21); z_ = 18 + 84 * r.random(700) ** 1.5; q_ = r.uniform(-1, 1, 700); P_ = np.array([K_.at(a, b) for a, b in zip(q_, z_)]); P_[:, :2] *= 1.05

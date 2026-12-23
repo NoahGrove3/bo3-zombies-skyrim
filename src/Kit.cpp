@@ -706,7 +706,7 @@ namespace coa::Kit
 					return RE::BSVisit::BSVisitControl::kContinue;
 				}
 				if (path.find("\\armour\\battlemage\\") != std::string::npos) {   // (Dec 22, the Battle-mage Set: its runes and stars, and at Legendary its edges, blue - calm, brighter as a spell is cast)
-					if (lp->emissiveColor && lp->emissiveMult > 0.01f) lp->emissiveMult = 1.7f * (0.55f + 0.45f * breath + 0.9f * flare), mage = true;
+					if (lp->emissiveColor && lp->emissiveMult > 0.01f) lp->emissiveMult = 1.15f * (0.55f + 0.45f * breath + 0.9f * flare), mage = true;
 					return RE::BSVisit::BSVisitControl::kContinue;
 				}
 				if (path.find("curseofalduin\\armour\\") == std::string::npos || !path.ends_with("_t3.dds")) return RE::BSVisit::BSVisitControl::kContinue;
