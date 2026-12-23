@@ -51,3 +51,13 @@ Asked Dec 22: remake the ones he chose Skyrim's art for?; new armour for the thr
 - Portals with a handful each (src/Director.cpp Gate/JoinGate/Squad): build 051aee4 installed. Only the first seconds of one night seen: a portal opened for ONE and one came out. Next: film a wave in Riverwood, check three to five share a portal (log "riser: ... opens a portal ... N to come", "steps out of portal"), then show him the clip.
 - Waiting on his answers: the Necromancer armour, Soul Rip on the just-dead (A/B), Pack Leader Mead (A/B/C). Then the Alchemist.
 - The log at closing: four portals in a row opened for ONE each (two at the same spot) - the grouping does not work yet. Find why the squad's size or BesideSpot/JoinGate gives one (log the size, room and each refusal).
+
+## Dec 23, late morning - portals, summon slots, and three crashes
+- Handfuls through one portal: seen working in his game (3-5 a portal; quest and trial dead too). "One per portal" last night was a wrong test - Riverwood was a freed city in that save. Clip sent.
+- Summon slots by tier seen in the log (1 / 2 / 3 / 4); Pack Leader Mead's 5th not tried in game. Soul Rip on the just-dead: souls taken in the log (2, 1, 1), not looked at on film.
+- **The summon crash (09:46, 10:30, made at will in 27 s at 10:51):** Skyrim's sight job (function id 42710) walks a pair's list of watchers; a fifth watcher added meanwhile moved the list (it had room for four).
+  src/SightGuard.cpp gives each list room before it is walked. Same stress after it: 281 s and 130 s with no crash of that kind. Test: D:\un_tmp\stress.sh <secs> (portals + wolves over and over).
+- **The put-away crash (11:19, 11:24, the stress test's own clear-up):** Precision settles a blow a frame late; one put away by then has no process. src/PrecisionHits.cpp calls such blows off through Precision's own interface.
+- load2.sh now stops when no save came up (a `tp` at the main menu starts a new game; it wrote one checkpoint, moved to My Games\...\_to_delete\stray_dec23).
+- Dev: `bytes <rva> <len>` (the running game's code, for reading a crash), `sight` (the guard's counts); the crash log says what our frame was at and what the registers' records held.
+- Alchemist armour designs A and B (references/alchemist/armor_sheet_a / _b.png) sent, waiting on his pick.
