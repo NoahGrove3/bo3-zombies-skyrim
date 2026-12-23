@@ -338,7 +338,7 @@ void TickDefend(RE::PlayerCharacter* a_p, int a_z, int a_kind, const RE::NiPoint
 			if (!a || !goal) continue;
 			const auto ap = a->GetPosition();
 			if (Flat(ap, a_c) > 260.0f && ap.GetDistance(pp) > 320.0f) {
-				if (a->IsInCombat()) a->StopCombat();
+				if (a->IsInCombat()) EndCombat(a);
 				PathTo(a.get(), goal.get());
 			}
 		}
@@ -665,7 +665,7 @@ void TickMarked(RE::PlayerCharacter* a_p, int a_z, int a_kind, const RE::NiPoint
 	if ((R.pathT -= a_dt) <= 0.0f) {
 		R.pathT = 2.5f;
 		if (ap.GetDistance(pp) > 260.0f) {
-			if (a->IsInCombat()) a->StopCombat();
+			if (a->IsInCombat()) EndCombat(a);
 			if (auto g = R.mark.get()) PathTo(a.get(), g.get());
 		}
 	}

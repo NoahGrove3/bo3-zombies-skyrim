@@ -5440,7 +5440,7 @@ namespace coa
 						Director::Web(f->GetPosition(), 45.0f, 6.0f, 60.0f, false);
 						ForAWhile(f, RE::ActorValue::kAttackDamageMult, -0.6f, 6.0f);
 						if (auto* fx = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kHallGhostShader, gen::kPlugin)) f->ApplyEffectShader(fx, 6.0f);
-						f->StopCombat();
+						EndCombat(f);
 					}
 					Motes(3, tp, 2.2f, 6.0f);
 					ElemBurst(3, tp, 1.4f, 0.0f, 1.0f);
@@ -5567,7 +5567,7 @@ namespace coa
 						ForAWhile(f, RE::ActorValue::kAttackDamageMult, -0.5f, 6.0f);
 						MarkDebuff(f, kDebuffFrost, 6.0f);   // (Dec 18: slowed in the nightmare fog)
 						if (auto* fx = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kHallGhostShader, gen::kPlugin)) f->ApplyEffectShader(fx, 6.0f);
-						f->StopCombat();
+						EndCombat(f);
 					}
 					Motes(6, at, 2.2f, 6.0f);
 					ElemBurst(6, at, 1.4f, 0.0f, 1.0f);

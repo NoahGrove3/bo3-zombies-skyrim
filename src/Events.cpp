@@ -295,7 +295,7 @@ namespace coa
 				// (Noah: "the bone dragon started fighting me - make sure it can't hurt the host or other players") a summon of
 				// yours never harms a friend of the party: the blow does nothing, and its fight with them is dropped
 				if (a_this && a_attacker && a_damage != 0.0f && Party::IsFriend(a_this) && MySummon(a_attacker)) {
-					a_attacker->StopCombat();
+					EndCombat(a_attacker);
 					return;
 				}
 				func(a_this, a_attacker, a_damage);
@@ -311,7 +311,7 @@ namespace coa
 						if (!a || !pc || a->IsDead()) return;
 						auto t = a->GetActorRuntimeData().currentCombatTarget.get();
 						if (a->IsHostileToActor(pc) || (t && t.get() == pc)) {
-							a->StopCombat();
+							EndCombat(a);
 							if (static int said = 0; said++ < 10) logger::info("summons: {} let your blow go (no fight with you)", a->GetName());
 						}
 					});
@@ -326,7 +326,7 @@ namespace coa
 			static void thunk(RE::Actor* a_this, RE::Actor* a_attacker, float a_damage)
 			{
 				if (a_this && a_attacker && a_attacker != a_this && MySummon(a_attacker)) {  // (your own summons - the Bone-Throne's dragon - never hurt you)
-					a_attacker->StopCombat();
+					EndCombat(a_attacker);
 					if (static int said = 0; said++ < 10) logger::info("hurt: {}'s blow on you turned aside (your summon)", a_attacker->GetName());
 					return;
 				}
@@ -1213,7 +1213,7 @@ namespace coa
 						Tasks::Add([h = sm->GetHandle()] {
 							auto* pc = RE::PlayerCharacter::GetSingleton();
 							if (auto a = h.get(); a && pc && !a->IsDead()) {
-								if (auto t = a->GetActorRuntimeData().currentCombatTarget.get(); t && Director::PlayerSide(t.get(), pc)) a->StopCombat();
+								if (auto t = a->GetActorRuntimeData().currentCombatTarget.get(); t && Director::PlayerSide(t.get(), pc)) EndCombat(a);
 							}
 						});
 					}

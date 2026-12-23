@@ -900,7 +900,7 @@ namespace coa
 			// AI already stopped) - it is now taken out of the world altogether while it moves: AI stopped, the body disabled
 			// (its path, its character controller and its havok let go cleanly), set down while disabled, enabled a moment
 			// later and woken once its body is back
-			a_a->StopCombat();
+			EndCombat(a_a);
 			a_a->EnableAI(false);
 			a_a->Disable();
 			const auto spot = SpawnSpot(a_player);
@@ -1081,7 +1081,7 @@ namespace coa
 						if (auto* pc = RE::PlayerCharacter::GetSingleton(); pc && !a->IsDead()) {
 							const auto d = pc->GetPosition() - a->GetPosition();
 							a->SetAngle({ 0.0f, 0.0f, std::atan2(d.x, d.y) });
-							a->StopCombat();
+							EndCombat(a);
 							SafeCombat(a, pc);
 						}
 						if (g_elites.contains(a->GetFormID())) Forms::PlayAt(gen::Sound::champ_telegraph, a.get());
@@ -1157,7 +1157,7 @@ namespace coa
 						if (auto* pc = RE::PlayerCharacter::GetSingleton(); pc && !a->IsDead()) {
 							const auto d = pc->GetPosition() - a->GetPosition();
 							a->SetAngle({ 0.0f, 0.0f, std::atan2(d.x, d.y) });
-							a->StopCombat();
+							EndCombat(a);
 							SafeCombat(a, pc);
 						}
 						r.anim = 9, r.t = 0;  // (then watched a moment: it must stay on the floor)
@@ -2847,7 +2847,7 @@ namespace coa
 			g_ours.erase(a->GetFormID()), g_summoned.erase(a->GetFormID()), g_elites.erase(a->GetFormID());
 			// (the audit: a champion put away at dawn or on your fall kept its slot - no dragon, priest or quest foe could rise after)
 			if (auto c = g_champ.handle.get(); c && c.get() == a) g_champ.handle = {};
-			a->StopCombat();
+			EndCombat(a);
 			// (the deep review) any shader or art still running on it - a portal's, a burn's, a soul's glow - ended before the
 			// body is put away
 			if (auto* pl = RE::ProcessLists::GetSingleton()) {
@@ -3009,7 +3009,7 @@ namespace coa
 				}
 				if (g_lostYou.load()) continue;   // (Nightfall)
 				if (auto t = a->GetActorRuntimeData().currentCombatTarget.get(); !t || t.get() != a_player) {
-					a->StopCombat();
+					EndCombat(a);
 					SafeCombat(a, a_player);
 				}
 			}
@@ -3369,7 +3369,7 @@ namespace coa
 				if (auto npc = h.get(); npc && !IsOursRaw(npc.get()) && npc->IsInCombat()) {
 					auto tgt = npc->GetActorRuntimeData().currentCombatTarget.get();
 					if (tgt && IsOursRaw(tgt.get())) {
-						npc->StopCombat();
+						EndCombat(npc);
 					}
 				}
 			}
@@ -3734,7 +3734,7 @@ namespace coa
 				for (auto& h : s.band) {
 					if (auto g = h.get(); g && !g->IsDead()) {
 						g->AsActorValueOwner()->SetActorValue(RE::ActorValue::kConfidence, 0);
-						g->StopCombat();
+						EndCombat(g);
 						SafeCombat(g, a_player);  // (cowardly now: it runs)
 						fleeing.push_back({ h, 5.0f });
 					}
@@ -4050,7 +4050,7 @@ namespace coa
 					if (auto* fac = UndeadFaction()) {
 						a->AddToFaction(fac, 0);
 					}
-					a->StopCombat();
+					EndCombat(a);
 					SafeCombat(a, a_player);
 					continue;
 				}
@@ -4073,7 +4073,7 @@ namespace coa
 				}
 				auto tgt = a->GetActorRuntimeData().currentCombatTarget.get();
 				if (!tgt || tgt.get() != best) {
-					a->StopCombat();
+					EndCombat(a);
 					SafeCombat(a, best);
 				}
 				if (bd < 220.0f) {  // in reach: it tears into the other one
@@ -4411,7 +4411,7 @@ namespace coa
 					continue;
 				}
 				if (g_lostYou.load()) {   // (Dec 22, Nightfall: they lose you - no target, looking about, until you strike or it runs out)
-					if (auto lt = a->GetActorRuntimeData().currentCombatTarget.get(); a->IsInCombat() && (!lt || lt.get() == a_player)) a->StopCombat();
+					if (auto lt = a->GetActorRuntimeData().currentCombatTarget.get(); a->IsInCombat() && (!lt || lt.get() == a_player)) EndCombat(a);
 					s.stall = 0, s.still = 0, s.stuck = 0, s.idleNear = 0, s.lastDist = -1;
 					continue;
 				}
@@ -4435,7 +4435,7 @@ namespace coa
 					continue;
 				}
 				if (a->IsInCombat()) {
-					a->StopCombat();  // fighting an NPC or searching: back to the player
+					EndCombat(a);  // fighting an NPC or searching: back to the player
 				}
 				s.stall = 0;
 				SafeCombat(a, a_player);
@@ -4450,7 +4450,7 @@ namespace coa
 					}
 					auto tgt = npc->GetActorRuntimeData().currentCombatTarget.get();
 					if (tgt && IsOurs(tgt.get())) {
-						npc->StopCombat();
+						EndCombat(npc);
 					}
 				}
 			}
@@ -4462,12 +4462,12 @@ namespace coa
 		void LoseYou(bool a_on)
 		{
 			if (g_lostYou.exchange(a_on) == a_on || !a_on) return;
-			for (auto& s : g_alive) if (auto a = s.handle.get(); a && !a->IsDead() && !IsBoss(a.get())) a->StopCombat();
+			for (auto& s : g_alive) if (auto a = s.handle.get(); a && !a->IsDead() && !IsBoss(a.get())) EndCombat(a);
 		}
 		void PurgeLater(RE::Actor* a_a)
 		{
 			if (!a_a) return;
-			a_a->StopCombat();
+			EndCombat(a_a);
 			a_a->Disable();
 			PurgeQueue(a_a);
 		}
@@ -5827,7 +5827,7 @@ namespace coa
 					auto at = a->GetPosition();
 					at.z += a->GetHeight() * 0.5f;
 					Gun::FxBlast("turnundead", at);
-					a->StopCombat();
+					EndCombat(a);
 					if (!a->IsDead()) {
 						a->KillImmediate();
 					}
@@ -6255,7 +6255,7 @@ namespace coa
 				}
 				if (npc->IsInCombat()) {
 					auto tgt = npc->GetActorRuntimeData().currentCombatTarget.get();
-					if (tgt && IsOurs(tgt.get())) npc->StopCombat();
+					if (tgt && IsOurs(tgt.get())) EndCombat(npc);
 				}
 			}
 		}
@@ -6359,7 +6359,7 @@ namespace coa
 					}
 					continue;
 				}
-				a->StopCombat();
+				EndCombat(a);
 				// (the near ones hurry off and fade from sight over a few seconds as night falls; the far ones - and anyone who turns
 				// up once the night is under way - are simply gone, silent)
 				if (g_duskFade > 0.0f && std::min(a->GetPosition().GetDistance(a_player->GetPosition()), a->GetPosition().GetDistance(eye)) < 5000.0f) {
@@ -6453,7 +6453,7 @@ namespace coa
 				if (a->IsInCombat()) {
 					auto tgt = a->GetActorRuntimeData().currentCombatTarget.get();
 					if (tgt && tgt.get() == a_player) {
-						a->StopCombat();  // a stray shot doesn't start a fight at night
+						EndCombat(a);  // a stray shot doesn't start a fight at night
 					}
 				}
 			}
@@ -6508,7 +6508,7 @@ namespace coa
 					continue;  // people against people (guards and bandits) are Skyrim's own business
 				}
 				recent[a->GetFormID()] = 3.0f;
-				a->StopCombat();
+				EndCombat(a);
 				if (++n >= 6) {
 					break;  // (a few a pass)
 				}

@@ -1210,7 +1210,7 @@ namespace coa
 			// (Noah: "The dance of Death just makes all the enemies stand still" - with its mind switched off a body's animation
 			// stops too, and the dance clip with it) its mind is left on: out of its fight, held where it stands (Director's web),
 			// its swings never shown or landed while the dance plays
-			a_actor->StopCombat();
+			EndCombat(a_actor);
 			for (auto& d : g_dancers) {
 				if (d.first.get().get() == a_actor) { d.second = a_seconds; return true; }
 			}
@@ -1232,7 +1232,7 @@ namespace coa
 				if (d.second <= 0) {
 					if (auto a = d.first.get(); a && !a->IsDead() && !a->IsAIEnabled()) a->EnableAI(true);   // (a dancer from an older build)
 				} else if (auto a = d.first.get(); a && !a->IsDead() && a->IsInCombat()) {
-					a->StopCombat();
+					EndCombat(a);
 				}
 			}
 			std::erase_if(g_dancers, [](const auto& d) { return d.second <= 0; });

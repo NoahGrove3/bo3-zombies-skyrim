@@ -858,7 +858,7 @@ namespace coa::Eggs
 					return;
 				}
 				if (!cat || cat->IsDead()) { Gone(g_sign.cat), Remove(g_sign.goal), g_sign.path.clear(), g_sign.moving = false; return; }
-				if (cat->IsInCombat()) cat->StopCombat();
+				if (cat->IsInCombat()) EndCombat(cat);
 				if (!g_sign.held && cat->Get3D()) g_sign.held = true, CatHold(cat.get(), true);   // (it stands where it was set down, waiting for you)
 				const auto  at = cat->GetPosition();
 				const float d = pp.GetDistance(at);
@@ -1170,7 +1170,7 @@ namespace coa::Eggs
 							}
 							auto* act = r->As<RE::Actor>();
 							if (!act) continue;
-							if (act->IsInCombat()) act->StopCombat();   // (a shy one never fights)
+							if (act->IsInCombat()) EndCombat(act);   // (a shy one never fights)
 							// (Noah, 2026-11-21: "running away even when I'm sneaking up to them") it lies where it was set down - held there,
 							// never wandering off on its own; it only moves when it sees you coming
 							if (!m.held && act->Get3D()) m.held = true, CatHold(act, true);

@@ -112,7 +112,7 @@ namespace coa
 					return RE::BSContainer::ForEachResult::kContinue;
 				});
 			}
-			a_actor->StopCombat();
+			EndCombat(a_actor);
 			a_actor->Disable();
 			const RE::ObjectRefHandle h = a_actor->GetHandle();
 			Later(a_deleteAfter, [h] { if (auto r = h.get(); r && !r->IsDeleted()) r->SetDelete(true); });

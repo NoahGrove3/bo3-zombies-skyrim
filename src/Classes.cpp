@@ -2006,7 +2006,7 @@ namespace coa::Classes
 					return RE::BSContainer::ForEachResult::kContinue;
 				});
 			}
-			a->StopCombat();
+			EndCombat(a);
 			Gun::SummonGone(a->GetPosition());   // (Dec 23, his game: calling a fifth sent the oldest away in a red blast)
 			Console(a, "SetPlayerTeammate 0");
 			Director::PurgeLater(a);   // (Dec 6, the crashes: deleted only once the game has let it go)
@@ -2158,7 +2158,7 @@ namespace coa::Classes
 						RE::NiPoint3 step = want - at;
 						if (const float d = step.Length(); d > 10.0f) a->SetPosition(at + step * std::min(1.0f, 220.0f * dt / d), true);  // (gently: a hard pull fought its flight)
 					}
-					if (auto t = a->GetActorRuntimeData().currentCombatTarget.get(); t && Director::PlayerSide(t.get(), p)) a->StopCombat();  // (never on you or a friend)
+					if (auto t = a->GetActorRuntimeData().currentCombatTarget.get(); t && Director::PlayerSide(t.get(), p)) EndCombat(a);  // (never on you or a friend)
 					// (Noah: "the dragon gets stuck in the air") hanging in one spot for 4 s (or more): it is carried round to a new
 					// place on its circle about you and set on the nearest of the dead again, so its flight starts afresh
 					{
@@ -2170,7 +2170,7 @@ namespace coa::Classes
 							stillT[wi] = 0.0f;
 							const float yaw = std::atan2(flat.x, flat.y) + 1.4f;
 							a->SetPosition(me + RE::NiPoint3{ std::sin(yaw) * 1500.0f, std::cos(yaw) * 1500.0f, 700.0f }, true);
-							a->StopCombat();
+							EndCombat(a);
 							if (const auto nf = NearFoes(me, 3500.0f, 1); !nf.empty()) SafeCombat(a.get(), nf[0]);
 							logger::info("horn: the wyrm hung in the air 4 s - moved on round its circle");
 						}
@@ -2236,7 +2236,7 @@ namespace coa::Classes
 					// (Noah: "my summons start to kill me if I am damaging them") a stray blow of yours never turns one on you
 					// or on a friend: it drops that fight at once
 					if (auto t = s->GetActorRuntimeData().currentCombatTarget.get(); t && Director::PlayerSide(t.get(), p)) {
-						s->StopCombat();
+						EndCombat(s);
 						static int told = 0;
 						if (told++ < 10) logger::info("summons: {} turned on {} - called off", s->GetName(), t->GetName());
 					}
@@ -2285,7 +2285,7 @@ namespace coa::Classes
 						if (pd > 2400.0f || (pd > 1400.0f && !s->Is3DLoaded())) {
 							if (!s->IsAIEnabled()) continue;  // (already on its way)
 							const float yaw = p->GetAngleZ() + 2.4f;
-							s->StopCombat();
+							EndCombat(s);
 							// (the stability audit: moved with its AI running - the pathing crash) asleep, set down, woken
 							s->EnableAI(false);
 							const auto to = p->GetPosition() + RE::NiPoint3{ std::sin(yaw) * 180.0f, std::cos(yaw) * 180.0f, 0.0f };
@@ -2299,13 +2299,13 @@ namespace coa::Classes
 							continue;
 						}
 						if (pd > 1400.0f) {
-							s->StopCombat();
+							EndCombat(s);
 							s->EvaluatePackage(true, false);
 							continue;
 						}
 						if (auto t = s->GetActorRuntimeData().currentCombatTarget.get(); t && t->GetPosition().GetDistance(p->GetPosition()) > 1500.0f &&
 							std::none_of(friends.begin(), friends.end(), [&](const RE::NiPoint3& f) { return t->GetPosition().GetDistance(f) <= 1500.0f; })) {
-							s->StopCombat();  // (its quarry ran past your 20 m: let it go)
+							EndCombat(s);  // (its quarry ran past your 20 m: let it go)
 						}
 					}
 					auto cur = s->GetActorRuntimeData().currentCombatTarget.get();
@@ -5831,7 +5831,7 @@ namespace coa::Classes
 			// saw you, sneaking or not - it's src/Eggs.cpp that sends it off, and only when you come at it upright
 			av->SetActorValue(RE::ActorValue::kConfidence, 3.0f);
 			av->SetActorValue(RE::ActorValue::kAttackDamageMult, 0.0f);
-			c->StopCombat();
+			EndCombat(c);
 			Console(c, "SetGhost 1");
 		}
 		if (!c) return nullptr;

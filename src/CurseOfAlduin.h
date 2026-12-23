@@ -150,8 +150,31 @@ namespace coa
 		if (!a_actor || !a_target || a_actor->IsDisabled() || a_target->IsDisabled() || !a_actor->Is3DLoaded() || a_actor->IsDead()) return;
 		auto* proc = a_actor->GetActorRuntimeData().currentProcess;
 		if (!proc || !proc->middleHigh || !a_actor->GetParentCell()) return;
-		a_actor->StartCombat(a_target);
+		// (Dec 23's crash: a detection job on a worker thread found one of the dead's list of who watches it broken in the middle of a change -
+		// the same kind as three combat crashes before it: a list changed by two threads at once. Our fights were started and stopped from inside
+		// the player's own update, which Skyrim runs beside its combat and detection jobs) queued now, as Skyrim's own scripts do it: carried out
+		// when the game takes its tasks, with none of those jobs at work
+		if (auto* ti = SKSE::GetTaskInterface()) {
+			ti->AddTask([h = a_actor->GetHandle(), t = a_target->GetHandle()] {
+				auto a = h.get();
+				auto b = t.get();
+				if (!a || !b || a->IsDisabled() || b->IsDisabled() || a->IsDeleted() || b->IsDeleted() || !a->Is3DLoaded() || a->IsDead() || b->IsDead()) return;
+				auto* pr = a->GetActorRuntimeData().currentProcess;
+				if (pr && pr->middleHigh && a->GetParentCell()) a->StartCombat(b.get());
+			});
+		}
 	}
+	// a fight dropped, the same way (in the order asked: stop, then start, stay so)
+	inline void EndCombat(RE::Actor* a_actor)
+	{
+		if (!a_actor) return;
+		if (auto* ti = SKSE::GetTaskInterface()) {
+			ti->AddTask([h = a_actor->GetHandle()] {
+				if (auto a = h.get(); a && !a->IsDeleted() && a->GetActorRuntimeData().currentProcess) a->StopCombat();   // (one just put away too: its fight must end or it is never let go)
+			});
+		}
+	}
+	inline void EndCombat(const RE::NiPointer<RE::Actor>& a_actor) { EndCombat(a_actor.get()); }
 	inline void SafeCombat(const RE::NiPointer<RE::Actor>& a_actor, RE::Actor* a_target) { SafeCombat(a_actor.get(), a_target); }
 	inline void SafeCombat(RE::Actor* a_actor, const RE::NiPointer<RE::Actor>& a_target) { SafeCombat(a_actor, a_target.get()); }
 	inline void SafeCombat(const RE::NiPointer<RE::Actor>& a_actor, const RE::NiPointer<RE::Actor>& a_target) { SafeCombat(a_actor.get(), a_target.get()); }
