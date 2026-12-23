@@ -28,3 +28,9 @@ Asked Dec 22: remake the ones he chose Skyrim's art for?; new armour for the thr
 - Clips sent, waiting on Keep / Redo: Ice Lance, Chain Lightning, Sunbeam, Overcharge (tools/magespells.py, magesounds.py). None in the game code yet, nor the approved Fireball.
 - Battle-mage armour B: side, back and woman pictures made (references/battlemage), sent. Then the model, its robe, cape and sleeves on cloth bones.
 - Still to remake for the Battle-mage: the wand's pebble hits, the Arcane Ray.
+
+## Dec 22, 22:25 - built, NOT installed (he was gaming)
+- Plugin build 925606f (/mnt/user-data/outputs/ncp1.part00) and assets nca1.part00 (51 files: portal, ember cloak, Necromancer moves, grave rise, sounds). Install with the game closed, then see each in game.
+- To check first in game: the summon's climb (SetPosition with its AI off), hooks on the chest, the soul reaching the blade in first person, fed_fire on the scythe, the portal's throat drawing, frame rate with a wave of portals, the ember cloak.
+- Still from before: the Sunbeam's reach, the robe over the knee, stones and cracks on a slope; the silent close at the main menu (21:40); 34 files that differ from the repo.
+- Necromancer armour B: front (belt charms off), side, back, woman pictures sent - waiting on his OK, then the model (tools/magearmour.py's way), its cloak and shroud strips on cloth bones.
