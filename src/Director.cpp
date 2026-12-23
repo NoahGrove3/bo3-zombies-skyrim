@@ -1012,9 +1012,9 @@ namespace coa
 							g->busy = g->t;
 							Gun::HoldPortal(g->portal, 0.75f);
 							if (!r.struck && g->portal == 0 && g->next <= 0.0f) {   // the first
-								int near = 0;
-								for (const auto& o : g_risers) if (auto oa = &o != &r && o.anim == 0 ? o.h.get() : nullptr; oa && oa->GetPosition().GetDistance(g->mouth) < kGateReach) ++near;
-								const int most = std::min(kGateMost, g->count + near);
+								int waiting = 0;
+								for (const auto& o : g_risers) if (auto oa = &o != &r && o.anim == 0 ? o.h.get() : nullptr; oa && oa->GetPosition().GetDistance(g->mouth) < kGateReach) ++waiting;
+								const int most = std::min(kGateMost, g->count + waiting);
 								r.struck = r.stepping = true, r.t = 0, r.delay = kRedBeamFall;
 								g->next = 1e6f;
 								if (auto* pc = RE::PlayerCharacter::GetSingleton()) g->portal = Gun::OpenPortal(g->mouth, pc->GetPosition(), g->great, g->great ? 0.0f : 0.75f * static_cast<float>(most - 1));   // (Dec 22: the cursed portal, its mouth toward you)
