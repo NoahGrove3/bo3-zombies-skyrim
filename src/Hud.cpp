@@ -77,6 +77,7 @@ namespace coa
 		std::atomic<float>        g_shade{ 0.0f };   // (Nightfall: how deep in the shadow you are)
 		std::atomic<bool>         g_padLast{ false };   // the last thing touched was a controller: show its buttons
 		std::chrono::steady_clock::time_point g_menuQuietUntil{};   // (until then the main menu lets presses go: Skyrim's page just closed)
+		std::atomic<int>          g_devAnswer{ -1 };   // dev 'menuanswer': the main menu's question answered (1 yes, 0 no)
 		std::atomic<int>          g_padMove{ 0 }, g_padAccept{ 0 }, g_padBack{ 0 }, g_padSide{ 0 }, g_wheel{ 0 };  // main menu: pad / arrow keys since the last frame
 		std::atomic<int>          g_padTab{ 0 }, g_padDel{ 0 };   // (Noah, Nov 27) the main menu's pages: LB / RB, Q / E a tab; X / Delete a save
 		std::atomic<bool>         g_menuOwn{ false };   // the Ember Tally main menu is ours entirely: Skyrim's (Edge UI's) menu under it takes no keys
@@ -9001,6 +9002,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		bool IntroActive() { return g_filmOn || g_filmReq; }
 		// (Dec 20) the new character's intro: begun by the survival choice (Intro::SetupChoose)
 		void StartReveal() { g_revealReq = true; }
+		void DevAnswer(bool a_yes) { g_devAnswer = a_yes ? 1 : 0; }
 		bool RevealOn() { return g_revealOn || g_revealReq; }
 		bool IntroBusy()
 		{

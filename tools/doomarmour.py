@@ -422,7 +422,23 @@ def nifs():
                     import doomcape as K; X = capeshapes(rig, geo, shapes); ex = sorted({rig.names[b] for s in X if s['name'] == 'Cloak' for b in np.unique(s['bi'][s['bw'] > 0]) if b < len(rig.names)}); D = ROOT / 'assets/fx/SKSE/Plugins/hdtSkinnedMeshConfigs/CurseOfAlduin'; D.mkdir(parents=True, exist_ok=True); (D / 'DoomcallerCloak.xml').write_bytes(K.xml(ex).encode()); print('cloak bones', ex)
                     for t in range(4): write(OUT / 'cloth' / f'{nm_}_t{t}_{wt}.nif', rig, X, t, 32, cape=True)
                 print(nm_, wt, [(s['name'], len(s['V']), len(s['F']), len(np.unique(s['bi']))) for s in shapes], flush=True)
+def gnd(set_='doomcaller'):
+    """(Noah, Dec 22, 19:23: "their own unique 3D model to preview in the Skyrim inventory") the pieces as the inventory and the ground show them: the set's own armour standing on its own,
+    unskinned, turned to face you, its middle at the origin (before: Skyrim's Nightingale pieces)"""
+    import subprocess; OUT = ROOT / f'assets/fx/Meshes/CurseOfAlduin/armour/{set_}'; OUT.mkdir(parents=True, exist_ok=True); geo = geometry('m', 1); hv, hf, hu, hn, _ = hands(); geo.append(dict(name='hands', piece='gauntlets', V=hv, F=hf, UV=hu, N=hn))
+    for pc in ('cuirass', 'gauntlets', 'boots'):
+        G = [g for g in geo if (g['piece'] if g['piece'] != 'hood' else 'cuirass') == pc]; used = np.vstack([g['V'][np.unique(g['F'])] for g in G]); mid = (used.min(0) + used.max(0)) / 2; L = [f"out {OUT / f'{pc}_gnd.nif'}"]; grp = {}
+        for g in G: grp.setdefault((GROUP.get(g['name'], 'Armour'), g['piece']), []).append(g)
+        for (nm, sheet), gs in grp.items():
+            L.append(f'shape {nm} tex={TXD}{sheet}_d.dds ntex={TXD}{sheet}_n.dds blend=lit spec=.5 gloss=42' + (' cut=1' if nm != 'Armour' else '')); b = 0
+            for g in gs:
+                u = np.unique(g['F']); r = np.zeros(len(g['V']), int); r[u] = np.arange(len(u)) + b; V = (g['V'][u] - mid) * [-1, -1, 1]; N = g['N'][u] * [-1, -1, 1]; b += len(u)
+                for v, n, t in zip(V, N, g['UV'][u]): L.append('v %.4f %.4f %.4f %.6f %.6f 1 1 1 1' % (*v, *t)); L.append('n %.4f %.4f %.4f' % tuple(n))
+                L += ['t %d %d %d' % tuple(x) for x in r[g['F']]]
+            assert b < 65000, (pc, nm, b)
+        j = W / 'gnd.job'; j.write_text('\n'.join(L) + '\n'); print(subprocess.run(['/home/claude/tools/fxwrite', str(j)], capture_output=True, text=True, check=True).stdout.strip())
 if __name__ == '__main__':
+    if 'gnd' in sys.argv: gnd()
     if 'textures' in sys.argv: textures()
     if 'nif' in sys.argv: nifs()
     if 'bake' in sys.argv: bake()

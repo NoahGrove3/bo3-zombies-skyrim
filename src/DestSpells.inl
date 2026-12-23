@@ -210,7 +210,8 @@ void DestOvercharge(int a_a, int a_b)
 		sl.onBurst = [left, right, dir, over](const RE::NiPoint3& a_at) {
 			if (*over) return;
 			*over = true;
-			constexpr float r = 262.0f, m = 1.5f;
+			constexpr float r = 262.0f;
+			const float     m = Kit::ArmourTier(1) >= 3 ? 1.875f : 1.5f;   // (the Battle-mage Set, Legendary: a quarter harder)
 			for (int k : { left, right }) {
 				const int t = DestTier(k);
 				auto near_ = NearFoes(a_at, r, 24);

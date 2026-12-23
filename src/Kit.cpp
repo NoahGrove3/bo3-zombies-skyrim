@@ -644,9 +644,9 @@ namespace coa::Kit
 	}
 	float AuraCostMult()
 	{
-		// (the Black Mage's set) spells cost 10% less from Tier I, 25% from Tier III
+		// (the Battle-mage Set; Noah, Dec 22: "those bonuses are good") spells cost 10% less magicka from Tier I
 		const int t = Cls() == 1 ? ArmourTier(1) : -1;
-		return (PartyHas(1) ? 0.9f : 1.0f) * (t >= 3 ? 0.75f : t >= 1 ? 0.9f : 1.0f);
+		return (PartyHas(1) ? 0.9f : 1.0f) * (t >= 1 ? 0.9f : 1.0f);
 	}
 	float AuraMeleeTaken() { return PartyHas(3) ? 0.9f : 1.0f; }
 
@@ -668,7 +668,6 @@ namespace coa::Kit
 		}
 		auto* av = p->AsActorValueOwner();
 		if (c != 2 && PartyHas(2) && p->IsInCombat()) av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.005f);  // (an Alchemist in your party: you mend slowly in a fight)
-		if (c == 1 && ArmourTier(1) >= 2) av->RestoreActorValue(RE::ActorValue::kMagicka, av->GetPermanentActorValue(RE::ActorValue::kMagicka) * 0.012f);          // (Tier II: magicka comes back faster)
 	}
 	void TickMadGlow(float a_delta);
 	// (Noah, 2026-11-24: "The tier 3 armor set needs some animation special effects" - "Both") a Tier III set worn: its glowing

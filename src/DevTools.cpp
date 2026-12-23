@@ -925,6 +925,10 @@ namespace coa
 				logger::info("dev: audio {}", Audio::Stats());
 			} else if (cmd == "intro") {
 				Hud::IntroStart();
+			} else if (cmd == "menuanswer") {  // menuanswer 1|0: the main menu's question (Continue from your last saved game?) answered
+				int y = 1;
+				in >> y;
+				Hud::DevAnswer(y != 0);
 			} else if (cmd == "mainlist") {  // mainlist <index>: press an entry of Skyrim's main menu list (1 = New)
 				int i = 0;
 				in >> i;

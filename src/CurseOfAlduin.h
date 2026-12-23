@@ -1638,6 +1638,7 @@ namespace coa
 		bool        IntroActive();
 		bool        IntroBusy();
 		void        StartReveal();   // (Dec 20) the new character's intro, after the survival choice
+		void        DevAnswer(bool a_yes);   // dev 'menuanswer'
 		bool        RevealOn();
 		void        DevMain(int a_index);              // DevTools: press a main-list entry
 		void        DevParty(const std::string& a_what);  // DevTools: host / invite / leave  // the film, or the black before or after it (a new character's arrival)

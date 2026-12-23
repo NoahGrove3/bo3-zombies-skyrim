@@ -2184,9 +2184,9 @@ CS_GND = {
     ('alchemist', 'cuirass'): ('DLC02\\Armor\\ChitinLight\\CuirassGND.nif', 'DLC02\\Armor\\ChitinLight\\CuirassGND.nif'),
     ('alchemist', 'gauntlets'): ('DLC02\\Armor\\ChitinLight\\GauntletsGND.nif', 'DLC02\\Armor\\ChitinLight\\GauntletsGND.nif'),
     ('alchemist', 'boots'): ('DLC02\\Armor\\ChitinLight\\BootsGND.nif', 'DLC02\\Armor\\ChitinLight\\BootsGND.nif'),
-    ('spellsword', 'cuirass'): ('Armor\\Nightingale\\M\\TorsoGND.nif',) * 2,
-    ('spellsword', 'gauntlets'): ('Armor\\Nightingale\\M\\GauntletsGND.nif',) * 2,
-    ('spellsword', 'boots'): ('Armor\\Nightingale\\M\\BootsGND.nif',) * 2,
+    ('spellsword', 'cuirass'): ('CurseOfAlduin\\armour\\doomcaller\\cuirass_gnd.nif',) * 2,
+    ('spellsword', 'gauntlets'): ('CurseOfAlduin\\armour\\doomcaller\\gauntlets_gnd.nif',) * 2,
+    ('spellsword', 'boots'): ('CurseOfAlduin\\armour\\doomcaller\\boots_gnd.nif',) * 2,
 }
 for _c, _ps in CLASS_SET.items():
     for _p in _ps:

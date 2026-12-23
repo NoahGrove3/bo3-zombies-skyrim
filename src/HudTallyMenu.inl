@@ -248,17 +248,22 @@ std::string MenuQuestionText(RE::GFxMovieView* a_mv)
 	walk(conf, 0);
 	return best;
 }
-void MenuAnswer(RE::GFxMovieView* a_mv, bool a_yes)
+// (Dec 22: an answer that never reached Skyrim's menu left the question standing for good, deaf to every key and click - it says so now, and can be pressed again)
+bool MenuAnswer(RE::GFxMovieView* a_mv, bool a_yes)
 {
 	RE::GFxValue menu;
-	if (!a_mv || !a_mv->GetVariable(&menu, "_root.MenuHolder.Menu_mc")) return;
+	if (!a_mv || !a_mv->GetVariable(&menu, "_root.MenuHolder.Menu_mc")) {
+		logger::warn("menu: Skyrim's question could not be answered - its menu can't be reached");
+		return false;
+	}
 	for (const char* fn : a_yes ? std::array<const char*, 2>{ "onAcceptPress", "onAcceptMousePress" } : std::array<const char*, 2>{ "onCancelPress", "onCancelMousePress" }) {
 		if (menu.Invoke(fn, nullptr, nullptr, 0)) {
 			logger::info("menu: Skyrim's question answered {} ({})", a_yes ? "yes" : "no", fn);
-			return;
+			return true;
 		}
 	}
 	logger::warn("menu: Skyrim's question could not be answered {} - its menu has no answer to call", a_yes ? "yes" : "no");
+	return false;
 }
 
 // ---------------------------------------------------------------- the save's own picture (in its file, before the game itself)
@@ -1361,9 +1366,12 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 			logger::info("menu: Skyrim asks '{}' - in our words", qtext);
 		}
 		const std::string shown = qtext.empty() ? std::string("ARE YOU SURE?") : TmUpper(qtext);
-		const int ans = TmAsk(fg, size, askA, shown, "", cur, click && !g_partyOpen, in, askFocus);
-		if (ans >= 0 && tnow - asked > std::chrono::milliseconds(250)) MenuAnswer(mv, ans == 1), asked = tnow + std::chrono::hours(1);
+		int ans = TmAsk(fg, size, askA, shown, "", cur, click && !g_partyOpen, in, askFocus);
+		if (const int d = g_devAnswer.exchange(-1); d >= 0) ans = d;   // (dev 'menuanswer')
+		if (ans >= 0) logger::info("menu: {} chosen on the question ({} ms after it came)", ans == 1 ? "yes" : "no", std::chrono::duration_cast<std::chrono::milliseconds>(tnow - asked).count());
+		if (ans >= 0 && tnow - asked > std::chrono::milliseconds(250)) asked = MenuAnswer(mv, ans == 1) ? tnow + std::chrono::seconds(2) : tnow;
 	} else {
+		g_devAnswer = -1;
 		asked = {};   // (the next question asks afresh)
 	}
 	// the party, over everything (the cursor is drawn after it)

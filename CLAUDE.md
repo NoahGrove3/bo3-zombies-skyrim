@@ -1802,3 +1802,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   orb of the element held in the palm is what he wants (the "no orbs" rule stays for everything else), it follows the mod's own casting animations (Goetia, Dynamic Random Spell Idle), and every spell shakes the
   screen less. The armour's side, back and woman views **approved**; its tiers **the same steps as the Doomcaller's** (Base plain; Tier I its runes and stars glow blue; Tier II blue mist and fine sparks off the robe;
   Legendary the edges glow); its bonuses **approved**: 5 / 10 / 15 / 20% less damage, Tier I spells cost 10% less magicka, Tier II each spell kill gives back a little magicka, Legendary Overcharge hits 25% harder.
+- **Enemy arrival, the Dragonborn Cloak, every item's model and card (Dec 22, 19:23):** "I also want to remake the enemy spawning visual effects and the dragon born cloak for a light source. Make sure all the items
+  and spells in my mod have their own unique 3D model to preview in the Skyrim inventory as well as its inventory card showing its stats and have the items description for example what debuffs it does or special
+  abilities like 5% less damage taken." (The first two: his looks asked before anything is built. The third: an audit of every item and spell - its own model, its stats, its description with real numbers.)
+  His picks (Dec 22, 19:30): the dead arrive through a **cursed portal** (a ragged tear of green energy opens in the air, they stumble out of it, it snaps shut; bosses and elites red and bigger) - in place of the
+  night beams; the Dragonborn Cloak **dragon souls** "but make it subtle so it's not too distracting while fighting" (calm streams of gold and white soul light drifting off your shoulders).
+- **Physics seen working in the game; damage the size of its visual (Dec 22, 19:30):** "Also make sure the armor has physics on the parts that would make sense to move with the player like a cape or robe is actually
+  working in the Skyrim game. Also make sure the area of damage on spells and abilities is the size of the visual animation of it." - every set's cloth checked on film in his game, not only in the preview; every spell's and
+  ability's hurt radius/length the same as what is drawn.

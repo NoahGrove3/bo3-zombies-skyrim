@@ -754,6 +754,11 @@ namespace coa::Classes
 				auto* av = p->AsActorValueOwner();
 				if (how == 0 && c == coffer::kSummoner && Kit::ArmourTier(c) >= 3) av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.02f);
 			}
+			// (the Battle-mage Set, Tier II: each spell kill gives back a little magicka)
+			if (p && !p->IsDead() && how == 1 && c == coffer::kDestruction && Kit::ArmourTier(c) >= 2) {
+				auto* av = p->AsActorValueOwner();
+				av->RestoreActorValue(RE::ActorValue::kMagicka, av->GetPermanentActorValue(RE::ActorValue::kMagicka) * 0.04f);
+			}
 			if (how >= 0) Perks::OnClassKill(how, a_dying);  // (the class perks: Soul-Tether, Ember Heart, Mana-Siphon, Spellbinder)
 		}
 		// (Noah, 2026-11-11: "Any class, all 4 quests") once six cities are free every path's secret wakes, for whoever plays -
@@ -4605,7 +4610,7 @@ namespace coa::Classes
 			"Legendary: the rift implodes with a heavy blow.", "Legendary: a second, stronger shout a moment later." };
 		static const Card kSets[] = {
 			{ "Necromancer Set", "The Necromancer's robes.", { "Tier I: your summons take 20% less harm.", "Tier II: you can hold one more summon.", "Tier III: your summons' kills heal you." } },
-			{ "Battle-mage Set", "The Battle-mage's robes.", { "Tier I: spells cost 10% less.", "Tier II: magicka returns faster.", "Tier III: spells cost 25% less." } },
+			{ "Battle-mage Set", "The Battle-mage's midnight robe, engraved steel and star-carved plates.", { "Tier I: your spells cost 10% less magicka.", "Tier II: each spell kill gives back 4% of your magicka.", "Tier III: Overcharge hits 25% harder." } },
 			{ "Alchemist Set", "The Alchemist's armour. Every debuff you lay on the dead lasts longer: 2 s at Base.", { "Tier I: debuffs last 4 s longer.", "Tier II: debuffs last 7 s longer.", "Tier III: debuffs last 10 s longer." } },
 			{ "Doomcaller Set", "The Doomcaller's black leather, hood and torn cloak.", { "Tier I: your shouts recharge 10% faster.", "Tier II: each kill of your sword takes 3 s off a shout instead of 2.", "Tier III: your shouts recharge 25% faster." } },
 		};
