@@ -5,7 +5,7 @@
 // (Noah, Dec 23, 14:53: "Please solve the zombies standing still bug") Riverwood by night: those that stood where they came out had no way to
 // you - behind a fence, in a garden, on a bank the game's own paths do not join to where you stand. So the ways are looked up before a portal
 // opens: the navmesh round you is walked outward from the triangle you stand on, and a spot is good only if it lies on what was reached.
-namespace COA::NavReach
+namespace coa::NavReach
 {
 	namespace
 	{
