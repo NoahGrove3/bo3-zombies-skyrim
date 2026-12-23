@@ -1837,3 +1837,6 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   think it needs some more oomf while it's sitting there open and enemies popping out of it, also make it a darker green color and instead of a solid image it should look like a real portal and the placement of the portals
   should be smart around the world so they aren't spawning surrounding the player within 10m" - a turning tunnel you look down into, a ring of stones round it, the mouth heaving as each comes out; never within 10 m, each wave
   from about one side of you. From its preview (12:24): "Very good I approve those portals" - **approved**, the game must match the clip. (12:15) "the necromancer summons look like they spawn floating in the air that needs to be fixed" - they rise on the floor under where you aim, never at a foe's chest height or up a wall.
+  From the clip and the armour's views (14:53): "The summoning portal for enemies looks weird around its edges like static lightning and rough edges can you clean up the spawn portal? Please solve the zombies standing still bug." The
+  Alchemist armour B's four views **approved**; its tiers the **same steps as the others** (Base plain; Tier I the engravings glow green; Tier II green mist off the cloth; Legendary the edges glow); its bonuses **approved**: 5 / 10 / 15 /
+  20% less damage, and the debuffs last 2 / 4 / 7 / 10 s longer.

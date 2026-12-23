@@ -145,6 +145,13 @@ namespace coa
 	}
 	namespace PrecisionHits { void Install(); }   // (Dec 23) a blow by one already put away is called off (src/PrecisionHits.cpp)
 	// (Dec 23) our work on the actors and Skyrim's sight job take turns (src/SightGuard.cpp): held for as long as this stands
+	// (src/NavReach.cpp) the ways to you over Skyrim's own navmesh: Ready first (it looks them up afresh as you move), then Way - how long the walk
+	// from there is, or nothing when there is none
+	namespace NavReach
+	{
+		bool                 Ready(RE::PlayerCharacter* a_player);
+		std::optional<float> Way(const RE::NiPoint3& a_at);
+	}
 	namespace SightGuard
 	{
 		struct Turn

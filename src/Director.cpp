@@ -30,7 +30,8 @@ namespace coa
 			float           still{ 0 };     // seconds it has barely moved while out of reach
 			RE::NiPoint3    born{};         // (Dec 23) where it came out, to tell a spot nothing can walk away from
 			bool            bornSet{ false };
-			int             kick{ -1 };     // (Dec 23) which way it was roused when it stood still (-1 none yet)
+			bool            walked{ false };
+			float           stood{ 0 };     // seconds it has stood there
 			bool            freed{ false }; // (its graph already set back once from the emerge's animation-driven state)
 			float           idleNear{ 0 };  // seconds it has stood by you without swinging (wedged in a rock or a pillar)
 			int             reburied{ 0 };  // (Dec 20) times it has been set down again near you for being stuck
@@ -604,6 +605,7 @@ namespace coa
 			auto* cell = a_player->GetParentCell();
 			if (!cell) return std::nullopt;
 			const auto pp = a_player->GetPosition();
+			const bool ways = NavReach::Ready(a_player);
 			for (int tryN = 0; tryN < a_tries; ++tryN) {
 				// (the wave's own side first, with room for a portal; then any side; at the last any clear floor ten metres off)
 				const float ang = a_side || tryN < 30 ? g_side.yaw + Uniform(-a_half, a_half) : Uniform(0.0f, 6.2832f), dist = Uniform(kPortalNear, 1950.0f);
@@ -614,6 +616,7 @@ namespace coa
 				if (BadSpot(c)) continue;
 				if (float wh = 0; !cell->IsInteriorCell() && cell->GetWaterHeight(c, wh) && wh > c.z - 6.0f && wh < 1e6f) continue;   // (Dec 23: two came out in the river's bed below Riverwood and never found a way up)
 				if (float land = 0; a_side && (!RE::TES::GetSingleton()->GetLandHeight(c, land) || std::abs(land - c.z) > 24.0f || GroundKind(a_player, c, land) == 0)) continue;   // (in a town: the ground itself, never a roof or a porch)
+				if (ways) if (const auto w = NavReach::Way(c); !w || *w > std::max(2600.0f, dist * 1.8f)) continue;   // (no way from there to you, or a long way about)
 				if (RayBlocked(cell, c + RE::NiPoint3{ 0, 0, 12.0f }, c + RE::NiPoint3{ 0, 0, 200.0f })) continue;  // (something over it)
 				bool tight = false;
 				for (int k = 0; k < 6 && !tight; ++k) {
@@ -623,7 +626,7 @@ namespace coa
 				}
 				if (tight) continue;
 				if ((a_side || tryN < 46) && !PortalRoom(cell, c, pp)) continue;
-				if (RayBlocked(cell, pp + RE::NiPoint3{ 0, 0, 90.0f }, c + RE::NiPoint3{ 0, 0, 90.0f }) &&
+				if (!(ways && a_half > kSideHalf) && RayBlocked(cell, pp + RE::NiPoint3{ 0, 0, 90.0f }, c + RE::NiPoint3{ 0, 0, 90.0f }) &&
 					RayBlocked(cell, pp + RE::NiPoint3{ 0, 0, 30.0f }, c + RE::NiPoint3{ 0, 0, 30.0f })) continue;  // (behind a wall)
 				if (Party::FriendDistance(c) < 400.0f) continue;
 				bool crowded = false;
@@ -694,6 +697,11 @@ namespace coa
 				// (Dec 23, Riverwood by night 7: its ten points lie all round you, most of them 2,400-3,100 off, so the wave came from every side and the far
 				// ones stood where they came out) one of the town's own points when one near enough is free on the wave's side; else open ground there
 				const auto pn = a_player->GetPosition();
+				if (NavReach::Ready(a_player)) {   // (only those with a way to you, if there are any)
+					auto way = ok;
+					std::erase_if(way, [&](const RE::NiPoint3* q) { const auto w = NavReach::Way(*q); return !w || *w > 3400.0f; });
+					if (!way.empty()) ok = way;
+				}
 				bool sideHas = false;
 				for (const auto* q : ok) if (!sideHas && !BadSpot(*q) && q->GetDistance(pn) < 1950.0f && OffSide(pn, *q) < kSideHalf && !recentlyUsed(*q) && PortalRoom(a_player->GetParentCell(), *q, pn)) sideHas = true;
 				if (!sideHas) {
@@ -969,30 +977,6 @@ namespace coa
 			static int told = 0;
 			if (told++ < 40) logger::info("riser: {:08X} {} rises by {} (at {:.0f} over its floor, 3D {})", a_a->GetFormID(), a_a->GetName(), a_how, a_a->GetPositionZ() - a_r.floorZ, a_a->Is3DLoaded());
 		}
-		void Rouse(RE::Actor* a_a, RE::PlayerCharacter* a_player, int a_way)
-		{
-			if (static int told = 0; told++ < 80) {
-				const auto& rt = a_a->GetActorRuntimeData();
-				auto* cc = rt.combatController;
-				auto* st = cc ? cc->state : nullptr;
-				float speed = 0, dir = 0;
-				bool  drawn = false;
-				a_a->GetGraphVariableFloat("Speed", speed);
-				a_a->GetGraphVariableFloat("Direction", dir);
-				a_a->GetGraphVariableBool("IsEquipping", drawn);
-				auto* as = a_a->AsActorState();
-				logger::info("rouse: {:08X} {} stands {:.0f} away, way {} | process {} | combat inactive {} ignoring {} stopped {} started {} | you detected {} lost {} | walking {} running {} | speed {:.0f} equipping {} drawn {} | sees you {}",
-					a_a->GetFormID(), a_a->GetName(), a_a->GetPosition().GetDistance(a_player->GetPosition()), a_way,
-					rt.currentProcess ? static_cast<int>(rt.currentProcess->processLevel.get()) : -1, cc && cc->inactive, cc && cc->ignoringCombat, cc && cc->stoppedCombat, cc && cc->startedCombat,
-					st && st->isDetected, st && st->targetLost, as->IsWalking(), as->IsRunning(), speed, drawn, as->IsWeaponDrawn(), a_a->RequestDetectionLevel(a_player));
-			}
-			switch (a_way) {
-			case 0: a_a->EvaluatePackage(true, true); break;
-			case 1: EndCombat(a_a), SafeCombat(a_a, a_player); break;
-			case 2: a_a->MoveToNearestNavmesh(); break;
-			default: break;   // (left alone, to compare)
-			}
-		}
 		void Resurface(RE::Actor* a_a, RE::PlayerCharacter* a_player)
 		{
 			std::erase_if(g_risers, [&](const Riser& r) { return r.h.get().get() == a_a; });
@@ -1196,6 +1180,7 @@ namespace coa
 							a->SetAngle({ 0.0f, 0.0f, std::atan2(d.x, d.y) });
 							EndCombat(a);
 							SafeCombat(a, pc);
+							if ((a->GetFormID() & 1) == 0) a->DrawWeaponMagicHands(true), a->NotifyAnimationGraph("InstantEquipAnim");   // (Dec 23, tried on every other one: its weapon in hand at once, not drawn for seconds standing in the mouth)
 						}
 						if (g_elites.contains(a->GetFormID())) Forms::PlayAt(gen::Sound::champ_telegraph, a.get());
 						r.anim = 9, r.t = 0, r.delay = 0.0f, r.beamed = true;   // (it fades in at once, over 0.6 s)
@@ -4455,21 +4440,18 @@ namespace coa
 					const auto here = a->GetPosition();
 					if (std::hypot(here.x - s.lastPos.x, here.y - s.lastPos.y) < 70.0f) s.still += kStep;
 					else s.lastPos = here, s.still = 0;
-					if (IsRising(a.get())) s.lastPos = here, s.still = 0, s.bornSet = false;
+					if (IsRising(a.get())) s.lastPos = here, s.still = 0, s.bornSet = false, s.walked = false, s.stood = 0;
 					else if (!s.bornSet) s.born = here, s.bornSet = true;
 				}
-				// (Dec 23: half of those that stepped out stood where they came out, "in combat" with you, till they were set down again) what one that
-				// stands still is about, and it is roused one of four ways - the log tells which gets them walking
-				if (!boss && !caster && dist > 400.0f && atYou < 3 && a->IsInCombat()) {
-					if (s.kick < 0 && s.still >= 1.2f) {
-						s.kick = static_cast<int>(a->GetFormID() % 4);
-						Rouse(a.get(), a_player, s.kick);
-					} else if (s.kick >= 0 && s.kick < 10 && s.still == 0) {
-						if (static int told = 0; told++ < 80) logger::info("rouse: {:08X} way {} - walking again", a->GetFormID(), s.kick);
-						s.kick += 10;
-					} else if (s.kick >= 0 && s.kick < 10 && s.still >= 4.0f) {
-						if (static int told = 0; told++ < 80) logger::info("rouse: {:08X} way {} - still stands", a->GetFormID(), s.kick);
-						s.kick += 20;
+				if (s.bornSet && !s.walked) {   // (how long each stood where it came out: the log tells)
+					s.stood += kStep;
+					if (s.born.GetDistance(a->GetPosition()) > 45.0f || s.stood > 6.0f) {
+						s.walked = true;
+						if (static int told = 0; told++ < 120) {
+							const auto w = NavReach::Way(s.born);
+							logger::info("walk: {:08X} {} {} {:.1f} s after it came out ({:.0f} away, way {:.0f}, drawn {} at once {})", a->GetFormID(), gen::kEnemies[s.enemy].id, s.stood > 6.0f ? "STILL STANDS" : "set off", s.stood, dist, w ? *w : -1.0f,
+								a->AsActorState()->IsWeaponDrawn(), (a->GetFormID() & 1) == 0);
+						}
 					}
 				}
 				// (Noah: "the spawn frequency and locations" - the log: one of the dead set back down every second or two) slower to
