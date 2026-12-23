@@ -1780,7 +1780,8 @@ namespace coa
 			if (auto* mag = RE::TESForm::LookupByID<RE::BGSSoundCategory>(0x0001A0BD)) {
 				// (set, never multiplied again: at every load it was taken down another 45% - in a long session it reached nothing)
 				mag->SetStaticVolumeMultiplier(0.55f);
-				logger::info("audio: magic sounds at {:.2f}", mag->GetStaticVolumeMultiplier());
+				Audio::OneTree();
+				logger::info("audio: magic sounds at {:.2f}", mag->staticMult / 65535.0f);
 			}
 			// Skyrim's own floating quest markers give way to ours (src/Hud.cpp: drawn in the game's style)
 			if (auto* prefs = RE::INIPrefSettingCollection::GetSingleton()) {

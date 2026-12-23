@@ -550,11 +550,11 @@ namespace coa::Audio
 			return;
 		}
 		if (base < 0.0f) {
-			base = master->GetCategoryVolume();
+			base = master->volumeMult;
 			logger::info("audio: the game's sound held down under the black (master {:.2f})", base);
 		}
 		const float want = base * level;
-		if (std::abs(master->GetCategoryVolume() - want) > 0.002f) master->SetCategoryVolume(want);
+		if (std::abs(master->volumeMult - want) > 0.002f) master->SetCategoryVolume(want);
 	}
 
 	void Tick(float a_delta)
@@ -687,6 +687,35 @@ namespace coa::Audio
 		}
 	}
 
+	// (Noah, Dec 23, 15:02: "make sure all of my mods sound effects and the base Skyrim sound effects are all controlled from the same settings
+	// audio sliders") Skyrim's sliders each govern a branch of its sound tree: Effects (AudioCategorySFX - ours and the interface's too), Footsteps,
+	// Voice, Music, and Master over all. Read through every plugin of his load order, 151 sounds of 4,367 hung outside them - creatures' voices,
+	// doors, the Bone Colossus, a few with no branch at all - so no slider but Master (or none) moved them. Each is put under Effects
+	void OneTree()
+	{
+		auto* dh = RE::TESDataHandler::GetSingleton();
+		auto cat = [](RE::FormID id) { return RE::TESForm::LookupByID<RE::BGSSoundCategory>(id); };
+		auto* master = cat(0x000EB803), *fx = cat(0x000172A1), *home = cat(0x0009F254);   // (home: under Effects, held while a menu is up, as the strays were)
+		if (!dh || !master || !fx || !home) return;
+		int trees = 0, moved = 0, all = 0;
+		for (auto* c : dh->GetFormArray<RE::BGSSoundCategory>()) {   // (a mod's own branch that joins nothing: its slider kept, Effects and Master over it)
+			if (!c || c == master) continue;
+			auto* top = c;
+			for (int k = 0; k < 16 && top->parentCategory; ++k) top = top->parentCategory;
+			if (top != master) top->parentCategory = fx, ++trees;
+		}
+		for (auto* f : dh->GetFormArray<RE::BGSSoundDescriptorForm>()) {
+			auto* d = f ? f->soundDescriptor : nullptr;
+			if (!d) continue;
+			++all;
+			bool slider = false;
+			int  k = 0;
+			for (auto* c = d->category; c && k < 16; c = c->parentCategory, ++k) if (c != master && c->IsMenuCategory()) slider = true;
+			if (!slider) d->category = home, ++moved;
+		}
+		logger::info("audio: every sound under Skyrim's sliders - {} of {} moved under Effects, {} loose branches joined", moved, all, trees);
+	}
+
 	// While the film plays the world is silent: the branches of Skyrim's sound tree that hold the world's effects,
 	// ambience and voices go to zero (their parents carry the UI category our film sounds use, and the music, so
 	// those stay); whatever Skyrim music was playing is finished so ours plays alone. Restored when the film ends.
@@ -705,7 +734,7 @@ namespace coa::Audio
 				continue;
 			}
 			if (a_on) {
-				c.saved = cat->GetCategoryVolume();
+				c.saved = cat->volumeMult;   // (its own part alone: what the game answers for a category can carry its parents' with it)
 				cat->SetCategoryVolume(0.0f);
 			} else if (c.saved >= 0) {
 				cat->SetCategoryVolume(c.saved);

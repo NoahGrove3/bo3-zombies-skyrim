@@ -367,6 +367,7 @@ namespace coa
 		void IntroMusic(bool a_on);  // the intro's music (our MUSC: the music slider applies, the hold's music waits)
 		void FilmQuiet(bool a_on);   // Skyrim's own sound (world, voices, its music) silent while the intro film plays
 		void SetMenuMusic();
+		void OneTree();   // (every sound under Skyrim's own sliders)
 		void GameMute(float a_level);  // (every frame) every sound held down by the black over the screen: 1 as made, 0 silent
 		void MenuMusic(bool a_want);  // (every frame, from the launch on) the menu track: playing while wanted, faded out when a game starts
 		void MenuUiSounds(bool a_on);  // the main menu's own focus/accept/back sounds play ours while it is up

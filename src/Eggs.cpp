@@ -520,7 +520,10 @@ namespace coa::Eggs
 			if (!g_talkH.IsValid()) return;
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			const float f = g_talkPlaced && p ? Falloff(p->GetPosition().GetDistance(g_talkAt)) : 1.0f;
-			g_talkH.SetVolume(std::clamp(g_talkVol * f, 0.0f, 1.0f));
+			// (from its file, outside Skyrim's sound tree: Master and Voice laid on by hand)
+			float sl = 1.0f;
+			for (const RE::FormID id : { 0x000EB803u, 0x000876BDu }) if (auto* c = RE::TESForm::LookupByID<RE::BGSSoundCategory>(id)) sl *= std::clamp(c->volumeMult, 0.0f, 1.0f);
+			g_talkH.SetVolume(std::clamp(g_talkVol * f * sl, 0.0f, 1.0f));
 		}
 		void PlayTalk(const std::string& a_rel, float a_vol)   // (a_rel: under Data\Sound, e.g. fx\CurseOfAlduin\altarvo\av_bye_1.wav)
 		{

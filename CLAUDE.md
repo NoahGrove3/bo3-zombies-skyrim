@@ -1840,3 +1840,5 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   From the clip and the armour's views (14:53): "The summoning portal for enemies looks weird around its edges like static lightning and rough edges can you clean up the spawn portal? Please solve the zombies standing still bug." The
   Alchemist armour B's four views **approved**; its tiers the **same steps as the others** (Base plain; Tier I the engravings glow green; Tier II green mist off the cloth; Legendary the edges glow); its bonuses **approved**: 5 / 10 / 15 /
   20% less damage, and the debuffs last 2 / 4 / 7 / 10 s longer.
+  (15:02) "Awesome the portal looks much better now. Can you also make sure all of my mods sound effects and the base Skyrim sound effects are all controlled from the same settings audio sliders?" - the cleaned-up portal **approved**
+  (a smooth ring of flowing green, no lightning, no spikes); every sound, ours, Skyrim's and other mods', under Skyrim's own sliders (Audio::OneTree: those that hung outside put under Effects).
