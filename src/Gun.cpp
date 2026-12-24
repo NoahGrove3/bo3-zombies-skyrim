@@ -4001,7 +4001,7 @@ namespace coa
 		// (Noah: the Alchemist's flasks "explode right in front of my face - there's no travel, it doesn't arc") a thrown
 		// flask is flown here: its model hung in the scene, carried along its arc under gravity, tumbling; it comes down on
 		// the first body or wall or ground its path crosses, and its burst is called there
-		struct Lobbed { Spellcraft::Fx fx; RE::ObjectRefHandle ref; RE::NiPoint3 p, v; bool flat = false; float t = 0, spin = 12.0f, scale = 1.0f; std::function<void(const RE::NiPoint3&)> land; bool done = false; bool meteor = false; RE::NiPoint3 target; RE::NiMatrix3 turn; std::vector<std::pair<RE::ObjectRefHandle, FxPart>> trail; RE::ActorHandle chase; float grav = 900.0f; float hold = 0; bool held = false; RE::ActorHandle home; RE::NiPoint3 start; float maxDist = 0; std::function<void(const RE::NiPoint3&)> onFar; std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, float)> wake; };
+		struct Lobbed { Spellcraft::Fx fx; RE::ObjectRefHandle ref; RE::NiPoint3 p, v; bool upright = false; float phase = 0; float t = 0, spin = 12.0f, scale = 1.0f; std::function<void(const RE::NiPoint3&)> land; bool done = false; bool meteor = false; RE::NiPoint3 target; RE::NiMatrix3 turn; std::vector<std::pair<RE::ObjectRefHandle, FxPart>> trail; RE::ActorHandle chase; float grav = 900.0f; float hold = 0; bool held = false; RE::ActorHandle home; RE::NiPoint3 start; float maxDist = 0; std::function<void(const RE::NiPoint3&)> onFar; std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, float)> wake; };
 		std::vector<Lobbed> g_lobs;
 		void TickLobs(float a_delta)
 		{
@@ -4111,7 +4111,7 @@ namespace coa
 				}
 				if (auto r = l.ref.get()) {
 					RE::NiMatrix3 tumble;
-					tumble.SetEulerAnglesXYZ(l.flat ? 0.0f : l.t * l.spin, 0.0f, l.flat ? l.t * l.spin : 0.0f);
+					if (l.upright) tumble = AxisAngle({ 1.0f, 0.0f, 0.0f }, l.phase - l.t * l.spin); else tumble.SetEulerAnglesXYZ(l.t * l.spin, 0.0f, 0.0f);
 					r->SetPosition(l.p);
 					if (auto* o = r->Get3D()) {
 						// (Noah: "visible but only at halfway flights as it fades in") drawn whole from the hand: no fade-in
@@ -4126,7 +4126,7 @@ namespace coa
 					}
 				} else if (l.fx.obj) {
 					RE::NiMatrix3 tumble;
-					tumble.SetEulerAnglesXYZ(l.flat ? 0.0f : l.t * l.spin, 0.0f, l.flat ? l.t * l.spin : 0.0f);
+					if (l.upright) tumble = AxisAngle({ 1.0f, 0.0f, 0.0f }, l.phase - l.t * l.spin); else tumble.SetEulerAnglesXYZ(l.t * l.spin, 0.0f, 0.0f);
 					l.fx.Place(l.p, Spellcraft::Facing(l.v) * tumble, l.scale);
 				}
 			}
@@ -4164,7 +4164,17 @@ namespace coa
 			g_lobs.push_back(std::move(l));
 		}
 		void LobChaseLast(RE::Actor* a_target) { if (a_target && !g_lobs.empty()) g_lobs.back().chase = a_target->GetHandle(); }
-		void LobFlatLast() { if (!g_lobs.empty()) g_lobs.back().flat = true; }   // (spinning flat, as a thing slung sidearm)
+		// (Noah, Dec 24, 18:00: "make them spin faster to match the throw speed and make them rotate vertically so it's not spinning at an angle")
+		// the last lob turns over upright, forward, in the very plane it flies in: its flat side out to the side, from the angle it left the hand at
+		void LobUprightLast(float a_phase)
+		{
+			if (g_lobs.empty()) return;
+			auto& l = g_lobs.back();
+			l.upright = true, l.phase = a_phase;
+			RE::NiMatrix3 m;
+			m.entry[0][0] = 0, m.entry[0][1] = 0, m.entry[0][2] = 1, m.entry[1][0] = 0, m.entry[1][1] = 1, m.entry[1][2] = 0, m.entry[2][0] = -1, m.entry[2][1] = 0, m.entry[2][2] = 0;
+			l.turn = m;
+		}
 		void LobHomeLast(RE::Actor* a_to) { if (a_to && !g_lobs.empty()) g_lobs.back().home = a_to->GetHandle(), g_lobs.back().grav = 0.0f; }
 		void LobTrailLast(std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, float)> a_fn) { if (!g_lobs.empty()) g_lobs.back().wake = std::move(a_fn); }
 		void LobReachLast(float a_units, std::function<void(const RE::NiPoint3&)> a_far) { if (!g_lobs.empty()) g_lobs.back().maxDist = a_units, g_lobs.back().onFar = std::move(a_far); }

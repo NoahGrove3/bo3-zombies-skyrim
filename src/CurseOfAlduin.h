@@ -1236,7 +1236,7 @@ namespace coa
 		void                  TickLooks(float a_delta);
 		void                  ThrowClip(bool a_left, int a_clip, std::function<void()> a_release);  // a thrown weapon's own animation (src/ThrowAnims.h: 2 the star, 3 the fetish)
 		void                  JavelinCatch(bool a_left, float a_ahead);  // the spear caught, a_ahead seconds from the hand
-		void                  LobFlatLast();  // the last lob spins flat, not end over end
+		void                  LobUprightLast(float a_phase);  // the last lob turns over upright in the plane it flies in, from that angle
 		void                  JavelinDraw(bool a_left);  // the javelin's overhand throw drawn back, held there
 		void                  JavelinLoose(std::function<void()> a_release);  // ...and whipped through: a_release as it leaves the hand
 		void                  LobChaseLast(RE::Actor* a_target);  // the last thing lobbed steers onto that one

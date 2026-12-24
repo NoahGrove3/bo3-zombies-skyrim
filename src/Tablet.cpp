@@ -1984,8 +1984,8 @@ namespace coa::Tablet
 				else if (id == "fallenstar") FallenStar(land, S);
 				else if (id == "fetish") Fetish(land);
 				else EggSac(land, S);
-			}, id == "fallenstar" ? -15.0f : id == "fetish" ? 18.0f : 8.0f, 900.0f);
-			if (id == "fetish") Gun::LobFlatLast();
+			}, id == "fallenstar" || id == "fetish" ? 44.0f : 8.0f, 900.0f);
+			if (id == "fallenstar" || id == "fetish") Gun::LobUprightLast(0.75f);   // (a turn every 3 m)
 			SpendUse();
 		}
 	}
