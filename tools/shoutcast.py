@@ -154,6 +154,12 @@ def hkx(out=W / 'Data/Meshes/actors/character'):
             tr = [(np.repeat(p, fr, 0) if len(p) == 1 else p, q, np.repeat(c, fr, 0)) for p, q, c in tr]
             for nm in ('1hm_shout_exhale', '1hm_shout_exhale_medium', '1hm_shout_exhale_long', 'mt_shout_exhale', 'mt_shout_exhale_medium', 'mt_shout_exhale_long'): write_hkx(d / f'{nm}.hkx', tr, LEN); n += 1
             pf = Packfile((d / '1hm_shout_exhale.hkx').read_bytes()); a = decode(pf, pf.obj_of('hkaSplineCompressedAnimation')[0]); e = max(np.abs(np.abs((np.asarray(t[1], float) * Qq[:, b]).sum(-1)) - 1).max() for b, t in enumerate(a['tracks']) if len(t[1]) == fr); print(folder, pre or 'third', 'frames', a['frames'], 'worst turn error', float(e))
+    # only while one of the six is on the shout button (Open Animation Replacer, over the shout poses he has installed)
+    R = json.loads((ROOT / 'sheets/coffer_spells.json').read_text()); R = R if isinstance(R, list) else R['rows']; ids = {x['name']: x['formId'] for x in R if x['id'].startswith('spellsword_touch_')}
+    for pre in ('', '_1stperson/'):
+        b = out / pre / 'animations/OpenAnimationReplacer/CurseOfAlduin'; (b / 'config.json').write_text(json.dumps(dict(name='The Curse of Alduin', author='Noah', description="The Doomcaller's yells"), indent=2))
+        for folder, who in (('The Roar', ('Creeping Dark', 'Black Wings', 'Raven Storm')), ('The Howl', ('Nightfall', 'Maw', 'Shadow Twin'))):
+            (b / folder / 'config.json').write_text(json.dumps(dict(name=folder, description=', '.join(who), priority=90000000, conditions=[dict(condition='OR', requiredVersion='1.0.0.0', Conditions=[dict(condition='IsEquippedPower', requiredVersion='1.0.0.0', Power=dict(pluginName='CurseOfAlduin.esp', formID=ids[w].lstrip('0').lower())) for w in who])]), indent=2))
     print(n, 'files')
 
 

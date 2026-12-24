@@ -257,6 +257,23 @@ void Shout(int a_k, int a_t, float a_mult, const Facing2& a_w)
 	default: break;
 	}
 }
+// (Noah, Dec 24, 14:30: "make it more of a yell quick shout ... also give it sound effects") the yell: a snatched breath, then out of the open mouth 0.13 s after the button, held a quarter second -
+// the same beats as its animation (tools/shoutcast.py pace, HIT); three of the six go out ahead, three up at the sky
+constexpr float kYellAt = 0.13f;
+void YellMouth()
+{
+	static int run = 0;
+	const int me = ++run;
+	const auto set = [](float a_open) {
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		auto* f = p ? p->GetFaceGenAnimationData() : nullptr;
+		if (!f) return;
+		RE::BSSpinLockGuard l(f->lock);
+		if (f->phenomeKeyFrame.count > 1 && f->phenomeKeyFrame.values) f->phenomeKeyFrame.values[1] = a_open, f->phenomeKeyFrame.isUpdated = false;   // (BigAah)
+	};
+	constexpr std::pair<float, float> keys[]{ { 0.03f, 0.20f }, { 0.08f, 0.32f }, { 0.12f, 0.60f }, { 0.14f, 1.0f }, { 0.24f, 0.95f }, { 0.36f, 0.85f }, { 0.44f, 0.5f }, { 0.50f, 0.2f }, { 0.56f, 0.0f } };
+	for (const auto& [t, v] : keys) Tasks::Later(t, [=] { if (me == run) set(v); });
+}
 bool ShoutCast(RE::FormID a_spell)
 {
 	const int k = ShoutKindOf(a_spell);
@@ -277,19 +294,26 @@ bool ShoutCast(RE::FormID a_spell)
 		g_doom.left[k] = g_doom.most[k] = GrowT(kShoutCd[k][0], kShoutCd[k][1], t) * (set >= 3 ? 0.75f : set >= 1 ? 0.9f : 1.0f) * Perks::ShoutRechargeMult();
 	}
 	if (k == kWings) g_doom.wingAgain = again || t < 3 ? 0.0f : 3.0f;   // (Second flight)
-	Gun::Sfx(gen::Sound::sx_sh_voice, nullptr, 1.0f, 0.03f);
-	Gun::Shake(0.25f, p->GetPosition(), 0.25f);
+	YellMouth();
 	Director::Noise(0.3f);
-	const Facing2 w = Speaker();
-	Shout(k, t, mult, w);
+	const auto yell = k == kThorns || k == kWings || k == kRavens ? gen::Sound::sx_yell_roar : gen::Sound::sx_yell_howl;
+	Tasks::Later(kYellAt - 0.02f, [k, t, mult, yell] {
+		auto* me = RE::PlayerCharacter::GetSingleton();
+		if (!me || me->IsDead()) return;
+		Gun::Sfx(yell, nullptr, 1.0f, 0.02f);
+		Gun::Sfx(gen::Sound::sx_sh_voice, nullptr, 0.45f, 0.03f);   // (the word itself, under the yell)
+		Gun::Shake(0.25f, me->GetPosition(), 0.25f);
+		Shout(k, t, mult, Speaker());
+	});
 	if (k != kTwin && k != kNightfall && k != kWings && g_doom.twin > 0 && !g_doom.twinSpoke) {   // (Twin's voice: it says the same word a breath later, at half)
 		g_doom.twinSpoke = true;
-		Tasks::Later(0.45f, [k, t, mult] {
+		Tasks::Later(0.45f + kYellAt, [k, t, mult, yell] {
 			auto* tw = Gun::DoomTwin();
 			if (!tw) return;
 			Facing2 s = Speaker();
 			s.at = tw->GetPosition();
-			Gun::Sfx(gen::Sound::sx_sh_voice, &s.at, 0.7f, 0.03f);
+			Gun::Sfx(yell, &s.at, 0.6f, 0.02f);
+			Gun::Sfx(gen::Sound::sx_sh_voice, &s.at, 0.4f, 0.03f);
 			Shout(k, t, 0.5f * mult, s);
 		});
 	}

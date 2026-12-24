@@ -18962,6 +18962,44 @@
    "atten": 0,
    "loop": false,
    "use": "(Dec 24) the sickle's poisons: the maddened burst"
+  },
+  {
+   "id": "sx_yell_roar",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_yell_roar",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\yell_roar_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\yell_roar_1.wav",
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\yell_roar_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the Doomcaller yells: out ahead (Creeping Dark, Black Wings, Raven Storm)"
+  },
+  {
+   "id": "sx_yell_howl",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_yell_howl",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\yell_howl_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\yell_howl_1.wav",
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\yell_howl_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the Doomcaller yells: up at the sky (Nightfall, Maw, Shadow Twin)"
   }
  ]
 }
