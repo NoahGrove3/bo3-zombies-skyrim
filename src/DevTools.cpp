@@ -201,6 +201,7 @@ namespace coa
 				logger::info("dev: turn {} px a frame ({} up) for {:.1f}s", dx, dy, secs);
 				return;
 			}
+			if (cmd == "zonewatch") { Watchdog::WatchZone(); return; }   // (Dec 23) who writes over Skyrim's own "no zone" record
 			if (cmd == "facestone" && player) {   // facestone <0-6>: stand 2.6 m from this city's altar stone (6 the heart) and look at it (Dec 20 tests)
 				int q = 6;
 				in >> q;
@@ -1446,8 +1447,6 @@ namespace coa
 				float u = 0;
 				in >> u;
 				Classes::DevScytheSlide(u);
-			} else if (cmd == "zonewatch") {   // (Dec 23) who writes over Skyrim's own "no zone" record
-				Watchdog::WatchZone();
 			} else if (cmd == "nodes") {
 				Gun::DevNodes();
 			} else if (cmd == "acidlook") {  // acidlook <a|b|c>: the sickle's acid look (drips, bubbles, vapor) - the three to film for Noah's pick
