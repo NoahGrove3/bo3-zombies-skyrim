@@ -52,6 +52,13 @@ def freeing():
 def bits():
     for i in (1, 2): m = Mix(2.); m.put(take(f'al_arc_{i}'), .0, .8, .55, fi=.05, fo=.5, hi=3600); m.put(take(f'al_arc_{3 - i}'), .05, .35, .8, fi=.05, fo=.4, hi=5000); m.put(take('al_ring_1'), 0, .25, 1.4, fi=.2, fo=.6, hi=700); m.out(f'altar_arc_{i}', .30, .42, .5, 1.)
     m = Mix(3.6); m.put(take('al_roll_1'), .1, .45, .75, fi=.5, fo=1.2, hi=3800); m.put(take('al_roll_2'), 0, .8, .8, fi=.5, fo=1.2); m.put(take('al_freed_2'), .3, .22, 1.5, fi=1., fo=1.4, dur=3.); m.out('altar_roll_1', .35, .22, 1.2, 1.)
+def doom():        # the Doomcaller's two sword moves (tools/doomgrasp.py)
+    global OUT; keep, OUT = OUT, ROOT / 'assets/sound/v2/28_Dec22'
+    m = Mix(1.7); m.put(take('dm_burst0'), .05, .9, .82, peak=True, fo=.4); m.put(take('dm_burst1'), .09, .45, .62, peak=True, fo=.5, hi=2400); m.out('gr_burst', .16, .84, .5)
+    m = Mix(2.0); m.put(take('dm_clench0'), .04, .9, .86, peak=True, fo=.5); m.put(take('dm_clench1'), .07, .5, .66, peak=True, fo=.6, hi=2600); m.put(take('dm_burst1'), .05, .3, .5, peak=True, hi=500); m.out('gr_clench', .18, .84, .6)
+    m = Mix(1.9); m.put(take('dm_crumble0'), 0, .8, .85, fi=.03, fo=.7); m.put(take('dm_crumble1'), .06, .5, .65, fi=.05, fo=.7, hi=2800); m.out('gr_crumble', .20, .50, .8)
+    m = Mix(2.6); m.put(take('dm_wave0'), 0, .8, .92, fi=.06, fo=.9); m.put(take('dm_wave1'), .04, .55, .68, fi=.06, fo=.9, hi=2200); m.out('td_wave', .16, .74, 1.)
+    m = Mix(2.0); m.put(take('dm_slam0'), .03, .9, .88, peak=True, fo=.5); m.put(take('dm_slam1'), .05, .55, .6, peak=True, fo=.7, hi=1500); m.out('td_slam', .18, .86, .7); OUT = keep
 def crush():
     C_ = 1.95; m = Mix(5.4); hum = take('al_freed_2')
     m.put(hum, .1, .10, .75, fi=.5, fo=.12, dur=C_ - .12); m.put(take('pk_rune_1'), .15, .30, .6, fi=.3, fo=.3, hi=6500); m.put(take('al_charge_2'), C_ - .06, .26, 1.6, peak=True, fi=.4, fo=.05)

@@ -98,7 +98,7 @@ jobs:
           Copy-Item data\CurseOfAlduin.esp "$stage\Data\CurseOfAlduin.esp"
           Copy-Item third_party\address-library\versionlib-1-7-104-0.bin "$stage\Data\SKSE\Plugins\"
           python -m pip install --quiet numpy scipy pillow
-          python tools/icons.py "$stage\Data\Interface\CurseOfAlduin"
+          New-Item -ItemType Directory -Force "$stage\Data\Interface\CurseOfAlduin" | Out-Null; Copy-Item assets\ui\perks\*.png "$stage\Data\Interface\CurseOfAlduin\"   # the perks' rune stones (tools/perkicons.py)
           python tools/bookart.py "$stage\Data"
           python tools/mcm.py "$stage\Data"   # the Mod Configuration page (SkyUI + MCM Helper) and the Experience file
           New-Item -ItemType Directory -Force "$stage\Data\Sound\fx\CurseOfAlduin\un", "$stage\Data\Music\CurseOfAlduin" | Out-Null
