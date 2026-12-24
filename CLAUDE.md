@@ -1865,3 +1865,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   (a low wave of black smoke knocks down everything 8 m ahead) - in Afterimage's and Long Cut's places. The weapon remake **A: the same designs**, rebuilt at the Doomcaller sword's quality. The Alchemist Set **kept, approved**.
   (00:09) "I also want better sound effects for the echo alter and rune crush animations and make the echo alter tranistions between aniamtions are as smooth and seamless as possible." - new ElevenLabs sounds for every altar moment and
   the crush; one altar state always melts into the next (never a jump in place, turn, light, colour or sound).
+  (Dec 24, 01:05, his picks from the previews) "the echo alter cursed idle animation is way to slow and it doesnt match the rest of the animations" - to be remade quicker and livelier; the rune crush **approved** ("Its perfect"); the 20 rune
+  stones **approved** ("Perfect"): "these new runes should be in the UI and echo alter UI which I also want to remake to better match my mods theme"; Grasping Dead and Black Tide **approved** (the game must match the clips). The crush holds
+  **that perk's own stone**; Grasping Dead: the normal sword hit plus the 1.5 s hold, bosses only slowed; Black Tide: half a zombie's health, 5 s cooldown. **Testing:** "you can instal whenver you need but dont test in game until everything
+  is complete. then you can go through the entire mod one last time before release."
