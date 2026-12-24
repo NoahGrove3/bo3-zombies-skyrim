@@ -634,6 +634,7 @@ void RayTick(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, float a_dt)
 	g_ray.lastEnd = end;
 	Gun::ArcaneRayOff();   // (while held the ray is Skyrim's own, poured from the tip: SetBeamCarrier)
 	Gun::BeamHum(3);
+	if (static float burn = 0; g_ray.len > full * 0.95f && (burn -= a_dt) <= 0.0f) burn = 0.16f, Gun::PsysFxAt("CurseOfAlduin\\fx\\carian_sparks.nif", end - d * 6.0f, 1.1f, 0.0f, 0.8f, d * -1.0f);   // (where it burns in)
 	if ((g_ray.hurt -= a_dt) <= 0.0f) {
 		g_ray.hurt = 0.1f;
 		const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 0.4f;   // (a tenth of a second's worth - Dec 14, C5: 2.5x)

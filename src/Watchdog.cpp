@@ -1,6 +1,8 @@
 #include "CurseOfAlduin.h"
 #include <psapi.h>
 #include <tlhelp32.h>
+#include <fstream>
+#include <filesystem>
 
 // The watchdog: if the game stops drawing frames (a hang - after a load, at the main menu), it writes where the main
 // thread is stuck to the log (module + offset per frame of its stack), so a hang can be traced to the mod behind it.
@@ -169,6 +171,16 @@ namespace coa::Watchdog
 					}
 					for (int i = 0; i < 30 && g_beat.load() == beat; ++i) {
 						::Sleep(1000);
+						// (Dec 23: a frozen game couldn't be closed from the test channel - its commands are read by the thread that is stuck) "quit" is read here too
+						if (auto dir = SKSE::log::log_directory()) {
+							std::ifstream f(*dir / "CurseOfAlduin-cmd.txt");
+							if (std::string l; f && std::getline(f, l) && l.rfind("quit", 0) == 0) {
+								f.close();
+								std::error_code ec;
+								std::filesystem::remove(*dir / "CurseOfAlduin-cmd.txt", ec);
+								::TerminateProcess(::GetCurrentProcess(), 0);
+							}
+						}
 					}
 				}
 			}

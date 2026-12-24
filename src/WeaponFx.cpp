@@ -758,6 +758,44 @@ namespace coa::WeaponFx
 			static Light g[2][2];
 			Light& l = g[a_view == 1][a_hand];
 			const bool held = Classes::WandCasting(), ready = Classes::WandCastReady(0.0f), ray = Classes::WandRayOn();
+			// (Noah, Dec 23, 19:22: "the carian wand doesn't cast properly and doesn't shoot anything when holding down the attack") seen in his game: in first person the wand
+			// pointed straight down your own line of sight, so everything it shot was seen from exactly behind - a dot. While it casts it leans out to the side, its tip well clear of
+			// the crosshair, and what it shoots runs in across the view to where you aim
+			if (a_view == 1 && a_host->parent) {
+				static RE::NiAVObject* was[2]{};
+				static RE::NiMatrix3   rest[2];
+				static float           lean[2]{};
+				static RE::NiPoint3    ys[2]{};
+				const int h = a_hand ? 1 : 0;
+				if (was[h] != a_host) was[h] = a_host, rest[h] = a_host->local.rotate, lean[h] = 0;
+				lean[h] = std::clamp(lean[h] + (held ? a_dt / 0.22f : -a_dt / 0.30f), 0.0f, 1.0f);
+				if (lean[h] > 0.001f) {
+					const auto&  pw = a_host->parent->world;
+					RE::NiPoint3 y = Gun::CrosshairPoint(3000.0f) - Gun::ViewmodelToWorld(pw.translate);
+					if (y.Length() > 1.0f) {
+						y.Unitize();
+						RE::NiPoint3 right = y.Cross(RE::NiPoint3{ 0, 0, 1 });
+						if (right.Length() < 1e-3f) right = { 1, 0, 0 };
+						right.Unitize();
+						y += right * (h ? -0.46f : 0.46f) + RE::NiPoint3{ 0, 0, 0.10f };
+						y.Unitize();
+						if (ys[h].Length() < 0.5f || lean[h] < 0.06f) ys[h] = y;
+						ys[h] += (y - ys[h]) * std::clamp(a_dt * 14.0f, 0.0f, 1.0f);
+						ys[h].Unitize();
+						y = ys[h];
+						RE::NiPoint3 x = y.Cross(RE::NiPoint3{ 0, 0, 1 });
+						x.Unitize();
+						const RE::NiPoint3 z = x.Cross(y);
+						RE::NiMatrix3 to;
+						to.entry[0][0] = x.x, to.entry[1][0] = x.y, to.entry[2][0] = x.z;
+						to.entry[0][1] = y.x, to.entry[1][1] = y.y, to.entry[2][1] = y.z;
+						to.entry[0][2] = z.x, to.entry[1][2] = z.y, to.entry[2][2] = z.z;
+						const RE::NiMatrix3 local = pw.rotate.Transpose() * to;
+						const float t = lean[h] * lean[h] * (3 - 2 * lean[h]);
+						for (int r = 0; r < 3; ++r) for (int c = 0; c < 3; ++c) a_host->local.rotate.entry[r][c] = rest[h].entry[r][c] * (1 - t) + local.entry[r][c] * t;
+					}
+				} else a_host->local.rotate = rest[h];
+			}
 			l.t += a_dt;
 			// (it fills as the arm comes out; while held it stays lit; let go, it sinks away over 0.45 s)
 			l.charge = held ? std::min(1.0f, l.charge + a_dt / 0.31f) : std::max(0.0f, l.charge - a_dt / 0.45f);

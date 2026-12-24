@@ -59,7 +59,10 @@ def run(set_, only=None):
         for i, p in enumerate([p for p in ps if p['piece'] == pc]):
             x, y = [v * k for v in p['at']]; w, h = [v * k for v in p['size']]; U, V, ppu = uv_units(D, p, w, h); sl = np.s_[y:y + h, x:x + w]; c, m, _ = refine(d[sl][..., :3], n[sl], U, V, kind(set_, p), ppu, 11 + i * 17); d[sl][..., :3] = c; n[sl] = m; print(set_, pc, p['name'], kind(set_, p), '%.0f dots a unit' % ppu, flush=True)
         if pc == 'gauntlets':
-            x, y = [v * k for v in D.GLOVE['at']]; w, h = [v * k for v in D.GLOVE['size']]; ppu = 62. * k / 2; U, V = np.meshgrid(np.arange(w, dtype=np.float32) / ppu, np.arange(h, dtype=np.float32) / ppu); sl = np.s_[y:y + h, x:x + w]; c, m, _ = refine(d[sl][..., :3], n[sl], U, V, 'hide', ppu, 7); d[sl][..., :3] = c; n[sl] = m
+            x, y = [v * k for v in D.GLOVE['at']]; w, h = [v * k for v in D.GLOVE['size']]; ppu = 62. * k / 2; U, V = np.meshgrid(np.arange(w, dtype=np.float32) / ppu, np.arange(h, dtype=np.float32) / ppu); sl = np.s_[y:y + h, x:x + w]; c0 = d[sl][..., :3].astype(np.float32)
+            if set_ != 'doomcaller':   # (the glove was the picture's hand pulled along the fingers into streaks: its own colours, laid on as plain worn leather)
+                lo = cv2.resize(cv2.GaussianBlur(cv2.resize(c0, (w // 8, h // 8), interpolation=cv2.INTER_AREA), (0, 0), 16), (w, h)); c0 = lo * (1 + .16 * noise(h, w, 70, 41) + .09 * noise(h, w, 22, 42))[..., None]; n[sl] = [128, 128, 255]
+            c, m, _ = refine(np.clip(c0, 0, 255), n[sl], U, V, 'hide', 34. * k / 2 * 2, 7); d[sl][..., :3] = c; n[sl] = m
         cv2.imwrite(str(F / f'{pc}_d.png'), d); cv2.imwrite(str(F / f'{pc}_n.png'), n[..., ::-1]); [cv2.imwrite(str(F / f'{pc}_{q}.png'), up2(a, k, cv2.INTER_CUBIC)) for q, a in zip(('rune', 'edge'), src[2:])]
 SW, SH = 4096, 2048   # (the first-person sleeves' own sheet)
 def sleeves(set_):

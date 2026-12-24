@@ -161,6 +161,10 @@ namespace Props
 						ys[b] += (y - ys[b]) * std::clamp(a_delta * 9.0f, 0.0f, 1.0f);
 						if (ys[b].Length() > 1e-3f) ys[b].Unitize();
 						y = ys[b];
+						if (b == 1) {   // (Dec 23) leaning out to the side, so its beam is seen running in to where you aim and not from straight behind
+							RE::NiPoint3 r = y.Cross(RE::NiPoint3{ 0, 0, 1 });
+							if (r.Length() > 1e-3f) r.Unitize(), y += r * 0.40f + RE::NiPoint3{ 0, 0, 0.08f }, y.Unitize();
+						}
 						RE::NiPoint3 x = y.Cross(RE::NiPoint3{ 0, 0, 1 });
 						if (x.Length() < 1e-3f) x = { 1, 0, 0 };
 						x.Unitize();

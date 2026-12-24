@@ -4496,6 +4496,30 @@ namespace coa::Classes
 			{ "Bonelord's Greatblade", "The Necromancer's wonder, a greatsword of fused bone. Heavy blows fling Shadow Cleave, a wave of shadow through a 10 m line (half a zombie's health to each). Every 20 kills a Bonelord rises to fight beside you for 20 s (one at a time).", {} },
 		};
 	}
+	// (Dec 23: the inventory's card holds four lines - a longer text ran off it, and the Carian Wand III's hung the game, Skyrim shrinking letters for ever to fit it) the
+	// class weapons' cards there, said short: what it does at the tier it is at
+	namespace
+	{
+		struct ShortCard { const char* name; const char* at[4]; };
+		inline const ShortCard kShort[] = {
+			{ "Necromancer's Scythe", { "Bone and shadow, swung in two hands. Its moves wake as it is upgraded at the Echo Altar.",
+				"Light blows lay Death Mark for 10 s: the marked take 25% more damage.",
+				"Light: Death Mark (10 s, 25% more damage). Heavy: Soul Rip tears a quarter of a zombie's health from every marked one within 8 m and heals you 3% each.",
+				"Light: Death Mark. Heavy: Soul Rip on every marked one within 8 m, healing 3% each. Ten souls ignite it for 8 s: every hit marks and rips at once." } },
+			{ "Carian Wand", { "Hold attack to cast a fast crystal of starlight, twice a second. Works in either hand.",
+				"Hold attack to cast crystals of starlight, twice a second. Each bounces on to 2 more of the dead within 6 m.",
+				"Hold attack for a storm of crystals, four a second. Each bounces on once.",
+				"Hold attack for the Arcane Ray: a steady beam that burns through every one of the dead along it." } },
+			{ "Herbalist's Sickle", { "The Alchemist's sickle. Swung in either hand; cast a poison with the other to coat it.",
+				"Light blows coat the dead in acid: a strong burn for 5 s, renewed by each hit.",
+				"Light: acid burn for 5 s, and every 2 s an Acid Ball that bursts 5 m wide for a quarter of a zombie's health.",
+				"Light: acid burn and Acid Ball (5 m, a quarter of a zombie's health, every 2 s). Heavy: Acid Shockwave, 5 m round you, half a zombie's health, every 5 s." } },
+			{ "Word-Wall Blade", { "Black stone in dark iron. Each kill with it takes 2 s off the shout you are waiting on.",
+				"Each kill takes 2 s off your shout. Light: Afterimage - your shadow repeats the cut for half your hit.",
+				"Kills take 2 s off your shout. Light: Afterimage, the cut repeated for half your hit. Heavy: Long Cut, half a zombie's health to all 9 m ahead, every 5 s.",
+				"Light: Afterimage repeats the cut. Heavy: Long Cut, 9 m ahead, every 5 s. Every 15 kills Doom wakes: your next shout is free and strikes twice as hard." } },
+		};
+	}
 	// (Noah, Nov 26 doc: "only the Lore Cards to show players what the weapon theyre holding does") the card of the weapon in
 	// your hand, at its tier: its name and what it does
 	bool HeldCard(std::string& a_title, std::string& a_text)
@@ -4656,7 +4680,9 @@ namespace coa::Classes
 			const int t = legend || rest.rfind(" III", 0) == 0 || rest.find("Ascend") != std::string::npos ? 3 : rest.rfind(" II", 0) == 0 ? 2 : rest.rfind(" I", 0) == 0 ? 1 : 0;
 			want = c->base;   // (Noah, Nov 27: every move unlocked so far - a tier keeps the ones before it)
 			for (int i = 0; i < t && i < 3; ++i) if (c->tier[i]) want += std::string(" ") + c->tier[i];
+			for (const auto& k : kShort) if (std::string_view(k.name) == c->name) want = k.at[std::clamp(t, 0, 3)];
 		}
+		if (want.size() > 300) want.resize(300);   // (never enough to run off the card)
 		for (int e = 0; !c && e < 6; ++e) if (nm == kFlasks[e].name) {
 			c = &kFlasks[e];
 			const int t = std::clamp(Kit::FlaskTier(e), 0, 3);
@@ -4707,7 +4733,7 @@ namespace coa::Classes
 		for (const char* c : { "_root.Menu_mc.itemCard", "_root.Menu_mc.itemCardFadeHolder.ItemCard_mc", "_root.Menu_mc.ItemCardFadeHolder_mc.ItemCard_mc" }) {
 			RE::GFxValue cv;
 			int left = 80;
-			if (menu->uiMovie->GetVariable(&cv, c) && cv.IsDisplayObject()) { SweepUndefined(cv, want, 0, left); break; }
+			if (beats <= 6 && menu->uiMovie->GetVariable(&cv, c) && cv.IsDisplayObject()) { SweepUndefined(cv, want, 0, left); break; }
 		}
 		if (same && full) { HideCardCharge(menu->uiMovie.get()); return; }
 		RE::GFxValue text;
