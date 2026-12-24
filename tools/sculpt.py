@@ -49,7 +49,7 @@ def deep(U, M, work, tile=1000, over=360):
         for a in xs:
             m = M[b:b + tile, a:a + tile]
             if m.mean() < .02: continue
-            t = np.ascontiguousarray(U[b:b + tile, a:a + tile]); D = depthmap.depth(t, tile=max(518, min(t.shape[:2]) // 14 * 14)); q = cv2.erode(m.astype(np.uint8), np.ones((9, 9))) > 0
+            t = np.ascontiguousarray(U[b:b + tile, a:a + tile]); D = depthmap.depth(t, tile=max(min(t.shape[:2]), int(1022 * min(t.shape[:2]) / max(t.shape[:2]))) // 14 * 14); q = cv2.erode(m.astype(np.uint8), np.ones((9, 9))) > 0
             if q.sum() < 2000: q = m
             w = W[b:b + tile, a:a + tile]; k, c = np.polyfit(D[q], w[q], 1); k = max(k, .15); c = np.median(w[q] - k * D[q])
             h, l = t.shape[:2]; fy, fx = [np.minimum(1, np.minimum(np.arange(n) + 1, n - np.arange(n)) / over) for n in (h, l)]; f_ = np.outer(fy, fx).astype(np.float32) + 1e-3
@@ -102,7 +102,11 @@ class Piece:
         yy, xx = np.mgrid[0:H, 0:W]; s.X, s.Y = ((xx + .5) / K + s.x0).astype(np.float32), (s.y1 - (yy + .5) / K).astype(np.float32)
         s.px, s.py = s.topic(s.X, s.Y); q = lambda A, f=cv2.INTER_AREA: cv2.remap(A.astype(np.float32), s.px, s.py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         pre = max(.6, s.sc / K * .5); s.M = q(g(s.Mp, 1.6)) > .5; s.D = q(g(s.Dp, pre)); s.pic = np.dstack([q(g(s.U[..., i], pre)) for i in range(3)])
-        s.d = np.maximum(0, distance_transform_edt(np.pad(s.M, 1))[1:-1, 1:-1] / K - .5 / K); s.d = np.where(s.M, np.maximum(g(s.d, 1.6) - .010, 0), 0).astype(np.float32); R = np.zeros_like(s.d)      # (the cells' stairs taken off the rim)
+        s.d = np.maximum(0, distance_transform_edt(np.pad(s.M, 1))[1:-1, 1:-1] / K - .5 / K); s.d = np.where(s.M, np.maximum(g(s.d, 1.6) - .010, 0), 0).astype(np.float32)
+        if spec.get('fineline'):                                # (the rim told between the cells: a long shallow edge is one line, never steps)
+            from scipy.special import erfinv
+            sg_ = (2.0 ** 2 + (1.6 * K / s.sc) ** 2 + .3) ** .5; S_ = g(q(g(s.Mp, 1.6)), 2.0); f_ = np.clip(sg_ * 2 ** .5 * erfinv(np.clip(2 * S_ - 1, -.9999, .9999)), 0, None) / K; t_ = np.clip((s.d * K - 1.5) / 3.0, 0, 1); s.M = S_ > .5; s.d = np.where(s.M, np.maximum(f_ * (1 - t_) + s.d * t_, 0), 0).astype(np.float32)
+        R = np.zeros_like(s.d)      # (the cells' stairs taken off the rim)
         for r in (.12, .25, .5, .8, 1.2, 1.7, 2.3, 3.0, 4.0, 5.5):
             core = s.d >= r * .96
             if core.any(): R = np.maximum(R, np.where(distance_transform_edt(~core) / K <= r * 1.06, r, 0))
@@ -148,7 +152,7 @@ class Piece:
                 q = q - 1; a = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))] / K
                 if a[-1] < .3: continue
                 if len(q) > 40: u = np.linspace(0, a[-1], len(q)); q = np.c_[np.interp(u, a, q[:, 0]), np.interp(u, a, q[:, 1])]; q[:-1] = gaussian_filter1d(q[:-1], 3.2, axis=0, mode='wrap'); q[-1] = q[0]; a = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))] / K       # (the cells' stairs smoothed out of the line)
-                u = np.linspace(0, a[-1], max(6, int(a[-1] / ring)))[:-1]; pts.append(np.c_[np.interp(u, a, q[:, 1]), np.interp(u, a, q[:, 0]), np.full(len(u), l)])
+                u = np.linspace(0, a[-1], max(6, int(a[-1] / (ring * (.5 if l < .1 and s.spec.get('fineline') else 1)))))[:-1]; pts.append(np.c_[np.interp(u, a, q[:, 1]), np.interp(u, a, q[:, 0]), np.full(len(u), l)])
         h2 = g(H, 1.5); bend = np.abs(cv2.Laplacian(h2, cv2.CV_32F)) * K; bend = cv2.dilate(bend, np.ones((5, 5)))
         for st, keep in ((coarse, None), (fine, .035)):
             gx, gy = np.meshgrid(np.arange(0, H.shape[1], st * K), np.arange(0, H.shape[0], st * K * .87)); gx = gx + (np.arange(gx.shape[0]) % 2)[:, None] * st * K / 2; p = np.c_[gx.ravel(), gy.ravel()]

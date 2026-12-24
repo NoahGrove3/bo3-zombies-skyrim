@@ -10,23 +10,23 @@ BL, IC, GR, VI, RD, GO, EM, WD = (.30, .55, 1.0), (.50, .80, 1.0), (.30, 1.0, .4
 G = dict(
     bane=(EM, (.40, .12, .04), [('rune', .30, .462, .60, .548, 1.0), ('lipthin', .02, .30, .62, .70, .95), ('gem', .655, .405, .682, .475, 1.0), ('gem', .655, .535, .682, .60, 1.0), ('gem', .925, .43, .975, .60, .85)]),
     glacier=(IC, (.14, .24, .34), [('rune', .17, .468, .612, .534, 1.0), ('gem', .95, .44, .998, .56, .9), ('eye', .67, .42, .735, .50, 1.0)]),
-    stormblade=(BL, (.10, .20, .45), [('rune', .172, .401, .565, .456, 1.0), ('rune', .172, .555, .565, .609, 1.0), ('gem', .93, .43, .985, .57, 1.0), ('eye', .715, .50, .76, .60, 1.0)]),
-    windcutter=(WD, (.16, .34, .30), [('rune', .265, .463, .67, .537, 1.0), ('wind', .08, .39, .63, .61, .42)]),
-    sacrifice=(GR, (.12, .36, .10), [('rune', .108, .460, .49, .566, 1.0), ('gem', .925, .40, .985, .60, .9), ('eye', .59, .43, .645, .50, 1.0)]),
+    stormblade=(BL, (.10, .20, .45), [('rune', .172, .402, .565, .452, 1.0), ('rune', .252, .5475, .565, .5985, 1.0), ('gem', .93, .43, .985, .57, 1.0), ('eye', .715, .50, .76, .60, 1.0)]),
+    windcutter=(WD, (.16, .34, .30), [('rise', .265, .466, .67, .534, 1.0), ('wind', .08, .39, .63, .61, .42)]),
+    sacrifice=(GR, (.12, .36, .10), [('rune', .118, .464, .49, .560, 1.0), ('gem', .925, .40, .985, .60, .9), ('eye', .59, .43, .645, .50, 1.0)]),
     griefblade=(RD, (.40, .06, .04), [('rune', .19, .465, .59, .546, 1.0), ('eye', .67, .40, .745, .60, .9)]),
     mistblade=(IC, (.20, .26, .32), [('rune', .262, .470, .592, .538, 1.0), ('eye', .68, .40, .73, .60, 1.0)]),
     whisperedge=(VI, (.22, .08, .36), [('hue', .0, 0, 1, 1, 1.2)]),
     fallenstar=((.86, .56, 1.0), (.30, .18, .40), [('hot', .0, 0, .72, 1, .9), ('hot', .93, .2, 1, .8, 1.0)]),
     pistonlance=(EM, (.36, .16, .05), [('amber', .47, .3, .90, .7, 1.1), ('amber', .05, .2, .2, .8, .8), ('amber', .92, .1, 1, .9, 1.0)]),
-    eclipse=(IC, (.16, .28, .36), [('lip', .02, .1, .20, .9, .8), ('lipthin', .31, .3, .88, .7, .9)]),
-    lanternwick=(IC, (.18, .28, .38), [('lip', .0, 0, .075, 1, 1.0), ('lipthin', .15, 0, .39, 1, 1.0), ('lipthin', .61, 0, .85, 1, 1.0), ('lip', .485, .15, .515, .85, 1.0), ('lip', .925, 0, 1, 1, 1.0)]),
-    fushammer=((.78, .90, 1.0), (.24, .28, .32), [('rune', .120, .02, .162, .40, 1.0), ('rune', .120, .60, .162, .98, 1.0), ('eye', .065, .53, .075, .56, .6)]),
-    sealbreaker=(GR, (.12, .36, .12), [('cut', .08, .05, .33, .14, 1.0), ('cut', .08, .86, .33, .95, 1.0)]),
+    eclipse=(IC, (.16, .28, .36), [('lipthin', .03, .1, .185, .9, .6), ('vein', .325, .42, .55, .58, .95), ('vein', .585, .42, .87, .58, .95)]),
+    lanternwick=(IC, (.18, .28, .38), [('rise', .012, .2, .085, .8, 1.0), ('vein', .152, .12, .385, .88, .95), ('vein', .615, .12, .845, .88, .95), ('rise', .487, .28, .513, .72, 1.0), ('rise', .915, .2, .988, .8, 1.0)]),
+    fushammer=((.78, .90, 1.0), (.24, .28, .32), [('rune', .125, .03, .158, .40, 1.0), ('rune', .125, .60, .158, .97, 1.0), ('eye', .065, .53, .075, .56, .6)]),
+    sealbreaker=(GR, (.12, .36, .12), [('cut', .095, .088, .25, .152, 1.0), ('cut', .095, .862, .25, .928, 1.0)]),
     arcanemaul=(BL, (.10, .18, .45), [('hue', .06, .1, .115, .9, 1.3), ('hue', .41, .4, .69, .6, 1.3)]),
     keyhammer=(GR, (.10, .36, .14), [('hue', 0, 0, 1, 1, 1.2), ('rune', .09, .462, .235, .54, 1.0), ('rune', .345, .455, .60, .54, 1.0)]),
     soulrender=(VI, (.24, .10, .42), [('hot', .0, .15, .31, .85, 1.1), ('hot', .89, .3, 1, .7, 1.1)]),
     bound=(VI, (.24, .08, .40), [('hue', 0, 0, 1, 1, 1.4)]),
-    fetish=(VI, (.22, .08, .34), [('hue', .18, 0, .50, 1, .75), ('eye', .17, .4, .25, .62, 1.0), ('eye', .465, .48, .545, .62, 1.0)]),
+    fetish=(VI, (.22, .08, .34), [('hue', .18, 0, .50, 1, .75), ('eye', .465, .48, .545, .62, 1.0)]),
     nightcaller=((.40, .62, 1.0), (.12, .18, .40), [('hue', 0, 0, 1, 1, 1.2)]),
     wardshield=(GO, (.36, .24, .08), [('lip', .2, .2, .8, .8, 1.0)]),
 )
@@ -44,9 +44,12 @@ def light(s):
     for what, t0, v0, t1, v1, k in L_:
         q = np.s_[int(v0 * H):int(v1 * H), int(a + t0 * (b - a)):int(a + t1 * (b - a))]; T, B, N = top[q], hole[q], inn[q]
         if what == 'lip': m = np.clip((T - .07) / .10, 0, 1); c = cv2.morphologyEx((m > .3).astype(np.uint8), cv2.MORPH_CLOSE, el(7)); n, l, st, _ = cv2.connectedComponentsWithStats(c, 8); ok = [i for i in range(1, n) if st[i, 4] > 160 and max(st[i, 2], st[i, 3]) > 22 and st[i, 2] < 260 and st[i, 3] < 260]; m = m * np.isin(l, ok)
-        elif what == 'rune':         # (a rune whole: its pale lips and the dark between them, never what runs out of its band)
-            e = g(np.maximum(T, .85 * B), 1.2); th = max(.045, float(np.percentile(e, 81))); c = cv2.morphologyEx((e > th).astype(np.uint8), cv2.MORPH_OPEN, el(3)); c = cv2.morphologyEx(c, cv2.MORPH_CLOSE, el(5)); n, l, st, _ = cv2.connectedComponentsWithStats(c, 8); lo = min(c.shape)
-            ok = [i for i in range(1, n) if st[i, 4] > 130 and max(st[i, 2], st[i, 3]) > .30 * lo and max(st[i, 2], st[i, 3]) < 3.2 * lo and min(st[i, 2], st[i, 3]) > .16 * lo]; m = g(np.isin(l, ok).astype(np.float32), 1.3) * (.7 + .3 * np.clip(T / .12, 0, 1))
+        elif what in ('rune', 'rise', 'vein'):         # (a rune whole: its pale lips and the dark between them, never what runs out of its band)
+            P = g(s.L[q], .9); lo = min(P.shape); Q = cv2.medianBlur((cv2.resize(P, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA) * 255).astype(np.uint8), int(lo / 4 * .9) | 1).astype(np.float32) / 255; dv = P - cv2.resize(Q, P.shape[::-1]); mad = np.median(np.abs(dv)); e = np.where(dv > 0, dv, -dv * (1.35 if what == 'rune' else 0)); th = max(.035, 2.6 * mad); c = (e > th).astype(np.uint8); n, l, st, _ = cv2.connectedComponentsWithStats(c, 8); c = np.isin(l, [i for i in range(1, n) if st[i, 4] > 25]).astype(np.uint8); c = cv2.morphologyEx(c, cv2.MORPH_CLOSE, el(5)); n, l, st, _ = cv2.connectedComponentsWithStats(c, 8); wide = c.shape[1] > c.shape[0]
+            def good(i): x, y, w_, h_, ar = st[i]; ac, al_ = (h_, w_) if wide else (w_, h_); edge = (y <= 1 or y + h_ >= c.shape[0] - 1) if wide else (x <= 1 or x + w_ >= c.shape[1] - 1); return ar > 200 and max(w_, h_) > .9 * lo and ar < .5 * w_ * h_ if what == 'vein' else ar > 90 and max(w_, h_) > .24 * lo and al_ < 3.4 * lo and not (edge and ac < .34 * lo)
+            m = np.isin(l, [i for i in range(1, n) if good(i)]).astype(np.float32); m = g(m, .8) * (.30 + .70 * np.clip((e - .6 * th) / (1.2 * th), 0, 1))
+        elif what == 'dark':         # (one rune cut dark, inside its own small window)
+            P = g(s.L[q], 1.0); m = np.clip((np.percentile(P, 58) - P - .025) / .045, 0, 1); n, l, st, _ = cv2.connectedComponentsWithStats((m > .3).astype(np.uint8), 8); k_ = [i for i in range(1, n) if st[i, 4] > 60]; m = m * np.isin(l, k_); yy, xx = np.mgrid[-1:1:m.shape[0] * 1j, -1:1:m.shape[1] * 1j]; m = m * np.clip((1.05 - np.maximum(np.abs(xx), np.abs(yy))) / .15, 0, 1)
         elif what == 'cut': m = np.clip((B - .09) / .10, 0, 1); n, l, st, _ = cv2.connectedComponentsWithStats((m > .3).astype(np.uint8), 8); m = m * np.isin(l, [i for i in range(1, n) if st[i, 4] > 90 and max(st[i, 2], st[i, 3]) > 18 and st[i, 2] < 200])
         elif what == 'lipthin':      # (cracks and veins: long and crooked; the blade's own straight mouldings are not)
             m = np.clip((T - .045) / .085, 0, 1); ln = cv2.morphologyEx((m > .3).astype(np.uint8), cv2.MORPH_OPEN, np.ones((1, 61), np.uint8)); m = m * (1 - np.clip(g(cv2.dilate(ln, el(7)), 1.5), 0, 1)); n, l, st, _ = cv2.connectedComponentsWithStats((m > .3).astype(np.uint8), 8); m = m * np.isin(l, [i for i in range(1, n) if np.hypot(st[i, 2], st[i, 3]) > 60 and st[i, 4] < .30 * st[i, 2] * st[i, 3] + 500]); m = m * np.clip(1.75 - 2.6 * g(m, 16), .25, 1)
