@@ -2850,8 +2850,8 @@ namespace coa
 						m *= Curse::SimonGlow(l.town, i);   // (Dec 19: the main egg's Simon-says - a stone flaring with its note)
 						// (Noah, Dec 20, in game: "the echo alter green particle effect in the rune symbols aren't glowing") the seven stones
 						// were built at a third of the platform's light (emitmult 1.0, thin rune lines) and read dark by day: carried up to it
-						if (i >= 1) m *= 4.1f;   // (Dec 23: their paint a third darker, so the colour is the light's and not the sun's)
-						else m *= 1.25f;
+						if (i >= 1) m *= 6.1f;   // (Dec 23: their paint a third darker, so the colour is the light's and not the sun's)
+						else m *= 1.9f;
 						AltarTint(r.get(), c, m);
 					}
 				}

@@ -9,7 +9,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT / 'tools')); W = ROOT / 'build/altaropt'; T = ROOT / 'assets/fx/Textures/CurseOfAlduin/shrine'; M_ = ROOT / 'assets/fx/Meshes/CurseOfAlduin/shrine'
 import glpreview as G
 from glpreview import C, QUAD, PT, SM, SMT, SKY, skyv, trs, WD, HT
-FPS = 60; G_, B_ = np.array([.16, .80, .26]), np.array([.10, .36, 1.]); Z0 = -36.
+C.gc_mode = 'auto'; FPS = 60; G_, B_ = np.array([.16, .80, .26]), np.array([.10, .36, 1.]); Z0 = -36.
 def ss(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def bump(x, w): return np.exp(-(x / w) ** 2)
 VSM = '''#version 330
@@ -122,8 +122,8 @@ class Stage:
         s.gr = vao(np.dstack([X, Y, Z]).reshape(-1, 3)[I], np.dstack([X, Y]).reshape(-1, 2)[I] / 230., N.reshape(-1, 3)[I]); PV = ROOT / 'build/pvtex'; s.gt, s.gn = tx(PV / 'gr_d.jpg'), tx(PV / 'gr_n.jpg'); s.rk = [rock(k) for k in range(6)]; cv2.imwrite(str(W / 'rkdark.png'), (cv2.imread(str(PV / 'rk_d.jpg')) * .42).astype(np.uint8)); s.rt = tx(W / 'rkdark.png')
         f = -SUN; R = G.facing(f); V = np.eye(4); V[0, :3], V[1, :3], V[2, :3] = R[:, 0], R[:, 2], -R[:, 1]; V[:3, 3] = -V[:3, :3] @ (SUN * 900 + [0, 0, 100]); O = np.diag([1 / 460., 1 / 460., -1 / 900., 1]); O[2, 3] = -1.; s.SVP = O @ V
         s.cam((120, -600, 235), (0, 0, 128), 44)
-    def cam(s, eye, at, fov):
-        s.eye = np.array(eye, float); f = np.array(at, float) - s.eye; R = G.facing(f); V = np.eye(4); V[0, :3], V[1, :3], V[2, :3] = R[:, 0], R[:, 2], -R[:, 1]; V[:3, 3] = -V[:3, :3] @ s.eye; F = 1 / np.tan(np.radians(fov) / 2); n, r = 6., 9000.; s.Pj = np.array([[F * HT / WD, 0, 0, 0], [0, F, 0, 0], [0, 0, (r + n) / (n - r), 2 * r * n / (n - r)], [0, 0, -1, 0]]); s.V = V; q = s.Pj @ V @ np.array([*(s.eye + [f[0] * 50, f[1] * 50, 0]), 1]); s.hz = q[1] / q[3]
+    def cam(s, eye, at, fov, near=6.):
+        s.eye = np.array(eye, float); f = np.array(at, float) - s.eye; R = G.facing(f); V = np.eye(4); V[0, :3], V[1, :3], V[2, :3] = R[:, 0], R[:, 2], -R[:, 1]; V[:3, 3] = -V[:3, :3] @ s.eye; F = 1 / np.tan(np.radians(fov) / 2); n, r = near, 9000.; s.Pj = np.array([[F * HT / WD, 0, 0, 0], [0, F, 0, 0], [0, 0, (r + n) / (n - r), 2 * r * n / (n - r)], [0, 0, -1, 0]]); s.V = V; q = s.Pj @ V @ np.array([*(s.eye + [f[0] * 50, f[1] * 50, 0]), 1]); s.hz = q[1] / q[3]
     def draw(s, F, t):
         """F: M(piece) -> matrix or None; light(piece) -> dict; lights; dust; glo [tri arrays]; rocks [(k, M)]; shake"""
         k = F.get('shake', 0); a, b = k * math.sin(t * 71 + 1), k * math.sin(t * 83 + 2); Rk = np.eye(4); Rk[:3, :3] += np.array([[0, 0, b], [0, 0, -a], [-b, a, 0]]); VP = s.Pj @ Rk @ s.V; D = [(p, m) for p in s.P for m in [F['M'](p)] if m is not None]; R = F.get('rocks', [])
@@ -183,9 +183,9 @@ def cA(t, S, du, dt):
 def cB(t, S, du, dt):
     """The curse runs round"""
     sp = 24 / 4.8; h = (t * sp) % 24; sec = []
-    for i in range(24): d = (h - i) % 24; sec.append(.16 + 2.1 * math.exp(-d / 3.4) * float(ss(24, 23, d)) + (1.6 if d > 23.4 else 0))
+    for i in range(24): d = (h - i) % 24; sec.append(.07 + 3.0 * math.exp(-d / 3.4) * float(ss(24, 23, d)) + (1.6 if d > 23.4 else 0))
     def fl(k): i = (PA[k] / 6.2832 * 24) % 24; d = ((h - i) % 24) / sp; return math.exp(-max(0, d - .10) / .55) * float(ss(0, .10, d))
-    return dict(M=rest(t, off=lambda k: np.array([0, 0, 5.0 * fl(k)]) if k < 6 else np.zeros(3), extra=lambda k: 0), light=lambda p: (dict(gain=1., mode=1, sec=sec) if p.name == 'plate_large' else dict(gain=.55 + .25 * math.sin(t * 1.3))) if p.grp == 'plat' else dict(gain=.30 + 2.2 * fl(p.idx)) if p.grp == 'stone' else dict(gain=.75 + .30 * math.sin(t * 1.3)), lights=centre(G_, .7) + [((math.cos(h / 24 * 6.2832) * 130, math.sin(h / 24 * 6.2832) * 130, 44), G_ * 1.1)])
+    return dict(M=rest(t, off=lambda k: np.array([0, 0, 5.0 * fl(k)]) if k < 6 else np.zeros(3), extra=lambda k: 0), light=lambda p: (dict(gain=1., mode=1, sec=sec) if p.name == 'plate_large' else dict(gain=.55 + .25 * math.sin(t * 1.3))) if p.grp == 'plat' else dict(gain=.18 + 2.9 * fl(p.idx)) if p.grp == 'stone' else dict(gain=.75 + .30 * math.sin(t * 1.3)), lights=centre(G_, .7) + [((math.cos(h / 24 * 6.2832) * 130, math.sin(h / 24 * 6.2832) * 130, 44), G_ * 1.1)])
 def cC(t, S, du, dt):
     """Restless"""
     n = lambda k, q: math.sin(t * (7.1 + k) + q) * math.sin(t * (2.3 + .37 * k) + 2 * q); r = np.random.default_rng(int(t * 60 / 60 * 1.0)); glo = []; hit = [0.] * 7; L = centre(G_, .7 + .25 * n(6, 0))

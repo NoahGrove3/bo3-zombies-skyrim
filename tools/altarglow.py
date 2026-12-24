@@ -34,7 +34,7 @@ for n in ['heartstone'] + [f'runestone{i}' for i in range(1, 7)]:
     halo = cv2.GaussianBlur(core, (0, 0), 9 * u) * .22 + cv2.GaussianBlur(core, (0, 0), 26 * u) * .12   # (its light on the rock round it)
     glow = np.clip(np.maximum(core, halo), 0, 1)
     pale = np.clip(core * 1.15, 0, 1)[..., None]; grain = np.clip(lum / (cv2.GaussianBlur(lum, (0, 0), 6 * u) + .02), .6, 1.4)[..., None]
-    out = d * (1 - pale) + pale * (.45 * (.8 + .2 * grain))
+    out = d * (1 - pale) + pale * (.30 * (.8 + .2 * grain))
     wr(out, T / f'{n}_d.dds'); wr(np.repeat(glow[..., None], 3, 2), T / f'{n}_g.dds')
     nm = rd(W / f'{n}_n.dds') if (W / f'{n}_n.dds').exists() else None
     print(n, 'lit', round(float((core > .3).mean()) * 100, 2), '% (was', round(float((g > .3).mean()) * 100, 2), ')')
@@ -48,5 +48,5 @@ for f in ('altar_platform_d', 'altar_platform_g', 'altar_platform_n', 'altar_pil
 d, g = rd(W / 'altar_platform_d.dds'), rd(W / 'altar_platform_g.dds').max(-1); g = cv2.resize(g, d.shape[1::-1], interpolation=cv2.INTER_CUBIC)
 blue = np.clip((d[..., 0] - d[..., 2]) * 14, 0, 1); blue = cv2.GaussianBlur(cv2.dilate(blue, np.ones((5, 5), np.uint8)), (0, 0), 2.)[..., None]
 d = d * (1 - blue) + d.mean(-1, keepdims=True) * blue; k = np.clip(g * 1.25, 0, 1)[..., None]
-wr(d * (1 - k) + k * .34, T / 'altar_platform_d.dds'); wr(np.repeat(g[..., None], 3, 2), T / 'altar_platform_g.dds'); wr(rd(W / 'altar_pillars_d.dds'), T / 'altar_pillars_d.dds')
+wr(d * (1 - k) + k * .22, T / 'altar_platform_d.dds'); wr(np.repeat(g[..., None], 3, 2), T / 'altar_platform_g.dds'); wr(rd(W / 'altar_pillars_d.dds'), T / 'altar_pillars_d.dds')
 for f in ('altar_platform_n', 'altar_pillars_n'): subprocess.run(['convert', f'{W / f}.dds[0]', '-define', 'dds:compression=dxt5', '-define', 'dds:mipmaps=12', str(T / f'{f}.dds')], check=True)   # (its alpha is its shine: kept)
