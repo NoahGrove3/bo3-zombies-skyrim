@@ -81,9 +81,21 @@ def dragonslayer_masks(s):
     b = s.M & (s.Y > 17.9); w = s.U[..., 0].astype(np.float32) - s.U[..., 2]; m = np.clip((w - 28) / 40, 0, 1) * b; m = m * NL.comps(m > .4, 20, 8); de = np.maximum(s.pic(s.z['dep'].astype(np.float32)), 0); s.extra = dict(fire=np.clip(np.exp(-de / .55) * 1.15, 0, 1) * b * sm(17.9, 20.5, s.Y)); return soft(g(cv2.dilate(m, el(3)), .8)), np.zeros_like(m)
 
 
+def carianwand_masks(s):
+    """the star charts: the stars' blue steel, the lines cut between them, the medallion's stars and moons on their enamel"""
+    I = s.U.astype(np.float32); bl = g(I[..., 2] - I[..., 0], .8); L8 = (s.L * 255).astype(np.uint8); hole = g(cv2.morphologyEx(L8, cv2.MORPH_BLACKHAT, el(13)).astype(np.float32) / 255, .8); sh = s.M & (((s.Y > 2.0) & (s.Y < 25.0)) | ((s.Y > -8.0) & (s.Y < 2.0))); sh &= (np.abs(s.X) < .82); x_ = np.arange(s.M.shape[1]); med = np.broadcast_to(((x_ > 1640) & (x_ < 2430)).astype(np.float32), s.M.shape); en = np.clip((g(bl, 16) - 10) / 12, 0, 1)
+    line = np.clip((hole - .16) / .16, 0, 1); k = NL.comps(cv2.morphologyEx((line > .25).astype(np.uint8), cv2.MORPH_CLOSE, el(5)) > 0, 130, 62); line = line * cv2.dilate(k.astype(np.uint8), el(5)) * sh * (1 - med); star = np.clip((bl - 14) / 16, 0, 1) * NL.comps(bl > 16, 50, 14) * sh * (1 - med)
+    pale = np.zeros(s.M.shape, np.uint8); pt = lambda P: [np.round(np.array(P) * 8).astype(np.int32)]
+    for x, y, r, sml in ((2023, 1072, 66, 0), (1842, 1070, 24, 1), (2196, 1070, 24, 1)): n = 4 if sml else 8; cv2.fillPoly(pale, pt([(x + q * math.sin(k * math.pi / n), y - q * math.cos(k * math.pi / n)) for k in range(2 * n) for q in [(r if k % 4 == 0 or sml else r * .70) if k % 2 == 0 else r * .20]]), 255, cv2.LINE_AA, 3)
+    for x, dx in ((1772, -17), (2271, 17)): m = np.zeros_like(pale); cv2.circle(m, (x, 1072), 35, 255, -1, cv2.LINE_AA); cv2.circle(m, (x + dx, 1072), 29, 0, -1, cv2.LINE_AA); pale = np.maximum(pale, m)
+    pale = g(pale.astype(np.float32) / 255, 1.2) * (.45 + .75 * np.clip((s.L - .3) / .3, 0, 1)); s.extra = {}; ease = 1 - sm(1500, 1640, x_) * (1 - sm(2430, 2570, x_)); line, star = line * ease, star * ease; line = np.clip(1.5 * g(cv2.dilate(line, el(5)), 1.0), 0, 1); return np.clip(soft(np.maximum(line, star)) + soft(.9 * pale), 0, 1), np.zeros_like(line)
+
+
 V, DV, PV = NL.VIOLET, NL.DEEP, NL.PALE
 GOLD, PGOLD = (1.0, .66, .16), (1.0, .82, .38)
+import magelook as ML
 LOOKS = dict(
+    carianwand=dict(out='classweap/wand.nif', base='Wand', col=ML.BLUE, edge=ML.PALE, masks=carianwand_masks, mist=(.12, .22, .60), mistk=.5, part=True, clusters=0, kits=(), focus=(12, 62), close=(31, 21), shift=0, cshift=0, title='Carian Wand', say=('just the wand', 'the star charts and the crystal pulse', '+ blue mist and fine stars', '+ the crystal\'s edges and the claws glow')),
     greatblade=dict(out='classweap/soulcaller.nif', base='Soulcaller', col=V, edge=PV, masks=greatblade_masks, mist=(.34, .14, .60), mistk=.55, wonder=True, clusters=5, faces=True, kits=(('mist', 11, 24, (1.6, .4), (1.6, .4), (1.5, .6), 2.0, .34, 1.1, None), ('mote', 40, 95, (1.4, .4), (.13, .05), (1.7, .9), 2.6, 1.0, 1.5, None)), src='cage',
                 more=(('cagelight', 'cage', dict(color=DV, scale=.9, pulse='4.6,0.55,1.15'), None), ('cagesoul', 'soul', dict(color=(1, 1, 1), scale=1.7, tex='Effects\\CloudTile.dds', palette=1, vscroll=5.5), (13.0, 22.0))), extra=(('cage', .9, (4.6, .55, 1.15), DV), ('soul', 1.7, (4, 1, 1), (.70, .36, 1.0))),
                 focus=(37, 128), close=(21, 46), shift=0, cshift=0, title="Bonelord's Greatblade", say=('souls caged between the ribs', 'more wisps escape')),
@@ -118,6 +130,14 @@ def build(s):
     e = shell(f'{b}_edge_et3', f"tex={wt} color={f2(q['edge'])},1 scale=1.7 blend=add single=0 pulse=3.6,0.75,1.25", (de[F] < .7).any(1), np.exp(-np.maximum(de, 0) / .16) * (de < .7), .010) if (de < 1).any() and not q.get('wonder') else 0
     for nm, src, o, uv2 in q.get('more', ()):
         ms = s.sheet(s.extra[src]); f2_ = cv2.dilate(ms, el(21)); al = ms[px(UV)] if uv2 else np.ones(len(V)); o = dict(o); t_ = o.pop('tex', None) or NL.dds(ms, TEX / f'{s.key}_{src}.dds'); pal = f' palette={NL.grad_soul()}' if o.pop('palette', None) else ''; c_ = o.pop('color'); shell(f'{b}_{nm}', f"tex={t_}{pal} color={f2(c_)},1 blend=add single=0 " + ' '.join(f'{k}={v}' for k, v in o.items()), (f2_[px(UV)][F] > .04).any(1), al, .014 if uv2 else .009, uv2)
+    if q.get('part'):
+        lit_ = (lit[F] > .03).any(1); y_ = V[F][:, :, 1].mean(1)
+        for i in range(6): shell(f'{b}_charge{i}', f'tex={gt} color={f2(ML.CAST)},1 scale=0.0 blend=add single=0', lit_ & (y_ >= 2.6 + i * 5) & (y_ < 7.6 + i * 5), np.ones(len(V)), .018)
+        NL.write(L, s.work / 'part.nif', out); G_ = gemmesh(); t3 = G_[0][G_[2]]; gm = t3[rng.integers(len(t3), size=900)]; u = np.sort(rng.random((900, 2)), 1); gm = gm[:, 0] * u[:, :1] + gm[:, 1] * (u[:, 1:] - u[:, :1]) + gm[:, 2] * (1 - u[:, 1:]); c_ = V[F].mean(1); st_ = c_[(sh[px(UV[F].mean(1))] > .3) & (c_[:, 1] > 9)]; sy = []      # (the systems it keeps, for the preview: magelook's own numbers)
+        for tag, Ps, w_ in (('gem', clusters(gm[gm[:, 1] > 33], 3), 1.0), ('star', clusters(np.r_[st_, st_ * [1, 1, -1]], 5), .55)):
+            for j, c in enumerate(Ps):
+                for kit, idle, fight, life, size, speed, grav, al, hot in (('mist', 6, 15, (1.7, .4), (.75, .2), (.7, .4), 1.0, .40, 1.1), ('mote', 30, 80, (1.4, .4), (.085, .03), (1.1, .7), 1.4, 1.0, 1.8)): sy.append(dict(name=f'PSYS_t2_i_{kit}_{tag}{j}', kit=kit, P=np.round(c, 2).tolist(), rate=idle * w_ / len(Ps), life=life, size=size, speed=speed, grav=grav, axis=(0, 1, 0) if kit == 'mist' else None, decl=(.6, .4) if kit == 'mist' else None, alpha=al, fade=(.2, .55), scale=(.7, 1.5) if kit == 'mist' else (1.0, .6)))
+        json.dump(sy, open(s.work / 'psys.json', 'w')); print(s.key, 'glow', a, 'faces |', C.run(C.T / 'meshaudit', out).strip().splitlines()[-1]); return
     NL.write(L, s.work / 'new.nif', out); cen = V[F].mean(1); w = (s.sheet(s.extra[q['src']]) if 'src' in q else sh)[px(UV[F].mean(1))]; P = cen[w > .22]; P = np.r_[P, P * [1, 1, -1]]; P = P[rng.choice(len(P), min(3600, len(P)), replace=False)]; sy = []
     for i, c in enumerate(clusters(P, q['clusters'])):
         r = len(c) / len(P)
@@ -136,18 +156,32 @@ def flowing(s, k, m, t):
         c = cv2.imread(str(C.ROOT / f'build/skytex/{tl}.png'), 0).astype(np.float32) / 255; c = np.interp(c, np.linspace(0, 1, 256), np.clip((np.linspace(0, 1, 256) - .30) / .45, 0, 1) ** 1.5).astype(np.float32) if k == 'soul' else c
         h, w = s.size[1], s.size[0]; X, Y = s.sheet(np.where(True, s.X, 0) + 100) - 100, s.sheet(s.Y + 100) - 100; _fl[k] = (X / a * c.shape[1], Y / b * c.shape[0], c)
     X, Y, c = _fl[k]; H, W_ = c.shape; return m * cv2.remap(c, np.mod(X, W_).astype(np.float32), np.mod(Y - t / per * H, H).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+def gemmesh():
+    """the Carian crystal as it is in the game: points, sheet places, faces; its cracks and its cut edges as light"""
+    f = C.ROOT / 'build/remake/carianwand/gem.obj'
+    if not f.exists(): C.run(C.T / 'nifobj', C.ROOT / 'build/remake/carianwand/base.nif', f)
+    import sicklelook as S; V, Tc, N, G = S.load_obj(f); q = np.concatenate([G[k].reshape(-1, 3) for k in G if k.startswith('MW_gem')]); c = np.concatenate([G[k].reshape(-1, 3) for k in G if k.startswith('MW_claw')]); return V[q[:, 0]], np.c_[Tc[q[:, 1], 0], 1 - Tc[q[:, 1], 1]], np.arange(len(q)).reshape(-1, 3), V[c[:, 0]]
+def gemlight():
+    import wandmodel as M; w = 2048 / 6; ed = np.zeros((2048, 2048), np.float32); ytex = lambda y: (39.5 - y) / (39.5 - M.RING[0][0]) * 1022
+    for f in range(6):
+        for i in range(3): h = [M.RING[i][1] / 1.4, M.RING[i + 1][1] / 1.4]; p = [((f + .5 + s_ * h[z] / 2 * .985) * w, ytex(M.RING[i + z][0])) for z, s_ in ((0, -1), (0, 1), (1, 1), (1, -1))]; cv2.polylines(ed[:1024], [np.round(np.array(p) * 8).astype(np.int32)], True, 1.0, 7, cv2.LINE_AA, 3)
+    return cv2.imread(str(C.ROOT / 'build/magelook/wand_gemglow.png'), 0).astype(np.float32) / 255, np.clip(ed + .9 * g(ed, 12), 0, 1)
 def lights(s, clips, rx, ry, layers, out, stamp):
     """what glows, drawn from the model itself for each view (its own faces, depth and all, eight samples a dot): name -> mask, or a function of the frame"""
     import moderngl; ctx = moderngl.create_standalone_context(backend='egl') if 0 else __import__('armview').C; V, UV, F = s.z['V'], s.z['UV'], s.z['F']; n = len(V); P = np.r_[V, V * [1, 1, -1]].astype('f4'); U = np.r_[UV, UV].astype('f4'); I = np.r_[F, F[:, ::-1] + n].astype('i4')
     pr = ctx.program(vertex_shader='#version 330\nuniform mat4 M; in vec3 p; in vec2 u; out vec2 t; void main(){ t=u; gl_Position=M*vec4(p,1); }', fragment_shader='#version 330\nuniform sampler2D T; in vec2 t; out vec4 o; void main(){ o=vec4(vec3(texture(T,t).r),1); }'); vb = ctx.buffer(np.c_[P, U].astype('f4').tobytes()); va = ctx.vertex_array(pr, [(vb, '3f 2f', 'p', 'u')], ctx.buffer(I.tobytes()))
+    
+    def tex_(m): m = (np.clip(m, 0, 1) * 255).astype(np.uint8); t = ctx.texture(m.shape[::-1], 1, m.tobytes(), alignment=1); t.build_mipmaps(); t.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); t.anisotropy = 8; return t
     ms = ctx.framebuffer([ctx.renderbuffer((rx, ry), 4, samples=4)], ctx.depth_renderbuffer((rx, ry), samples=4)); rs = ctx.framebuffer([ctx.renderbuffer((rx, ry), 4)]); tx = {}
     for k, m in layers.items(): m = (np.clip(m, 0, 1) * 255).astype(np.uint8); t = ctx.texture(m.shape[::-1], 1, m.tobytes(), alignment=1); t.build_mipmaps(); t.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); t.anisotropy = 8; tx[k] = t
     ctx.enable(moderngl.DEPTH_TEST); ctx.disable(moderngl.CULL_FACE | moderngl.BLEND)
+    more = {}
+    if s.key == 'carianwand': gv, gu, gf, cv_ = gemmesh(); vb3 = ctx.buffer(np.c_[cv_, np.full((len(cv_), 2), .999)].astype('f4').tobytes()); claw = ctx.vertex_array(pr, [(vb3, '3f 2f', 'p', 'u')]); dark = tex_(np.zeros((8, 8), np.float32)); vb2 = ctx.buffer(np.c_[gv, gu].astype('f4')[gf.ravel()].tobytes()); va2 = ctx.vertex_array(pr, [(vb2, '3f 2f', 'p', 'u')]); more = {k: (va2, tex_(m)) for k, m in zip(('glow', 'edge'), gemlight())}
     for f, M in enumerate(clips):
         for k in layers:
             if stamp and k not in FLOW and any(np.allclose(M, clips[j]) for j in range(f)): j = next(j for j in range(f) if np.allclose(M, clips[j])); shutil.copy(out / f'{k}{j:03d}.png', out / f'{k}{f:03d}.png'); continue
             if k in FLOW: m = (np.clip(flowing(s, k, layers[k], f / 30), 0, 1) * 255).astype(np.uint8); tx[k].write(m.tobytes(), alignment=1); tx[k].build_mipmaps()
-            ms.use(); ms.clear(0, 0, 0, 1); pr['M'].write(np.asarray(M).T.astype('f4').tobytes()); tx[k].use(0); va.render(); ctx.copy_framebuffer(rs, ms); a = np.frombuffer(rs.read(components=1), np.uint8).reshape(ry, rx)[::-1]; cv2.imwrite(str(out / f'{k}{f:03d}.png'), np.dstack([a, a, a, np.full_like(a, 255)]))
+            ms.use(); ms.clear(0, 0, 0, 1); pr['M'].write(np.asarray(M).T.astype('f4').tobytes()); tx[k].use(0); va.render(); (dark.use(0), claw.render(), more[k][1].use(0), more[k][0].render()) if k in more else 0; ctx.copy_framebuffer(rs, ms); a = np.frombuffer(rs.read(components=1), np.uint8).reshape(ry, rx)[::-1]; cv2.imwrite(str(out / f'{k}{f:03d}.png'), np.dstack([a, a, a, np.full_like(a, 255)]))
 def passes(s, name, n, res, rx, foc, ang, spp=10, layers=True, shift=0, tilt=0):
     """the model itself in Blender; its lights (lights()) from the same eye"""
     import bpy, blendturn as BT, weaponvfx as WV
@@ -160,7 +194,7 @@ def passes(s, name, n, res, rx, foc, ang, spp=10, layers=True, shift=0, tilt=0):
         if twin is not None: shutil.copy(fr / f'b{twin:03d}.png', fr / f'b{f:03d}.png'); continue
         sc.render.filepath = str(fr / f'b{f:03d}.png'); bpy.ops.render.render(write_still=True)
     np.save(w / 'clip.npy', np.array(clip))
-    if layers: ls = dict(glow=s.sheet(np.load(s.work / 'glow.npy').astype(np.float32))); ls.update({k: s.sheet(v) for k, v in s.extra.items()} if LOOKS[s.key].get('wonder') else dict(edge=s.sheet(edgemask(s)))); lights(s, clip, rx, res, ls, fr, True)
+    if layers: ls = dict(glow=s.sheet(np.load(s.work / 'glow.npy').astype(np.float32))); ls.update({k: s.sheet(v) for k, v in s.extra.items()} if LOOKS[s.key].get('wonder') else dict(edge=np.zeros((8, 8), np.float32) if LOOKS[s.key].get('part') else s.sheet(edgemask(s)))); lights(s, clip, rx, res, ls, fr, True)
     return w
 
 

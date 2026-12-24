@@ -126,13 +126,15 @@ class Piece:
         """what stands out of or sinks into its surroundings within sig units"""
         return np.clip(k * (s.D - mblur(s.D, s.M, sig * s.K)), lo, hi)
 
-    def wrap(s, amount=.65, lim=3.0, keep=0, H=None):
+    def wrap(s, amount=.65, lim=3.0, keep=0, H=None, lathe=None):
         """where on the picture each spot takes its paint: drawn in from a round rim so it wraps round instead of smearing; keep 1: no wrap there"""
         gx, gy = cv2.Sobel(g(s.d, 3), cv2.CV_32F, 1, 0), cv2.Sobel(g(s.d, 3), cv2.CV_32F, 0, 1); l = np.hypot(gx, gy) + 1e-6
         r = np.minimum(s.R, lim); t = np.clip(s.d / r, 0, 1); sh = amount * r * (np.arccos(1 - t) * 2 / np.pi - t) * (1 - keep) + np.minimum(.10, .3 * r) * (1 - np.clip(s.d / .5, 0, 1))
         if H is not None:                                   # (a blade's back and fittings: the paint climbs the wall as the surface does, one unit of picture a unit of steel)
             h = g(H, 1.0); sh = sh + keep * .85 * (np.hypot(s.d, h) - s.d) * (1 - sm(.45, 1.5, s.d))
         s.WX, s.WY = s.X + g(gx / l * sh, 1.2), s.Y - g(gy / l * sh, 1.2)
+        if lathe is not None:                               # (a turned part: its paint goes round it, never along it - a ring stays a ring)
+            r = np.maximum(s.half[:, None], .05); q = np.clip((s.X - s.mid[:, None]) / r, -1, 1); w = s.mid[:, None] + r * ((1 - amount) * q + amount * np.arcsin(q) * 2 / np.pi) * .975; k = np.asarray(lathe, np.float32); s.WX = (s.WX * (1 - k) + w * k).astype(np.float32); s.WY = (s.WY * (1 - k) + s.Y * k).astype(np.float32)
 
     def mesh(s, H, fine=.115, coarse=.24, ring=.14):
         """rings that follow the outline, then an even fill, closer where the surface turns; both faces share the rim"""
