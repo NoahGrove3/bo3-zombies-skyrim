@@ -1899,3 +1899,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   (17:06) "Can you make sure all of the weapons in my mod are built for how they are intended? For example the Acura's fallen star and Hargravens fetish both are throwable weapons so they need throwing animations for first and
   third person same goes for the throwing animation for the spectral spear and so on for the rest of the weapons. Last I played Alduin's banes abilities were perfect" - every weapon checked for how it is held, swung or thrown;
   the Bane's abilities are left exactly as they are.
+  Built and installed (Dec 24, ~17:45; not seen in game, by his rule): real throwing animations made on Skyrim's own skeletons (tools/throwcast.py -> src/ThrowAnims.h, src/Gun.cpp PoseClip), first and third person, either hand - the
+  Spectral Javelin spun to an overhand hold, thrown, and caught as it comes home; Azura's Fallen Star over the shoulder, end over end; the Fetish slung sidearm, spinning flat - from the reel **waiting on his Keep**. Every other
+  weapon checked against how it is swung: the Nightcaller, Bonereaper and Wyrmtooth still swung as battleaxes, now the greatsword's way (his Dec 16 pick); the Mistblade was a dagger's length, now a sword's. The Bane untouched. The
+  yells' new sound wave (no rings) previewed, waiting on his Keep, then into the game.
