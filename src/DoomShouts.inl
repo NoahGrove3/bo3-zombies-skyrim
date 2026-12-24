@@ -297,6 +297,8 @@ bool ShoutCast(RE::FormID a_spell)
 	YellMouth();
 	Director::Noise(0.3f);
 	const auto yell = k == kThorns || k == kWings || k == kRavens ? gen::Sound::sx_yell_roar : gen::Sound::sx_yell_howl;
+	const bool howl = yell == gen::Sound::sx_yell_howl;
+	Gun::DoomYell(howl, kYellAt, nullptr);
 	Tasks::Later(kYellAt - 0.02f, [k, t, mult, yell] {
 		auto* me = RE::PlayerCharacter::GetSingleton();
 		if (!me || me->IsDead()) return;
@@ -307,9 +309,10 @@ bool ShoutCast(RE::FormID a_spell)
 	});
 	if (k != kTwin && k != kNightfall && k != kWings && g_doom.twin > 0 && !g_doom.twinSpoke) {   // (Twin's voice: it says the same word a breath later, at half)
 		g_doom.twinSpoke = true;
-		Tasks::Later(0.45f + kYellAt, [k, t, mult, yell] {
+		Tasks::Later(0.45f + kYellAt, [k, t, mult, yell, howl] {
 			auto* tw = Gun::DoomTwin();
 			if (!tw) return;
+			Gun::DoomYell(howl, 0.0f, tw);
 			Facing2 s = Speaker();
 			s.at = tw->GetPosition();
 			Gun::Sfx(yell, &s.at, 0.6f, 0.02f);

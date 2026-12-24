@@ -1117,6 +1117,7 @@ namespace coa
 		RE::NiPoint3          DoomFloor(const RE::NiPoint3& a_at);   // the ground there, whatever body stands on it
 		void                  DoomReset();
 		void                  SetMist(const char* a_fx);   // a class set's mist off its cloak or robe (told every frame)
+		void                  DoomYell(bool a_howl, float a_in, RE::Actor* a_who);   // the yell's front of air, a_in seconds from now (no one: you)
 		void                  DoomTwinSwing(bool a_power, DoomHitFn a_hit);
 		void                  SerpentCast(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir);
 		void                  SerpentBite(const RE::NiPoint3& a_at, bool a_coil);

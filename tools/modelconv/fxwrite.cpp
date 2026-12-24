@@ -277,6 +277,13 @@ int main(int argc, char** argv)
 			if (!s.parent.empty()) { if (auto* pn = nif.FindBlockByName<NiNode>(s.parent)) nif.SetParentNode(sh, pn); else fprintf(stderr, "no node %s\n", s.parent.c_str()); }
 			continue;
 		}
+		if (s.blend == "refract") {   // (Dec 24) clear air that bends what is behind it: Skyrim's own Unrelenting Force shader, flag for flag; its strength starts at nothing (the game's code sets it)
+			nif.CalcTangentsForShape(sh);
+			nif.SetTextureSlot(sh, s.ntex, 0); nif.SetTextureSlot(sh, s.ntex, 1);
+			if (auto* ls = dynamic_cast<BSLightingShaderProperty*>(nif.GetShader(sh))) ls->shaderFlags1 = 0x82418309u, ls->shaderFlags2 = 0x8031u, ls->refractionStrength = 0.0f;
+			if (!s.parent.empty()) { if (auto* pn = nif.FindBlockByName<NiNode>(s.parent)) nif.SetParentNode(sh, pn); else fprintf(stderr, "no node %s\n", s.parent.c_str()); }
+			continue;
+		}
 		// swap the default lighting shader for an effect shader: unlit, its own colour, additive
 		auto fx = std::make_unique<BSEffectShaderProperty>();
 		fx->sourceTexture.get() = s.tex;

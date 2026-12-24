@@ -221,6 +221,67 @@ namespace
 
 RE::NiPoint3 DoomFloor(const RE::NiPoint3& a_at) { return Floor(a_at); }
 
+// ---- the yell (Noah, Dec 24, 16:42: "make the sound rings more realistic instead of just shooting rings from the players mouth", 18:00 "New shout look is
+// perfect!"): a torn front of air out of the open mouth, clear, only bending what is behind it (Skyrim's own refraction shader), the air left boiling behind it, a
+// breath of cold white where it is squeezed, and fine dust jumping off the ground as it passes. The numbers are the clip's (tools/shoutcastview.py Yell).
+void DoomYell(bool a_howl, float a_in, RE::Actor* a_who)
+{
+	struct Air { RE::NiPoint3 m; RE::NiMatrix3 r; bool first = false; };
+	auto at = std::make_shared<Air>();
+	const auto who = a_who ? a_who->GetHandle() : RE::ActorHandle{};
+	Begin(-a_in, Pieces(Piece("yell_front", true), Piece("yell_veil", false)), [at, who, a_howl](Show& s, float) {
+		constexpr float LIFE = 0.46f;
+		if (s.t < 0.0f || s.At(1, 0.0f)) {   // (where the mouth is: it leaves from there and stays its own way)
+			RE::Actor* w = who ? who.get().get() : RE::PlayerCharacter::GetSingleton();
+			auto* cam = RE::PlayerCamera::GetSingleton();
+			if (!w || !w->Is3DLoaded()) return false;
+			at->first = !who && FirstPerson() && cam && cam->cameraRoot;
+			const float z = w->GetAngleZ();
+			RE::NiPoint3 f{ std::sin(z), std::cos(z), 0.07f };
+			if (at->first) {
+				const auto& c = cam->cameraRoot->world;
+				f = { c.rotate.entry[0][1], c.rotate.entry[1][1], c.rotate.entry[2][1] };
+				at->m = c.translate + f * 7.0f - RE::NiPoint3{ c.rotate.entry[0][2], c.rotate.entry[1][2], c.rotate.entry[2][2] } * 9.0f;
+			} else {
+				auto* o = w->Get3D(false);
+				auto* h = o ? o->GetObjectByName("NPC Head [Head]") : nullptr;
+				at->m = (h ? h->world.translate : w->GetPosition() + RE::NiPoint3{ 0, 0, 112.0f }) + RE::NiPoint3{ f.x, f.y, 0 } * 11.0f;
+			}
+			f.Unitize();
+			at->r = Spellcraft::Facing(f);
+		}
+		const float f = std::max(0.0f, s.t) / LIFE, R = 10.0f + 270.0f * (1.0f - std::pow(1.0f - std::min(1.0f, f), 1.55f)), in = std::clamp(s.t / 0.015f, 0.0f, 1.0f);
+		if (f > 1.35f) return false;
+		s.p[0].Place(at->m, at->r, R / 100.0f);
+		s.p[1].Place(at->m, at->r, R / 100.0f);
+		s.p[1].Light(0.30f * std::pow(std::max(0.0f, 1.0f - f), 1.1f) * std::clamp(s.t / 0.02f, 0.0f, 1.0f));
+		const float k = (at->first ? 0.41f : 0.60f) * in, front = k * std::pow(std::max(0.0f, 1.0f - f), 0.8f), boil = 0.75f * k * std::pow(std::max(0.0f, 1.0f - f / 1.35f), 1.2f);
+		if (auto* o = s.p[0].Root()) RE::BSVisit::TraverseScenegraphGeometries(o, [&](RE::BSGeometry* g) {
+			auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
+			auto* m = lp ? static_cast<RE::BSLightingShaderMaterialBase*>(lp->material) : nullptr;
+			if (!m) return RE::BSVisit::BSVisitControl::kContinue;
+			const bool lead = std::string_view(g->name.c_str()) == "Air0";
+			m->refractionPower = lead ? front : boil;
+			const float v = s.t * (lead ? 0.5f : 1.3f);   // (the air turning over in itself)
+			m->texCoordOffset[0].x = m->texCoordOffset[1].x = v * 0.6f, m->texCoordOffset[0].y = m->texCoordOffset[1].y = -v;
+			return RE::BSVisit::BSVisitControl::kContinue;
+		});
+		// (the dust: where the front has just met the ground - ahead of a roar, all round a howl)
+		const auto when = [&](float r) { return LIFE * (1.0f - std::pow(std::max(0.0f, 1.0f - (r - 10.0f) / 270.0f), 1.0f / 1.55f)); };
+		const RE::NiPoint3 fwd = at->r * RE::NiPoint3{ 0, 1, 0 };
+		const float yaw = std::atan2(fwd.x, fwd.y);
+		if (!a_howl) {
+			int i = 10;
+			for (const float g : { 55.0f, 125.0f, 200.0f }) if (s.At(i++, when(std::sqrt(g * g + 112.0f * 112.0f)))) { const RE::NiPoint3 d{ std::sin(yaw), std::cos(yaw), 0 }; Smoke("yell_dust", Floor(at->m + d * g), 0.8f + g / 250.0f, 1.0f, d); }
+		} else for (int q = 0; q < 10; ++q) if (const float g = q < 5 ? 55.0f : 105.0f; s.At(10 + q, when(g / 0.55f))) {
+			const float a = yaw + q * 1.2566f + (q < 5 ? 0.0f : 0.6283f);
+			const RE::NiPoint3 d{ std::sin(a), std::cos(a), 0 };
+			Smoke("yell_dust", Floor(at->m + d * g), 0.8f, 1.0f, d);
+		}
+		return true;
+	});
+}
+
 // ---- Tier I, Afterimage: half a second behind you, your sword's shadow makes the same cut
 void DoomAfterimage(std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, const RE::NiMatrix3&)> a_hit)
 {
