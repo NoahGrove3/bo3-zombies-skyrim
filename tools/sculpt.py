@@ -49,7 +49,7 @@ def deep(U, M, work, tile=1000, over=360):
         for a in xs:
             m = M[b:b + tile, a:a + tile]
             if m.mean() < .02: continue
-            t = np.ascontiguousarray(U[b:b + tile, a:a + tile]); D = depthmap.depth(t, tile=1022); q = cv2.erode(m.astype(np.uint8), np.ones((9, 9))) > 0
+            t = np.ascontiguousarray(U[b:b + tile, a:a + tile]); D = depthmap.depth(t, tile=max(518, min(t.shape[:2]) // 14 * 14)); q = cv2.erode(m.astype(np.uint8), np.ones((9, 9))) > 0
             if q.sum() < 2000: q = m
             w = W[b:b + tile, a:a + tile]; k, c = np.polyfit(D[q], w[q], 1); k = max(k, .15); c = np.median(w[q] - k * D[q])
             h, l = t.shape[:2]; fy, fx = [np.minimum(1, np.minimum(np.arange(n) + 1, n - np.arange(n)) / over) for n in (h, l)]; f_ = np.outer(fy, fx).astype(np.float32) + 1e-3
@@ -86,10 +86,14 @@ class Piece:
     """the front view as a field of cells: X across, Y along (units), M the shape, d in from its rim, R its half width, D depth, pic the paint"""
     def __init__(s, key, spec):
         s.key, s.spec = key, spec; s.work = ROOT / 'build/remake' / key; s.work.mkdir(parents=True, exist_ok=True)
-        s.U = cv2.imread(str(REF / f'{key}_front.png'))[:, :, ::-1]; s.K = K = spec.get('K', 36)
+        s.U = cv2.imread(str(spec.get('front') or REF / f'{key}_front.png'))[:, :, ::-1]; s.K = K = spec.get('K', 36)
         s.Mp = outline(s.U, spec.get('thr', 50), spec.get('close', 0))
         if 'mask' in spec: s.Mp = spec['mask'](s.U, s.Mp)
-        s.Dp = deep(s.U, s.Mp, s.work)
+        if (z_ := spec.get('dscale', 1)) < 1:                 # (the depth read at a smaller size: the finest lines come off the picture itself)
+            f_ = s.work / 'depth.npy'
+            if not f_.exists(): q_ = deep(cv2.resize(s.U, None, fx=z_, fy=z_, interpolation=cv2.INTER_AREA), cv2.resize(s.Mp.astype(np.uint8), None, fx=z_, fy=z_, interpolation=cv2.INTER_NEAREST) > 0, s.work)
+            s.Dp = cv2.resize(np.load(f_).astype(np.float32), s.U.shape[1::-1], interpolation=cv2.INTER_CUBIC)
+        else: s.Dp = deep(s.U, s.Mp, s.work)
         if spec.get('edge', True): s.Mp = clean(s.U, s.Mp, s.Dp, spec.get('reach', 71)); cv2.imwrite(str(s.work / 'outline.jpg'), np.where(s.Mp[..., None], s.U, 255 - s.U // 4)[::2, ::2, ::-1])
         # picture -> model: px = cx - Y*sc (its length lies across the picture, blade to the left), py = cy - X*sc
         s.sc, s.cx, s.cy, s.sg = spec['scale'], spec['origin'][0], spec['origin'][1], spec.get('flip', 1)
