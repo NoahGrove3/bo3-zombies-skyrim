@@ -393,11 +393,11 @@ namespace coa::Watchdog
 			}
 			spdlog::default_logger()->flush();
 			// (Dec 23, his playtest: the game's thread died in a load, the crash reporter died writing about it, and the loading screen - drawn by another
-			// thread - stood there for five minutes) a crash on the game's own thread that it hasn't come back from in 45 seconds ends the game
+			// thread - stood there for five minutes) a crash on the game's own thread that it hasn't come back from in two minutes ends the game
 			if (static std::atomic_bool once{ false }; ::GetCurrentThreadId() == g_main.load() && !once.exchange(true)) {
 				::CreateThread(nullptr, 0, [](LPVOID) -> DWORD {
 					const unsigned was = g_doings.load();
-					::Sleep(45000);
+					::Sleep(120000);
 					if (g_doings.load() != was) { once = false; return 0; }   // (it was stepped over: the game goes on)
 					logger::critical("crash: the game never came back from it - closed");
 					spdlog::default_logger()->flush();
