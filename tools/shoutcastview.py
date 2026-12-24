@@ -89,8 +89,8 @@ def main(a):
         cv2.imwrite(str(W / 'pose.jpg'), np.vstack(rows))
     if a[0] in ('reel', 'still'):
         V = [('cast', 58, 'The Call: Creeping Dark, Black Wings, Raven Storm', 1.), ('cast', 205, 'The Call, from behind', 1.), ('cast', None, 'The Call, first person', 1.), ('cast', None, 'The Call, first person - slowed to a third', 1 / 3), ('raise_', 58, 'The Raising: Nightfall, Maw, Shadow Twin', 1.), ('raise_', 205, 'The Raising, from behind', 1.), ('raise_', None, 'The Raising, first person', 1.), ('raise_', None, 'The Raising, first person - slowed to a third', 1 / 3)]
-        body, arms = Man(), Man(True); arms.mo = np.zeros(3); fps = 60; pr = None; f_ = str(W / 'reel.mp4')
-        if a[0] == 'reel': pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', str(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f_], stdin=subprocess.PIPE)
+        one = a[1] if len(a) > 1 else ''; V = [V[int(one)]] if one else V; body = Man() if any(v[1] is not None for v in V) else None; arms = Man(True) if any(v[1] is None for v in V) else None; fps = 60; pr = None; f_ = str(W / f'reel{one}.mp4')
+        if a[0] == 'reel': pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1280x720', '-r', str(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f_], stdin=subprocess.PIPE)
         grab = []
         for mv, yaw, name, sp in V:
             dk = Dark(mv); mn = body if yaw is not None else arms; n = int((.45 / (1 if sp == 1 else 3) + SC.LEN / sp + .5) * fps); t = -.45 / (1 if sp == 1 else 3 / sp)
@@ -98,7 +98,7 @@ def main(a):
                 live = pr is not None or (sp == 1 and abs(t - .40) < .5 / fps) or (sp == 1 and abs(t - .22) < .5 / fps)
                 mn.pose(*mn.B.at(mv, float(np.clip(t, 0, SC.LEN)), int((t + 1) * 30) % 200)); dk.step(t, sp / fps, mn)
                 if live:
-                    q = dk.arr(); im = mn.eye(smoke=q) if yaw is None else mn.draw(yaw + 6 * np.sin(t), (1920, 1080), q, at=(0, 14, 64), dist=300.); cv2.putText(im, name, (54, 84), cv2.FONT_HERSHEY_DUPLEX, 1.2, (240, 242, 244), 2, cv2.LINE_AA); (pr.stdin.write(im.tobytes()) if pr else grab.append(cv2.resize(im, (960, 540), interpolation=3)))
+                    q = dk.arr(); im = mn.eye((1280, 720), smoke=q) if yaw is None else mn.draw(yaw + 6 * np.sin(t), (1280, 720), q, at=(0, 14, 64), dist=300.); cv2.putText(im, name, (36, 56), cv2.FONT_HERSHEY_DUPLEX, .85, (240, 242, 244), 2, cv2.LINE_AA); (pr.stdin.write(im.tobytes()) if pr else grab.append(cv2.resize(im, (960, 540), interpolation=3)))
                 t += sp / fps
         if pr: pr.stdin.close(); pr.wait()
         else: cv2.imwrite(str(W / 'still.jpg'), np.vstack([np.hstack(grab[i:i + 2]) for i in range(0, len(grab), 2)]))

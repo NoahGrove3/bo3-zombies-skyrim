@@ -78,7 +78,7 @@ def greatblade_masks(s):
     # the hollows between the ribs: what lies deep and dark, never on the spine
     a = s.M & (s.Y > 9) & (s.Y < 88); up_ = C.mblur(s.D, s.M, 26); dk = np.clip((.30 - g(s.L, 3)) / .12, 0, 1); h = a & ((s.D < up_ - .012) | (g(s.D, 2) < up_ - .03)) & (dk > .25) & (np.abs(s.X) > .95); h = cv2.morphologyEx(h.astype(np.uint8), cv2.MORPH_OPEN, el(5)); h = NL.comps(cv2.morphologyEx(h, cv2.MORPH_CLOSE, el(9)), 260); q = cv2.distanceTransform(h.astype(np.uint8), cv2.DIST_L2, 5); cage = g(np.clip(q / 9, 0, 1), 2.5) * cv2.dilate(h.astype(np.uint8), el(5)); s.extra = dict(cage=cage, soul=cage); return np.maximum(soft(r), e), np.zeros_like(e)
 def dragonslayer_masks(s):
-    b = s.M & (s.Y > 20.9); w = s.U[..., 0].astype(np.float32) - s.U[..., 2]; m = np.clip((w - 28) / 40, 0, 1) * b; m = m * NL.comps(m > .4, 20, 8); de = np.maximum(s.pic(s.z['dep'].astype(np.float32)), 0); s.extra = dict(fire=np.clip(np.exp(-de / .55) * 1.15, 0, 1) * b * sm(20.9, 24, s.Y)); return soft(g(cv2.dilate(m, el(3)), .8)), np.zeros_like(m)
+    b = s.M & (s.Y > 17.9); w = s.U[..., 0].astype(np.float32) - s.U[..., 2]; m = np.clip((w - 28) / 40, 0, 1) * b; m = m * NL.comps(m > .4, 20, 8); de = np.maximum(s.pic(s.z['dep'].astype(np.float32)), 0); s.extra = dict(fire=np.clip(np.exp(-de / .55) * 1.15, 0, 1) * b * sm(17.9, 20.5, s.Y)); return soft(g(cv2.dilate(m, el(3)), .8)), np.zeros_like(m)
 
 
 V, DV, PV = NL.VIOLET, NL.DEEP, NL.PALE
@@ -136,38 +136,39 @@ def flowing(s, k, m, t):
         c = cv2.imread(str(C.ROOT / f'build/skytex/{tl}.png'), 0).astype(np.float32) / 255; c = np.interp(c, np.linspace(0, 1, 256), np.clip((np.linspace(0, 1, 256) - .30) / .45, 0, 1) ** 1.5).astype(np.float32) if k == 'soul' else c
         h, w = s.size[1], s.size[0]; X, Y = s.sheet(np.where(True, s.X, 0) + 100) - 100, s.sheet(s.Y + 100) - 100; _fl[k] = (X / a * c.shape[1], Y / b * c.shape[0], c)
     X, Y, c = _fl[k]; H, W_ = c.shape; return m * cv2.remap(c, np.mod(X, W_).astype(np.float32), np.mod(Y - t / per * H, H).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
-def passes(s, name, n, res, rx, foc, ang, spp=12, layers=True, shift=0, tilt=0):
+def lights(s, clips, rx, ry, layers, out, stamp):
+    """what glows, drawn from the model itself for each view (its own faces, depth and all, eight samples a dot): name -> mask, or a function of the frame"""
+    import moderngl; ctx = moderngl.create_standalone_context(backend='egl') if 0 else __import__('armview').C; V, UV, F = s.z['V'], s.z['UV'], s.z['F']; n = len(V); P = np.r_[V, V * [1, 1, -1]].astype('f4'); U = np.r_[UV, UV].astype('f4'); I = np.r_[F, F[:, ::-1] + n].astype('i4')
+    pr = ctx.program(vertex_shader='#version 330\nuniform mat4 M; in vec3 p; in vec2 u; out vec2 t; void main(){ t=u; gl_Position=M*vec4(p,1); }', fragment_shader='#version 330\nuniform sampler2D T; in vec2 t; out vec4 o; void main(){ o=vec4(vec3(texture(T,t).r),1); }'); vb = ctx.buffer(np.c_[P, U].astype('f4').tobytes()); va = ctx.vertex_array(pr, [(vb, '3f 2f', 'p', 'u')], ctx.buffer(I.tobytes()))
+    ms = ctx.framebuffer([ctx.renderbuffer((rx, ry), 4, samples=4)], ctx.depth_renderbuffer((rx, ry), samples=4)); rs = ctx.framebuffer([ctx.renderbuffer((rx, ry), 4)]); tx = {}
+    for k, m in layers.items(): m = (np.clip(m, 0, 1) * 255).astype(np.uint8); t = ctx.texture(m.shape[::-1], 1, m.tobytes(), alignment=1); t.build_mipmaps(); t.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); t.anisotropy = 8; tx[k] = t
+    ctx.enable(moderngl.DEPTH_TEST); ctx.disable(moderngl.CULL_FACE | moderngl.BLEND)
+    for f, M in enumerate(clips):
+        for k in layers:
+            if stamp and k not in FLOW and any(np.allclose(M, clips[j]) for j in range(f)): j = next(j for j in range(f) if np.allclose(M, clips[j])); shutil.copy(out / f'{k}{j:03d}.png', out / f'{k}{f:03d}.png'); continue
+            if k in FLOW: m = (np.clip(flowing(s, k, layers[k], f / 30), 0, 1) * 255).astype(np.uint8); tx[k].write(m.tobytes(), alignment=1); tx[k].build_mipmaps()
+            ms.use(); ms.clear(0, 0, 0, 1); pr['M'].write(np.asarray(M).T.astype('f4').tobytes()); tx[k].use(0); va.render(); ctx.copy_framebuffer(rs, ms); a = np.frombuffer(rs.read(components=1), np.uint8).reshape(ry, rx)[::-1]; cv2.imwrite(str(out / f'{k}{f:03d}.png'), np.dstack([a, a, a, np.full_like(a, 255)]))
+def passes(s, name, n, res, rx, foc, ang, spp=10, layers=True, shift=0, tilt=0):
+    """the model itself in Blender; its lights (lights()) from the same eye"""
     import bpy, blendturn as BT, weaponvfx as WV
     os.environ['FOCUS'] = '%g,%g' % foc; BT.RES, BT.SPP, BT.OUT = res, spp, C.ROOT / 'build/remake/_pv'; BT.OUT.mkdir(parents=True, exist_ok=True); rel = f'_pv_{s.key}.nif'; shutil.copy(s.work / 'new.nif', WV.MESH / rel); piv, w = BT.scene_for(f'{s.key}_{name}', rel); (WV.MESH / rel).unlink(); sc = bpy.context.scene; sc.render.resolution_x = rx
     sc.render.film_transparent = True; sc.render.use_persistent_data = True; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'; sc.world.node_tree.nodes['Background'].inputs[0].default_value = (.16, .17, .19, 1); sc.camera.location.x += shift
-    parts = [o for o in sc.objects if o.type == 'MESH']; plain = {o.name: [m.material for m in o.material_slots] for o in parts}; mats = {}; imgs = {}; clip = []; fr = w / 'p'; fr.mkdir(exist_ok=True)
-    if layers:
-        for ln, im in (('glow', s.sheet(np.load(s.work / 'glow.npy').astype(np.float32))), *((('edge', s.sheet(edgemask(s))),) if not LOOKS[s.key].get('wonder') else [(k, s.sheet(v)) for k, v in s.extra.items()])):
-            p = w / f'{ln}.png'; cv2.imwrite(str(p), (np.clip(im, 0, 1) * 255).astype(np.uint8)); m = bpy.data.materials.new(ln); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(str(p)); t.image.colorspace_settings.name = 'Non-Color'; e = nt.nodes.new('ShaderNodeEmission'); o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(t.outputs['Color'], e.inputs['Color']); nt.links.new(e.outputs[0], o.inputs['Surface']); mats[ln] = m; imgs[ln] = (t.image, p, im)
+    parts = [o for o in sc.objects if o.type == 'MESH']; clip = []; fr = w / 'p'; fr.mkdir(exist_ok=True); sc.cycles.samples = spp; sc.cycles.use_denoising = True; sc.cycles.denoising_quality = 'FAST'; sc.cycles.denoising_prefilter = 'NONE'; sc.cycles.max_bounces = 2; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
     for f in range(n):
         piv.rotation_euler = (0, 0, math.radians(ang(f))); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); cam = sc.camera; clip.append(np.array(cam.calc_matrix_camera(dg, x=rx, y=res)) @ np.array(cam.matrix_world.inverted()) @ np.array(parts[0].matrix_world))
         twin = next((k for k in range(f) if abs(ang(k) - ang(f)) < 1e-6), None)
-        moving = [k for k in mats if k in FLOW]; todo = [k for k in mats if twin is None or k in moving]
-        if twin is not None: [shutil.copy(fr / f'{k}{twin:03d}.png', fr / f'{k}{f:03d}.png') for k in ('b', *mats) if k not in moving]
-        for k in moving: im_, p_, m_ = imgs[k]; cv2.imwrite(str(p_), (np.clip(flowing(s, k, m_, f / 30), 0, 1) * 255).astype(np.uint8)); im_.reload()
-        if twin is not None and not moving: continue
-        sc.cycles.samples = spp; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.render.filepath = str(fr / f'b{f:03d}.png')
-        if twin is None: bpy.ops.render.render(write_still=True)
-        for ln in todo:
-            sc.view_settings.view_transform = 'Raw'; sc.view_settings.look = 'None'; sc.cycles.samples = 4; sc.cycles.use_denoising = False
-            for o in parts:
-                for m in o.material_slots: m.material = mats[ln]
-            sc.render.filepath = str(fr / f'{ln}{f:03d}.png'); bpy.ops.render.render(write_still=True)
-        for o in parts:
-            for i, m in enumerate(o.material_slots): m.material = plain[o.name][i]
-    np.save(w / 'clip.npy', np.array(clip)); return w
+        if twin is not None: shutil.copy(fr / f'b{twin:03d}.png', fr / f'b{f:03d}.png'); continue
+        sc.render.filepath = str(fr / f'b{f:03d}.png'); bpy.ops.render.render(write_still=True)
+    np.save(w / 'clip.npy', np.array(clip))
+    if layers: ls = dict(glow=s.sheet(np.load(s.work / 'glow.npy').astype(np.float32))); ls.update({k: s.sheet(v) for k, v in s.extra.items()} if LOOKS[s.key].get('wonder') else dict(edge=s.sheet(edgemask(s)))); lights(s, clip, rx, res, ls, fr, True)
+    return w
 
 
-N1, N2, N3 = 72, 84, 84
+N1, N2, N3 = 60, 84, 72
 def allpasses(s, which='tiers close turn'):
     q = LOOKS[s.key]; sw = lambda a, b=0: (lambda f: round(b + a * math.sin(2 * math.pi * f / N2), 4))
     if 'tiers' in which: passes(s, 'tiers', N2, 1080, 960 if q.get('wonder') else 480, q['focus'], sw(32), shift=q.get('shift', 0))
-    if 'close' in which: passes(s, 'close', N3, 1080, 1920, q['close'], sw(34, 6), spp=14, shift=q.get('cshift', q.get('shift', 0)))
+    if 'close' in which: passes(s, 'close', N3, 900, 1600, q['close'], lambda f: round(6 + 34 * math.sin(2 * math.pi * f / N3), 4), spp=10, shift=q.get('cshift', q.get('shift', 0)))
     if 'turn' in which: passes(s, 'turn', N1, 1080, 960, q['focus'], lambda f: 360 * f / N1, layers=False)
 
 
@@ -188,7 +189,7 @@ def reel(s):
             b = cv2.imread(str(wu / 'p' / f'b{(f // 2):03d}.png'), -1).astype(np.float32) / 255; al = b[..., 3:]; yield np.hstack([left, DL.label(DL.backdrop(1080, 960) * (1 - al) + b[..., :3] * al, 'The new 3D model', 'no effects')]).copy()
         for f in range(2 * N2): yield np.hstack([DL.label(DL.compose(wt, f % N2, 1 if won else t, (hot if t else live)[f] if won or t >= 2 else None, f / 30, ct[f % N2]), a_, b_) for a_, b_, t in T_]).copy()
         for t, a_, b_ in ((3, 'At rest, close', q['say'][0]), (4, 'In a fight, close', q['say'][1])) if won else ((1, 'Tier I, close', q['say'][1]), (3, 'Legendary, close', q['say'][3])):
-            for f in range(N3 if t == 1 else 2 * N3): yield DL.label(DL.compose(wc, f % N3, 1 if won else t, (hot if t == 4 else live)[f] if t >= 2 else None, f / 30, cc[f % N3]), a_, b_, 1.2).copy()
+            for f in range(N3 if t == 1 else 2 * N3): yield DL.label(cv2.resize(DL.compose(wc, f % N3, 1 if won else t, (hot if t == 4 else live)[f] if t >= 2 else None, f / 30, cc[f % N3]), (1920, 1080), interpolation=cv2.INTER_CUBIC), a_, b_, 1.2).copy()
     o = C.ROOT / f"build/remake/{q['title']}.mp4"; DL.reel(o, gen()); shutil.copy(o, f"/mnt/user-data/outputs/{q['title'].replace(chr(39), '')}.mp4"); print(o)
 
 

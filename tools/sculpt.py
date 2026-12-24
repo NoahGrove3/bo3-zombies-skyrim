@@ -98,7 +98,7 @@ class Piece:
         yy, xx = np.mgrid[0:H, 0:W]; s.X, s.Y = ((xx + .5) / K + s.x0).astype(np.float32), (s.y1 - (yy + .5) / K).astype(np.float32)
         s.px, s.py = s.topic(s.X, s.Y); q = lambda A, f=cv2.INTER_AREA: cv2.remap(A.astype(np.float32), s.px, s.py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         pre = max(.6, s.sc / K * .5); s.M = q(g(s.Mp, 1.6)) > .5; s.D = q(g(s.Dp, pre)); s.pic = np.dstack([q(g(s.U[..., i], pre)) for i in range(3)])
-        s.d = np.maximum(0, distance_transform_edt(np.pad(s.M, 1))[1:-1, 1:-1] / K - .5 / K); R = np.zeros_like(s.d)
+        s.d = np.maximum(0, distance_transform_edt(np.pad(s.M, 1))[1:-1, 1:-1] / K - .5 / K); s.d = np.where(s.M, np.maximum(g(s.d, 1.6) - .010, 0), 0).astype(np.float32); R = np.zeros_like(s.d)      # (the cells' stairs taken off the rim)
         for r in (.12, .25, .5, .8, 1.2, 1.7, 2.3, 3.0, 4.0, 5.5):
             core = s.d >= r * .96
             if core.any(): R = np.maximum(R, np.where(distance_transform_edt(~core) / K <= r * 1.06, r, 0))
@@ -187,4 +187,6 @@ class Piece:
                 f.write_text(''.join('v %.4f %.4f %.4f %.4f %.4f %.4f %.6f %.6f\n' % (p[0], p[1], p[2] * sg, m[0], m[1], m[2] * sg, *t_) for p, m, t_ in zip(s.V[u], s.N[u], s.UV[u])) + ''.join('t %d %d %d\n' % tuple(t_) for t_ in fc))
                 run(T / 'nifaddmesh', nif, nif, like, n, f); names.append(n)
                 run(T / 'settex', nif, n, *[f'textures\\CurseOfAlduin\\{s.name}_{q}.dds'.replace('/', '\\') for q in ('d', 'n', 'g')])
+        for i, (V, N, UV, F) in enumerate(getattr(s, 'extra', ())):      # (a part of its own, whole all round)
+            n = f'{prefix}_x{i}'; f.write_text(''.join('v %.4f %.4f %.4f %.4f %.4f %.4f %.6f %.6f\n' % (*a, *b, *c) for a, b, c in zip(V, N, UV)) + ''.join('t %d %d %d\n' % tuple(q) for q in F)); run(T / 'nifaddmesh', nif, nif, like, n, f); names.append(n); run(T / 'settex', nif, n, *[f'textures\\CurseOfAlduin\\{s.name}_{q}.dds'.replace('/', '\\') for q in ('d', 'n', 'g')])
         return names
