@@ -351,6 +351,7 @@ namespace coa::Watchdog
 
 		std::atomic<const char*> g_doing{ nullptr };
 		std::atomic<DWORD>       g_doingOn{ 0 };
+		std::atomic<unsigned>    g_doings{ 0 };   // (goes up all through every frame of the game's own thread)
 		// a crash: where it happened and what is on that thread's stack (module + offset), written before the game dies
 		LONG CALLBACK OnCrash(EXCEPTION_POINTERS* a_info)
 		{
@@ -391,6 +392,19 @@ namespace coa::Watchdog
 				}
 			}
 			spdlog::default_logger()->flush();
+			// (Dec 23, his playtest: the game's thread died in a load, the crash reporter died writing about it, and the loading screen - drawn by another
+			// thread - stood there for five minutes) a crash on the game's own thread that it hasn't come back from in 45 seconds ends the game
+			if (static std::atomic_bool once{ false }; ::GetCurrentThreadId() == g_main.load() && !once.exchange(true)) {
+				::CreateThread(nullptr, 0, [](LPVOID) -> DWORD {
+					const unsigned was = g_doings.load();
+					::Sleep(45000);
+					if (g_doings.load() != was) { once = false; return 0; }   // (it was stepped over: the game goes on)
+					logger::critical("crash: the game never came back from it - closed");
+					spdlog::default_logger()->flush();
+					::TerminateProcess(::GetCurrentProcess(), 1);
+					return 0;
+				}, nullptr, 0, nullptr);
+			}
 			return EXCEPTION_CONTINUE_SEARCH;
 		}
 	}
@@ -473,7 +487,7 @@ namespace coa::Watchdog
 
 	void WorldLoaded() { g_tickDue = NowMs() + 15000; }
 	void PlayerTicked() { g_tickDue = 0; }
-	void Doing(const char* a_what) { g_doing = a_what, g_doingOn = ::GetCurrentThreadId(); }
+	void Doing(const char* a_what) { ++g_doings, g_doing = a_what, g_doingOn = ::GetCurrentThreadId(); }
 
 	void Beat()
 	{
