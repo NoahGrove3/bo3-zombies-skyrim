@@ -44,6 +44,33 @@ void AddOn(const ImDrawList*,const ImDrawCmd*){}
 #include "tally.inc"
 ID3D11ShaderResourceView*ClassPainting(int c){const char*n[]={"class_necromancer.jpg","class_battlemage.jpg","class_alchemist.jpg","class_doomcaller.jpg"};return Load(n[c]);}
 #include "../../src/HudAltar.inl"
+#include "../../src/Codex.h"
+#include <sstream>
+#include <unordered_map>
+#include <unordered_set>
+#include <atomic>
+#include <cstring>
+namespace codex=coa::codex;
+#define FAILED(x) ((x)!=0)
+#define SUCCEEDED(x) ((x)==0)
+struct ID3D11Resource{void Release(){}};
+int g_sel=0,g_step=0;ImVec2 g_cursor{-1,-1};
+namespace DirectX{int CreateWICTextureFromFile(int a,int b,const wchar_t*w,std::nullptr_t,ID3D11ShaderResourceView**o){return CreateWICTextureFromFile(a,b,w,(void*)nullptr,o);}int CreateWICTextureFromFile(int a,int b,const wchar_t*w,ID3D11Resource**,ID3D11ShaderResourceView**o){return CreateWICTextureFromFile(a,b,w,(void*)nullptr,o);}}
+namespace gen{enum class Sound{sx_ui_page};const std::array<int,10>kTowns{};}
+namespace Audio{void Ui(gen::Sound,float){}}
+namespace Hud{std::string PadWord(const char*s){return s;}}
+namespace Gun{constexpr int kDebuffKinds=14;}
+namespace RE{struct BookMenu{static constexpr int MENU_NAME=0;};enum class UI_MESSAGE_TYPE{kHide};struct UIMessageQueue{static UIMessageQueue*GetSingleton(){return nullptr;}void AddMessage(int,UI_MESSAGE_TYPE,void*){}};}
+namespace Classes{struct CodexKit{std::string name,info;int tier{0},asc{0},cost{-1};bool can{false},carried{true};std::uint32_t color{0};};struct CodexSnap{int cls{-1},nights{0},freed{0},points{0};std::string wonder;std::vector<CodexKit>kit;};
+CodexSnap Codex(){return{g_cls,14,4,24650,"Bonelord's Greatblade",{{"Necromancer's Scythe","Tier II  ->  Soul-fed Blade: ten souls and it ignites for 8 s",2,0,6000,true,true},{"Necromancer Set","Tier II  ->  20% less damage, 4 summons at once",2,0,6000,true,true},{"Spectral Wolves","Legendary: two wolves for 60 seconds",3,0,-1,false,true},{"Draugr","Tier I  ->  A stronger draugr",1,0,3000,true,true}}};}
+std::vector<std::string>Progress(int&){return{"<b>Raise the Fallen</b> - 1 in 10 of the dead you kill rises to fight for you for 15 s.","<b>Next summon:</b> the Ghost Warrior, when a 4th city is free."};}
+int Selected(){return g_sel;}void Hover(int){}bool Switching(){return false;}}
+namespace Intro{int SetupStep(){return g_step;}int SetupSel(){return g_sel;}void SetupHover(int,bool){}}
+ImVec2 Cursor(ImVec2){return g_cursor;}void DrawPingCursor(ImDrawList*,ImVec2,float,float,bool=false){}
+void Panel(ImDrawList*,ImVec2,ImVec2,float,float=1){}
+constexpr ImU32 kGold=IM_COL32(196,170,112,255),kParch=IM_COL32(232,226,214,255),kRune=IM_COL32(150,134,98,255);
+std::atomic<int>g_cxScroll{0},g_cxChapter{0},g_cxBook{0};ID3D11ShaderResourceView*g_debuffIcons;
+#include "pages.inc"
 int W=2560,H=1440;std::vector<float>fb;
 void Tri(const ImDrawVert&a,const ImDrawVert&b,const ImDrawVert&c,ImVec4 cl,const Img*im,ID3D11ShaderResourceView*sv,bool add){
  float ar=(b.pos.x-a.pos.x)*(c.pos.y-a.pos.y)-(b.pos.y-a.pos.y)*(c.pos.x-a.pos.x);if(fabsf(ar)<1e-6)return;
@@ -66,7 +93,7 @@ int main(int c,char**v){
  s.whispers={{7,"The Altar stirs","","Something older than the dragons sleeps under this stone. It hears the dead walk at night, and it remembers their names.",0},{8,"The stones answer","","Strike the heart stone, and the six will sing. Answer them in the order they sang.",0},{20,"Bones","","The dead you marked left something behind.",1}};
  for(int q:{0,8,3})s.perkStacks[gen::Menu(0)[q%gen::Menu(0).size()]]=1;
  if(pg=="kit")s.altarOpen=210,s.altarFocus=40;if(pg=="armory")s.altarOpen=211,s.altarFocus=100;if(pg=="perks")s.altarOpen=212,s.altarFocus=3,s.perkSel=6;if(pg=="freed")s.altarOpen=212,s.altarFocus=3,s.perkSel=1,s.altarFreed=true,s.trialsOn=false,s.trialCity="Riverwood";if(pg=="thuum")s.altarOpen=213,s.altarFocus=20;if(pg=="trials")s.altarOpen=214,s.altarFocus=11;if(pg=="whispers")s.altarOpen=215,s.altarFocus=400;if(pg=="alch"){g_cls=2;s.altarOpen=212;s.altarFocus=3;s.perkSel=5;}if(pg=="mage"){g_cls=1;s.altarOpen=212;s.altarFocus=3;s.perkSel=7;}if(pg=="doom"){g_cls=3;s.altarOpen=212;s.altarFocus=3;s.perkSel=4;}
- for(int f=0;f<70;f++){ImGui::NewFrame();auto*dl=ImGui::GetBackgroundDrawList();StoneAltar(dl,s,io.DisplaySize,10+f/60.f);ImGui::Render();auto*dd=ImGui::GetDrawData();if(dd->Textures)for(auto*t:*dd->Textures)if(t->Status!=ImTextureStatus_OK&&t->Status!=ImTextureStatus_Destroyed){if(t->Status==ImTextureStatus_WantDestroy){t->SetTexID(ImTextureID_Invalid);t->SetStatus(ImTextureStatus_Destroyed);}else{t->SetTexID(ImTextureID(1));t->SetStatus(ImTextureStatus_OK);}}}
+ for(int f=0;f<70;f++){ImGui::NewFrame();auto*dl=ImGui::GetBackgroundDrawList();if(pg.rfind("pick",0)==0)g_sel=pg[4]-48,DrawClassPicker(dl,io.DisplaySize,H/1080.f,10+f/60.f);else if(pg.rfind("setup",0)==0)g_step=pg[5]-48,g_sel=pg[6]-48,DrawSetup(dl,io.DisplaySize,H/1080.f,10+f/60.f);else if(pg.rfind("book",0)==0){if(!f){g_debuffIcons=Load("debuffs.png");g_cxOpenBook=pg[4]-48;g_cxCh=-1;}if(f==1)g_cxChapter=atoi(pg.c_str()+6);DrawCodex(io.DisplaySize,10+f/60.f,0);}else StoneAltar(dl,s,io.DisplaySize,10+f/60.f);ImGui::Render();auto*dd=ImGui::GetDrawData();if(dd->Textures)for(auto*t:*dd->Textures)if(t->Status!=ImTextureStatus_OK&&t->Status!=ImTextureStatus_Destroyed){if(t->Status==ImTextureStatus_WantDestroy){t->SetTexID(ImTextureID_Invalid);t->SetStatus(ImTextureStatus_Destroyed);}else{t->SetTexID(ImTextureID(1));t->SetStatus(ImTextureStatus_OK);}}}
  fb.resize(size_t(W)*H*3);auto*bg=Load("@bg");for(int y=0;y<H;y++)for(int x=0;x<W;x++)for(int k=0;k<3;k++)fb[(size_t(y)*W+x)*3+k]=bg?bg->mip[0].p[(size_t(y*bg->mip[0].h/H)*bg->mip[0].w+x*bg->mip[0].w/W)*4+k]/255.f*.8f:.15f;
  auto*dd=ImGui::GetDrawData();auto*ft=io.Fonts->TexData;Img fi{ft->Width,ft->Height,{}};fi.p.resize(size_t(ft->Width)*ft->Height*4);for(size_t i=0;i<size_t(ft->Width)*ft->Height;i++){if(ft->BytesPerPixel==4)memcpy(&fi.p[i*4],(uint8_t*)ft->Pixels+i*4,4);else{fi.p[i*4]=fi.p[i*4+1]=fi.p[i*4+2]=255;fi.p[i*4+3]=((uint8_t*)ft->Pixels)[i];}}
  for(auto*l:dd->CmdLists){bool add=false;for(auto&cmd:l->CmdBuffer){if(cmd.UserCallback){add=cmd.UserCallback==AddOn;continue;}auto id=(uintptr_t)cmd.GetTexID();auto*sv=id==1?nullptr:(ID3D11ShaderResourceView*)id;for(unsigned i=0;i<cmd.ElemCount;i+=3){auto*q=&l->IdxBuffer[cmd.IdxOffset+i];Tri(l->VtxBuffer[q[0]+cmd.VtxOffset],l->VtxBuffer[q[1]+cmd.VtxOffset],l->VtxBuffer[q[2]+cmd.VtxOffset],cmd.ClipRect,sv?nullptr:&fi,sv,add);}}}

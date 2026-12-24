@@ -127,10 +127,9 @@ struct StoneUi
 	}
 };
 
-void StoneAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
+// the stone every screen in this look shares (the altar's menu, the class picker, the Codex)
+void LoadStone()
 {
-	// (Cinzel at the sizes the pictures set it: not the pop-ups' smaller cut)
-	struct Words { bool a = g_tmNew, b = g_tmWords; Words() { g_tmNew = g_tmWords = true; } ~Words() { g_tmNew = a, g_tmWords = b; } } words;
 	static bool tried = false;
 	if (!tried && g_device) {
 		tried = true;
@@ -139,6 +138,66 @@ void StoneAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 		if (!g_m2Panel) DirectX::CreateWICTextureFromFile(g_device, g_context, L"Data\\Interface\\CurseOfAlduin\\menu2_panel.png", nullptr, &g_m2Panel);
 		logger::info("hud: the altar's stone menu - slab {} light {} plate {}", g_slab != nullptr, g_slabGlow != nullptr, g_m2Panel != nullptr);
 	}
+}
+// (Noah, Dec 24: "A Yes all of them" - every screen in the altar's stone) a card of it drawn from the screen's own pixels
+void StoneCard(ImDrawList* dl, ImVec2 a, ImVec2 b, float k, bool a_on, float a_al = 1.0f, ImU32 a_acc = IM_COL32(92, 240, 128, 255), float a_c = 12.0f)
+{
+	StoneUi p{ dl, k * 0.75f, 0, 0, a_al, static_cast<float>(ImGui::GetTime()), a_acc };
+	const float m = 1.0f / p.m;
+	p.Slot(a.x * m, a.y * m, b.x * m, b.y * m, a_on, a_c);
+}
+// a class's colour lifted toward white, for words over a picture
+ImU32 StoneLift(ImU32 c)
+{
+	const auto ch = [&](int s) { const int v = (c >> s) & 0xFF; return static_cast<ImU32>(v + (255 - v) * 55 / 100) << s; };
+	return ch(IM_COL32_R_SHIFT) | ch(IM_COL32_G_SHIFT) | ch(IM_COL32_B_SHIFT) | (0xFFu << IM_COL32_A_SHIFT);
+}
+// the number key of a card, on a small plate of its frame
+void StoneTag(ImDrawList* dl, ImVec2 c, float k, const std::string& t, ImU32 a_col, float a_on, float a_al = 1.0f)
+{
+	StoneUi p{ dl, k * 0.75f, 0, 0, a_al, 0, a_col };
+	const float x = c.x / p.m, y = c.y / p.m;
+	p.Box(x - 24, y - 21, x + 24, y + 21, 10, IM_COL32(9, 11, 12, 255), Fade(a_col, 0.45f + 0.5f * a_on));
+	p.Text(x, y - 13, t, StoneUi::T(), 22, StoneUi::kSil, 'c');
+}
+// a picture's corners cut like its frame's (the stone laid back over them) and its edge drawn
+void StoneRim(ImDrawList* dl, ImVec2 a, ImVec2 b, float k, ImU32 a_col, float a_on, float a_al = 1.0f)
+{
+	const float ct = 20 * k;
+	const int   l = 77 + static_cast<int>(91 * a_on);
+	if (g_m2Panel) for (int q = 0; q < 4; ++q) {
+		const ImVec2 o{ q % 2 ? b.x : a.x, q / 2 ? b.y : a.y };
+		const float  sx = q % 2 ? -ct : ct, sy = q / 2 ? -ct : ct;
+		const ImVec2 u{ q % 2 ? 0.60f : 0.30f, q / 2 ? 0.60f : 0.30f };
+		dl->PushTexture(StoneUi::Tex(g_m2Panel));
+		dl->PrimReserve(3, 3);
+		const auto ix = static_cast<ImDrawIdx>(dl->_VtxCurrentIdx);
+		const ImU32 c = Fade(IM_COL32(l, l, l, 255), a_al);
+		dl->PrimWriteIdx(ix), dl->PrimWriteIdx(static_cast<ImDrawIdx>(ix + 1)), dl->PrimWriteIdx(static_cast<ImDrawIdx>(ix + 2));
+		dl->PrimWriteVtx(o, u, c), dl->PrimWriteVtx({ o.x + sx, o.y }, { u.x + 0.015f, u.y }, c), dl->PrimWriteVtx({ o.x, o.y + sy }, { u.x, u.y + 0.03f }, c);
+		dl->PopTexture();
+	}
+	const ImVec2 p[8] = { { a.x + ct, a.y }, { b.x - ct, a.y }, { b.x, a.y + ct }, { b.x, b.y - ct }, { b.x - ct, b.y }, { a.x + ct, b.y }, { a.x, b.y - ct }, { a.x, a.y + ct } };
+	dl->AddPolyline(p, 8, IM_COL32(3, 4, 5, static_cast<int>(255 * a_al)), ImDrawFlags_Closed, 4.0f * k);
+	dl->AddPolyline(p, 8, Fade(a_col, (0.25f + 0.45f * a_on) * a_al), ImDrawFlags_Closed, 1.2f * k);
+}
+// the slab itself, its cracks breathing
+void StoneSlab(ImDrawList* dl, ImVec2 a, ImVec2 b, ImU32 a_acc, float a_al = 1.0f)
+{
+	if (!g_slab) { dl->AddRectFilled(a, b, IM_COL32(18, 21, 23, static_cast<int>(250 * a_al))); return; }
+	dl->AddImage(StoneUi::Tex(g_slab), a, b, { 0, 0 }, { 1, 1 }, Fade(IM_COL32_WHITE, a_al));
+	if (!g_slabGlow) return;
+	const float br = 0.5f + 0.5f * std::sin(static_cast<float>(ImGui::GetTime()) * 6.2831853f / 4.0f);
+	dl->AddCallback(AddOn, nullptr);
+	dl->AddImage(StoneUi::Tex(g_slabGlow), a, b, { 0, 0 }, { 1, 1 }, Fade(a_acc, a_al * (0.30f + 0.20f * br)));
+	dl->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
+}
+
+void StoneAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
+{
+	// (Cinzel at the sizes the pictures set it: not the pop-ups' smaller cut)
+	struct Words { bool a = g_tmNew, b = g_tmWords; Words() { g_tmNew = g_tmWords = true; } ~Words() { g_tmNew = a, g_tmWords = b; } } words;
+	LoadStone();
 	const float dt = std::clamp(ImGui::GetIO().DeltaTime, 0.0f, 0.1f);
 	static float openT = 0.0f, lastSeen = -10.0f;
 	if (now - lastSeen > 0.5f) openT = 0.0f;

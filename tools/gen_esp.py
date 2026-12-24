@@ -1760,36 +1760,38 @@ def lore_text():
            "<p>His shout also hangs like a mist across the road to <b>Sovngarde</b>, so the dead of Skyrim cannot pass on. They lie restless in the ground. "
            "By day they sleep. When the sun goes down, they rise.</p>",
            "[pagebreak]", "<p align='center'><font size='24'>II. The Dead</font></p>", img('graves', 300, 176),
-           "<p>Each night the dead come in <b>waves</b>, more of them and harder to kill as the nights go on. Each one comes down in a red beam from the sky "
-           "on open ground - roads and fields, never inside a house - and comes at you from every side. Dawn comes only when the last wave falls.</p>",
-           "<p>The first nights belong to the dead and the beasts: Mihail's zombies and the Thriceborn, the Rag Draugr, rotten skeletons and plague wolves. "
+           "<p>Each night the dead come in <b>waves</b>, more of them and harder to kill as the nights go on. They walk out of <b>torn portals</b> of green fire, a handful from each, "
+           "on open ground - roads and fields, never inside a house, and never within ten metres of you. Dawn comes only when the last wave falls.</p>",
+           "<p>The first nights belong to the dead and the beasts: the walking dead and the Thriceborn, the Rag Draugr, rotten skeletons and plague wolves. "
            "Then come Bonemen and the draugr warlords, Draman Brutes, Ash Spawn and werewolves. From the tenth night the <b>nightwalkers</b> join them, far faster than the rest, "
            "and at the last the Daedra - Clannfear, Daedroth, Dremora - and the Overlords.</p>",
            "<p>The night's dead never cast spells, loose arrows or shout; they come at you with tooth and blade. "
-           "Every fifth night a great <b>boss</b> walks with them; it and the champions come down in blood-red lightning.</p>",
+           "Every fifth night a great <b>boss</b> walks with them; it and the champions come alone, each through a red portal greater than the rest.</p>",
            "[pagebreak]", "<p align='center'><font size='24'>III. The Echo Altars</font></p>", img('wards', 300, 176),
            # (Noah, 2026-11-19: "make the reveal to who rose the altars and who the voice is slowly as the echo altars are freed so it
            # feels like a mystery unfolding") a paragraph opening {freed>=N} shows in the Codex only once N altars are free
            "<p>No one living remembers who raised the <b>Echo Altars</b>. One stands in every hold, older than the city around it. "
            "Every mage who fell in the Dragon War gave a last spell to them, which is why an altar can still make your weapons and spells stronger, "
-           "brew your draughts and call your dragon.</p>",
+           "give you the runes you crush for their power, and call your dragon.</p>",
            "<p>Alduin's return woke the altars only halfway. Each one is held silent by a <b>Dragon Priest</b>, still bound by his old oath to Alduin.</p>",
            "<p>{freed>=2}The altars are older than the Empire, older than the first Emperor's grandfathers. They were raised while dragons still ruled the sky.</p>",   # (Dec 15: Felldir's lore removed)
            "[pagebreak]", "<p align='center'><font size='24'>IV. Waking an Altar</font></p>",
            "<p>Stand at an altar and it sets you three <b>trials</b>, one after another, chosen from those the Tongues left behind - no two altars "
            "the same until all have been asked. Fill its ring of runes with souls, break the rot it has spread, hold it against the dead, "
-           "chase down the one that stole its stone. When the fourth is won its Dragon Priest comes for you. Kill him and the altar wakes.</p>",
+           "chase down the one that stole its stone. When the third is won its Dragon Priest comes for you. Kill him and the altar wakes.</p>",
            "<p>A woken altar makes its city a <b>sanctuary</b>: none of the curse's dead rise inside it, by night or by day. Step outside its walls and they find you again.</p>",
            "[pagebreak]", "<p align='center'><font size='24'>V. The Dragonborn's Road</font></p>",
            "<p>The Curse walks beside your own story; it does not replace it. Your own road against Alduin - the Greybeards, Paarthurnax, Sovngarde - is still ahead of you.</p>",
            "<p>Even if Alduin himself falls in Sovngarde, the Curse does not die with him. A shout, once spoken, keeps its own voice: his three Words still ring in the earth, "
-           "and his <b>Echo</b> still circles the Throat of the World. Only the altars and the slaying of the Words can silence them.</p>",
-           "<p><b>Riverwood's</b> altar, nearest Helgen, wakes first. <b>Whiterun's</b> answers your first dragon soul and gives you a dragon to ride - and its Thu'um, "
+           "and his <b>Echo</b> still circles the Throat of the World. Only the altars can silence it.</p>",
+           "<p><b>Riverwood's</b> altar, nearest Helgen, wakes first. <b>Whiterun's</b> answers once your first dragon is slain, and gives you a dragon to ride - and its Thu'um, "
            "<i>Dragon's Updraft</i>. <b>Solitude's</b> bards give you <i>Tiny Terrors</i>.</p>",
            "<p>Free six cities and the four paths' <b>secrets</b> wake, one at a time. Win one and the Greybeards call you to <b>High Hrothgar</b>: its <b>wonder</b> floats waiting "
            "in the great hall, and any path may take it up.</p>",
-           "<p>With all four wonders won - alone or with friends - Alduin's three Words wake as <b>dragons</b>: <b>SLEN</b> in the Reach, <b>TIID</b> at Labyrinthian and "
-           "<b>VO</b> on Mount Anthor. Slay all three, wake every altar, and only his <b>Echo</b> is left, on the summit of the Throat of the World. End it, and the Curse is broken.</p>",
+           "<p>Each woken altar still sings. Answer its stones and it burns with a <b>sign</b> of its city. When all ten have answered, ring <b>Helgen's bell</b> by night and live through what comes; "
+           "break the five <b>glyphs</b> that burn on Skyrim's landmarks after dark; turn the four <b>dials</b> to the signs they name. Then the seven stones wait on the Throat of the World. "
+           "Fill them with souls and Alduin's <b>Echo</b> comes. End it, and the Curse is broken.</p>",
+           "<p>Three of his Words walk as <b>dragons</b> once all four wonders are won: <b>SLEN</b> in the Reach, <b>TIID</b> at Labyrinthian and <b>VO</b> on Mount Anthor. You need not face them - but each leaves its power to the one who does.</p>",
            "[pagebreak]", "<p align='center'><font size='24'>VI. The Voices of the Holds</font></p>",
            "<p><b>Whiterun</b>: <i>Dragon's Updraft</i>. A whirlwind lifts you high - and a dragon to carry you.</p>",
            "<p><b>Solitude</b>: <i>Tiny Terrors</i>. The common dead near you shrink to knee height for twenty seconds, hit like toddlers and fall to a single blow - dragons, elites and bosses are untouched. Once a wave.</p>"]
@@ -1804,7 +1806,7 @@ def guide_text():
            "<p align='center'>Notes left at the Sleeping Giant Inn by one who made it this far. Read them before dusk.</p>",
            "[pagebreak]", h("Day and Night"),
            p("A day lasts about twenty minutes. By day the dead sleep: rest, explore, spend what you earned. "
-             "At dusk they fall out of the sky in <b>waves</b>, in beams of red light at the same places every night (the strongest in red lightning). Each wave brings a few more than the last, and each night a few more again: "
+             "At dusk they come in <b>waves</b>, out of green portals torn open round you (the strongest through red ones). Each wave brings a few more than the last, and each night a few more again: "
              "the first night is three small waves, and a wave is added every second night, up to eight. The night does not end until the last wave is down - then dawn breaks."),
            p("You cannot rest while the dead walk - but once they have risen, the wait menu can skip the whole night (it does not count)."),
            "[pagebreak]", h("Cursed Essence"),
@@ -1814,11 +1816,11 @@ def guide_text():
            p("Every city has one. Look into its star and press Activate. Its menu does not stop the night. Move through it with the D-pad (or W and S) and take a row with A (or Enter); B leaves."),
            p("<b>Your class</b> - Necromancer, Battle-mage, Alchemist or Doomcaller, chosen at the top of the altar (a change costs 10,000 Cursed Essence). Each keeps its own gear and spells when you change; collect your starting kit from the Kit tab."),
            p("<b>Your kit</b> - every item your class carries, with its tier and the price of its next upgrade: Base, Tier I, Tier II, then Legendary - each tier a new power."),
-           p("<b>The Armory</b> - each class has six spells (or summons, or touch spells) of its own: the first is free, the rest open with your 2nd, 4th, 6th, 8th and 9th city freed, and each grows from Base to Legendary."),
+           p("<b>The Armory</b> - each class has six spells (or summons, poisons or shouts) of its own: the first is free, the rest open with your 2nd, 4th, 6th, 8th and 9th city freed, and each grows from Base to Legendary."),
                       p("<b>Relics</b> - every Dragon Priest you slay leaves a relic for your class: take it at any altar."),
            p("<b>Perks</b> - one of each a life: death takes them all."),
            p("<b>Trials</b> - the quest that wakes the altar. It sets three, drawn from a pool, won one after another (take up the first in its Trials section). "
-             "After the fourth the city's Dragon Priest comes. Slay it and the night ends at once - dawn breaks and the city is safe for good. Skyrim's difficulty sets how hard the trials are."),
+             "After the third the city's Dragon Priest comes. Slay it and the night ends at once - dawn breaks and the city is safe for good. Skyrim's difficulty sets how hard the trials are."),
            "[pagebreak]", h("The Twelve Trials"),
            p("Every trial is won at night, and your party shares them. A failed trial begins again 30 s later."),
            p("<b>Hold the Light</b> - slay the dead inside the ring of runes round the altar; it fills with their souls. <b>Purge the Rot</b> - break the rot-seals out in the city before more dead crawl from them. "
@@ -1847,7 +1849,7 @@ def guide_text():
            "[pagebreak]", h("The Wonder Weapons"),
            p("<b>Bonelord's Greatblade</b> (Necromancer) - a greatsword of fused bone; its heavy blows fling a wave of shadow through a line of the dead, and every 20 kills a Bonelord rises to fight beside you."),
            p("<b>Spectral Javelin</b> (Battle-mage) - charge it overhand and throw: it bursts in a spectral blast, leaps on to the next of the dead with each kill, then flies back to you."),
-           p("<b>Catalyst Wand</b> (Alchemist) - a beam of all six brews braided together: every one it holds burns, slows, sickens, weakens and is drained at once."),
+           p("<b>Catalyst Wand</b> (Alchemist) - a beam of all six blade poisons braided together: every one it holds carries them all at once."),
            p("<b>Dragon Slayer</b> (Doomcaller) - a dragonbone greatsword; its blows loose golden fireballs, and its heavy calls a rain of them down."),
            p("When the three dragons fall, every wonder wakes to its <b>Legendary</b> form."),
            "[pagebreak]", h("The Three Dragons"),
@@ -1895,6 +1897,13 @@ for key, edid, name, text, model in (('dirge', 'COA_UndyingDirgeBook', 'The Curs
 # ---- (Noah: "a guide book for each class that tracks progression") the four class guides (sheet: guides), given when the
 # class is chosen; read in the Codex (src/Hud.cpp), which adds the live 'Your Progress' page. The book's own text is the
 # same chapters, should the Codex ever not show.
+# (Dec 24: the class guides' Tablet page listed weapons cut from its pool weeks ago) its weapons, from sheets/tablet.json itself
+import re
+for _c in S['guides']['shared']:
+    if '@weapons' in _c['paras']:
+        _k = _c['paras'].index('@weapons')
+        _w = [r for r in S['tablet']['rows'] if r['pool']]
+        _c['paras'][_k:_k + 1] = [f"<b>{r['label']}</b> ({r['rarity'].capitalize()}, {r['uses']} {'throws' if r['type'] == 'throw' else 'uses'}) - " + re.sub(r'^An? ([^.]*)\. ([A-Z0-9])', lambda m: m.group(0)[0].lower() + m.group(0)[1:-3] + ': ' + m.group(2).lower(), r['power']) for q in ('rare', 'epic', 'legendary') for r in _w if r['rarity'] == q]
 G = S['guides']
 GUIDE_KEEP = ['The Dragon', 'The Reliquary', 'The Wonder Weapons', 'The Three Dragons', 'The Echo of Alduin', 'The Hall of the Awakened',
               'Whispers of the Altars', 'Event Nights and Themed Waves', 'Falling']   # (the old Survivor's Guide's chapters still true)

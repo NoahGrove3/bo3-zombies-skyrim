@@ -788,6 +788,10 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		// (the classes overhaul) the class picker: four cards across the screen, the chosen one lit in its colour
 		void DrawClassPicker(ImDrawList* dl, ImVec2 size, float k, float now)
 		{
+			k = std::min(k, size.x / 1760.0f);   // (a narrower screen: every card still on it)
+			LoadStone();
+			ImFont* const g_title = StoneUi::T();   // (Dec 24: the altar's stone look - silver Cinzel, each class in its own colour)
+			constexpr ImU32 kParch = IM_COL32(230, 235, 240, 255);
 			struct Card { const char* name; const char* lore; ImU32 col; const char* tag; const char* arms; const char* grow; const char* kit; };
 			// (Noah, 2026-11-21: "update the wording of the class descriptions and have the text centered and match the UI theme text font
 			// design" - the drafts approved) a motto, then what it fights with, how it grows, what it starts with
@@ -801,7 +805,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				  "Six spells of fire, frost, lightning, arcane, sunlight and void, and the Carian Wand",
 				  "Freed cities open a new spell each; every spell and the wand climb to Legendary",
 				  "Fireball \xC2\xB7 Carian Wand \xC2\xB7 Battle-mage Set" },
-				{ "ALCHEMIST", "A wanderer of the Drifter's road", IM_COL32(150, 230, 90, 255), "Every brew is a weapon.",
+				{ "ALCHEMIST", "A wanderer of the Drifter's road", IM_COL32(150, 230, 90, 255), "Every cut carries a poison.",
 				  "A rogue's acid sickle, six blade poisons cast onto it, and the Catalyst Wand",
 				  "Freed cities open a new poison each; every debuff you lay lasts longer - up to 10 s with the Alchemist Set",
 				  "Herbalist's Sickle \xC2\xB7 Bleed \xC2\xB7 Alchemist Set" },
@@ -830,14 +834,14 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					logger::info("hud: class card {} painting {}", i, pic[i] ? "loaded" : "missing - a plain card");
 				}
 			}
-			dl->AddRectFilled({ 0, 0 }, size, IM_COL32(4, 4, 8, 215));
-			TxtC(dl, g_title, 46 * k, size.x * 0.5f, size.y * 0.12f, kParch, Classes::Switching() ? "CHANGE YOUR PATH" : "CHOOSE YOUR PATH", 3 * k, Fade(kGold, 0.6f));
+			dl->AddRectFilled({ 0, 0 }, size, IM_COL32(3, 4, 5, 222));
+			TxtC(dl, g_title, 46 * k, size.x * 0.5f, size.y * 0.09f, kParch, Classes::Switching() ? "CHANGE YOUR PATH" : "CHOOSE YOUR PATH", 3 * k, Fade(IM_COL32(92, 240, 128, 255), 0.5f));
 			const std::string sub = Classes::Switching() ? "Switching costs " + Num(Classes::SwitchCost()) + " Cursed Essence. Your gear and spells stay with you."
 			                                             : "Each player picks their own path. Duplicates are allowed.";
-			TxtC(dl, g_body, 20 * k, size.x * 0.5f, size.y * 0.12f + 58 * k, IM_COL32(210, 200, 180, 230), sub);
-			const float cwS = 296 * k, cwB = 432 * k, gap = 26 * k, chS = 400 * k, chB = 480 * k;
+			TxtC(dl, g_body, 20 * k, size.x * 0.5f, size.y * 0.09f + 58 * k, IM_COL32(196, 203, 212, 240), sub);
+			const float cwS = 336 * k, cwB = 520 * k, gap = 50 * k, chS = 520 * k, chB = 620 * k;
 			const float total = cwS * 3 + cwB + gap * 3;
-			const float x0 = size.x * 0.5f - total * 0.5f, cy0 = size.y * 0.5f + 20 * k;
+			const float x0 = size.x * 0.5f - total * 0.5f, cy0 = size.y * 0.5f + 74 * k;
 			const int   cur = Classes::Get();
 			static ImVec2 lastMouse{ -1, -1 };
 			static float  ease[4] = { 0, 0, 0, 0 };
@@ -870,7 +874,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const float  e = std::clamp(ease[i] * norm, 0.0f, 1.0f), eo = EaseOut(e);
 				const float  w = xs[i + 1] - xs[i] - gap, ch = chS + (chB - chS) * e;
 				const ImVec2 a{ xs[i], cy0 - ch * 0.5f }, b{ a.x + w, a.y + ch };
-				Panel(dl, a, b, k, 0.75f + 0.25f * e);
+				StoneCard(dl, { a.x - 14 * k, a.y - 14 * k }, { b.x + 14 * k, b.y + 14 * k }, k, e > 0.5f, 1.0f, c.col, 34.0f);   // (its frame of the altar's stone, the groove lit in the class's colour)
 				if (pic[i]) {   // the painting (16:9, its whole height), cropped to the card round its figure
 					const float v0 = 0.0f, v1 = 1.0f, picAsp = 16.0f / 9.0f, asp = w / ch;
 					const float uw = std::min(1.0f, asp / picAsp);
@@ -884,17 +888,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					dl->AddRectFilledMultiColor({ a.x, fy }, { b.x, fy2 }, IM_COL32(6, 5, 5, 0), IM_COL32(6, 5, 5, 0), IM_COL32(6, 5, 5, fa), IM_COL32(6, 5, 5, fa));
 					if (fy2 < b.y) dl->AddRectFilled({ a.x, fy2 }, b, IM_COL32(6, 5, 5, fa));
 					dl->AddRectFilledMultiColor(a, { b.x, a.y + 110 * k }, IM_COL32(6, 5, 5, 200), IM_COL32(6, 5, 5, 200), IM_COL32(6, 5, 5, 0), IM_COL32(6, 5, 5, 0));
-					dl->AddRect(a, b, Fade(IM_COL32(196, 170, 112, 255), 0.35f + 0.4f * e), 0, 0, 1.0f * k);
-				}
-				if (e > 0.01f) {
-					dl->AddRect({ a.x - 3 * k, a.y - 3 * k }, { b.x + 3 * k, b.y + 3 * k }, Fade(c.col, 0.9f * eo), 10 * k, 0, 2.5f * k);
-					dl->AddRectFilledMultiColor(a, { b.x, a.y + 90 * k }, Fade(c.col, 0.28f * eo), Fade(c.col, 0.28f * eo), Fade(c.col, 0.0f), Fade(c.col, 0.0f));
+					StoneRim(dl, a, b, k, c.col, e);
 				}
 				const float cx = (a.x + b.x) * 0.5f;
 				// always: its number and name (every card still told apart); the rest only on the card in focus
-				TxtC(dl, g_body, 16 * k, cx, a.y + 18 * k, Fade(c.col, 0.9f), std::to_string(i + 1));
+				StoneTag(dl, { cx, a.y - 7 * k }, k, std::to_string(i + 1), c.col, e);
 				// (Noah, Nov 27 workshop: "keep this screen as it is ... but make the text gold like in this preview") Ember Tally's gold
-				TxtC(dl, g_title, (28 + 4 * eo) * k, cx, a.y + 38 * k, e > 0.5f ? IM_COL32(255, 217, 138, 255) : IM_COL32(241, 200, 110, 255), c.name, 2.5f * k * eo, Fade(IM_COL32(232, 112, 63, 255), 0.7f));
+				TxtC(dl, g_title, (28 + 6 * eo) * k, cx, a.y + 32 * k, kParch, c.name, 2.5f * k * eo, Fade(c.col, 0.7f));
 				if (const float ta = std::clamp((eo - 0.35f) / 0.65f, 0.0f, 1.0f); ta > 0.01f) {   // (the words wait for the card to open)
 					// (Noah: "when moving from one class to another the text looks weird like it expands with more text for a split
 					// second") the words are laid out once at the open card's width and never re-wrapped as it grows or shrinks -
@@ -920,33 +920,33 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 						if (draw) for (std::size_t q = 0; q < lines.size(); ++q) TxtC(dl, f, px, cx, y0 + q * lh, col, lines[q]);
 						return static_cast<float>(lines.size()) * lh;
 					};
-					const float hPx = 14 * k, bPx = 15.5f * k, bLh = 20 * k, mPx = 21 * k;
+					const float hPx = 15 * k, bPx = 18 * k, bLh = 23 * k, mPx = 21 * k;
 					// its height first, so the block sits on the card's foot
 					float total = mPx + 22 * k;
 					for (const char* t : { c.arms, c.grow, c.kit }) total += hPx + 8 * k + wrapC(g_body, bPx, bLh, 0, 0, t, false) + 14 * k;
 					float y = b.y - 20 * k - total + (1.0f - ta) * 18 * k;   // (the words rise into place as they fade in)
-					TxtC(dl, g_body, 14 * k, cx, a.y + 74 * k, Fade(c.col, 0.85f * ta), c.lore);
+					TxtC(dl, g_body, 17 * k, cx, a.y + 76 * k, Fade(StoneLift(c.col), ta), c.lore);
 					// the motto: a short gold rule over it, the title face
-					dl->AddRectFilledMultiColor({ cx - 70 * k, y - 8 * k }, { cx, y - 6.8f * k }, Fade(kGold, 0), Fade(kGold, ta), Fade(kGold, ta), Fade(kGold, 0));
-					dl->AddRectFilledMultiColor({ cx, y - 8 * k }, { cx + 70 * k, y - 6.8f * k }, Fade(kGold, ta), Fade(kGold, 0), Fade(kGold, 0), Fade(kGold, ta));
-					TxtC(dl, g_title, mPx, cx, y, Fade(IM_COL32(245, 226, 184, 255), ta), c.tag, 1.5f * k * ta, Fade(IM_COL32(232, 112, 63, 255), 0.5f * ta));
+					dl->AddRectFilledMultiColor({ cx - 70 * k, y - 8 * k }, { cx, y - 6.8f * k }, Fade(c.col, 0), Fade(c.col, ta), Fade(c.col, ta), Fade(c.col, 0));
+					dl->AddRectFilledMultiColor({ cx, y - 8 * k }, { cx + 70 * k, y - 6.8f * k }, Fade(c.col, ta), Fade(c.col, 0), Fade(c.col, 0), Fade(c.col, ta));
+					TxtC(dl, g_title, mPx, cx, y, Fade(kParch, ta), c.tag, 1.5f * k * ta, Fade(c.col, 0.5f * ta));
 					y += mPx + 22 * k;
 					const auto sec = [&](const char* h, const char* t) {
 						// the heading in the title face, gold, with a fine rule either side
 						const float hw = Measure(g_title, hPx, h).x;
 						const float ry = y + hPx * 0.55f;
-						dl->AddRectFilledMultiColor({ cx - hw * 0.5f - 46 * k, ry }, { cx - hw * 0.5f - 8 * k, ry + 1.0f * k }, Fade(kGold, 0), Fade(kGold, 0.8f * ta), Fade(kGold, 0.8f * ta), Fade(kGold, 0));
-						dl->AddRectFilledMultiColor({ cx + hw * 0.5f + 8 * k, ry }, { cx + hw * 0.5f + 46 * k, ry + 1.0f * k }, Fade(kGold, 0.8f * ta), Fade(kGold, 0), Fade(kGold, 0), Fade(kGold, 0.8f * ta));
-						TxtC(dl, g_title, hPx, cx, y, Fade(IM_COL32(241, 200, 110, 255), ta), h);
+						dl->AddRectFilledMultiColor({ cx - hw * 0.5f - 46 * k, ry }, { cx - hw * 0.5f - 8 * k, ry + 1.0f * k }, Fade(c.col, 0), Fade(c.col, 0.8f * ta), Fade(c.col, 0.8f * ta), Fade(c.col, 0));
+						dl->AddRectFilledMultiColor({ cx + hw * 0.5f + 8 * k, ry }, { cx + hw * 0.5f + 46 * k, ry + 1.0f * k }, Fade(c.col, 0.8f * ta), Fade(c.col, 0), Fade(c.col, 0), Fade(c.col, 0.8f * ta));
+						TxtC(dl, g_title, hPx, cx, y, Fade(kParch, ta), h);
 						y += hPx + 8 * k;
-						y += wrapC(g_body, bPx, bLh, y, Fade(IM_COL32(236, 218, 178, 240), ta), t, true) + 14 * k;
+						y += wrapC(g_body, bPx, bLh, y, Fade(IM_COL32(210, 217, 225, 250), ta), t, true) + 14 * k;
 					};
 					sec("FIGHTS WITH", c.arms);
 					sec("GROWS BY", c.grow);
 					sec("STARTS WITH", c.kit);
 					dl->PopClipRect();
 				}
-				if (i == cur) TxtC(dl, g_body, 15 * k, cx, a.y + 74 * k + (eo > 0.35f ? 20 * k : 0.0f), IM_COL32(255, 210, 110, 255), "YOUR CLASS");
+				if (i == cur) TxtC(dl, g_title, 13 * k, cx, a.y + 74 * k + (eo > 0.35f ? 28 * k : 0.0f), IM_COL32(230, 235, 240, 255), "YOUR CLASS");
 			}
 			if (!g_padLast && m.x >= 0) DrawPingCursor(dl, m, k, now, false);
 			// (Noah: "remove the control directions under the classes") no key hints under the cards
@@ -958,6 +958,10 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		// brought you out of Helgen (Ralof and the Stormcloaks, or Hadvar and the Imperial Legion), then Skyrim's Survival Mode
 		void DrawSetup(ImDrawList* dl, ImVec2 size, float k, float now)
 		{
+			k = std::min(k, size.x / 1620.0f);   // (a narrower screen: every card still on it)
+			LoadStone();
+			ImFont* const g_title = StoneUi::T();   // (Dec 24: the altar's stone look, as the class picker)
+			constexpr ImU32 kParch = IM_COL32(230, 235, 240, 255), kGold = IM_COL32(92, 240, 128, 255);
 			struct Card { const char* name; const char* side; ImU32 col; const char* line; const wchar_t* pic; float fx; };
 			static const Card kCards[2][2] = {
 				{ { "RALOF", "THE STORMCLOAKS", IM_COL32(110, 150, 235, 255), "His sister Gerdur takes you in at Riverwood's lumber mill.",
@@ -989,12 +993,12 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// (Skyrim's own quest line - "Talk to the Jarl of Whiterun" - showed through the veil: a little deeper)
 			dl->AddRectFilled({ 0, 0 }, size, IM_COL32(4, 4, 8, static_cast<int>(244 * (step == 0 ? in : 1.0f))));
 			TxtC(dl, g_body, 15 * k, size.x * 0.5f, size.y * 0.12f - 34 * k, Fade(kGold, 0.8f * in), step == 0 ? "1  /  2" : "2  /  2");
-			TxtC(dl, g_title, 46 * k, size.x * 0.5f, size.y * 0.12f, Fade(kParch, in), step == 0 ? "WHO BROUGHT YOU OUT OF HELGEN?" : "SURVIVAL MODE", 3 * k, Fade(kGold, 0.6f * in));
-			TxtC(dl, g_body, 20 * k, size.x * 0.5f, size.y * 0.12f + 58 * k, Fade(IM_COL32(210, 200, 180, 230), in),
+			TxtC(dl, g_title, 42 * k, size.x * 0.5f, size.y * 0.12f, Fade(kParch, in), step == 0 ? "WHO BROUGHT YOU OUT OF HELGEN?" : "SURVIVAL MODE", 3 * k, Fade(kGold, 0.6f * in));
+			TxtC(dl, g_body, 20 * k, size.x * 0.5f, size.y * 0.12f + 58 * k, Fade(IM_COL32(196, 203, 212, 240), in),
 				step == 0 ? "Your friend from the escape waits in Riverwood. Either side can still be joined later."
 				          : "Skyrim's own Survival Mode. You can switch it on or off any time in Settings.");
-			const float cwS = 520 * k, cwB = 600 * k, gap = 34 * k, chS = 420 * k, chB = 480 * k;
-			const float x0 = size.x * 0.5f - (cwS + cwB + gap) * 0.5f, cy0 = size.y * 0.5f + 40 * k + (1.0f - in) * 20 * k;
+			const float cwS = 660 * k, cwB = 790 * k, gap = 56 * k, chS = 480 * k, chB = 570 * k;
+			const float x0 = size.x * 0.5f - (cwS + cwB + gap) * 0.5f, cy0 = size.y * 0.5f + 60 * k + (1.0f - in) * 20 * k;
 			const ImVec2 m = Cursor(size);
 			static ImVec2 lastMouse{ -1, -1 };
 			const bool moved = lastMouse.x >= 0 && m.x >= 0 && std::abs(m.x - lastMouse.x) + std::abs(m.y - lastMouse.y) > 0.5f;
@@ -1019,7 +1023,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const float  e = std::clamp(ease[i], 0.0f, 1.0f), eo = EaseOut(e);
 				const float  w = xs[i + 1] - xs[i] - gap, ch = chS + (chB - chS) * e;
 				const ImVec2 a{ xs[i], cy0 - ch * 0.5f }, b{ a.x + w, a.y + ch };
-				Panel(dl, a, b, k, (0.75f + 0.25f * e) * in);
+				StoneCard(dl, { a.x - 14 * k, a.y - 14 * k }, { b.x + 14 * k, b.y + 14 * k }, k, e > 0.5f, in, c.col, 34.0f);
 				if (auto* tex = pic[step][i]) {   // (Dec 20: his own 16:9 pictures, references/cards/setup_*.png - cropped round its figure)
 					const float v0 = 0.0f, v1 = 1.0f, picAsp = 16.0f / 9.0f, asp = w / ch;
 					const float uw = std::min(1.0f, asp / picAsp);
@@ -1028,29 +1032,14 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(tex)), a, b, { u0, v0 }, { u0 + uw, v1 }, IM_COL32(lit, lit, lit, static_cast<int>(255 * in)));
 				}
 				// the foot darkened under the words, the top shaded for the name
-				dl->AddRectFilledMultiColor({ a.x, a.y + ch * 0.50f }, { b.x, a.y + ch * 0.72f }, IM_COL32(6, 5, 5, 0), IM_COL32(6, 5, 5, 0), Fade(IM_COL32(6, 5, 5, 225), in), Fade(IM_COL32(6, 5, 5, 225), in));
-				dl->AddRectFilled({ a.x, a.y + ch * 0.72f }, b, Fade(IM_COL32(6, 5, 5, 225), in));
-				dl->AddRectFilledMultiColor(a, { b.x, a.y + 120 * k }, Fade(IM_COL32(6, 5, 5, 200), in), Fade(IM_COL32(6, 5, 5, 200), in), IM_COL32(6, 5, 5, 0), IM_COL32(6, 5, 5, 0));
-				dl->AddRect(a, b, Fade(IM_COL32(196, 170, 112, 255), (0.35f + 0.4f * e) * in), 0, 0, 1.0f * k);
-				if (e > 0.01f) {
-					dl->AddRect({ a.x - 3 * k, a.y - 3 * k }, { b.x + 3 * k, b.y + 3 * k }, Fade(c.col, 0.9f * eo * in), 10 * k, 0, 2.5f * k);
-					dl->AddRectFilledMultiColor(a, { b.x, a.y + 90 * k }, Fade(c.col, 0.28f * eo * in), Fade(c.col, 0.28f * eo * in), Fade(c.col, 0.0f), Fade(c.col, 0.0f));
-				}
+				dl->AddRectFilledMultiColor({ a.x, a.y + ch * 0.42f }, { b.x, a.y + ch * 0.70f }, IM_COL32(6, 5, 5, 0), IM_COL32(6, 5, 5, 0), Fade(IM_COL32(6, 5, 5, 225), in), Fade(IM_COL32(6, 5, 5, 225), in));
+				dl->AddRectFilled({ a.x, a.y + ch * 0.70f }, b, Fade(IM_COL32(6, 5, 5, 225), in));
+				StoneRim(dl, a, b, k, c.col, e, in);
 				const float cx = (a.x + b.x) * 0.5f;
-				TxtC(dl, g_body, 16 * k, cx, a.y + 18 * k, Fade(c.col, 0.9f * in), std::to_string(i + 1));
-				TxtC(dl, g_title, (32 + 4 * eo) * k, cx, a.y + 38 * k, Fade(e > 0.5f ? IM_COL32(255, 248, 232, 255) : kParch, in), c.name, 2.5f * k * eo, Fade(c.col, 0.8f * in));
-				// (the side's name read poorly over the painting - blue on Ralof's banner, red on the Legion's dusk: lifted toward
-				// white, a dark halo round it)
-				{
-					const auto lift = [](ImU32 a_c) {
-						const auto ch = [&](int s) { const int v = (a_c >> s) & 0xFF; return static_cast<ImU32>(v + (255 - v) * 45 / 100) << s; };
-						return ch(IM_COL32_R_SHIFT) | ch(IM_COL32_G_SHIFT) | ch(IM_COL32_B_SHIFT) | (0xFFu << IM_COL32_A_SHIFT);
-					};
-					TxtC(dl, g_title, 16 * k, cx, a.y + 84 * k, Fade(lift(c.col), (0.7f + 0.3f * eo) * in), c.side, 2.0f * k, Fade(IM_COL32(4, 3, 3, 255), 0.85f * in));
-				}
+				StoneTag(dl, { cx, a.y - 7 * k }, k, std::to_string(i + 1), c.col, e, in);
 				// the line, wrapped and centred on the card's foot
 				{
-					const float tw = w - 60 * k, px = 18 * k, lh = 24 * k;
+					const float tw = w - 60 * k, px = 20 * k, lh = 26 * k;
 					std::vector<std::string> lines;
 					std::string cur, word;
 					const std::string t = c.line;
@@ -1066,10 +1055,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					}
 					if (!cur.empty()) lines.push_back(cur);
 					float y = b.y - 30 * k - lh * static_cast<float>(lines.size());
-					dl->AddRectFilledMultiColor({ cx - 70 * k, y - 16 * k }, { cx, y - 14.8f * k }, Fade(kGold, 0), Fade(kGold, (0.4f + 0.6f * eo) * in), Fade(kGold, (0.4f + 0.6f * eo) * in), Fade(kGold, 0));
-					dl->AddRectFilledMultiColor({ cx, y - 16 * k }, { cx + 70 * k, y - 14.8f * k }, Fade(kGold, (0.4f + 0.6f * eo) * in), Fade(kGold, 0), Fade(kGold, 0), Fade(kGold, (0.4f + 0.6f * eo) * in));
+					// (Dec 24: the name and its side stand over the line, so no name lies across a face)
+					TxtC(dl, g_title, (34 + 4 * eo) * k, cx, y - 100 * k, Fade(kParch, in), c.name, 2.5f * k * eo, Fade(c.col, 0.8f * in));
+					TxtC(dl, g_title, 16 * k, cx, y - 50 * k, Fade(StoneLift(c.col), (0.75f + 0.25f * eo) * in), c.side);
+					dl->AddRectFilledMultiColor({ cx - 70 * k, y - 16 * k }, { cx, y - 14.8f * k }, Fade(c.col, 0), Fade(c.col, (0.4f + 0.6f * eo) * in), Fade(c.col, (0.4f + 0.6f * eo) * in), Fade(c.col, 0));
+					dl->AddRectFilledMultiColor({ cx, y - 16 * k }, { cx + 70 * k, y - 14.8f * k }, Fade(c.col, (0.4f + 0.6f * eo) * in), Fade(c.col, 0), Fade(c.col, 0), Fade(c.col, (0.4f + 0.6f * eo) * in));
 					for (const auto& l : lines) {
-						TxtC(dl, g_body, px, cx, y, Fade(IM_COL32(230, 220, 200, 245), (0.7f + 0.3f * eo) * in), l);
+						TxtC(dl, g_body, px, cx, y, Fade(IM_COL32(210, 217, 225, 250), (0.7f + 0.3f * eo) * in), l);
 						y += lh;
 					}
 				}
@@ -6794,7 +6786,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		// a paragraph with <b> and <i>, wrapped word by word; returns its height
 		float RichText(ImDrawList* dl, std::string_view a_text, ImVec2 a_at, float a_width, float px, bool a_draw)
 		{
-			constexpr ImU32 kInk = IM_COL32(222, 216, 202, 255), kBold = IM_COL32(226, 196, 132, 255), kItal = IM_COL32(176, 166, 146, 255);  // (Edge UI: warm off-white, bronze, muted)
+			constexpr ImU32 kInk = IM_COL32(214, 220, 227, 255), kBold = IM_COL32(232, 198, 120, 255), kItal = IM_COL32(164, 172, 182, 255);  // (Dec 24: the altar's silver, its gold)
 			bool  bold = false, ital = false;
 			float x = 0, y = 0;
 			const float lineH = px * 1.42f;
@@ -6921,11 +6913,14 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		void DrawCodex(ImVec2 size, float now, int clicks)
 		{
 			auto*       dl = ImGui::GetForegroundDrawList();
+			LoadStone();
+			ImFont* const g_title = StoneUi::T();   // (Dec 24: the altar's stone look)
+			constexpr ImU32 kGold = IM_COL32(120, 235, 145, 255), kParch = IM_COL32(230, 235, 240, 255), kPrice = IM_COL32(232, 198, 120, 255), kRune = IM_COL32(70, 150, 92, 255);
 			const float k = size.y / 1080.0f;
 			const ImVec2 cur = g_cursor;
 			auto hover = [&](ImVec2 a, ImVec2 b) { return cur.x >= a.x && cur.x <= b.x && cur.y >= a.y && cur.y <= b.y; };
 			bool click = clicks > 0;
-			constexpr ImU32 kMuted = IM_COL32(168, 159, 141, 255), kLine = IM_COL32(58, 53, 43, 255), kCard = IM_COL32(24, 23, 20, 236), kInk2 = IM_COL32(207, 200, 184, 255);
+			constexpr ImU32 kMuted = IM_COL32(160, 168, 178, 255), kLine = IM_COL32(70, 76, 82, 255), kCard = IM_COL32(12, 14, 15, 236), kInk2 = IM_COL32(200, 207, 215, 255);
 			// the books: the lore and the four class guides as tabs (a freed city's page beside them when one was opened)
 			std::vector<int> books{ 0, 1, 2, 3, 4 };
 			if (g_cxPage >= 5) books.push_back(g_cxPage);
@@ -6958,9 +6953,21 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			g_cxYGoal += g_cxScroll.exchange(0) * 70.0f * k;
 
 			// the room
-			dl->AddRectFilled({ 0, 0 }, size, IM_COL32(6, 6, 7, 228));
-			const float W = std::min(size.x - 60 * k, 1700 * k), H = 980 * k;
+			dl->AddRectFilled({ 0, 0 }, size, IM_COL32(3, 4, 5, 205));
+			const float W = std::min(size.x - 190 * k, 1560 * k), H = 890 * k;
 			const ImVec2 o{ (size.x - W) * 0.5f, (size.y - H) * 0.5f };
+			{   // the slab, and the stone smoothed dark under the words
+				const float gx = 88 * k, gy = 50 * k;
+				StoneSlab(dl, { o.x - gx, o.y - gy }, { o.x + W + gx, o.y + H + gy }, kGold);
+				const ImU32 c = IM_COL32(6, 8, 9, 176), z = IM_COL32(6, 8, 9, 0);
+				const float f = 30 * k;
+				const ImVec2 a{ o.x - 6 * k, o.y }, b{ o.x + W + 6 * k, o.y + H - 6 * k };
+				dl->AddRectFilled(a, b, c);
+				dl->AddRectFilledMultiColor({ a.x - f, a.y }, { a.x, b.y }, z, c, c, z);
+				dl->AddRectFilledMultiColor({ b.x, a.y }, { b.x + f, b.y }, c, z, z, c);
+				dl->AddRectFilledMultiColor({ a.x, a.y - f }, { b.x, a.y }, z, z, c, c);
+				dl->AddRectFilledMultiColor({ a.x, b.y }, { b.x, b.y + f }, c, c, z, z);
+			}
 			auto pickChapter = [&](int j) { at = j, g_cxCh = chs[j], g_cxY = g_cxYGoal = 0; };
 
 			// ---- row 1: the five books, evenly spaced, the open one bronze with a bar under it
@@ -6968,13 +6975,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const float tabH = 46 * k, gap = 8 * k;
 				const int   n = static_cast<int>(books.size());
 				const float tw = (W - 60 * k - gap * (n - 1)) / n;
-				static constexpr const char* kTab[5] = { "CURSE OF ALDUIN", "SUMMONER", "BATTLE-MAGE", "ALCHEMIST", "DOOMCALLER" };
+				static constexpr const char* kTab[5] = { "CURSE OF ALDUIN", "NECROMANCER", "BATTLE-MAGE", "ALCHEMIST", "DOOMCALLER" };
 				for (int i = 0; i < n; ++i) {
 					const int    b = books[i];
 					const ImVec2 a{ o.x + i * (tw + gap), o.y }, z{ a.x + tw, o.y + tabH };
 					const bool   on = b == g_cxOpenBook, hv = hover(a, z);
 					const std::string t = b < 5 ? kTab[b] : Upper(std::string(codex::kBooks[b]).substr(0, 40));
-					TxtC(dl, g_title, 20 * k, (a.x + z.x) * 0.5f, a.y + 10 * k, on ? kGold : hv ? kParch : kMuted, t);
+					TxtC(dl, on ? g_title : StoneUi::H(), 17 * k, (a.x + z.x) * 0.5f, a.y + 12 * k, on || hv ? kParch : kMuted, t, on ? 1.5f * k : 0.0f, Fade(kGold, 0.6f));
 					dl->AddRectFilled({ a.x, z.y - 2 * k }, { z.x, z.y }, on ? kGold : kLine);
 					if (hv && click && !on) g_cxOpenBook = b, g_cxCh = -1, g_cxY = g_cxYGoal = 0, click = false;
 				}
@@ -6991,8 +6998,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// ---- row 2: the book's title on the left, what it is on the right, on one line
 			const float row2 = o.y + 66 * k;
 			{
-				static constexpr const char* kSchool[5] = { "THE GREYBEARD'S ACCOUNT", "SCHOOL: CONJURATION", "SCHOOL: DESTRUCTION", "SCHOOL: ALCHEMY", "SCHOOL: BLADE AND SPELL" };
-				Txt(dl, g_title, 32 * k, { o.x, row2 }, kGold, Upper(std::string(codex::kBooks[g_cxOpenBook])), 1.0f * k, IM_COL32(0, 0, 0, 255));
+				static constexpr const char* kSchool[5] = { "THE GREYBEARD'S ACCOUNT", "SCHOOL: CONJURATION", "SCHOOL: DESTRUCTION", "SCHOOL: ALCHEMY", "SCHOOL: SHOUTS OF SHADOW" };
+				Txt(dl, g_title, 30 * k, { o.x, row2 }, kParch, Upper(std::string(codex::kBooks[g_cxOpenBook])), 1.0f * k, IM_COL32(0, 0, 0, 255));
 				const std::string r = g_cxOpenBook < 5 ? kSchool[g_cxOpenBook] : "A FREED ALTAR'S PAGE";
 				const float       rw = Measure(g_title, 18 * k, r).x;
 				Txt(dl, g_title, 18 * k, { o.x + W - rw, row2 + 12 * k }, kMuted, r);
@@ -7002,7 +7009,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			const float top = row2 + 76 * k, bottom = o.y + H - 34 * k;
 
 			// the chapter's bullets, from (x0, y) in a column w wide; returns the y after them
-			auto bullets = [&](const codex::Chapter& ch, float x0, float y, float w) {
+			auto bullets = [&](const codex::Chapter& ch, float x0, float y, float w, float a_room) {
+				// (Dec 24: a page whose every word fits is shown whole; only a longer one opens on its first sentences)
+				float all = 0;
+				for (const auto& q : ch.paras) all += RichText(dl, q, { 0, 0 }, w - 26 * k, 21 * k, false) + 12 * k;
+				const bool fits = all <= a_room;
 				// (Noah: "the reveal ... slowly as the echo altars are freed") a line opening {freed>=N} is still blank until N altars
 				// are free: one muted line says the page has more to give
 				const int freedNow = Classes::Codex().freed;
@@ -7016,9 +7027,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 						para.remove_prefix(close + 1);
 					}
 					const std::string key = std::to_string(g_cxCh) + ":" + std::to_string(i);
-					const bool        whole = g_cxShowAll || g_cxOpenPara.contains(key);
+					const bool        whole = fits || g_cxShowAll || g_cxOpenPara.contains(key);
 					const std::string shortL = ShortLine(para);
-					const bool        more = Strip(shortL).size() + 4 < Strip(para).size();
+					const bool        more = !fits && Strip(shortL).size() + 4 < Strip(para).size();
 					const std::string text = whole || !more ? std::string(para) : shortL;
 					const float       h = RichText(dl, text, { x0 + 26 * k, y }, w - 26 * k, 21 * k, false);
 					const ImVec2      a{ x0, y - 4 * k }, z{ x0 + w, y + h };
@@ -7047,16 +7058,16 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					const auto&  ch = codex::kChapters[chs[j]];
 					const ImVec2 a{ o.x, ly }, z{ o.x + lw, ly + 48 * k };
 					const bool   on = j == at, hv = hover(a, z);
-					dl->AddRectFilled(a, z, on ? kGold : hv ? IM_COL32(40, 37, 31, 240) : kCard);
-					if (!on) dl->AddRect(a, z, kLine, 0, 0, 1.0f * k);
+					StoneCard(dl, a, z, k, on);
+					if (hv && !on) dl->AddRectFilled({ a.x + 6 * k, a.y + 4 * k }, { z.x - 6 * k, z.y - 4 * k }, IM_COL32(255, 255, 255, 14));
 					const std::string t = ch.image == "@progress" ? "YOUR PROGRESS" : ch.image == "@debuffs" ? "DEBUFFS" : Upper(std::string(ch.title));
-					Txt(dl, g_title, 18 * k, { a.x + 16 * k, a.y + 13 * k }, on ? IM_COL32(18, 17, 15, 255) : kParch, t);
+					Txt(dl, on ? g_title : StoneUi::H(), 16 * k, { a.x + 18 * k, a.y + 14 * k }, on || hv ? kParch : kInk2, t);
 					if (hv && click) pickChapter(j), click = false;
 					ly += 54 * k;
 				}
-				TxtWrap(dl, g_body, 14 * k, { o.x, bottom - 4 * k }, kMuted,
-					g_padLast ? "D-pad Up/Down  section    D-pad Left/Right  tab    " + Hud::PadWord("A") + "  select    " + Hud::PadWord("B") + "  back"
-					          : std::string("W S  section    A D  tab    Wheel  scroll    Enter  select    Esc  back"), lw + 600 * k, 1);
+				Txt(dl, g_body, 16 * k, { o.x, bottom - 4 * k }, kMuted,
+					g_padLast ? "D-pad Up/Down  section   \xC2\xB7   D-pad Left/Right  tab   \xC2\xB7   " + Hud::PadWord("A") + "  whole text   \xC2\xB7   " + Hud::PadWord("B") + "  back"
+					          : std::string("W S  section   \xC2\xB7   A D  tab   \xC2\xB7   Wheel  scroll   \xC2\xB7   Enter  whole text   \xC2\xB7   Esc  back"));
 				// ---- the chosen section on the right
 				const ImVec2 pa{ o.x + lw + 28 * k, top }, pz{ o.x + W, bottom - 28 * k };
 				const auto&  ch = codex::kChapters[g_cxCh];
@@ -7072,8 +7083,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					y += RichText(dl, "Each mark over a foe's health bar is a debuff on it; the white ring round it drains as it wears off. Your weapons' and spells' cards show which they lay and for how long.", { pa.x, y }, w, 19 * k, true) + 18 * k;
 					for (int d = 0; d < Gun::kDebuffKinds; ++d) {
 						const ImVec2 a{ pa.x, y }, z{ pa.x + w, y + 64 * k };
-						dl->AddRectFilled(a, z, kCard);
-						dl->AddRect(a, z, kLine, 0, 0, 1.0f * k);
+						StoneCard(dl, a, z, k, false);
 						const float r = 25 * k;
 						const ImVec2 c{ a.x + 18 * k + r, a.y + 32 * k };
 						if (g_debuffIcons) {
@@ -7094,10 +7104,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					static constexpr const char* kLab[4] = { "NIGHTS SURVIVED", "CITIES FREED", "CURSED ESSENCE", "WONDER" };
 					for (int i = 0; i < 4; ++i) {
 						const ImVec2 a{ pa.x + i * (tw + 14 * k), y }, z{ a.x + tw, y + 96 * k };
-						dl->AddRectFilled(a, z, kCard);
-						dl->AddRect(a, z, kLine, 0, 0, 1.0f * k);
-						Txt(dl, g_body, 13 * k, { a.x + 16 * k, a.y + 14 * k }, kMuted, kLab[i]);
-						if (i < 3) Txt(dl, g_title, 34 * k, { a.x + 16 * k, a.y + 38 * k }, kGold, vals[i]);
+						StoneCard(dl, a, z, k, false);
+						Txt(dl, g_body, 15 * k, { a.x + 16 * k, a.y + 13 * k }, kMuted, kLab[i]);
+						if (i < 3) Txt(dl, g_title, 34 * k, { a.x + 16 * k, a.y + 38 * k }, i == 2 ? kPrice : kParch, vals[i]);
 						else TxtWrap(dl, g_body, 16 * k, { a.x + 16 * k, a.y + 40 * k }, kParch, snap.wonder.empty() ? std::string("-") : snap.wonder, tw - 32 * k, 2);
 					}
 					y += 96 * k + 26 * k;
@@ -7106,24 +7115,23 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					} else if (snap.cls != bookCls) {
 						y += RichText(dl, std::string("You walk the <b>") + std::string(Classes::Name(snap.cls)) + "'s</b> path now. This page fills in when you take this one up again at an Echo Altar - it keeps its spells and progress for you.", { pa.x, y }, w, 21 * k, true);
 					} else {
-						Txt(dl, g_title, 17 * k, { pa.x, y }, kGold, "YOUR KIT");
+						Txt(dl, g_title, 17 * k, { pa.x, y }, kParch, "YOUR KIT");
 						y += 34 * k;
 						for (const auto& l : snap.kit) {
 							const ImVec2 a{ pa.x, y }, z{ pa.x + w, y + 54 * k };
-							dl->AddRectFilled(a, z, kCard);
-							dl->AddRect(a, z, l.can ? Fade(kGold, 0.9f) : kLine, 0, 0, 1.0f * k);
+							StoneCard(dl, a, z, k, false);
 							Txt(dl, g_title, 19 * k, { a.x + 18 * k, a.y + 15 * k }, kParch, l.name);
 							const float px = a.x + w * 0.30f;
-							for (int t = 0; t < 4; ++t) dl->AddRectFilled({ px + t * 34 * k, a.y + 23 * k }, { px + t * 34 * k + 28 * k, a.y + 31 * k }, t < l.tier + (l.asc > 0 ? 1 : 0) ? kGold : kLine);
-							static constexpr const char* kTier[4] = { "Base", "Tier I", "Tier II", "Tier III" };
+							for (int t = 0; t < 3; ++t) { StoneUi g{ dl, k * 0.75f, 0, 0, 1.0f, now, kGold }; g.Gem((px + 12 * k + t * 26 * k) / g.m, (a.y + 27 * k) / g.m, 8, t < l.tier); }
+							static constexpr const char* kTier[4] = { "Base", "Tier I", "Tier II", "Legendary" };
 							const std::string tl = !l.carried ? std::string("In your chest") : l.asc > 0 ? fmt::format("Ascend {}", l.asc) : kTier[std::clamp(l.tier, 0, 3)];
-							Txt(dl, g_body, 15 * k, { px + 150 * k, a.y + 17 * k }, kMuted, tl);
+							Txt(dl, g_body, 17 * k, { px + 150 * k, a.y + 17 * k }, kMuted, tl);
 							std::string info = l.info;
 							if (const auto arrow = info.find("  ->  "); arrow != std::string::npos) info = "Next: " + info.substr(arrow + 6);
-							TxtWrap(dl, g_body, 15 * k, { px + 270 * k, a.y + 17 * k }, kInk2, info, w * 0.70f - 270 * k - 150 * k, 1);
+							TxtWrap(dl, g_body, 17 * k, { px + 270 * k, a.y + 17 * k }, kInk2, info, w * 0.70f - 270 * k - 150 * k, 1);
 							if (l.cost > 0) {
 								const std::string c = Num(l.cost);
-								Txt(dl, g_title, 17 * k, { z.x - 18 * k - Measure(g_title, 17 * k, c).x, a.y + 16 * k }, l.can ? kGold : kMuted, c);
+								Txt(dl, g_title, 17 * k, { z.x - 18 * k - Measure(g_title, 17 * k, c).x, a.y + 16 * k }, l.can ? kPrice : kMuted, c);
 							}
 							y += 62 * k;
 						}
@@ -7131,7 +7139,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 						// the rest of the live page (spells and their ladders, the class's own lines): short bullets
 						int dummy = -1;
 						const auto lines = Classes::Progress(dummy);
-						Txt(dl, g_title, 17 * k, { pa.x, y }, kGold, "YOUR SPELLS AND ROAD");
+						Txt(dl, g_title, 17 * k, { pa.x, y }, kParch, "YOUR POWERS AND ROAD");
 						y += 34 * k;
 						for (const auto& para : lines) {
 							dl->AddRectFilled({ pa.x + 4 * k, y + 9 * k }, { pa.x + 12 * k, y + 17 * k }, Fade(kGold, 0.7f));
@@ -7141,11 +7149,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				} else {
 					Txt(dl, g_title, 24 * k, { pa.x, y }, kParch, Upper(std::string(ch.title)));
 					y += 46 * k;
-					y = bullets(ch, pa.x, y, w);
+					y = bullets(ch, pa.x, y, w, viewBot - viewTop - 60 * k);
 				}
 				g_cxH = y + g_cxY - viewTop + 20 * k;
 				dl->PopClipRect();
-				if (g_cxY < maxY - 2) dl->AddRectFilledMultiColor({ pa.x, viewBot - 44 * k }, { pz.x, viewBot }, IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0), IM_COL32(6, 6, 7, 230), IM_COL32(6, 6, 7, 230));
+				if (g_cxY < maxY - 2) dl->AddRectFilledMultiColor({ pa.x, viewBot - 44 * k }, { pz.x, viewBot }, IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0), IM_COL32(6, 8, 9, 220), IM_COL32(6, 8, 9, 220));
 			} else {
 				// ---- (C) the chapters as a timeline across the top
 				const int   n = static_cast<int>(chs.size());
@@ -7161,9 +7169,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					const float  tsz = 13 * k, tw = Measure(g_title, tsz, t).x;
 					const ImVec2 a{ std::min(xs[j] - r, xs[j] - tw * 0.5f) - 6 * k, tlY - r - 6 * k }, z{ std::max(xs[j] + r, xs[j] + tw * 0.5f) + 6 * k, tlY + r + 36 * k };
 					const bool   hv = hover(a, z);
-					if (on) dl->AddCircleFilled({ xs[j], tlY }, r + 5 * k, kLine, 24);
-					dl->AddCircleFilled({ xs[j], tlY }, r, on || past ? (on ? kGold : kRune) : hv ? kMuted : kLine, 24);
-					Txt(dl, g_title, tsz, { xs[j] - tw * 0.5f, tlY + r + 10 * k }, on ? kGold : hv ? kParch : kMuted, t);
+					{ StoneUi q{ dl, k * 0.75f, 0, 0, 1.0f, now, on ? kGold : kRune }; q.Gem(xs[j] / q.m, tlY / q.m, on ? 13.0f : hv ? 11.0f : 9.0f, on || past, on); }
+					Txt(dl, g_title, tsz, { xs[j] - tw * 0.5f, tlY + r + 10 * k }, on || hv ? kParch : kMuted, t);
 					if (hv && click && !on) pickChapter(j), click = false;
 				}
 				const float bodyTop = tlY + 74 * k;
@@ -7191,14 +7198,14 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				float y = viewTop - g_cxY;
 				Txt(dl, g_title, 30 * k, { pa.x, y }, kParch, std::string(ch.title));
 				y += 54 * k;
-				y = bullets(ch, pa.x, y, pz.x - pa.x);
+				y = bullets(ch, pa.x, y, pz.x - pa.x, viewBot - viewTop - 60 * k);
 				g_cxH = y + g_cxY - viewTop + 20 * k;
 				dl->PopClipRect();
-				if (g_cxY < maxY - 2) dl->AddRectFilledMultiColor({ pa.x, viewBot - 44 * k }, { pz.x, viewBot }, IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0), IM_COL32(6, 6, 7, 230), IM_COL32(6, 6, 7, 230));
+				if (g_cxY < maxY - 2) dl->AddRectFilledMultiColor({ pa.x, viewBot - 44 * k }, { pz.x, viewBot }, IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0), IM_COL32(6, 8, 9, 220), IM_COL32(6, 8, 9, 220));
 				// along the foot: the keys, and where you are
-				TxtWrap(dl, g_body, 14 * k, { o.x, bottom - 4 * k }, kMuted,
-					g_padLast ? "D-pad Up/Down  chapter    D-pad Left/Right  tab    " + Hud::PadWord("A") + "  select    " + Hud::PadWord("B") + "  back"
-					          : std::string("W S  chapter    A D  tab    Wheel  scroll    Enter  select    Esc  back"), W * 0.7f, 1);
+				Txt(dl, g_body, 16 * k, { o.x, bottom - 4 * k }, kMuted,
+					g_padLast ? "D-pad Up/Down  chapter   \xC2\xB7   D-pad Left/Right  tab   \xC2\xB7   " + Hud::PadWord("A") + "  whole text   \xC2\xB7   " + Hud::PadWord("B") + "  back"
+					          : std::string("W S  chapter   \xC2\xB7   A D  tab   \xC2\xB7   Wheel  scroll   \xC2\xB7   Enter  whole text   \xC2\xB7   Esc  back"));
 				const std::string pg = fmt::format("{} / {}", at + 1, n);
 				Txt(dl, g_title, 17 * k, { o.x + W - Measure(g_title, 17 * k, pg).x, bottom - 6 * k }, kGold, pg);
 			}
