@@ -1159,6 +1159,11 @@ namespace coa
 		void                  NecroFedOn(bool a_on);   // the Soul-fed Blade alight (told every frame)
 		void                  GraveRise(const RE::NiPoint3& a_at, float a_size, std::function<RE::Actor*()> a_who);   // a summon climbs out of the split ground
 		void                  NecroFxReset();
+		// (Dec 23, src/AcidFx.inl) the sickle's Acid Ball and Acid Shockwave, as approved from their clips
+		void                  AcidCast(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir);
+		void                  AcidBurst(const RE::NiPoint3& a_at);
+		void                  AcidWave(const RE::NiPoint3& a_at);
+		float                 AcidWaveReach(float a_far);   // seconds until the wave reaches one that far off
 		void                  SoulFall(const RE::NiPoint3& a_at, float a_secs);    // (elites and bosses arrive) a red falling star from the sky, landing in a_secs
 		void                  LightningArc(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_delay);  // a bolt of lightning between two points  // a meteor of ours (tools/meteorfx.py) falling from high above onto a point
 		void                  PurpleFire(const RE::NiPoint3& a_at, float a_scale, float a_delay, float a_life);

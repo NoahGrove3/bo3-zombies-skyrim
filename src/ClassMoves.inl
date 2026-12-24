@@ -326,8 +326,8 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		if (now - last < std::chrono::milliseconds(2000)) return;
 		last = now;
 		Gun::SlashSpec sl;
-		sl.model = "CurseOfAlduin\\fx\\acid_glob.nif";
-		sl.speed = 1300.0f;         // (about 25 m a second)
+		sl.model = "CurseOfAlduin\\fx\\acid_ball.nif";   // (Dec 23, approved: src/AcidFx.inl)
+		sl.speed = 1250.0f;
 		sl.range = 2100.0f;         // (30 m)
 		sl.radius = 40.0f;
 		sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false;
@@ -338,16 +338,16 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		if (sl.dir.Length() > 1e-3f) sl.dir.Unitize();
 		sl.keepFrom = true;
 		sl.roll = 0.0f;
-		sl.scale = 1.8f;           // (a fist-sized glob: at 1.0 it was too small to see in flight)
+		sl.scale = 1.35f, sl.spin = 2.5f, sl.keepRoll = true, sl.shatter = 0.0f;
 		sl.damage = 0.0f, sl.share = 0.0f;   // (the burst does the harm, not the glob's own touch)
-		sl.shatterFx = "CurseOfAlduin\\fx\\acid_ball_burst.nif";
 		const float share = 0.25f * pw;
 		sl.onBurst = [t, share](const RE::NiPoint3& a_at) {
-			Gun::Sfx(gen::Sound::sx_sickle_acidball, &a_at, 0.9f);   // (Dec 15)
+			Gun::AcidBurst(a_at);
 			Gun::AreaHurt(a_at, kAcidBallR, share, "");
 			for (auto* f : NearFoes(a_at, kAcidBallR, 24)) SickleTouch(f, t);
 			logger::info("moves: Acid Ball bursts ({:.0f},{:.0f},{:.0f})", a_at.x, a_at.y, a_at.z);
 		};
+		Gun::AcidCast(sl.from, sl.dir);
 		Gun::Slash(sl);
 		return;
 	}
@@ -363,24 +363,19 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		const auto now = std::chrono::steady_clock::now();
 		if (now - last < std::chrono::milliseconds(5000)) return;
 		last = now;
-		// (the first film: one big cloud on you filled the first-person view and hid the reach) (Dec 11, filmed: the green band read as a
-		// flat dome over the bottom of the view - his pick "Fix it") a low ring of fine acid droplets and spray rolling out along the
-		// ground to 5 m: three rings of small bursts, the inner first, no band and no gas puffs
-		for (int ring = 0; ring < 3; ++ring) {
-			const float r = kAcidWaveR * (0.4f + 0.3f * static_cast<float>(ring));
-			const int n = 8 + ring * 4;
-			for (int k = 0; k < n; ++k) {
-				const float a = static_cast<float>(k) * 6.2832f / static_cast<float>(n) + 0.2f * static_cast<float>(ring);
-				const RE::NiPoint3 d{ std::sin(a), std::cos(a), 0.0f };
-				Gun::QueueFx("CurseOfAlduin\\fx\\acid_shockwave.nif", me + d * r, 1.0f, 0.06f + 0.09f * static_cast<float>(ring), 0.8f, false);
-			}
-		}
+		// (Dec 23, approved: src/AcidFx.inl) a knee-high wave of it rolls out to 5 m; each of the dead is struck as it reaches them
 		const float share = 0.5f * pw;
-		Tasks::Later(0.12f, [me, t, share] {
-			Gun::AreaHurt(me, kAcidWaveR, share, "");
-			for (auto* f : NearFoes(me, kAcidWaveR, 24)) { SickleTouch(f, t); Gun::Knock(f, 0.3f); }
+		Tasks::Later(0.10f, [me, t, share] {
+			Gun::AcidWave(me);
+			for (auto* f : NearFoes(me, kAcidWaveR, 24)) {
+				if (!f) continue;
+				Tasks::Later(Gun::AcidWaveReach(f->GetPosition().GetDistance(me)), [h = f->GetHandle(), t, share] {
+					auto a = h.get();
+					if (!a || a->IsDead() || !a->Is3DLoaded()) return;
+					SickleTouch(a.get(), t), Gun::Knock(a.get(), 0.3f), Gun::HurtOne(a.get(), share);
+				});
+			}
 		});
-		{ const RE::NiPoint3 at = me; Gun::Sfx(gen::Sound::sx_sickle_shockwave, &at, 0.9f); }   // (Dec 15)
 		logger::info("moves: Acid Shockwave (tier {})", t);
 		return;
 	}

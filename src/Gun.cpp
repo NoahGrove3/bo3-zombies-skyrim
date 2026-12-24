@@ -4324,6 +4324,7 @@ namespace coa
 #include "DoomFx.inl"
 #include "MageSpells.inl"
 #include "NecroFx.inl"
+#include "AcidFx.inl"
 		void FireCyclone(const RE::NiPoint3& a_from, const RE::NiPoint3& a_fwd, float a_dist, float a_life, float a_share,
 			std::function<void(RE::Actor*)> a_touch, std::function<void(const RE::NiPoint3&)> a_burst)
 		{

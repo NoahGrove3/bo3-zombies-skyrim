@@ -3129,6 +3129,9 @@
   "SNDR:sx_portal_breath": "0x7ac",
   "SNDR:sx_portal_snap": "0x7ad",
   "SNDR:sx_portal_open_great": "0x7ae",
-  "SNDR:sx_portal_snap_great": "0x7af"
+  "SNDR:sx_portal_snap_great": "0x7af",
+  "SNDR:sx_acid_cast": "0x7b0",
+  "SNDR:sx_acid_burst": "0x7b1",
+  "SNDR:sx_acid_wave": "0x7b2"
  }
 }

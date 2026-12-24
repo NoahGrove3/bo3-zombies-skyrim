@@ -18400,6 +18400,63 @@
    "atten": 0,
    "loop": false,
    "use": "(Dec 22, approved with its clip) and shuts"
+  },
+  {
+   "id": "sx_acid_cast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_acid_cast",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\acid_cast_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\acid_cast_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\acid_cast_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 23, approved with its clip) Sickle's acid: the glob flung off the blade"
+  },
+  {
+   "id": "sx_acid_burst",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_acid_burst",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\acid_burst_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\acid_burst_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\acid_burst_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 23, approved with its clip) Sickle's acid: it bursts"
+  },
+  {
+   "id": "sx_acid_wave",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_acid_wave",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\acid_wave_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\acid_wave_1.wav",
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\acid_wave_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 23, approved with its clip) Sickle's acid: the Shockwave rolls out"
   }
  ]
 }
