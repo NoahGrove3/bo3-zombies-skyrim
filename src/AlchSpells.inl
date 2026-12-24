@@ -78,7 +78,6 @@ void AlchHurt(RE::Actor* a_f, float a_share)
 	if (!a_f || a_f->IsDead()) return;   // (Dec 18: Acid Catalyst replaced by the +10 s signature)
 	if (g_flaskMark.size() > 400) g_flaskMark.clear();
 	g_flaskMark[a_f->GetFormID()] = std::chrono::steady_clock::now();
-	Perks::Catalyze(a_f);
 	if (g_alchStruck.size() < 64) g_alchStruck.push_back(a_f->GetHandle());
 	Gun::HurtOne(a_f, a_share);
 }
@@ -580,16 +579,16 @@ void TickAlchSpells(float a_delta)
 // that dies sprays blood that bleeds those near; Weakness - the weakened take crits; Fire oil - a burning patch; Drain - healing past full
 // becomes a short ward; Paralysis - those near the struck freeze too; Frenzy - the frenzied explode when killed. Each poison's numbers are
 // small calls (listed in notes/alchemist_poisons.md for him to overrule).
-struct SickleCoat { int k = -1, t = 0; float until = 0; };
+struct SickleCoat { int k = -1, t = 0; float until = 0, secs = 60.0f; };
 SickleCoat g_coat;
-constexpr float kCoatSecs = 60.0f;
+float CoatSecs() { return Perks::CoatSecs(60.0f); }   // (Long Coat: 120)
 int CoatNow() { return g_coat.k >= 0 && g_coat.until > g_alchClock ? g_coat.k : -1; }
-float CoatLeft() { return CoatNow() >= 0 ? (g_coat.until - g_alchClock) / kCoatSecs : 0.0f; }
+float CoatLeft() { return CoatNow() >= 0 ? (g_coat.until - g_alchClock) / g_coat.secs : 0.0f; }
 std::string PoisonFx(int a_k, const char* a_part) { return fmt::format("CurseOfAlduin\\fx\\poison_{}_{}.nif", kPoisonKey[a_k], a_part); }
 void CoatSickle(int a_k)
 {
 	if (a_k < 0 || a_k >= kAlchKinds) return;
-	g_coat = { a_k, AlchTier(a_k), g_alchClock + kCoatSecs };
+	g_coat = { a_k, AlchTier(a_k), g_alchClock + CoatSecs(), CoatSecs() };
 	if (auto* pl = RE::PlayerCharacter::GetSingleton()) Eggs::OnFlask(a_k, pl->GetPosition());   // (a coat cast at a brazier feeds it - Craft the Wand)
 	// (Dec 21, his pick A) the hand casts it as Skyrim casts on yourself; on the release the coat runs up the blade, guard to tip
 	bool sickleLeft = false;
@@ -599,7 +598,7 @@ void CoatSickle(int a_k)
 	Movement::CoatSweep(sickleLeft);
 	Gun::Sfx(gen::Sound::sx_imp_poison, nullptr, 0.6f, 0.2f);
 	Hud::Banner(fmt::format("SICKLE COATED: {}", kAlchName[a_k]), 1.6f);
-	logger::info("alchemist: the sickle coated in {} (tier {}) for {:.0f} s", kAlchName[a_k], g_coat.t, kCoatSecs);
+	logger::info("alchemist: the sickle coated in {} (tier {}) for {:.0f} s", kAlchName[a_k], g_coat.t, g_coat.secs);
 }
 // the lasting marks the Legendary layers need (a bleeding or frenzied one's fall), and each one's own cooldown for the crowd control
 std::unordered_map<RE::FormID, AlchMark> g_bleeding, g_frenzied, g_critWeak;

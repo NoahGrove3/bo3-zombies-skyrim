@@ -25,13 +25,10 @@ namespace coa
 				}
 				Mod(RE::ActorValue::kHealth, s * p.value);
 				break;
-			case 1: Mod(RE::ActorValue::kMagicka, s * p.value); break;                  // Wellspring: more magicka
 			case 2: Mod(RE::ActorValue::kSpeedMult, s * p.value); break;                // Stormrunner: faster on foot
-			case 6: Mod(RE::ActorValue::kShoutRecoveryMult, -s * p.value); break;       // Dragonsblood: shouts recharge sooner
 			default: break;
 			}
 		}
-		std::unordered_map<RE::FormID, std::chrono::steady_clock::time_point> g_catalyzed;  // (Catalyst Philter) -> until
 	}
 
 	namespace Perks
@@ -62,31 +59,46 @@ namespace coa
 			const auto m = Menu();
 			return m.empty() ? -1 : m[std::clamp(a_pos, 0, static_cast<int>(m.size()) - 1)];
 		}
-		float FlaskCostMult() { return Live(gen::kPerk_quickhand) ? gen::kPerks[gen::kPerk_quickhand].value : 1.0f; }
 		float FlaskRadiusMult() { return Live(gen::kPerk_volatile) ? gen::kPerks[gen::kPerk_volatile].value : 1.0f; }
 		bool  SummonMight() { return Live(gen::kPerk_gravefury); }
 		float SummonMightMult() { return SummonMight() ? gen::kPerks[gen::kPerk_gravefury].value : 1.0f; }
-		float BladeSpellMult() { return Live(gen::kPerk_spellbinder) ? gen::kPerks[gen::kPerk_spellbinder].value : 1.0f; }
+		float BladeSpellMult() { return Live(gen::kPerk_darkecho) ? gen::kPerks[gen::kPerk_darkecho].value : 1.0f; }
 		// (Bounty Hunter's Ale, Gilded Tongue Tonic) a kill's Cursed Essence
-		float KillEssenceMult(RE::Actor* a_dying)
+		float KillEssenceMult(RE::Actor*)
 		{
 			float m = Live(gen::kPerk_giltongue) ? gen::kPerks[gen::kPerk_giltongue].value : 1.0f;
-			if (a_dying && Live(gen::kPerk_bountyhunter) && (Director::IsElite(a_dying) || Director::IsBoss(a_dying) || Director::IsGreat(a_dying))) m *= gen::kPerks[gen::kPerk_bountyhunter].value;
 			return m;
 		}
-		float MiniBossEssenceMult() { return Live(gen::kPerk_bountyhunter) ? gen::kPerks[gen::kPerk_bountyhunter].value : 1.0f; }
-		// (Catalyst Philter) a flask's burst marks those it catches: they take more for a few seconds
-		void Catalyze(RE::Actor* a_target)
+		// ---- (Noah, Dec 24: "perks are good" - the eight a class can choose from: four for all, four of its own)
+		float CoatSecs(float a_plain) { return Live(gen::kPerk_longcoat) ? gen::kPerks[gen::kPerk_longcoat].value : a_plain; }
+		float ShoutRechargeMult() { return Live(gen::kPerk_longbreath) ? gen::kPerks[gen::kPerk_longbreath].value : 1.0f; }
+		float SoulHealMult() { return Live(gen::kPerk_soulharvest) ? gen::kPerks[gen::kPerk_soulharvest].value : 1.0f; }
+		bool  TwinCast() { return Live(gen::kPerk_twincast) && std::rand() % 1000 < static_cast<int>(gen::kPerks[gen::kPerk_twincast].value * 1000.0f); }
+		// (Overflow) every third spell of yours is free: true when this one is
+		bool FreeCast()
 		{
-			if (!a_target || !Live(gen::kPerk_catalyst)) return;
-			if (g_catalyzed.size() > 300) g_catalyzed.clear();
-			g_catalyzed[a_target->GetFormID()] = std::chrono::steady_clock::now() + 5s;
+			static int casts = 0;
+			return Live(gen::kPerk_overflow) && ++casts % std::max(1, static_cast<int>(gen::kPerks[gen::kPerk_overflow].value)) == 0;
 		}
-		float TakenMult(RE::Actor* a_target)
+		// an enemy fell: what the Alchemist's debuffs on it do (Plaguebearer, Bloodletter); a_sword: cut down by the Doomcaller's sword (Dread)
+		void OnFell(RE::Actor* a_dying, bool a_sword)
 		{
-			if (!a_target || g_catalyzed.empty()) return 1.0f;
-			auto it = g_catalyzed.find(a_target->GetFormID());
-			return it != g_catalyzed.end() && it->second > std::chrono::steady_clock::now() ? gen::kPerks[gen::kPerk_catalyst].value : 1.0f;
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			if (!p || !a_dying || p->IsDead()) return;
+			const std::uint32_t on = Gun::DebuffsOf(a_dying->GetFormID());
+			const RE::NiPoint3  at = a_dying->GetPosition();
+			if (on && Live(gen::kPerk_bloodletter)) {
+				auto* av = p->AsActorValueOwner();
+				av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * gen::kPerks[gen::kPerk_bloodletter].value);
+			}
+			if (on && Live(gen::kPerk_plaguebearer)) Classes::PassDebuffs(a_dying, on, at, gen::kPerks[gen::kPerk_plaguebearer].value);
+			if (a_sword && Live(gen::kPerk_dread)) {
+				int n = 0;
+				for (auto* f : Gun::FoesNear(at, gen::kPerks[gen::kPerk_dread].value)) {
+					if (!f || f == a_dying || f->IsDead() || Director::IsBoss(f) || n >= 8) continue;
+					Tasks::Later(0.04f * static_cast<float>(n++), [h = f->GetHandle()] { if (auto a = h.get(); a && !a->IsDead()) Gun::Knock(a.get(), 0.5f); });
+				}
+			}
 		}
 		// (Bone Burst Brew) one of your summons fell: it bursts on the dead round it
 		void OnSummonDied(RE::Actor* a_summon)
@@ -94,21 +106,15 @@ namespace coa
 			if (!a_summon || !Live(gen::kPerk_boneburst)) return;
 			Gun::AreaHurt(a_summon->GetPosition() + RE::NiPoint3{ 0, 0, 50.0f }, 320.0f, gen::kPerks[gen::kPerk_boneburst].value, "dark");
 		}
-		// (Overflow Tea) every third Destruction spell you cast is free: its magicka given back
-		void OnDestructionCast(RE::SpellItem* a_spell)
-		{
-			auto* p = RE::PlayerCharacter::GetSingleton();
-			if (!p || !a_spell || !Live(gen::kPerk_overflow)) return;
-			if (a_spell->GetAssociatedSkill() != RE::ActorValue::kDestruction) return;
-			static int casts = 0;
-			if (++casts % std::max(1, static_cast<int>(gen::kPerks[gen::kPerk_overflow].value)) != 0) return;
-			p->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kMagicka, a_spell->CalculateMagickaCost(p));
-		}
 		// a kill: what your class's brews make of it (how: 0 your summon, 1 a Destruction spell, 3 melee)
 		void OnClassKill(int a_how, RE::Actor* a_dying)
 		{
 			if (a_how == 1 && Live(gen::kPerk_emberecho) && a_dying) {
-				Gun::AreaHurt(a_dying->GetPosition() + RE::NiPoint3{ 0, 0, 50.0f }, 320.0f, gen::kPerks[gen::kPerk_emberecho].value, "fireball");
+				// (the approved Fireball's own blast, small; no more than four of them a second)
+				static auto last = std::chrono::steady_clock::now() - 1s;
+				const RE::NiPoint3 at = a_dying->GetPosition() + RE::NiPoint3{ 0, 0, 50.0f };
+				if (const auto now = std::chrono::steady_clock::now(); now - last > 250ms) last = now, Gun::MageFireBlast(at, 0.8f, false);
+				Gun::AreaHurt(at, 320.0f, gen::kPerks[gen::kPerk_emberecho].value, "");
 			}
 		}
 		// a melee blow you landed on one of the dead (the Spellsword's Bladesong)
@@ -133,10 +139,10 @@ namespace coa
 			Apply(a_perk, 1);
 			{   // (his Sounds tab) bought at the altar, drunk, and its own effect kicking in - in turn, none over another
 				using S = gen::Sound;
-				static constexpr S kKick[] = { S::sx_brew_trollshide, S::sx_brew_wellspring, S::sx_brew_stormrunner, S::sx_brew_bountyhunter,
-					S::sx_brew_laststand, S::sx_brew_gildedtongue, S::sx_brew_dragonsblood, S::sx_brew_packleader, S::sx_brew_gravefury,
+				static constexpr S kKick[] = { S::sx_brew_trollshide, S::sx_brew_wellspring, S::sx_brew_stormrunner, S::sx_brew_packleader,
+					S::sx_brew_laststand, S::sx_brew_gildedtongue, S::sx_brew_quickhand, S::sx_brew_packleader, S::sx_brew_gravefury,
 					S::sx_brew_boneburst, S::sx_brew_overflow, S::sx_brew_emberecho, S::sx_brew_manafont, S::sx_brew_volatile,
-					S::sx_brew_quickhand, S::sx_brew_catalyst, S::sx_brew_bladesong, S::sx_brew_spellbinder, S::sx_brew_spellguard,
+					S::sx_brew_catalyst, S::sx_brew_laststand, S::sx_brew_bladesong, S::sx_brew_dragonsblood, S::sx_brew_spellbinder,
 					S::sx_brew_quickrevive };
 				static_assert(std::size(kKick) == gen::kPerks.size(), "a kick-in sound for every brew, in the sheet's order");
 				// (Noah, Dec 2: the bottle drink taken out - his pick, the altar's blessing: Skyrim's blessing sound now, the brew's own
@@ -307,7 +313,7 @@ namespace coa
 					guard = shield ? 0.2f : 0.5f;
 					if (!shield) if (const float ag = Classes::WeaponBlock(a_zombie); ag >= 0.0f) guard = ag;   // (the Spellsword's Spell Aegis)
 					if (shield && Tablet::IsTablet(lh)) guard = 0.0f, Tablet::OnWardBlock();   // (the Dragonguard Ward-Shield: nothing gets through from the front; each blow a use)
-					if (!Live(gen::kPerk_spellguard)) av->DamageActorValue(RE::ActorValue::kStamina, shield ? 12.0f : 18.0f);  // (Spellguard Ale: blocking costs none)
+					av->DamageActorValue(RE::ActorValue::kStamina, shield ? 12.0f : 18.0f);  // (Spellguard Ale: blocking costs none)
 					static int told = 0;
 					if (told++ < 5) logger::info("hurt: blocked with {} - {:.0f}% of the blow taken", shield ? "a shield" : "a weapon", guard * 100.0f);
 				}
@@ -367,7 +373,7 @@ namespace coa
 			auto* av = pl->AsActorValueOwner();
 			av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth));
 			av->RestoreActorValue(RE::ActorValue::kStamina, av->GetPermanentActorValue(RE::ActorValue::kStamina));
-			Hud::Banner("QUICK REVIVE  -  back on your feet (the draught is spent: its slot is open)", 4.0f);
+			Hud::Banner("QUICK REVIVE  -  back on your feet (the rune is spent: its slot is open)", 4.0f);
 		}
 		float ReviveSecondsMult() { return Live(gen::kPerk_quickrevive) ? 1.0f - gen::kPerks[gen::kPerk_quickrevive].value : 1.0f; }
 		// your own spells never hurt you: a harmful effect you cast that lands on yourself is lifted at once, and a hit
@@ -491,9 +497,6 @@ namespace coa
 			// (the audit: a Gloomstalker's swipe took 91% on Legendary) no single blow of the night takes more than 45% of your health
 			a_amount = std::min(a_amount, 0.45f * av->GetPermanentActorValue(RE::ActorValue::kHealth));
 			const float hp = av->GetActorValue(RE::ActorValue::kHealth);
-			if (Live(gen::kPerk_laststand) && hp < gen::kPerks[gen::kPerk_laststand].value * av->GetPermanentActorValue(RE::ActorValue::kHealth)) {
-				a_amount *= 1.0f - gen::kPerks[gen::kPerk_laststand].value;  // (Last Stand Ale: low on health, every blow softer)
-			}
 			if (a_amount > 0.15f * av->GetPermanentActorValue(RE::ActorValue::kHealth)) {  // (hit feedback: a big blow is felt)
 				std::scoped_lock l(Hud::Lock());
 				Hud::Edit().kickT = 0.35f;
@@ -579,9 +582,6 @@ namespace coa
 					av->RestoreActorValue(RE::ActorValue::kHealth, max * 0.5f - av->GetActorValue(RE::ActorValue::kHealth));
 				}
 				return;
-			}
-			if (player->IsBlocking() && Live(gen::kPerk_spellguard)) {  // (Spellguard Ale: a raised guard never tires you)
-				av->RestoreActorValue(RE::ActorValue::kStamina, av->GetPermanentActorValue(RE::ActorValue::kStamina));
 			}
 		}
 	}

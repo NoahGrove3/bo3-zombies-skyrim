@@ -683,6 +683,10 @@ namespace coa::Classes
 		}
 		if (auto* pc = RE::PlayerCharacter::GetSingleton(); a_dying && !a_bySummon && (a_killer == pc || !a_killer)) GreatbladeKill(a_dying);
 		if (auto* pc = RE::PlayerCharacter::GetSingleton(); a_dying && !a_bySummon && (a_killer == pc || !a_killer)) RaiseFallen(a_dying);   // (Dec 18: Raise the fallen)   // (Dec 13 on film: our own blows' kills come with no killer - "died to nobody - paid as your kill" - and never counted)
+		if (auto* pc = RE::PlayerCharacter::GetSingleton(); pc && a_dying) {   // (Dec 24: the perks a fall sets off)
+			auto it = g_lastHit.find(a_dying->GetFormID());
+			Perks::OnFell(a_dying, !a_bySummon && it != g_lastHit.end() && SpellswordBlade() && it->second == SpellswordBlade()->GetFormID());
+		}
 		if (a_dying && !a_bySummon) ShoutKill(a_dying);   // (Dec 22: a Doomcaller shout's kill)
 		Picks::FireAsh(a_dying);   // (his fire death: to ash)
 		if (a_dying && !a_bySummon) {
@@ -4065,7 +4069,6 @@ namespace coa::Classes
 			const float r = FlaskRadius(t) * (f.child ? 0.6f : 1.0f);
 			const float share = FlaskShare(t) * (f.child ? 0.5f : 1.0f);
 			Gun::QueueFx("CurseOfAlduin\\fx\\flask_glass.nif", a_at + RE::NiPoint3{ 0, 0, 10.0f }, f.child ? 0.35f : 0.5f, 0.0f, 1.0f, false);
-			for (auto* fo : NearFoes(a_at, r, 24)) Perks::Catalyze(fo);  // (Catalyst Philter: those it catches take more for a while)
 			FlaskBlast(f.el, t, a_at, (f.child ? 0.6f : 1.0f) * 1.0f * (r / 230.0f), share, r);
 			if (f.child) return;
 			if (f.el == 5) {  // (Noah: the Bloodbloom made the Voidglass Flask - "Mana Void pull") Apocalypse's Mana Void: the dead round it
@@ -5206,7 +5209,7 @@ namespace coa::Classes
 		if (FlaskHeld(a_left) != el || Gun::Throwing()) return;
 		float& cool = g_flaskCool;
 		if (cool > 0) return;
-		cool = 0.9f * (Kit::ArmourTier(coffer::kAlchemist) >= 1 ? 0.85f : 1.0f) * Perks::FlaskCostMult();
+		cool = 0.9f * (Kit::ArmourTier(coffer::kAlchemist) >= 1 ? 0.85f : 1.0f);
 		g_throwAt = std::chrono::steady_clock::now();
 		const bool aimed = held >= kAimHold;
 		Gun::StartThrow(a_left, [el, a_left, aimed]() { ThrowFlaskEl(el, a_left, aimed); });
@@ -5310,7 +5313,7 @@ namespace coa::Classes
 			if (el == 6) Hud::Hint(fmt::format("The Catalyst Wand is recharging ({:.0f} s)", std::ceil(cool)), 1.5f);
 			return;
 		}
-		cool = el == 6 ? 30.0f :   /* (Noah: the Mutagen Gauntlet "once every 30s") */ 0.9f * (Kit::ArmourTier(coffer::kAlchemist) >= 1 ? 0.85f : 1.0f) * Perks::FlaskCostMult();
+		cool = el == 6 ? 30.0f :   /* (Noah: the Mutagen Gauntlet "once every 30s") */ 0.9f * (Kit::ArmourTier(coffer::kAlchemist) >= 1 ? 0.85f : 1.0f);
 		g_throwAt = std::chrono::steady_clock::now();
 		// (Noah: the flasks' own synthesized sounds "really toony") the throw makes no sound of its own: the impact carries it
 		Gun::StartThrow(a_left, [el, a_left]() { ThrowFlaskEl(el, a_left); });
@@ -6030,6 +6033,25 @@ namespace coa::Classes
 		Gun::MarkDebuff(a_a, Gun::kDebuffParalysis, a_secs);
 	}
 	void LayBurn(RE::Actor* a_a) { SetAlight(a_a, 0); }
+	// (Dec 24, Plaguebearer) what the fallen carried laid on those near it: each the real debuff, no stronger than its own first touch
+	void PassDebuffs(RE::Actor* a_from, std::uint32_t a_on, const RE::NiPoint3& a_at, float a_r)
+	{
+		int n = 0;
+		for (auto* f : NearFoes(a_at, a_r, 8)) {
+			if (!f || f == a_from || f->IsDead()) continue;
+			auto has = [&](int k) { return (a_on >> k & 1u) && !(Gun::DebuffsOf(f->GetFormID()) >> k & 1u); };   // (what it has already is not laid twice)
+			if (has(Gun::kDebuffAcid)) Acidburn(f, 0);
+			if (has(Gun::kDebuffBleed)) LayBleed(f, 5.0f);
+			if (has(Gun::kDebuffWeak)) LayWeak(f, 5.0f);
+			if (has(Gun::kDebuffFire)) LayBurn(f);
+			if (has(Gun::kDebuffFrost)) LaySlow(f, 5.0f);
+			if (has(Gun::kDebuffDrain)) LayDrain(f, 3.0f);
+			if (has(Gun::kDebuffShadow)) LayShadow(f, 0);
+			if (has(Gun::kDebuffParalysis)) LayParalysis(f, 1.0f);
+			++n;
+		}
+		if (static int said = 0; n && said++ < 10) logger::info("perk: Plaguebearer - {} passed its debuffs to {}", a_from ? a_from->GetName() : "?", n);
+	}
 
 	// (Dec 9: Deathbell Cloud) the weakened take 35% more; (Vampire Dust at Legendary) its ward takes a blow first
 	float AlchTakenMult(RE::Actor* a_actor)

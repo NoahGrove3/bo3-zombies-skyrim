@@ -16,7 +16,7 @@ float FlaskHit(int a_t) { return TierPace(a_t) * (0.7f + 0.3f * Arcana::Power())
 float FlaskRecharge(int a_el, int a_t)
 {
 	static constexpr float kBase[6] = { 6.0f, 8.0f, 7.0f, 8.0f, 10.0f, 10.0f };
-	return kBase[std::clamp(a_el, 0, 5)] * (1.0f - 0.1f * static_cast<float>(std::clamp(a_t, 0, 3))) * (Kit::ArmourTier(coffer::kAlchemist) >= 1 ? 0.85f : 1.0f) * Perks::FlaskCostMult();
+	return kBase[std::clamp(a_el, 0, 5)] * (1.0f - 0.1f * static_cast<float>(std::clamp(a_t, 0, 3))) * (Kit::ArmourTier(coffer::kAlchemist) >= 1 ? 0.85f : 1.0f);
 }
 std::string FlaskFx(int a_el, const char* a_part) { return fmt::format("CurseOfAlduin\\fx\\fl_{}{}_{}.nif", kFlaskKey[a_el], g_flaskLook[a_el], a_part); }
 float WholeHealth() { return Director::RoundHealth() * gen::kRounds.hpScale; }

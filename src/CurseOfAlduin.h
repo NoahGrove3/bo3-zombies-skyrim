@@ -547,6 +547,7 @@ namespace coa
 		void                LayShadow(RE::Actor* a_a, int a_tier);       // the Shadowflame (4 s, twice a burn)
 		void                LayBleed(RE::Actor* a_a, float a_secs);      // bleeds over time
 		void                LayParalysis(RE::Actor* a_a, float a_secs);  // held fast (never a boss)
+		void                PassDebuffs(RE::Actor* a_from, std::uint32_t a_on, const RE::NiPoint3& a_at, float a_r);   // (Plaguebearer)
 		void                LayBurn(RE::Actor* a_a);                     // the fire debuff (4 s), renewed near its end, never stacked
 		bool                NecroFed();   // (Dec 13) the Necromancer's Soul-fed Blade burning
 		void                NecroSouls(int a_n);   // (filming: dev necrosouls) souls already fed toward the Soul-fed Blade
@@ -1171,8 +1172,8 @@ namespace coa
 		void                  NecroFxReset();
 		// (Dec 23, src/AcidFx.inl) the sickle's Acid Ball and Acid Shockwave, as approved from their clips
 		void                  AcidCast(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir);
-		void                  AcidBurst(const RE::NiPoint3& a_at);
-		void                  AcidWave(const RE::NiPoint3& a_at);
+		void                  AcidBurst(const RE::NiPoint3& a_at, float a_k = 1.0f);
+		void                  AcidWave(const RE::NiPoint3& a_at, float a_k = 1.0f);
 		float                 AcidWaveReach(float a_far);   // seconds until the wave reaches one that far off
 		void                  SoulFall(const RE::NiPoint3& a_at, float a_secs);    // (elites and bosses arrive) a red falling star from the sky, landing in a_secs
 		void                  LightningArc(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_delay);  // a bolt of lightning between two points  // a meteor of ours (tools/meteorfx.py) falling from high above onto a point
@@ -1324,17 +1325,18 @@ namespace coa
 		std::vector<int> Menu();          // the altar's brews for your class: your class's, then the shared ones
 		int   MenuAt(int a_pos);
 		bool  Live(int a_perk);           // carried, and (a class brew) you are of its class
-		float FlaskCostMult();            // (the Alchemist) Quickhand Elixir
-		float FlaskRadiusMult();          // (the Alchemist) Volatile Tincture
+		float FlaskRadiusMult();          // (the Alchemist) Volatile Acid
 		bool  SummonMight();              // Grave Fury Wine
 		float SummonMightMult();
 		float BladeSpellMult();           // Spellbinder's Draught: the blade's spell harder
 		float KillEssenceMult(RE::Actor* a_dying);  // Gilded Tongue Tonic, Bounty Hunter's Ale
-		float MiniBossEssenceMult();      // Bounty Hunter's Ale
-		void  Catalyze(RE::Actor* a_target);   // Catalyst Philter: a flask's burst caught it
-		float TakenMult(RE::Actor* a_target);  // ... and it takes more for a while
+		float CoatSecs(float a_plain);    // Long Coat: how long a blade poison lasts
+		float ShoutRechargeMult();        // Long Breath
+		float SoulHealMult();             // Soul Harvest (1: not carried)
+		bool  TwinCast();                 // Twin Cast: this spell goes twice
+		bool  FreeCast();                 // Overflow: this spell is free
+		void  OnFell(RE::Actor* a_dying, bool a_sword);   // Plaguebearer, Bloodletter, Dread
 		void  OnSummonDied(RE::Actor* a_summon);  // Bone Burst Brew
-		void  OnDestructionCast(RE::SpellItem* a_spell);  // Overflow Tea
 		void  OnClassKill(int a_how, RE::Actor* a_dying);  // 0 summon, 1 Destruction spell, 3 melee
 		void  OnMeleeHit();               // Bladesong Mead
 	}

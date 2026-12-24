@@ -274,7 +274,7 @@ bool ShoutCast(RE::FormID a_spell)
 	if (free) g_doom.awake = false, g_doom.kills = 0, Gun::DoomAwake(false);
 	else if (!again) {
 		const int set = Kit::ArmourTier(3);
-		g_doom.left[k] = g_doom.most[k] = GrowT(kShoutCd[k][0], kShoutCd[k][1], t) * (set >= 3 ? 0.75f : set >= 1 ? 0.9f : 1.0f);
+		g_doom.left[k] = g_doom.most[k] = GrowT(kShoutCd[k][0], kShoutCd[k][1], t) * (set >= 3 ? 0.75f : set >= 1 ? 0.9f : 1.0f) * Perks::ShoutRechargeMult();
 	}
 	if (k == kWings) g_doom.wingAgain = again || t < 3 ? 0.0f : 3.0f;   // (Second flight)
 	Gun::Sfx(gen::Sound::sx_sh_voice, nullptr, 1.0f, 0.03f);

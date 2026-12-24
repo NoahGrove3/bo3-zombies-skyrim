@@ -95,7 +95,8 @@ _sid = [x['id'] for x in S['sounds']['rows']]
 _gs = lambda pre, w: str(_sid.index(pre + w.get('soundAs', w['id']))) if (pre + w.get('soundAs', w['id'])) in _sid else '-1'  # (the wonders borrow a spell's sounds: soundAs)
 k = S['melee']['rows'][0]
 effects = {'health': 0, 'magicka': 1, 'speed': 2, 'bounty': 3, 'last_stand': 4, 'essence': 5, 'shout_recovery': 6, 'summon_command': 7, 'summon_might': 8, 'bone_burst': 9,
-           'overflow': 10, 'dest_echo': 11, 'mana_font': 12, 'flask_radius': 13, 'flask_speed': 14, 'catalyst': 15, 'ss_bladesong': 16, 'ss_spellbind': 17, 'ss_spellguard': 18, 'quick_revive': 19}
+           'overflow': 10, 'dest_echo': 11, 'mana_font': 12, 'flask_radius': 13, 'flask_speed': 14, 'catalyst': 15, 'ss_bladesong': 16, 'ss_spellbind': 17, 'ss_spellguard': 18, 'quick_revive': 19,
+           'twin_cast': 20, 'soul_harvest': 21, 'dread': 22, 'long_coat': 23, 'plague': 24, 'bloodletter': 25, 'dark_echo': 26, 'long_breath': 27}
 P = S['perks']['rows']
 o.append('\tstruct PerkDef { std::string_view id, label; int cost, effect; float value; std::uint32_t mgefId, alchId; };')
 o.append(f'\tinline constexpr std::array<PerkDef, {len(P)}> kPerks{{ {{')

@@ -2276,34 +2276,34 @@ namespace coa::gen
 	inline constexpr int kSpell_look_deadthrall = 31;
 	struct PerkDef { std::string_view id, label; int cost, effect; float value; std::uint32_t mgefId, alchId; };
 	inline constexpr std::array<PerkDef, 20> kPerks{ {
-		PerkDef{ "trollshide", "Troll's Hide Mead", 3000, 0, 50.0f, 0x800, 0x820 },
-		PerkDef{ "wellspring", "Wellspring Draught", 3000, 1, 50.0f, 0xE92, 0xEA3 },
-		PerkDef{ "stormrunner", "Stormrunner Brew", 3000, 2, 15.0f, 0xE93, 0xEA4 },
-		PerkDef{ "bountyhunter", "Bounty Hunter's Ale", 3000, 3, 2.0f, 0xE94, 0xEA5 },
-		PerkDef{ "laststand", "Last Stand Ale", 3000, 4, 0.25f, 0xE95, 0xEA6 },
-		PerkDef{ "giltongue", "Gilded Tongue Tonic", 3000, 5, 1.15f, 0xE96, 0xEA7 },
-		PerkDef{ "dragonsblood", "Dragonsblood Cider", 3000, 6, 0.25f, 0xE97, 0xEA8 },
-		PerkDef{ "packleader", "Pack Leader Mead", 3000, 7, 1.0f, 0xE98, 0xEA9 },
-		PerkDef{ "gravefury", "Grave Fury Wine", 3000, 8, 1.25f, 0xE99, 0xEAA },
-		PerkDef{ "boneburst", "Bone Burst Brew", 3000, 9, 0.5f, 0xE9A, 0xEAB },
-		PerkDef{ "overflow", "Overflow Tea", 3000, 10, 3.0f, 0xE9B, 0xEAC },
-		PerkDef{ "emberecho", "Ember Echo Ale", 3000, 11, 0.2f, 0xE9C, 0xEAD },
-		PerkDef{ "manafont", "Mana Font Draught", 3000, 12, 1.4f, 0xE9D, 0xEAE },
-		PerkDef{ "volatile", "Volatile Tincture", 3000, 13, 1.25f, 0xE9E, 0xEAF },
-		PerkDef{ "quickhand", "Quickhand Elixir", 3000, 14, 0.75f, 0xE9F, 0xEB0 },
-		PerkDef{ "catalyst", "Catalyst Philter", 3000, 15, 1.15f, 0xEA0, 0xEB1 },
-		PerkDef{ "bladesong", "Bladesong Mead", 3000, 16, 0.05f, 0xCC0, 0xCCB },
-		PerkDef{ "spellbinder", "Spellbinder's Draught", 3000, 17, 1.25f, 0xEA1, 0xEB2 },
-		PerkDef{ "spellguard", "Spellguard Ale", 3000, 18, 1.0f, 0xEA2, 0xEB3 },
-		PerkDef{ "quickrevive", "Quick Revive Draught", 3000, 19, 0.5f, 0xF13, 0xF14 },
+		PerkDef{ "trollshide", "Troll's Hide", 3000, 0, 50.0f, 0x800, 0x820 },
+		PerkDef{ "twincast", "Twin Cast", 3000, 20, 0.15f, 0x7B6, 0x7BE },
+		PerkDef{ "stormrunner", "Stormrunner", 3000, 2, 15.0f, 0xE93, 0xEA4 },
+		PerkDef{ "soulharvest", "Soul Harvest", 3000, 21, 2.0f, 0x7B7, 0x7BF },
+		PerkDef{ "dread", "Dread", 3000, 22, 280.0f, 0x7B8, 0x7C0 },
+		PerkDef{ "giltongue", "Gilded Tongue", 3000, 5, 1.15f, 0xE96, 0xEA7 },
+		PerkDef{ "longcoat", "Long Coat", 3000, 23, 120.0f, 0x7B9, 0x7C1 },
+		PerkDef{ "packleader", "Pack Leader", 3000, 7, 1.0f, 0xE98, 0xEA9 },
+		PerkDef{ "gravefury", "Grave Fury", 3000, 8, 1.25f, 0xE99, 0xEAA },
+		PerkDef{ "boneburst", "Bone Burst", 3000, 9, 0.5f, 0xE9A, 0xEAB },
+		PerkDef{ "overflow", "Overflow", 3000, 10, 3.0f, 0xE9B, 0xEAC },
+		PerkDef{ "emberecho", "Ember Echo", 3000, 11, 0.2f, 0xE9C, 0xEAD },
+		PerkDef{ "manafont", "Mana Font", 3000, 12, 1.4f, 0xE9D, 0xEAE },
+		PerkDef{ "volatile", "Volatile Acid", 3000, 13, 1.25f, 0xE9E, 0xEAF },
+		PerkDef{ "plaguebearer", "Plaguebearer", 3000, 24, 280.0f, 0x7BA, 0x7C2 },
+		PerkDef{ "bloodletter", "Bloodletter", 3000, 25, 0.03f, 0x7BB, 0x7C3 },
+		PerkDef{ "bladesong", "Bladesong", 3000, 16, 0.05f, 0xCC0, 0xCCB },
+		PerkDef{ "darkecho", "Dark Echo", 3000, 26, 1.25f, 0x7BC, 0x7C4 },
+		PerkDef{ "longbreath", "Long Breath", 3000, 27, 0.75f, 0x7BD, 0x7C5 },
+		PerkDef{ "quickrevive", "Quick Revive", 3000, 19, 0.5f, 0xF13, 0xF14 },
 	} };
 	inline constexpr int kPerk_trollshide = 0;
-	inline constexpr int kPerk_wellspring = 1;
+	inline constexpr int kPerk_twincast = 1;
 	inline constexpr int kPerk_stormrunner = 2;
-	inline constexpr int kPerk_bountyhunter = 3;
-	inline constexpr int kPerk_laststand = 4;
+	inline constexpr int kPerk_soulharvest = 3;
+	inline constexpr int kPerk_dread = 4;
 	inline constexpr int kPerk_giltongue = 5;
-	inline constexpr int kPerk_dragonsblood = 6;
+	inline constexpr int kPerk_longcoat = 6;
 	inline constexpr int kPerk_packleader = 7;
 	inline constexpr int kPerk_gravefury = 8;
 	inline constexpr int kPerk_boneburst = 9;
@@ -2311,16 +2311,16 @@ namespace coa::gen
 	inline constexpr int kPerk_emberecho = 11;
 	inline constexpr int kPerk_manafont = 12;
 	inline constexpr int kPerk_volatile = 13;
-	inline constexpr int kPerk_quickhand = 14;
-	inline constexpr int kPerk_catalyst = 15;
+	inline constexpr int kPerk_plaguebearer = 14;
+	inline constexpr int kPerk_bloodletter = 15;
 	inline constexpr int kPerk_bladesong = 16;
-	inline constexpr int kPerk_spellbinder = 17;
-	inline constexpr int kPerk_spellguard = 18;
+	inline constexpr int kPerk_darkecho = 17;
+	inline constexpr int kPerk_longbreath = 18;
 	inline constexpr int kPerk_quickrevive = 19;
-	inline constexpr std::array<std::string_view, 20> kPerkDesc{ { "+50 maximum health.", "+50 maximum magicka.", "You move 15% faster.", "Elites and mini-bosses give twice the Cursed Essence.", "Below 25% health, you take 25% less damage.", "+15% Cursed Essence from kills.", "Your shouts recharge 25% faster.", "One more summon slot: 5 out at once with a Legendary Necromancer Set.", "Your summons deal 25% more damage.", "When one of your summons dies it explodes, hurting the enemies around it.", "Every 3rd Destruction spell you cast is free.", "Enemies you kill with Destruction spells explode, hurting the enemies around them.", "Your magicka refills 40% faster.", "Your alchemy spells reach 25% wider.", "Your alchemy spells cost 25% less magicka.", "Enemies hit by one of your alchemy spells take 15% more damage for 5 seconds.", "Each melee hit you land on an enemy heals you 5% of your maximum health.", "Your shouts hit 25% harder.", "Blocking costs no stamina.", "Revive friends twice as fast. Fall once and you rise where you stand - the draught is spent and its slot opens again." } };
+	inline constexpr std::array<std::string_view, 20> kPerkDesc{ { "+50 maximum health.", "15% chance that a spell casts twice.", "You move 15% faster.", "Soul Rip heals you twice as much and gives back 5% of your magicka for each soul.", "Each kill of your class sword's staggers the enemies within 4 m of it.", "+15% Cursed Essence from kills.", "Your blade poisons last 120 seconds instead of 60.", "One more summon at a time: 5 with a Legendary Necromancer Set.", "Your summons deal 25% more damage.", "When one of your summons dies it explodes: half a zombie's health to each enemy within 4.5 m.", "Every 3rd spell you cast is free.", "Enemies your spells kill explode: a fifth of a zombie's health to each enemy within 4.5 m.", "Your magicka refills 40% faster.", "Acid Ball and Acid Shockwave reach 25% wider: 6.25 m instead of 5.", "An enemy that dies carrying one of your debuffs passes it to the enemies within 4 m.", "Killing an enemy that carries one of your debuffs heals you 3% of your health.", "Each sword hit you land heals you 5% of your health.", "Your shouts hit 25% harder.", "Your shouts recharge 25% faster.", "Revive friends twice as fast. Fall once and you rise where you stand - the rune is spent and its slot opens again." } };
 	inline constexpr int kMaxPerks = 5;
 	inline constexpr std::array<int, 5> kPerkSlotNights{ 1, 1, 1, 1, 1 };  // (the nights each perk slot opens)
-	inline constexpr std::array<int, 20> kPerkClass{ { -1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, -1 } };  // the class a perk belongs to (-1: every class)
+	inline constexpr std::array<int, 20> kPerkClass{ { -1, 1, -1, 0, 3, -1, 2, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, -1 } };  // the class a perk belongs to (-1: every class)
 	inline constexpr std::string_view kText_mode = "The Curse of Alduin";
 	inline constexpr std::string_view kText_tagline = "Every night the dead rise. Every night, more of them.";
 	inline constexpr std::string_view kText_box = "The Echo Altar";
@@ -2387,7 +2387,7 @@ namespace coa::gen
 	inline constexpr std::array<std::uint32_t, 3> kDanceWords{ { 0xCF1, 0xCF3, 0xCF5 } }, kDanceSpells{ { 0xCF2, 0xCF4, 0xCF6 } };
 	inline constexpr float kSkullScale = 0.3f;
 	inline constexpr float kShowRise = 45.0f, kShowSpin = 4.2f, kShowOffer = 12.0f;
-	inline constexpr std::array<std::uint32_t, 20> kPerkColor{ { 0xD02020FF, 0x3A6BFFFF, 0x8FE0FFFF, 0xE0B040FF, 0xA01818FF, 0xFFD24AFF, 0xC04020FF, 0x9A6BFFFF, 0x7A4BDFFF, 0xD8D0C0FF, 0xFF8A30FF, 0xFF5A20FF, 0x4A8BFFFF, 0x7CFF3CFF, 0xB0FF70FF, 0x50D0A0FF, 0xB4C8FFFF, 0x6080FFFF, 0xC0C8D8FF, 0x6EC8FFFF } };
+	inline constexpr std::array<std::uint32_t, 20> kPerkColor{ { 0xD02020FF, 0x7AA8FFFF, 0x8FE0FFFF, 0xB060FFFF, 0xA8B4C4FF, 0xFFD24AFF, 0x58D070FF, 0x9A6BFFFF, 0x7A4BDFFF, 0xD8D0C0FF, 0xFF8A30FF, 0xFF5A20FF, 0x4A8BFFFF, 0x7CFF3CFF, 0xA0D040FF, 0xD03A50FF, 0xB4C8FFFF, 0x6878C8FF, 0xD8E0F0FF, 0x6EC8FFFF } };
 	inline constexpr std::array<std::string_view, 10> kTowns{ { "Riverwood", "Whiterun", "Solitude", "Windhelm", "Markarth", "Riften", "Falkreath", "Morthal", "Dawnstar", "Winterhold" } };
 	struct SlotDef { float x, y, faceDeg; };
 	inline constexpr std::array<SlotDef, 8> kSlots{ { SlotDef{ 0.0f, 0.0f, 0.0f }, SlotDef{ 175.0f, 0.0f, 90.0f }, SlotDef{ 0.0f, 0.0f, 180.0f }, SlotDef{ 0.0f, 175.0f, 0.0f }, SlotDef{ -200.0f, -120.0f, 180.0f }, SlotDef{ 200.0f, -120.0f, 180.0f }, SlotDef{ 0.0f, -150.0f, 180.0f }, SlotDef{ -175.0f, 0.0f, 270.0f } } };

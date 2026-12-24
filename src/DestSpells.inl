@@ -248,8 +248,19 @@ DestPending g_destPending;
 bool g_overcharge = false;   // (the Battle-mage's Overcharge: this loose is one of two fused)
 // the hand a spell is in (true: the left)
 bool h_left(RE::FormID a_spell, RE::PlayerCharacter* a_p) { auto* l = a_p ? a_p->GetEquippedObject(true) : nullptr; return l && l->GetFormID() == a_spell; }
-void DestLoose(int a_k, bool a_dual)
+void DestLoose(int a_k, bool a_dual, bool a_twin = false)
 {
+	// (Dec 24: Overflow, every third spell free; Twin Cast, a spell gone twice - the second from the same hand a breath behind, for nothing)
+	if (!a_twin) {
+		auto* pl = RE::PlayerCharacter::GetSingleton();
+		if (auto* sp = DestSpell(a_k); pl && sp && Perks::FreeCast()) pl->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kMagicka, sp->CalculateMagickaCost(pl) * (a_dual ? 2.0f : 1.0f));
+		if (Perks::TwinCast()) Tasks::Later(0.18f, [a_k, a_dual, hand = g_castHand] {
+			auto* p2 = RE::PlayerCharacter::GetSingleton();
+			if (!p2 || p2->IsDead()) return;
+			const int was = g_castHand;
+			g_castHand = hand, DestLoose(a_k, a_dual, true), g_castHand = was;
+		});
+	}
 	const int   t = DestTier(a_k);
 	const float mult = a_dual ? kDualMult : (g_overcharge ? 1.5f : 1.0f), reach = a_dual ? kDualReach : (g_overcharge ? 1.25f : 1.0f);
 	switch (a_k) {   // (Dec 15) each cast its own sound
@@ -336,6 +347,13 @@ void DestHeld(float a_delta)
 		if (k >= 0 && kDestHeld[k]) pouring[h] = k;
 	}
 	auto hands = [&](int k) { return (pouring[0] == k ? 1 : 0) + (pouring[1] == k ? 1 : 0); };
+	{   // (Overflow) a held spell counts once each time it is let go of and held again; a free one gives back what it pours
+		static bool held = false, free = false;
+		const int k = pouring[1] >= 0 ? pouring[1] : pouring[0];
+		if (k >= 0 && !held) held = true, free = Perks::FreeCast();
+		else if (k < 0) held = free = false;
+		if (free) for (int h : pouring) if (auto* sp = h >= 0 ? DestSpell(h) : nullptr) p->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kMagicka, sp->CalculateMagickaCost(p) * a_delta);
+	}
 	// Chain Lightning: a bolt every 0.35 s while held
 	static float chain = 0;
 	// (Dec 15: the held spells' repeating pulse gone - "instead of the same one sound looped": their beams' own hum, BeamHum)

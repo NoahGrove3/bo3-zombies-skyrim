@@ -37,10 +37,11 @@
                 {
                     "title": "Your Perks",
                     "paras": [
-                        "<b>Pack Leader Mead</b> - one more summon out at a time.",
-                        "<b>Grave Fury Wine</b> - your summons deal 25% more damage.",
-                        "<b>Bone Burst Brew</b> - a summon of yours that dies explodes, hurting the dead round it.",
-                        "Up to <b>five brews</b> at once, 3,000 each. They stay through death; select one you hold at the altar to give it back for half. Your class's brews work only while you play this class (they still count toward the five); the seven brews every class can take are in <i>The Echo Altar</i>."
+                        "<b>Soul Harvest</b> - soul Rip heals you twice as much and gives back 5% of your magicka for each soul.",
+                        "<b>Pack Leader</b> - one more summon at a time: 5 with a Legendary Necromancer Set.",
+                        "<b>Grave Fury</b> - your summons deal 25% more damage.",
+                        "<b>Bone Burst</b> - when one of your summons dies it explodes: half a zombie's health to each enemy within 4.5 m.",
+                        "Each perk is a rune the altar sets in your hand: crush it and its soul is yours. Up to <b>five</b> at once, 3,000 each. They stay through death; select one you hold at the altar to give it back for half. Your class's perks work only while you play this class (they still count toward the five); the four every class can take are in <i>The Echo Altar</i>."
                     ]
                 },
                 {
@@ -79,10 +80,11 @@
                 {
                     "title": "Your Perks",
                     "paras": [
-                        "<b>Overflow Tea</b> - every 3rd Destruction spell you cast is free.",
-                        "<b>Ember Echo Ale</b> - the dead your Destruction spells kill explode, hurting those round them.",
-                        "<b>Mana Font Draught</b> - your magicka refills 40% faster.",
-                        "Up to <b>five brews</b> at once, 3,000 each. They stay through death; select one you hold at the altar to give it back for half. Your class's brews work only while you play this class (they still count toward the five); the seven brews every class can take are in <i>The Echo Altar</i>."
+                        "<b>Twin Cast</b> - 15% chance that a spell casts twice.",
+                        "<b>Overflow</b> - every 3rd spell you cast is free.",
+                        "<b>Ember Echo</b> - enemies your spells kill explode: a fifth of a zombie's health to each enemy within 4.5 m.",
+                        "<b>Mana Font</b> - your magicka refills 40% faster.",
+                        "Each perk is a rune the altar sets in your hand: crush it and its soul is yours. Up to <b>five</b> at once, 3,000 each. They stay through death; select one you hold at the altar to give it back for half. Your class's perks work only while you play this class (they still count toward the five); the four every class can take are in <i>The Echo Altar</i>."
                     ]
                 },
                 {
@@ -123,10 +125,11 @@
                 {
                     "title": "Your Perks",
                     "paras": [
-                        "<b>Volatile Tincture</b> - your alchemy spells reach 25% wider.",
-                        "<b>Quickhand Elixir</b> - your alchemy spells cost 25% less magicka.",
-                        "<b>Catalyst Philter</b> - the dead your alchemy spells hit take 15% more damage for 5 seconds.",
-                        "Up to <b>five brews</b> at once, 3,000 each. They stay through death; select one you hold at the altar to give it back for half. Your class's brews work only while you play this class (they still count toward the five); the seven brews every class can take are in <i>The Echo Altar</i>."
+                        "<b>Long Coat</b> - your blade poisons last 120 seconds instead of 60.",
+                        "<b>Volatile Acid</b> - acid Ball and Acid Shockwave reach 25% wider: 6.25 m instead of 5.",
+                        "<b>Plaguebearer</b> - an enemy that dies carrying one of your debuffs passes it to the enemies within 4 m.",
+                        "<b>Bloodletter</b> - killing an enemy that carries one of your debuffs heals you 3% of your health.",
+                        "Each perk is a rune the altar sets in your hand: crush it and its soul is yours. Up to <b>five</b> at once, 3,000 each. They stay through death; select one you hold at the altar to give it back for half. Your class's perks work only while you play this class (they still count toward the five); the four every class can take are in <i>The Echo Altar</i>."
                     ]
                 },
                 {
@@ -167,10 +170,11 @@
                 {
                     "title": "Your Perks",
                     "paras": [
-                        "<b>Bladesong Mead</b> - each blade hit heals you 5% of your maximum health.",
-                        "<b>Spellbinder's Draught</b> - your shouts hit 25% harder.",
-                        "<b>Spellguard Ale</b> - blocking costs no stamina.",
-                        "Up to <b>five brews</b> at once, 3,000 each. They stay through death; select one you hold at the altar to give it back for half. Your class's brews work only while you play this class (they still count toward the five); the seven brews every class can take are in <i>The Echo Altar</i>."
+                        "<b>Dread</b> - each kill of your class sword's staggers the enemies within 4 m of it.",
+                        "<b>Bladesong</b> - each sword hit you land heals you 5% of your health.",
+                        "<b>Dark Echo</b> - your shouts hit 25% harder.",
+                        "<b>Long Breath</b> - your shouts recharge 25% faster.",
+                        "Each perk is a rune the altar sets in your hand: crush it and its soul is yours. Up to <b>five</b> at once, 3,000 each. They stay through death; select one you hold at the altar to give it back for half. Your class's perks work only while you play this class (they still count toward the five); the four every class can take are in <i>The Echo Altar</i>."
                     ]
                 },
                 {
@@ -200,7 +204,7 @@
             "paras": [
                 "Every city has one. Step onto it and activate it. Move with the D-pad or W/S, choose with A or Enter, leave with B.",
                 "From the top: <b>your class</b> (change it for Cursed Essence - each class keeps its own kit and progress), then sections that open one at a time: <b>Your Kit</b> (select an item to upgrade it), <b>the Armory</b> (new items, opened by freed cities), <b>Perks</b>, <b>Your Dragon</b>, the city's <b>Trials</b> and the <b>Whispers</b> of your path's secret.",
-                "<b>Brews</b> (the Perks section): the seven every class can take - <b>Troll's Hide Mead</b> +50 health; <b>Wellspring Draught</b> +50 magicka; <b>Stormrunner Brew</b> you move 15% faster; <b>Bounty Hunter's Ale</b> elites and mini-bosses give twice the Cursed Essence; <b>Last Stand Ale</b> below a quarter of your health you take 25% less; <b>Gilded Tongue Tonic</b> 15% more Cursed Essence from kills; <b>Dragonsblood Cider</b> your shouts recharge 25% faster - and three of your class's own. Up to five at once, 3,000 each, kept through death; select one you hold to give it back for half.",
+                "<b>Perks</b>: eight to choose from. Four every class can take - <b>Troll's Hide</b> +50 maximum health; <b>Stormrunner</b> you move 15% faster; <b>Gilded Tongue</b> +15% Cursed Essence from kills; <b>Quick Revive</b> revive friends twice as fast. Fall once and you rise where you stand - the rune is spent and its slot opens again. And four of your class's own. Each is a rune: crush it in your hand and its soul is yours. Up to five at once, 3,000 each, kept through death; select one you hold to give it back for half.",
                 "<b>Freeing a city</b>: win the four trials its altar sets, one after another - drawn from a pool of twelve, no two altars the same until all twelve have come up. After the fourth its <b>Dragon Priest</b> comes: slay it. Its fall ends the night and drops 3,000 Cursed Essence. A freed city is a sanctuary: none of the curse's dead rise inside it. Whiterun gives you a dragon to ride and Dragon's Updraft; Solitude gives you Tiny Terrors, a shout that shrinks the dead.",
                 "<b>Every 5th night</b> a great boss walks with the dead - kill it before dawn.",
                 "<b>Waking an altar</b>: Riverwood's altar is open from the first night. Every other city's trials stay locked until that city's own quest is done - Whiterun: <b>Dragon Rising</b>; Solitude: <b>The Wolf Queen Awakened</b>; Windhelm: <b>The White Phial</b>; Markarth: <b>The Forsworn Conspiracy</b>; Riften: <b>The Book of Love</b>; Falkreath: <b>Ill Met By Moonlight</b>; Morthal: <b>Laid to Rest</b>; Dawnstar: <b>Waking Nightmare</b>; Winterhold: the Jarl's <b>Helm of Winterhold</b> (Dungeon Delving)."

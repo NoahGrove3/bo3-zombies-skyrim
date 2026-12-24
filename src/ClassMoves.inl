@@ -66,7 +66,8 @@ void SoulRip(RE::PlayerCharacter* a_p, RE::Actor* a_a, float a_pw, int a_t)
 	if (auto* av = a_p->AsActorValueOwner()) {
 		const float maxHp = av->GetPermanentActorValue(RE::ActorValue::kHealth);
 		const float missing = std::max(0.0f, maxHp - av->GetActorValue(RE::ActorValue::kHealth));
-		av->RestoreActorValue(RE::ActorValue::kHealth, std::min(maxHp * kRipHeal, missing));
+		av->RestoreActorValue(RE::ActorValue::kHealth, std::min(maxHp * kRipHeal * Perks::SoulHealMult(), missing));
+		if (Perks::SoulHealMult() > 1.0f) av->RestoreActorValue(RE::ActorValue::kMagicka, av->GetPermanentActorValue(RE::ActorValue::kMagicka) * 0.05f);   // (Soul Harvest)
 	}
 	if (a_t >= 3 && g_fedT <= 0.0f && ++g_fedSouls >= kFedSouls) {
 		g_fedSouls = 0, g_fedT = kFedSecs;
@@ -342,9 +343,10 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		sl.damage = 0.0f, sl.share = 0.0f;   // (the burst does the harm, not the glob's own touch)
 		const float share = 0.25f * pw;
 		sl.onBurst = [t, share](const RE::NiPoint3& a_at) {
-			Gun::AcidBurst(a_at);
-			Gun::AreaHurt(a_at, kAcidBallR, share, "");
-			for (auto* f : NearFoes(a_at, kAcidBallR, 24)) SickleTouch(f, t);
+			const float k = Perks::FlaskRadiusMult();   // (Volatile Acid: a quarter wider, seen and felt)
+			Gun::AcidBurst(a_at, k);
+			Gun::AreaHurt(a_at, kAcidBallR * k, share, "");
+			for (auto* f : NearFoes(a_at, kAcidBallR * k, 24)) SickleTouch(f, t);
 			logger::info("moves: Acid Ball bursts ({:.0f},{:.0f},{:.0f})", a_at.x, a_at.y, a_at.z);
 		};
 		Gun::AcidCast(sl.from, sl.dir);
@@ -366,10 +368,11 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		// (Dec 23, approved: src/AcidFx.inl) a knee-high wave of it rolls out to 5 m; each of the dead is struck as it reaches them
 		const float share = 0.5f * pw;
 		Tasks::Later(0.10f, [me, t, share] {
-			Gun::AcidWave(me);
-			for (auto* f : NearFoes(me, kAcidWaveR, 24)) {
+			const float k = Perks::FlaskRadiusMult();
+			Gun::AcidWave(me, k);
+			for (auto* f : NearFoes(me, kAcidWaveR * k, 24)) {
 				if (!f) continue;
-				Tasks::Later(Gun::AcidWaveReach(f->GetPosition().GetDistance(me)), [h = f->GetHandle(), t, share] {
+				Tasks::Later(Gun::AcidWaveReach(f->GetPosition().GetDistance(me) / k), [h = f->GetHandle(), t, share] {
 					auto a = h.get();
 					if (!a || a->IsDead() || !a->Is3DLoaded()) return;
 					SickleTouch(a.get(), t), Gun::Knock(a.get(), 0.3f), Gun::HurtOne(a.get(), share);

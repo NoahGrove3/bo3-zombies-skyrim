@@ -3135,6 +3135,22 @@
   "SNDR:sx_acid_wave": "0x7b2",
   "SNDR:altar_arc": "0x7b3",
   "SNDR:altar_roll": "0x7b4",
-  "SNDR:perk_crush": "0x7b5"
+  "SNDR:perk_crush": "0x7b5",
+  "MGEF:twincast": "0x7b6",
+  "MGEF:soulharvest": "0x7b7",
+  "MGEF:dread": "0x7b8",
+  "MGEF:longcoat": "0x7b9",
+  "MGEF:plaguebearer": "0x7ba",
+  "MGEF:bloodletter": "0x7bb",
+  "MGEF:darkecho": "0x7bc",
+  "MGEF:longbreath": "0x7bd",
+  "ALCH:twincast": "0x7be",
+  "ALCH:soulharvest": "0x7bf",
+  "ALCH:dread": "0x7c0",
+  "ALCH:longcoat": "0x7c1",
+  "ALCH:plaguebearer": "0x7c2",
+  "ALCH:bloodletter": "0x7c3",
+  "ALCH:darkecho": "0x7c4",
+  "ALCH:longbreath": "0x7c5"
  }
 }
