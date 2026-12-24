@@ -3133,6 +3133,8 @@
   "SNDR:sx_acid_cast": "0x7b0",
   "SNDR:sx_acid_burst": "0x7b1",
   "SNDR:sx_acid_wave": "0x7b2",
-  "SNDR:altar_arc": "0x7b3"
+  "SNDR:altar_arc": "0x7b3",
+  "SNDR:altar_roll": "0x7b4",
+  "SNDR:perk_crush": "0x7b5"
  }
 }

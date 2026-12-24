@@ -145,6 +145,12 @@ class Stage:
         if du is not None and len(du.D): q = du.smoke(s.eye); C.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA; SMT.use(0); va = C.vertex_array(SM, [(QUAD, '2f', 'q'), (C.buffer(q.tobytes()), '3f 3f 1f 1f 1f 1f/i', 'a', 'c', 's', 'al', 'fr', 'ro')]); va.render(moderngl.TRIANGLE_STRIP, instances=len(q)); va.release()
         C.blend_func = moderngl.ONE, moderngl.ONE; g = F.get('glo') or []
         if g: a = np.concatenate(g).astype('f4'); GLO['VP'].write(VP.T.astype('f4').tobytes()); GLO['eye'] = tuple(s.eye); va = C.vertex_array(GLO, [(C.buffer(a.tobytes()), '3f 3f 3f', 'p', 'n', 'c')]); va.render(); va.release()
+        for m, M, off, li, col in F.get('fxm') or []:   # (the game's own effect models: a model, where, how far its threads have slid, its light, its colour)
+            G.FX['VP'].write(VP.T.astype('f4').tobytes()); G.FX['eye'] = tuple(s.eye); G.FX['M'].write(M.T.astype('f4').tobytes())
+            for h in m.sh: G.FX['off'] = (off, 0.); G.FX['col'] = (*col, 1.) if h['name'] != 'Heart' else (*(np.array(col) * .45 + .55), 1.); G.FX['scale'], G.FX['em'], G.FX['fall'], G.FX['opq'] = h['scale'] * li, 1., int('falloff' in h['o']), 0; h['tex'].use(0); h['va'].render()
+        if F.get('parts') is not None:
+            a = F['parts'].arr()
+            if len(a): PT['VP'].write(VP.T.astype('f4').tobytes()); va = C.vertex_array(PT, [(QUAD, '2f', 'q'), (C.buffer(a.tobytes()), '3f 3f 3f 1f/i', 'a', 'v', 'c', 's')]); va.render(moderngl.TRIANGLE_STRIP, instances=len(a)); va.release()
         if du is not None and len(du.S): a = du.arr(); va = C.vertex_array(PT, [(QUAD, '2f', 'q'), (C.buffer(a.tobytes()), '3f 3f 3f 1f/i', 'a', 'v', 'c', 's')]); va.render(moderngl.TRIANGLE_STRIP, instances=len(a)); va.release()
         G.FB.depth_mask = True; C.copy_framebuffer(G.RS, G.FB); I = np.frombuffer(G.RS.read(components=3, dtype='f2'), 'f2').reshape(HT, WD, 3)[::-1].astype(np.float32); sm = cv2.resize(np.maximum(I - .5, 0), (WD // 4, HT // 4), interpolation=cv2.INTER_AREA); I = I + cv2.resize(cv2.GaussianBlur(sm, (0, 0), 2.4) * .20 + cv2.GaussianBlur(sm, (0, 0), 8) * .10, (WD, HT)); I = I * 1.75; I = I * (2.51 * I + .03) / (I * (2.43 * I + .59) + .14); return (np.clip(I, 0, 1) ** (1 / 2.0) * 255).astype(np.uint8)
 
@@ -342,6 +348,14 @@ def rB(t, S, du, dt):
         return np.eye(4) if hop == 0 else about(p, rx(.10 * hop / 30 * math.sin(p.ang)) @ ry(-.10 * hop / 30 * math.cos(p.ang)), np.array([0, 0, hop]))
     bl = lambda R: float(ss(R - 16, R + 16, wv)) if q > 0 else 0.
     return dict(M=M, light=lambda p: dict(gain=.7 + .5 * ri if q < 0 else after(t), mode=2, wave=(wv if q > 0 else -90, 24, 2.2 * math.exp(-max(0, q) * 1.5) if q > 0 else 0)) if p.grp == 'plat' else dict(gain=(.8 + 1.0 * ri) if q < 0 else after(t) * 1.15, blue=float(ss(-.03, .08, q)) if p.grp == 'heart' else bl(190)), lights=[((0, 0, z), (G_ if q < 0 else B_) * (1 + 1.4 * ri if q < 0 else 1.2 + 5 * math.exp(-q * 2.4)))] + centre(G_ if q < 0 else B_, .6), shake=.002 * ri * float(q < 0) + .022 * math.exp(-max(0, q) * 4.2) * float(q >= 0))
+def rC_beams(t, T, H, L, du, dt):   # (tools/altarseq.py: rC's beams alone)
+    glo = []; r = du.r
+    for k in range(6):
+        TK = .55 + .36 * k; a, b = home(k, T), H + [0, 0, 14 * (k % 3 - 1)]; f = float(ss(TK, TK + .16, t) * (1 - ss(BU + .02, BU + .35, t)))
+        if f > .01: u = np.linspace(0, float(ss(TK, TK + .16, t)), 26); P = a + (b - a) * u[:, None]; run = .6 + .4 * np.sin(u * 40 - t * 46 + k); tw = lambda s: np.c_[np.cos(u * 26 - t * 24 + s), np.sin(u * 26 - t * 24 + s), np.cos(u * 26 - t * 24 + s + 1.6)] * 2.3; glo += [tube(P, 1.5 * run, B_[None] * 1.5 * f + .06, 7), tube(P, .55, np.array([[1.3, 1.5, 1.9]]) * f, 6), tube(P + tw(0), .40, B_[None] * 1.5 * f + .2 * f, 5), tube(P + tw(3.14), .40, B_[None] * 1.5 * f + .2 * f, 5)]; L.append(((a + b) / 2, B_ * 1.0 * f))
+        if TK + .12 <= t < TK + .12 + dt: burst(du, b, 70, 300, BC, (.2, .7)); burst(du, b, 40, 260, GC, (.2, .6))
+        if f > .5 and r.random() < dt * 30: burst(du, b, 5, 210, BC, (.2, .5), .8)
+    return glo
 def rC(t, S, du, dt):
     """The stones break the curse"""
     r = du.r; q = t - BU; H = home(6, t); glo = []; L = []; TS = [.55 + .36 * k for k in range(6)]; hs = 0.

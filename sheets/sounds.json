@@ -16155,9 +16155,9 @@
    "verify": [],
    "space": "3d",
    "cat": "sfx",
-   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_rise_2.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_rise_3.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_rise_2.wav"
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_rise_3.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -16191,9 +16191,9 @@
    "verify": [],
    "space": "3d",
    "cat": "sfx",
-   "file": "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_cursed_loop_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_cursed_loop_2.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_cursed_loop_1.wav"
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_cursed_loop_2.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -16209,9 +16209,9 @@
    "verify": [],
    "space": "3d",
    "cat": "sfx",
-   "file": "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_freed_loop_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_freed_loop_2.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_freed_loop_1.wav"
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_freed_loop_2.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -16227,9 +16227,9 @@
    "verify": [],
    "space": "3d",
    "cat": "sfx",
-   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_freeing_2.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_freeing_3.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_freeing_2.wav"
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_freeing_3.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -18468,13 +18468,50 @@
    "cat": "sfx",
    "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_arc_1.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_arc_1.wav"
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_arc_1.wav",
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_arc_2.wav"
    ],
    "shift": 0,
    "layer": "none",
    "atten": 0,
    "loop": false,
    "use": "(Dec 24) cursed, at rest: a slow bolt crawling from a stone to the heart"
+  },
+  {
+   "id": "altar_roll",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_altar_roll",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_roll_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_roll_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) freed, at rest: the light rolling outward"
+  },
+  {
+   "id": "perk_crush",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_perk_crush",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\perk_crush_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\perk_crush_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) buying a perk: its rune hums, is crushed, and its soul goes into you (the crush 1.95 s in)"
   }
  ]
 }

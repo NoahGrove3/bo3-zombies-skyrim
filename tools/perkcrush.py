@@ -48,25 +48,27 @@ class Dyn: g = BLACK; rough = .10; grp = 'dyn'; idx = 0; lv = 0; name = 'dyn'
 def tex(c, k): return tx(TA / c / f'{k}_d.dds'), tx(TA / c / f'{k}_n.dds')
 def stone(col):
     for name, mt, p, u, n in A.read(A.W / 'runestone1.obj'): b = mt[:-6]; g = A.T / f'{b}_g.dds'; q = A.Piece(name, p, np.c_[u[:, 0], 1 - u[:, 1]], n, tx(A.T / f'{b}_d.dds'), tx(A.T / f'{b}_n.dds'), tx(g) if g.exists() else BLACK, 'rune', 9); yield q
-def streams(t, src, dst, col, T0, seed, n=13, R=9., spread=1.):
-    """the soul let out of the stone: bodies of light pouring out of the hand, winding round one another, into you - as a dragon's does"""
-    r = np.random.default_rng(seed); o = []; col = np.array(col); d = dst - src; L = np.linalg.norm(d); d = d / L; x = np.cross(d, [0, 0, 1.]); x /= np.linalg.norm(x); y = np.cross(d, x)
-    for j in range(n):
-        t0 = T0 + 1.75 * (j / n) + r.uniform(0, .08); dur = r.uniform(.85, 1.15); q = (t - t0) / dur; ph, tw, a, rr = r.uniform(0, 6.28), r.uniform(.7, 1.3) * r.choice([1, 1, -1]), r.uniform(.6, 1.35), r.uniform(.6, 1.2)
-        if not 0 < q < 1.55: continue
-        hd, tl = q ** 1.35, max(0., (q - .52)) ** 1.2; s = np.linspace(min(tl, 1), min(hd, 1), 80)
-        if s[-1] - s[0] < .01: continue
-        env = np.sin(np.pi * np.clip(s, 0, 1)) ** .8; w = ph + tw * 6.283 * s + t * 1.4; P = src + d * (s * L)[:, None] + (x * np.cos(w)[:, None] + y * np.sin(w)[:, None]) * (env * R * a)[:, None] + np.c_[0 * s, 0 * s, env * R * .55]; u = np.linspace(0, 1, 80); f = np.sin(np.pi * np.clip(u * .96 + .02, 0, 1)) ** .55; fl = .75 + .25 * np.sin(s * 40 - t * 26 + ph)
-        fl = np.clip(.55 + .45 * np.sin(s * 31 - t * 21 + ph) + .25 * np.sin(s * 77 - t * 33 + 2 * ph), .12, 1.2); g = r.uniform(.35, 1.); nr = np.clip((np.linalg.norm(P - EYE, axis=1) - 7) / 26, 0, 1); f = f * (.10 + .90 * nr)
-        for z in range(4):                                  # (each a braid of fine strands, not one cord)
-            e = ph * 2 + z * 1.571 + s * (17 + 5 * z) - t * 8; Q = P + (x * np.cos(e)[:, None] + y * np.sin(e)[:, None]) * (.42 * rr * spread * (.4 + .6 * env) * (1 + .5 * np.sin(s * 13 + z)))[:, None]; o += [tube(Q, .062 * rr * f * spread * (1.5 if z == 0 else 1), (col * (.75 - .3 * (z == 0)) + (.62 if z == 0 else .10))[None] * (1.15 * g * f * fl)[:, None], 5)]
-        o += [tube(P, .62 * rr * f * spread * (.7 + .5 * fl), col[None] * (.13 * g * f)[:, None], 7), tube(P, 1.25 * rr * f * spread, col[None] * (.045 * g * f)[:, None], 7)]
+def strand_list():
+    """the threads leaving the hand: when, how long to cross, which path, how it is turned, how wide (the game's own list: src/PerkCrush)"""
+    r = np.random.default_rng(6); return [(.06 + 1.95 * (j / 26) ** .9 + r.uniform(0, .05), r.uniform(.72, 1.0), j % 5, r.uniform(0, 6.28), r.uniform(.55, 1.15), r.uniform(.55, 1.)) for j in range(26)]
+SL = strand_list()
+def streams(q, src, dst, col, wide):
+    o = []; d = dst - src; L = np.linalg.norm(d); R = A.G.facing(d)
+    for t0, dur, v, roll, w, g in SL:
+        u = (q - t0) / dur
+        if not 0 < u < 1: continue
+        e = u * u * (3 - 2 * u) * .35 + u ** 1.25 * .65; c, s_ = math.cos(roll + .5 * q), math.sin(roll + .5 * q); M = np.eye(4); M[:3, :3] = R @ np.array([[c, 0, s_], [0, 1, 0], [-s_, 0, c]]) @ np.diag([wide * w, L / 100, wide * w]); of = wide * 3.6 * np.array([math.cos(roll * 3), .5 * math.sin(roll * 5), .4 * math.sin(roll * 3)]); M[:3, 1] -= of / 100; M[:3, 3] = src + of; o.append((strand(v), M, .5 - e, g * min(1, u / .12, (1 - u) / .10), col))
     return o
+def strand(v):
+    if v not in strand.c: strand.c[v] = A.G.Model(f'soul_strand{v}')
+    return strand.c[v]
+strand.c = {}
+def kit(n): return json.loads((ROOT / f'build/voidlook/{n}_psys.json').read_text())
 RED = np.array([1., .10, .07]); GOLD = np.array([1., .62, .14])
 C_ = 1.95                                                      # (the crush)
 def hand(t):
     up = float(ss(0, .75, t)); dn = float(ss(4.15, 4.8, t)); cl = float(ss(1.45, C_ - .04, t) * (1 - ss(C_ + .35, C_ + 1.15, t))); return up, dn, cl, bump(t - C_, .05)
-def rune_frame(t, col, palm, up): h = 6.6 * (1 - float(ss(1.35, C_ - .08, t))) + 1.7; a = t * 1.5 + .5; return trs(palm + up * h + [0, 0, .35 * math.sin(t * 2.3) * float(t < 1.3)], A.G.rotz(a) @ A.rx(.12 * math.sin(t * 1.7)), .135 * float(ss(.12, .5, t)) + 1e-4)
+def rune_frame(t, col, palm, up): h = 5.6 * (1 - float(ss(1.35, C_ - .08, t))) + 1.7; a = t * 1.5 + .5; return trs(palm + up * h + [0, 0, .35 * math.sin(t * 2.3) * float(t < 1.3)], A.G.rotz(a) @ A.rx(.12 * math.sin(t * 1.7)), .135 * float(ss(.12, .5, t)) + 1e-4)
 EYE = np.array([0., 0, 9e3])
 def shot(S, rig, rune, t, dt, du, rk, col, first):
     A.G_[:] = col; up, dn, cl, hit = hand(t); r = du.r; k = min(1, up) * (1 - dn); sway = np.array([math.sin(t * 1.1) * .25, 0, math.sin(t * 1.7) * .22]); rig.start(); jolt = r.normal(0, 1, 3) * (.30 * float(ss(1.55, C_, t) * (t < C_)) + .5 * hit)
@@ -76,23 +78,27 @@ def shot(S, rig, rune, t, dt, du, rk, col, first):
     dyn = rig.pieces(M); S.P = S.base + dyn + (rune if t < C_ else []); RM = rune_frame(t, col, palm, pu); ch = float(ss(.4, C_, t)); L = []
     if t < C_: L.append((palm + pu * 5, col * (.03 + .09 * ch) * .5)); n = r.poisson(26 * float(ss(.3, .8, t)) * dt * 1.); du.sparks(palm + pu * 5 + r.normal(0, 2.2, (n, 3)), r.normal(0, 2.5, (n, 3)) + pu * 5, .8, .10, col * 1.6 + .1, 0, .5)
     if 0 <= q < dt:
-        d = r.normal(0, 1, (150, 3)); d /= np.linalg.norm(d, axis=1, keepdims=True); d += pu * .5; du.sparks(palm + d * 1.5, d * r.uniform(10, 62, (150, 1)), r.uniform(.25, .9, 150), r.uniform(.07, .17, 150), col * 2.2 + .15, -70, 2.0); n = 16; v = r.normal(0, 1, (n, 3)) * 22 + pu * 16; rk.throw(palm + r.normal(0, 1, (n, 3)), v, r.uniform(.22, .7, n), r); du.puffs(palm + r.normal(0, .8, (7, 3)), r.normal(0, 7, (7, 3)), r.uniform(.5, 1., 7), 3.2, (.20, .18, .17), .26)
+        n = 26; v = r.normal(0, 1, (n, 3)) * 17 + pu * 13; rk.throw(palm + r.normal(0, 1, (n, 3)), v, np.r_[r.uniform(.5, 1.15, 8), r.uniform(.12, .45, n - 8)], r); du.puffs(palm + r.normal(0, .8, (10, 3)), r.normal(0, 6, (10, 3)), r.uniform(.6, 1.3, 10), 3.0, (.20, .18, .17), .24)
+    if q >= 0: PA = S.pt; Mb = trs(palm, A.G.facing(pu)); Mb[:3, :3] = np.c_[Mb[:3, 0], -Mb[:3, 2], Mb[:3, 1]]; PA.emit([dict(k, tint=list(col * .8 + .2)) for k in kit('soul_burst')], Mb, q, dt)
     for o in rk.o: o[1][2] += 560 * dt                     # (small bits: they fall as small bits do)
-    rk.step(dt); glo = []
+    rk.step(dt); glo = []; fxm = []
     if q > -.45:
         f = float(ss(-.45, 0, q) * (1 - ss(.45, 1.6, q)))
-        for j in range(4):                                  # (light forced out between the fingers)
+        for j in range(4):                                  # (light welling out between the fingers, soft, in fine threads)
             if j == 3: a_, b_ = W3((F(1, 1) + F(1, 2)) / 2), W3((F(0, 2)))
             else: a_, b_ = W3((F(1 + j, 1) + F(2 + j, 1)) / 2), W3((F(1 + j, 2) + F(2 + j, 2)) / 2)
-            c = (a_ + b_) / 2; out = c - palm; out /= np.linalg.norm(out) + 1e-6; s = np.linspace(0, 1, 12); P = palm + out * (1.2 + s * (3.4 + 5.0 * hit + 1.0 * math.sin(t * 30 + j)))[:, None]; g = (1 - s) ** 1.3; glo += [tube(P, .16 + .30 * s, col[None] * (.9 * f * g)[:, None], 6), tube(P, .06 + .1 * s, (col * .4 + .8)[None] * (.9 * f * g)[:, None], 5)]
+            c = (a_ + b_) / 2; out = c - palm; out /= np.linalg.norm(out) + 1e-6
+            for z in range(3): R = A.G.facing(out + .35 * np.array([math.sin(z * 2.1 + j), math.cos(z * 1.7 + j), math.sin(z * 3.3)])); Q = np.eye(4); Q[:3, :3] = R @ np.diag([.13, .040 + .014 * z + .03 * hit, .13]); Q[:3, 3] = palm + out * 1.5; fxm.append((strand((j + z) % 5), Q, .5 - ((t * (.75 + .1 * z) + .37 * z + .21 * j) % 1.), .30 * f * (.75 + .25 * math.sin(t * 27 + j * 2 + z)), col))
         L.append((palm + pu * 2.5, col * (.20 * f + 1.0 * hit)))
     if q > .02:
         eye = np.array(S.eye); EYE[:] = eye; dst = eye + S.back if first else W3(rig.at('NPC Spine2 [Spn2]')) + M[:3, :3] @ np.array([0, 7.5, 2.]); src = palm + pu * 1.0
-        if first: glo += streams(t, src, dst + [-9, 0, 0], col, C_ + .02, 3, 15, 7.5, .62) + streams(t, src, dst + [8, 0, -3], col, C_ + .06, 5, 12, 6.5, .62)
-        else: glo += streams(t, src, dst, col, C_ + .02, 3, 26, 9.5, .85)
-        if q < 2.2: n = r.poisson(170 * dt * float(1 - ss(1.4, 2.2, q))); d = dst - src; p = src + r.normal(0, 1.1, (n, 3)); du.sparks(p, d * r.uniform(.8, 1.3, (n, 1)) + r.normal(0, 9, (n, 3)) + pu * 9, r.uniform(.6, .95, n), r.uniform(.06, .13, n), col * 2.0 + .15, 0, .1)
+        fxm += streams(q, src, dst, col * .8, .36 if first else .80)
+        Mc = trs(src, A.G.facing(dst - src), 1.); S.pt.emit([dict(k, tint=list(col * .8 + .2), speed=(np.linalg.norm(dst - src) / .62, k['speed'][1])) for k in kit('soul_carry')], Mc, q, dt)
+        for z in range(3):                                  # (what it leaves in you: light running up the arm, once, twice, a third time)
+            u = (q - .45 - .62 * z) / .55
+            if 0 < u < 1: e = W3(rig.at('NPC R Hand [RHnd]') * (1 - u) + rig.at('NPC R Forearm [RLar]') * u); L.append((e + pu * 3.5, col * .20 * math.sin(math.pi * u)))
         so = float(ss(.7, 1.4, q) * (1 - ss(2.2, 3.0, q))); L.append((dst + (M[:3, :3] @ np.array([0, 14., 6.]) if not first else np.array(S.fw) * 26), col * (.55 if not first else .30) * so))
-    br = 1.0 + .22 * math.sin(t * 1.3); im = None if S.skip else S.draw(dict(M=lambda p: RM if p.grp == 'rune' else S.AM @ S.rest(p) if p.grp != 'dyn' else np.eye(4), light=lambda p: dict(gain=.7 + 2.0 * ch, blue=0) if p.grp == 'rune' else dict(gain=br, blue=1) if p.grp != 'dyn' else {}, lights=L, dust=du, glo=glo, rocks=rk.list(), shake=.004 * hit * (1 if first else .4)), t); return im
+    br = 1.0 + .22 * math.sin(t * 1.3); im = None if S.skip else S.draw(dict(M=lambda p: RM if p.grp == 'rune' else S.AM @ S.rest(p) if p.grp != 'dyn' else np.eye(4), light=lambda p: dict(gain=.7 + 2.0 * ch, blue=0) if p.grp == 'rune' else dict(gain=br, blue=1) if p.grp != 'dyn' else {}, lights=L, dust=du, glo=glo, fxm=fxm, parts=S.pt, rocks=rk.list(), shake=.004 * hit * (1 if first else .4)), t); return im
 def snd(dur):
     T = np.zeros(int(dur * 44100) + 1)
     def put(a, at, v, fi=0., fo=0.):
@@ -105,22 +111,24 @@ def snd(dur):
     r = np.random.default_rng(4); [put(A.stonehit(40 + i, .28)[:9000], C_ - .30 + .07 * i + r.uniform(0, .03), .16 + .05 * i) for i in range(4)]; put(A.stonehit(9, 1.2), C_, .55); put(A.load('arcane_impact_2'), C_, .55, 0, .3)
     n = int(2.9 * 44100); x = np.arange(n) / 44100; w = r.normal(0, 1, n); f = np.fft.rfft(w); q = np.fft.rfftfreq(n, 1 / 44100); lo, hi = (np.fft.irfft(f * np.exp(-((q - c) / b) ** 2), n) for c, b in ((260, 170), (900, 420))); lo /= np.abs(lo).max(); hi /= np.abs(hi).max(); e = np.sin(np.pi * np.clip(x / 2.9, 0, 1)) ** 1.1; put((lo * 1.0 + hi * .5 * (.6 + .4 * np.sin(x * 9))) * e, C_ + .05, .60); put(sum(np.sin(2 * np.pi * f_ * x + 2 * np.sin(x * 5 + f_)) for f_ in (98, 147, 196)) / 3 * e, C_ + .1, .20); return T
 def main():
-    st = [float(x) for x in os.environ.get('STILL', '').split(',') if x]; S = A.Stage(); S.base = [p for p in S.P]; S.rest = A.rest(3.0); rune = list(stone(RED)); D = 'doomcaller'; g1 = Rig(W / 'skel.json', [(W / f'{D}_gauntlets.json', *tex(D, 'gauntlets')), (W / f'{D}_cuirass.json', *tex(D, 'sleeve1p'))]); g3 = Rig('/home/claude/pvbody/skeleton.json', [(W / f'{D}3_{m}.json', *tex(D, t)) for m, t in (('gauntlets', 'gauntlets'), ('cuirass', 'cuirass'), ('boots', 'boots'))]); DUR = 5.0
+    st = [float(x) for x in os.environ.get('STILL', '').split(',') if x]; S = A.Stage(); S.base = [p for p in S.P]; S.rest = A.rest(3.0); rune = list(stone(RED)); D = 'doomcaller'; g1 = Rig(W / 'skel.json', [(W / f'{D}_gauntlets.json', *tex(D, 'gauntlets')), (W / f'{D}_cuirass.json', *tex(D, 'sleeve1p'))]); g3 = Rig('/home/claude/pvbody/skeleton.json', [(W / f'{D}3_{m}.json', *tex(D, t)) for m, t in (('gauntlets', 'gauntlets'), ('cuirass', 'cuirass'), ('boots', 'boots'))]); DUR = 5.4
     out = W / 'mute.mp4'; pp = None if st else subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{WD}x{HT}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', str(out)], stdin=subprocess.PIPE); dt = 1 / FPS
     for v, first in enumerate((True, False)):
-        du, rk = Dust(3), A.Rocks(); col = RED if first else GOLD
+        du, rk = Dust(3), A.Rocks(); S.pt = A.G.Parts(5); col = RED if first else GOLD
         for i in range(int(DUR * FPS)):
             t = i * dt; S.AM = trs((60, 330, 0)) if first else trs((-130, -330, 0)); S.PM = np.eye(4)
             if first: S.cam((0, .5, 120.5 - 2), (.8, 40, 106.5), 62, 1.2); S.fw = (0, 1, 0); S.back = np.array([0, -12., -15.])
             else: a = .62 + .10 * t; S.cam((math.sin(a) * 150, math.cos(a) * 150, 112), (0, 6, 88), 40, 4.)
             if st and t > max(st) + dt: break
-            want = not st or any(abs(x - t) < dt / 2 for x in st); S.skip = not want; I = shot(S, g1 if first else g3, rune, t, dt, du, rk, col, first) if want or st else None; du.step(dt)
+            want = not st or any(abs(x - t) < dt / 2 for x in st); S.skip = not want; I = shot(S, g1 if first else g3, rune, t, dt, du, rk, col, first) if want or st else None; du.step(dt); S.pt.step(dt)
             if not want: continue
+            if first:
+                q = t - C_; vg = .55 * max((bump(q - x, .20) * k for x, k in ((.95, .5), (1.5, .7), (2.15, 1.))), default=0); yy, xx = np.mgrid[-1:1:HT * 1j, -1:1:WD * 1j]; e = np.clip((xx ** 2 * .8 + yy ** 2 * .9) - .55, 0, 1)[..., None] * vg if vg > .01 else 0; I = np.clip(I + e * np.array(col)[None, None] * 150, 0, 255).astype(np.uint8) if vg > .01 else I
             I = np.ascontiguousarray(I); fd = min(1, t / .2, (DUR - t) / .3); I = (I * fd).astype(np.uint8) if fd < 1 else I; cv2.putText(I, 'Buying a perk', (30, 46), cv2.FONT_HERSHEY_DUPLEX, .8, (228, 232, 242), 1, cv2.LINE_AA); cv2.putText(I, 'your view' if first else 'from outside', (30, 70), cv2.FONT_HERSHEY_SIMPLEX, .5, (160, 168, 186), 1, cv2.LINE_AA)
             if st: cv2.imwrite(f'/tmp/pk_{v}_{t:.2f}.jpg', I[..., ::-1])
             else: pp.stdin.write(I.tobytes())
     if st: return
-    pp.stdin.close(); pp.wait(); a = np.concatenate([snd(DUR)[:int(DUR * 44100)]] * 2); a = np.tanh(a * 1.1) * .9
+    pp.stdin.close(); pp.wait(); b = np.frombuffer(wave.open(str(ROOT / 'assets/sound/v2/30_Dec24/perk_crush_1.wav')).readframes(10 ** 9), '<i2') / 32768.; b = np.resize(b[:int(DUR * 44100)], int(DUR * 44100)) * np.minimum(1, np.arange(int(DUR * 44100))[::-1] / 13000); a = np.concatenate([b, b])
     with wave.open(str(W / 's.wav'), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100); w.writeframes((a * 32767).astype('<i2').tobytes())
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-i', str(W / 's.wav'), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', str(W / 'perk_crush.mp4')], check=True); print('done')
 if __name__ == '__main__': main()

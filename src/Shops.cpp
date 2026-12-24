@@ -1419,6 +1419,10 @@ namespace coa
 				n.r.hit[k] = 1.0f;
 				Tasks::Later(0.35f, [a_town] { g_altarNow[a_town].r.hit[6] = 1.0f; });
 			}
+			if (want == AltarNow::kFreed && a_near && a_altar && std::floor(n.t / 3.6f) != std::floor((n.t - a_dt) / 3.6f)) {
+				const auto c = AltarLocal(a_altar, 0, 0, 90.0f);
+				Gun::Sfx(gen::Sound::altar_roll, &c, 0.8f, 0.5f);
+			}
 			n.pose = PoseOf(n.now, n.t, n.r);
 			if (n.blend < 1.0f) n.pose = Mix(PoseOf(n.was, n.tWas, n.r), n.pose, Smoother(n.blend));
 			n.live = true;
