@@ -1879,3 +1879,5 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   visuals." and "Can you also make a shout casting animation for the doomcaller classes abilities?" - made in the night, **all waiting on his Keep, nothing of it in the game**: the class weapons and wonders remade from clean 4K views of
   the same designs (references/remake; tools/sculpt.py the shared sculptor, remake.py each weapon, remakelook.py the approved tier looks and the reels) and two real shout casts (tools/shoutcast.py: The Call - Creeping Dark, Black Wings,
   Raven Storm; The Raising - Nightfall, Maw, Shadow Twin; written as Skyrim animation files by its `hkx`).
+  By the morning (Dec 24): all seven remade from the same designs - Herbalist's Sickle, Catalyst Wand (its cage modelled whole in brass, tools/catcage.py, clean glass, the six poisons filling it), Carian Wand (new shaft and bell;
+  the crystal and claws he approved kept), Spectral Javelin, Necromancer's Scythe, Bonelord's Greatblade, Dragon Slayer (straight clean blade, brushed steel). Each one's game file is build/remake/<key>/game.nif - never installed until his Keep.

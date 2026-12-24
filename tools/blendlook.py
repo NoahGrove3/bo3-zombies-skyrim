@@ -369,6 +369,7 @@ def catalyst_passes():
         beam.append(o)
     fr = work / 'passes'; fr.mkdir(exist_ok=True)
     cam = sc.camera; mats_out = []
+    if os.environ.get('CATNAME'): sc.render.use_persistent_data = True; sc.cycles.use_denoising = True; sc.cycles.denoising_quality = 'FAST'; sc.cycles.denoising_prefilter = 'NONE'; sc.cycles.max_bounces = 3; sc.cycles.transparent_max_bounces = 24; sc.cycles.samples = SPP
     sc.render.image_settings.file_format = 'JPEG'
     for f in range(FRAMES):
         piv.rotation_euler = (0, 0, SWING * 0.6 * math.sin(2 * math.pi * f / FRAMES))
@@ -383,7 +384,7 @@ def catalyst_passes():
                 mp = m.node_tree.nodes['map']
                 mp.inputs['Rotation'].default_value = (0, 0, (1 if i % 2 == 0 else -1) * t * sp_ * (1.6 - 0.3 * i))
                 mp.inputs['Location'].default_value = (0, 0, t * 0.3 * sp_)
-                m.node_tree.nodes['em'].inputs['Strength'].default_value = 1.5 if pour else 0.85
+                m.node_tree.nodes['em'].inputs['Strength'].default_value = (0.75 if pour else 0.48) if os.environ.get('CATNAME') else (1.5 if pour else 0.85)
             for k, o in enumerate(beam):
                 o.hide_render = not pour
                 o.rotation_euler = (0, 2 * math.pi * 1.5 * t, 0)   # (the braid turns round its own line, as in game)
