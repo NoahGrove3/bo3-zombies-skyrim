@@ -41,7 +41,7 @@ void HealShare(float a_share)
 {
 	if (auto* p = RE::PlayerCharacter::GetSingleton()) p->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kHealth, p->AsActorValueOwner()->GetPermanentActorValue(RE::ActorValue::kHealth) * a_share);
 }
-// a patch of ground that goes on hurting: its shape asked of each one near, twice a second
+// a patch of ground that goes on hurting: its shape asked of each one close, twice a second
 void Ground2s(const RE::NiPoint3& a_at, float a_reach, float a_first, float a_secs, std::function<bool(const RE::NiPoint3&)> a_in, std::function<void(RE::Actor*)> a_do)
 {
 	for (float t = a_first; t < a_secs; t += 0.5f) Tasks::Later(t, [=] { for (auto* f : NearFoes(a_at, a_reach, 32)) if (f && !f->IsDead() && a_in(f->GetPosition())) a_do(f); });
@@ -77,7 +77,7 @@ void CoatLight(int k, int a_ct, float pw, const RE::NiPoint3& me)
 	case kBleed: {
 		const float len = std::min(560.0f, Gun::ClearAhead(from, dir, 560.0f));
 		Gun::CoatCrescent(from, dir, len);
-		for (const auto& [far, f] : InLine(from, dir, len, 105.0f)) AfterOn(f, Gun::CoatCrescentAt(far), [pw, k, a_ct](RE::Actor* a) { Gun::CoatBloodHit(a), PoisonTouch(a, k, a_ct), Gun::Knock(a, 0.25f), Gun::HurtOne(a, 0.25f * pw); });
+		for (const auto& [away, f] : InLine(from, dir, len, 105.0f)) AfterOn(f, Gun::CoatCrescentAt(away), [pw, k, a_ct](RE::Actor* a) { Gun::CoatBloodHit(a), PoisonTouch(a, k, a_ct), Gun::Knock(a, 0.25f), Gun::HurtOne(a, 0.25f * pw); });
 		break;
 	}
 	case kWeakness: {
@@ -93,7 +93,7 @@ void CoatLight(int k, int a_ct, float pw, const RE::NiPoint3& me)
 		fl.Unitize();
 		const float len = std::max(70.0f, std::min(560.0f, Gun::ClearAhead(from, fl, 560.0f)));
 		Gun::CoatOil(from, me, dir, len, 4.0f);
-		for (const auto& [far, f] : InLine(me + RE::NiPoint3{ 0, 0, 70.0f }, fl, len, 85.0f)) AfterOn(f, Gun::CoatOilAt(far), [pw, a_ct](RE::Actor* a) { SetAlight(a, a_ct), Gun::Knock(a, 0.2f), Gun::HurtOne(a, 0.15f * pw); });
+		for (const auto& [away, f] : InLine(me + RE::NiPoint3{ 0, 0, 70.0f }, fl, len, 85.0f)) AfterOn(f, Gun::CoatOilAt(away), [pw, a_ct](RE::Actor* a) { SetAlight(a, a_ct), Gun::Knock(a, 0.2f), Gun::HurtOne(a, 0.15f * pw); });
 		Ground2s(me + fl * (len * 0.5f), len * 0.5f + 90.0f, 0.75f, 4.2f, [me, fl, len](const RE::NiPoint3& p) {
 			const RE::NiPoint3 d{ p.x - me.x, p.y - me.y, 0 };
 			const float s = d.Dot(fl);
@@ -129,7 +129,7 @@ void CoatLight(int k, int a_ct, float pw, const RE::NiPoint3& me)
 void CoatHeavy(int k, int a_ct, float pw, const RE::NiPoint3& me)
 {
 	const float w = Perks::FlaskRadiusMult();   // (Volatile Acid: a quarter wider, seen and felt)
-	const auto  far = [me](RE::Actor* a) { const auto p = a->GetPosition(); return std::hypot(p.x - me.x, p.y - me.y); };
+	const auto  away = [me](RE::Actor* a) { const auto p = a->GetPosition(); return std::hypot(p.x - me.x, p.y - me.y); };
 	switch (k) {
 	case kBleed:
 		Gun::CoatVeins(me, w);
@@ -137,7 +137,7 @@ void CoatHeavy(int k, int a_ct, float pw, const RE::NiPoint3& me)
 			if (!f || f->IsDead()) continue;
 			auto it = g_bleeding.find(f->GetFormID());
 			if (it == g_bleeding.end() || it->second.until <= g_alchClock) continue;   // (only what is already bleeding)
-			AfterOn(f, Gun::CoatVeinsAt(far(f) / w), [pw](RE::Actor* a) { Gun::CoatVeinBurst(a), Gun::Knock(a, 0.4f), Gun::HurtOne(a, 0.5f * std::max(1.0f, pw)); });
+			AfterOn(f, Gun::CoatVeinsAt(away(f) / w), [pw](RE::Actor* a) { Gun::CoatVeinBurst(a), Gun::Knock(a, 0.4f), Gun::HurtOne(a, 0.5f * std::max(1.0f, pw)); });
 		}
 		break;
 	case kWeakness: {
@@ -153,7 +153,7 @@ void CoatHeavy(int k, int a_ct, float pw, const RE::NiPoint3& me)
 	}
 	case kFireOil: {
 		Gun::CoatRing(me, w, 5.0f);
-		for (auto* f : NearFoes(me, 350.0f * w, 32)) if (f) AfterOn(f, Gun::CoatRingAt(far(f) / w), [pw, a_ct](RE::Actor* a) { SetAlight(a, a_ct), Gun::Knock(a, 0.35f), Gun::HurtOne(a, 0.30f * pw); });
+		for (auto* f : NearFoes(me, 350.0f * w, 32)) if (f) AfterOn(f, Gun::CoatRingAt(away(f) / w), [pw, a_ct](RE::Actor* a) { SetAlight(a, a_ct), Gun::Knock(a, 0.35f), Gun::HurtOne(a, 0.30f * pw); });
 		Ground2s(me, 420.0f * w, 0.6f, 5.3f, [me, w](const RE::NiPoint3& p) { const float d = std::hypot(p.x - me.x, p.y - me.y); return std::abs(d - 330.0f * w) < 55.0f; }, [pw, a_ct](RE::Actor* a) { SetAlight(a, a_ct), Gun::HurtOne(a, 0.05f * pw); });
 		break;
 	}
@@ -167,13 +167,13 @@ void CoatHeavy(int k, int a_ct, float pw, const RE::NiPoint3& me)
 	}
 	case kParalysis:
 		Gun::CoatLockdown(me, w, 2.0f);
-		for (auto* f : NearFoes(me, 350.0f * w, 32)) if (f) AfterOn(f, Gun::CoatLockAt(far(f) / w), [pw](RE::Actor* a) { SeizeOne(a, 2.0f), Gun::HurtOne(a, 0.15f * pw); });
+		for (auto* f : NearFoes(me, 350.0f * w, 32)) if (f) AfterOn(f, Gun::CoatLockAt(away(f) / w), [pw](RE::Actor* a) { SeizeOne(a, 2.0f), Gun::HurtOne(a, 0.15f * pw); });
 		break;
 	case kFrenzy:
 		Gun::CoatRiot(me, w, 6.0f);
 		for (int i = 0; auto* f : NearFoes(me, 420.0f * w, 32)) {
 			if (!f || f->IsDead()) continue;
-			const float t = Gun::CoatRiotAt(far(f) / w);
+			const float t = Gun::CoatRiotAt(away(f) / w);
 			AfterOn(f, t, [a_ct](RE::Actor* a) { Madden(a, 6.0f, a_ct), Gun::Knock(a, 0.2f); });
 			AfterOn(f, 6.0f + 0.13f * static_cast<float>(i++ % 5), [pw](RE::Actor* a) {   // (six seconds later the maddened burst)
 				if (Director::IsBoss(a)) return;
