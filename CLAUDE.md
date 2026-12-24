@@ -1893,3 +1893,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   handle a little longer so it can fit 2 hands. Make sure on all the weapons models anything that looks like a skull, mask or face doesn't look distorted." (every face: its paint laid straight, its relief even on both halves; every thick
   part's sides in plain metal or bone of its own, never the picture drawn down.) The last weapons are built by tools/remakemore.py from the clean 4K views (references/remake/views); the image service refused seven of the sheets, so eleven
   weapons are built from his own upscaled pictures instead.
+  (Dec 24, 16:42) the yells: "Shout animations and sounds look amazing but make the sound rings more realistic instead of just shooting rings from the players mouth" - no rings: a torn blast front of air that only bends what
+  is behind it, whitening for an instant where it is squeezed, dust jumping off the ground under it. (17:02) "Amazing work I approve all those models in the video you sent" - Alduin's Bane (Skyrim's dragon skull, two-hand grip) and
+  the remade Tablet and Dragon Priest weapons **approved** (the game must match the reel).
+  (17:06) "Can you make sure all of the weapons in my mod are built for how they are intended? For example the Acura's fallen star and Hargravens fetish both are throwable weapons so they need throwing animations for first and
+  third person same goes for the throwing animation for the spectral spear and so on for the rest of the weapons. Last I played Alduin's banes abilities were perfect" - every weapon checked for how it is held, swung or thrown;
+  the Bane's abilities are left exactly as they are.
