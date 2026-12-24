@@ -2393,16 +2393,16 @@ namespace coa
 		}
 		void StartThrowImpl(bool a_left, std::function<void()> a_release, int a_clip = -1)
 		{
-			if (g_throw.on) return;
+			if (g_throw.on && g_throw.clip != throwanim::kCatch) return;
 			g_throw = {};
 			g_throw.clip = a_clip;
 			g_throw.on = true, g_throw.left = a_left, g_throw.released = false, g_throw.t = 0, g_throw.release = std::move(a_release);
 		}
-		bool ThrowingImpl() { return g_throw.on; }
+		bool ThrowingImpl() { return g_throw.on && g_throw.clip != throwanim::kCatch; }
 		void FlaskCurlImpl(float a_k, float a_along, float a_pad, float a_side) { g_curlK = a_k, g_palmAlong = a_along, g_palmPad = a_pad, g_palmSide = a_side; logger::info("dev: flaskcurl {:.2f} along {:.2f} pad {:.2f} side {:.2f}", a_k, a_along, a_pad, a_side); }
 		void JavelinDrawImpl(bool a_left)
 		{
-			if (g_throw.on && !(g_throw.clip == throwanim::kCatch && g_throw.t > 0.20f)) return;   // (just caught: it may be drawn back again at once)
+			if (g_throw.on && g_throw.clip != throwanim::kCatch) return;   // (just caught: it may be drawn back again at once)
 			g_throw = {};
 			g_throw.clip = throwanim::kSpear;
 			g_throw.on = true, g_throw.left = a_left, g_throw.over = true, g_throw.hold = true, g_throw.clinked = true;
@@ -3516,7 +3516,7 @@ namespace coa
 				auto* ew = eq ? eq->As<RE::TESObjectWEAP>() : nullptr;
 				auto* file = ew ? ew->GetFile(0) : nullptr;
 				const bool ours = file && std::string_view(file->GetFilename()) == gen::kPlugin && !ew->IsBow() && !ew->IsCrossbow() && !ew->IsStaff();
-				if ((ours || (eq && (Classes::SwordClass(eq) == 2 || Classes::SwordClass(eq) == 0))) && p->AsActorState()->GetWeaponState() == RE::WEAPON_STATE::kDrawn && !ThrowingImpl()) {
+				if ((ours || (eq && (Classes::SwordClass(eq) == 2 || Classes::SwordClass(eq) == 0))) && p->AsActorState()->GetWeaponState() == RE::WEAPON_STATE::kDrawn && !g_throw.on) {
 					auto* root = p->Get3D(first);
 					auto* hand = root ? root->GetObjectByName("WEAPON") : nullptr;
 					auto* hn = hand ? hand->AsNode() : nullptr;
