@@ -22,8 +22,8 @@ def _load():
         if os.path.exists(ck):
             sys.path.insert(0, DA2)
             from depth_anything_v2.dpt import DepthAnythingV2
-            m = DepthAnythingV2(encoder='vitl', features=256, out_channels=[256, 512, 1024, 1024])
-            m.load_state_dict(torch.load(ck, map_location='cpu', weights_only=True)); m.eval()
+            torch.set_default_dtype(torch.float16); m = DepthAnythingV2(encoder='vitl', features=256, out_channels=[256, 512, 1024, 1024]); torch.set_default_dtype(torch.float32)
+            m.load_state_dict(torch.load(ck, map_location='cpu', weights_only=True, mmap=True), assign=True); m.float(); m.eval()   # (kept as half floats on disk, never held twice)
             _model = ('da2', m, None)
         elif os.path.exists(os.path.join(DA2, 'checkpoints', 'depth_anything_v2_vits.pth')):
             # (Dec 18: the large weights gone with the workspace's clean-up - the small Depth Anything V2 for new pictures; every older
