@@ -206,6 +206,7 @@ namespace coa::Party
 		}
 		const std::string file = best->fileName.c_str();
 		logger::info("fallen: loading this character's newest save '{}'", file);
+		Watchdog::KeepZone(false);
 		sl->Load(file.c_str());
 		return true;
 	}

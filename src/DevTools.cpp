@@ -1446,6 +1446,8 @@ namespace coa
 				float u = 0;
 				in >> u;
 				Classes::DevScytheSlide(u);
+			} else if (cmd == "zonewatch") {   // (Dec 23) who writes over Skyrim's own "no zone" record
+				Watchdog::WatchZone();
 			} else if (cmd == "nodes") {
 				Gun::DevNodes();
 			} else if (cmd == "acidlook") {  // acidlook <a|b|c>: the sickle's acid look (drips, bubbles, vapor) - the three to film for Noah's pick

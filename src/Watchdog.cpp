@@ -392,6 +392,82 @@ namespace coa::Watchdog
 		}
 	}
 
+	// (Dec 23, 18:32, his playtest: he fell, his save loaded and the game went down - and again, the same way, each time it was tried: the first eight bytes
+	// of Skyrim's own "no zone" encounter zone, 0000001E, had been written over, and the next load asked that record what it is) its beginning is kept from
+	// the start and set right again before every load; `zonewatch` traps the write itself and names who made it
+	namespace
+	{
+		std::uint64_t* g_zone = nullptr;
+		std::uint64_t  g_zoneFirst = 0;
+		std::atomic_int g_zoneTold{ 0 };
+		LONG CALLBACK OnZoneWrite(EXCEPTION_POINTERS* a_info)
+		{
+			if (!a_info || !a_info->ExceptionRecord || a_info->ExceptionRecord->ExceptionCode != EXCEPTION_SINGLE_STEP) return EXCEPTION_CONTINUE_SEARCH;
+			auto* ctx = a_info->ContextRecord;
+			if (!(ctx->Dr6 & 1)) return EXCEPTION_CONTINUE_SEARCH;
+			ctx->Dr6 = 0;
+			if (g_zoneTold.fetch_add(1) < 4) {
+				auto where = [](DWORD64 a) { const Mod* m = ModOf(a); return m ? fmt::format("{}+{:X}", m->name, a - m->base) : fmt::format("{:X}", a); };
+				logger::critical("zone: written to {:X} from {} on thread {}{} - ours at '{}'", g_zone ? *g_zone : 0, where(ctx->Rip), ::GetCurrentThreadId(), ::GetCurrentThreadId() == g_main.load() ? " (main)" : "", g_doing.load() ? g_doing.load() : "nothing");
+				logger::critical("zone: rax {:X} rbx {:X} rcx {:X} rdx {:X} rsi {:X} rdi {:X} r8 {:X} r9 {:X}", ctx->Rax, ctx->Rbx, ctx->Rcx, ctx->Rdx, ctx->Rsi, ctx->Rdi, ctx->R8, ctx->R9);
+				const auto* sp = reinterpret_cast<const DWORD64*>(ctx->Rsp);
+				int shown = 0;
+				for (int i = 0; i < 1024 && shown < 45; ++i) {
+					DWORD64 v = 0; SIZE_T got = 0;
+					if (!::ReadProcessMemory(::GetCurrentProcess(), sp + i, &v, sizeof(v), &got) || got != sizeof(v)) break;
+					if (const Mod* m = ModOf(v); m && v - m->base > 0x1000) logger::critical("zone:   [{:4X}] {}", i * 8, where(v)), ++shown;
+				}
+				spdlog::default_logger()->flush();
+			}
+			return EXCEPTION_CONTINUE_EXECUTION;
+		}
+		DWORD WINAPI ArmZone(LPVOID)
+		{
+			for (int round = 0; round < 600; ++round) {   // (threads come and go: every one armed again each second)
+				if (HANDLE snap = ::CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0); snap != INVALID_HANDLE_VALUE) {
+					THREADENTRY32 te{}; te.dwSize = sizeof(te);
+					for (BOOL ok = ::Thread32First(snap, &te); ok; ok = ::Thread32Next(snap, &te)) {
+						if (te.th32OwnerProcessID != ::GetCurrentProcessId() || te.th32ThreadID == ::GetCurrentThreadId()) continue;
+						HANDLE t = ::OpenThread(THREAD_SUSPEND_RESUME | THREAD_GET_CONTEXT | THREAD_SET_CONTEXT, FALSE, te.th32ThreadID);
+						if (!t) continue;
+						if (::SuspendThread(t) != static_cast<DWORD>(-1)) {
+							alignas(16) CONTEXT c{};
+							c.ContextFlags = CONTEXT_DEBUG_REGISTERS;
+							if (::GetThreadContext(t, &c) && c.Dr0 != reinterpret_cast<DWORD64>(g_zone)) {
+								c.Dr0 = reinterpret_cast<DWORD64>(g_zone), c.Dr7 = (c.Dr7 & ~0xF0003ull) | 1ull | (1ull << 16) | (2ull << 18);   // (a write, eight bytes)
+								::SetThreadContext(t, &c);
+							}
+							::ResumeThread(t);
+						}
+						::CloseHandle(t);
+					}
+					::CloseHandle(snap);
+				}
+				::Sleep(1000);
+			}
+			return 0;
+		}
+	}
+	void KeepZone(bool a_first)
+	{
+		if (a_first && !g_zone) {
+			auto* f = RE::TESForm::LookupByID(0x1E);
+			if (!f || f->GetFormType() != RE::FormType::EncounterZone) { logger::warn("zone: 0000001E is not there"); return; }
+			g_zone = reinterpret_cast<std::uint64_t*>(f), g_zoneFirst = *g_zone;
+			return;
+		}
+		if (!g_zone || *g_zone == g_zoneFirst) return;
+		logger::warn("zone: 0000001E had been written over ({:X}) - set right before the load", *g_zone);
+		*g_zone = g_zoneFirst;
+	}
+	void WatchZone()
+	{
+		if (!g_zone) return;
+		::AddVectoredExceptionHandler(1, OnZoneWrite);
+		::CreateThread(nullptr, 0, ArmZone, nullptr, 0, nullptr);
+		logger::info("zone: watched at {} (now {:X}, first {:X})", static_cast<void*>(g_zone), *g_zone, g_zoneFirst);
+	}
+
 	void WorldLoaded() { g_tickDue = NowMs() + 15000; }
 	void PlayerTicked() { g_tickDue = 0; }
 	void Doing(const char* a_what) { g_doing = a_what, g_doingOn = ::GetCurrentThreadId(); }

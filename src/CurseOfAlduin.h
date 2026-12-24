@@ -1465,6 +1465,8 @@ namespace coa
 		void WorldLoaded();   // a load finished: the player should update soon
 		void PlayerTicked();  // it did
 		void Doing(const char* a_what);   // (Dec 23) what our frame is at, for the crash log
+		void KeepZone(bool a_first);   // (Dec 23) Skyrim's own "no zone" record: its beginning kept (true, once the data is in) or set right again (before a load)
+		void WatchZone();              // (dev) names whoever writes over it
 		void Start(bool a_onMainThread);  // the thread that logs where the game is stuck when frames stop
 	}
 

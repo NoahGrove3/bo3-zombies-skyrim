@@ -720,6 +720,7 @@ namespace coa
 					}
 				}
 				if (a_event->menuName == RE::LoadingMenu::MENU_NAME && a_event->opening) {
+					Watchdog::KeepZone(false);
 					Save::ForgetSnapshot();  // whatever comes next may be another game
 					Shops::BeforeLoad();     // (the crash on every in-game load: our hand-made map markers off first)
 					Hud::ClearMessages();    // (the review: the last game's messages never replay in the next)

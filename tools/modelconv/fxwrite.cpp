@@ -25,6 +25,8 @@
 #include <sstream>
 #include <unordered_map>
 #include <algorithm>
+#include <array>
+#include <map>
 using namespace nifly;
 
 struct Shape
@@ -47,6 +49,7 @@ struct Shape
 	std::vector<Color4>  c;
 	std::vector<Vector3> n;
 	std::vector<Triangle> t;
+	std::vector<std::array<uint32_t, 3>> tl;   // (as read: may point past 65535, the most one shape may hold - Weld)
 	std::vector<std::string> skin;
 	std::vector<std::vector<std::pair<int, float>>> w;
 };
@@ -55,6 +58,54 @@ struct NodeAdd
 	std::string name, parent;
 	float       x = 0, y = 0, z = 0;
 };
+
+// (Dec 23, his playtest: "there's like a billion green laser beams" - the sickle's rune glow was written with every triangle's corners apart, 200,000 of
+// them; Skyrim's shapes count theirs in 16 bits, the rest were cut off, its texture coordinates with them, and the game drew what was left across the screen)
+// corners that are the same are one vertex, and what is still too much for one shape is laid in several, <name>, <name>_p1, <name>_p2 ...
+static std::vector<Shape> Weld(const Shape& s)
+{
+	constexpr size_t kMost = 60000;
+	const size_t before = s.v.size();
+	std::vector<uint32_t> id(before);
+	const bool same = before > kMost || s.tl.size() > kMost;
+	if (same) {
+		std::map<std::array<float, 12>, uint32_t> seen;
+		for (size_t i = 0; i < before; ++i) {
+			const auto n = i < s.n.size() ? s.n[i] : Vector3();
+			const auto c = i < s.c.size() ? s.c[i] : Color4();
+			id[i] = s.w.empty() ? seen.try_emplace({ s.v[i].x, s.v[i].y, s.v[i].z, s.uv[i].u, s.uv[i].v, n.x, n.y, n.z, c.r, c.g, c.b, c.a }, static_cast<uint32_t>(i)).first->second : static_cast<uint32_t>(i);
+		}
+	} else for (size_t i = 0; i < before; ++i) id[i] = static_cast<uint32_t>(i);
+	std::vector<Shape> out;
+	Shape blank = s;
+	blank.v.clear(), blank.uv.clear(), blank.c.clear(), blank.n.clear(), blank.t.clear(), blank.tl.clear(), blank.w.clear();
+	if (!same) { Shape q = s; for (auto& t : s.tl) q.t.push_back({ static_cast<uint16_t>(t[0]), static_cast<uint16_t>(t[1]), static_cast<uint16_t>(t[2]) }); return { q }; }
+	std::unordered_map<uint32_t, uint16_t> put;
+	out.push_back(blank);
+	for (auto& t : s.tl) {
+		if (t[0] >= before || t[1] >= before || t[2] >= before) { fprintf(stderr, "%s: a triangle past its last vertex\n", s.name.c_str()); exit(1); }
+		if (out.back().v.size() + 3 > kMost || out.back().t.size() + 1 > kMost) {
+			out.push_back(blank), put.clear();
+			out.back().name += "_p" + std::to_string(out.size() - 1);
+		}
+		auto& o = out.back();
+		uint16_t k[3];
+		for (int j = 0; j < 3; ++j) {
+			const uint32_t a = id[t[j]];
+			auto [it, fresh] = put.try_emplace(a, static_cast<uint16_t>(o.v.size()));
+			if (fresh) {
+				o.v.push_back(s.v[a]), o.uv.push_back(s.uv[a]), o.c.push_back(s.c[a]);
+				if (!s.n.empty()) o.n.push_back(a < s.n.size() ? s.n[a] : Vector3(0, 0, 1));
+				if (!s.w.empty()) o.w.push_back(a < s.w.size() ? s.w[a] : std::vector<std::pair<int, float>>{});
+			}
+			k[j] = it->second;
+		}
+		o.t.push_back({ k[0], k[1], k[2] });
+	}
+	size_t nv = 0; for (auto& o : out) nv += o.v.size();
+	printf("%s: %zu corners, %zu vertices, %zu triangles, %zu shape(s)\n", s.name.c_str(), before, nv, s.tl.size(), out.size());
+	return out;
+}
 
 int main(int argc, char** argv)
 {
@@ -120,9 +171,10 @@ int main(int argc, char** argv)
 			if (ss >> r >> g >> b >> a) s.vcol = true;
 			s.v.push_back({ x, y, z }); s.uv.push_back({ u, w }); s.c.push_back({ r, g, b, a });
 		} else if (k == "t" && !shapes.empty()) {
-			uint16_t a, b, c; ss >> a >> b >> c; shapes.back().t.push_back({ a, b, c });
+			uint32_t a, b, c; ss >> a >> b >> c; shapes.back().tl.push_back({ a, b, c });
 		}
 	}
+	{ std::vector<Shape> all; for (auto& s : shapes) for (auto& q : Weld(s)) all.push_back(std::move(q)); shapes = std::move(all); }
 	NifFile nif;
 	if (!base.empty()) {
 		if (nif.Load(base)) { fprintf(stderr, "cannot load %s\n", base.c_str()); return 1; }

@@ -9129,7 +9129,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		bool DataReady() { return g_dataReady.load(); }
 		void Install(bool a_dataLoaded)
 		{
-			if (a_dataLoaded) g_dataReady = true;
+			if (a_dataLoaded) g_dataReady = true, Watchdog::KeepZone(true);
 			static bool hooked = false;
 			if (hooked) return;
 			auto* window = RE::BSGraphics::Renderer::GetCurrentRenderWindow();
