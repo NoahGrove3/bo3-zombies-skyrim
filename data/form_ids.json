@@ -3177,6 +3177,8 @@
   "SNDR:sx_pz_spore_cast": "0x7dc",
   "SNDR:sx_pz_spore": "0x7dd",
   "SNDR:sx_pz_riot": "0x7de",
-  "SNDR:sx_pz_riot_pop": "0x7df"
+  "SNDR:sx_pz_riot_pop": "0x7df",
+  "SNDR:sx_yell_roar": "0x7e0",
+  "SNDR:sx_yell_howl": "0x7e1"
  }
 }
