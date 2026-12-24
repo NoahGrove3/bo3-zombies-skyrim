@@ -350,9 +350,9 @@ void DoomTide(std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, float
 {
 	constexpr float T0 = 0.52f, RUN = 0.92f, D0 = 70.0f, D1 = 610.0f;
 	const Stand w = You(0.0f);
-	const float wall = SolidHit(w.At({ 0, 0, 50 }), w.At({ 0, D1 + 60, 50 })), far = wall <= 1.0f ? std::max(D0 + 30.0f, wall * (D1 + 60) - 45.0f) : D1;
+	const float wall = SolidHit(w.At({ 0, 0, 50 }), w.At({ 0, D1 + 60, 50 })), reach = wall <= 1.0f ? std::max(D0 + 30.0f, wall * (D1 + 60) - 45.0f) : D1;
 	auto yAt = [](float a) { return D0 + (D1 - D0) * (1 - std::pow(1 - std::clamp(a / RUN, 0.0f, 1.0f), 1.55f)); };
-	const float run = far >= D1 ? RUN : RUN * (1 - std::pow(1 - (far - D0) / (D1 - D0), 1 / 1.55f));   // (a wall in the way: it breaks there)
+	const float run = reach >= D1 ? RUN : RUN * (1 - std::pow(1 - (reach - D0) / (D1 - D0), 1 / 1.55f));   // (a wall in the way: it breaks there)
 	Begin(0.15f, Pieces(Piece("tide_wave", false), Piece("tide_smoke", false)), [w, yAt, run, a_over, was = 0.0f](Show& s, float) mutable {
 		constexpr int NT = 11;
 		const float a = s.t - T0;
