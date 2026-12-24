@@ -1977,14 +1977,15 @@ namespace coa::Tablet
 			const float S = Share();
 			Gun::FxScope fxs("tab_" + id + "_hit");
 			if (id == "sweetroll") Audio::Ui(gen::Sound::sx_sweetroll_throw, 0.7f);   // (his Sounds tab: thrown)
-			Gun::Lob(ThrowModel(id), from, aim * 1500.0f + RE::NiPoint3{ 0.0f, 0.0f, 260.0f }, id == "eggsac" ? 1.6f : 1.3f, [id, S](const RE::NiPoint3& land) {
+			Gun::Lob(ThrowModel(id), from, aim * 1500.0f + RE::NiPoint3{ 0.0f, 0.0f, 260.0f }, id == "eggsac" ? 1.6f : id == "fallenstar" || id == "fetish" ? 1.0f : 1.3f, [id, S](const RE::NiPoint3& land) {
 				Picks::Owner("tab_" + std::string(id) + "_hit", "impact", land);   // (his Sounds tab: where it lands)
 				if (id == "sweetroll") Sweetroll(land, S);
 				else if (id == "atronach") Atronach(land, S);
 				else if (id == "fallenstar") FallenStar(land, S);
 				else if (id == "fetish") Fetish(land);
 				else EggSac(land, S);
-			}, 8.0f, 900.0f);
+			}, id == "fallenstar" ? -15.0f : id == "fetish" ? 18.0f : 8.0f, 900.0f);
+			if (id == "fetish") Gun::LobFlatLast();
 			SpendUse();
 		}
 	}
@@ -1992,7 +1993,11 @@ namespace coa::Tablet
 	{
 		if (Gun::Throwing() || g_throwCool > 0.0f || !ThrowInHand(a_left)) return;
 		g_throwCool = 1.0f;
-		Gun::StartThrow(a_left, [a_left]() { ThrowRelease(a_left); });
+		// (Noah, Dec 24: "both are throwable weapons so they need throwing animations for first and third person") the Star over the shoulder
+		// like a throwing axe, the Fetish slung sidearm (tools/throwcast.py)
+		const std::string_view id = g_held >= 0 ? std::string_view(gen::kTabletWeapons[g_held].id) : std::string_view{};
+		if (id == "fallenstar" || id == "fetish") Gun::ThrowClip(a_left, id == "fetish" ? 3 : 2, [a_left]() { ThrowRelease(a_left); });
+		else Gun::StartThrow(a_left, [a_left]() { ThrowRelease(a_left); });
 	}
 	// (Noah: "on death") falling takes it
 	void OnFell()
@@ -2387,8 +2392,19 @@ namespace coa::Tablet
 	// held and swung, its reach and its sounds; its pedestal shows it
 	void AdoptLooks()
 	{
+		if (auto* sc = Forms::Ours(0xE8F) ? Forms::Ours(0xE8F)->As<RE::TESObjectWEAP>() : nullptr; sc && sc->GetModel()) {   // (COA_Priest_vokun, the Nightcaller's Scythe)
+			const std::string m = sc->GetModel();
+			Classes::ScytheLook(sc, m.c_str());
+		}
 		for (int i = 0; i < static_cast<int>(gen::kTabletWeapons.size()); ++i) {
 			const auto& d = gen::kTabletWeapons[i];
+			// (Dec 16, his: "I also want the scythes in my game to use the greatsword moveset" - found Dec 24: the Tablet's scythes and the
+			// Nightcaller still swung as battleaxes, nothing ever called this for them)
+			if (auto* sc = Forms::Ours(d.form) ? Forms::Ours(d.form)->As<RE::TESObjectWEAP>() : nullptr; sc && sc->GetModel() && std::string_view(sc->GetModel()).find("reapers\\") != std::string_view::npos) {
+				const std::string m = sc->GetModel();
+				Classes::ScytheLook(sc, m.c_str());
+				logger::info("tablet: the {} swings as a scythe", d.label);
+			}
 			if (!d.look) continue;
 			auto* f = RE::TESDataHandler::GetSingleton()->LookupForm(d.look, d.lookPlugin);
 			auto* s = f ? f->As<RE::TESObjectWEAP>() : nullptr;

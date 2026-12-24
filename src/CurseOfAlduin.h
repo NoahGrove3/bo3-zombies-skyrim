@@ -614,6 +614,7 @@ namespace coa
 		RE::TESObjectWEAP* CarianBlade();             // Destruction's Carian Wand
 		RE::TESObjectWEAP* ClassWeapon(int a_cls);    // a class's weapon (0 Summoner .. 3 Spellsword)
 		int                SwordClass(const RE::TESForm* a_w);   // whose class sword (0 Summoner, 1 Destruction, 2 Alchemist, 3 Spellsword; -1 none)
+		bool                 ScytheLook(RE::TESObjectWEAP* a_w, const char* a_model);   // a scythe held and swung the greatsword's way
 		bool                 AdoptLook(RE::TESObjectWEAP* a_w, const RE::TESObjectWEAP* a_src);   // an Animated Armoury weapon's look and feel on ours
 		bool                 OurLook(RE::TESObjectWEAP* a_w, const char* a_model, std::uint32_t a_first, RE::TESObjectWEAP* a_kin, RE::WEAPON_TYPE a_type, bool a_twoHands);   // our own model (its kin's swings lent while that mod is installed)
 		void                 NameSetPieces();   // the class sets' pieces named for their class ("Alchemist Set Hood")
@@ -1233,6 +1234,9 @@ namespace coa
 		void                  TintPal(RE::NiAVObject* a_root, const std::string& a_pal, bool a_hideFlames);   // ... in any palette
 		void                  DevSwing(int a_power);
 		void                  TickLooks(float a_delta);
+		void                  ThrowClip(bool a_left, int a_clip, std::function<void()> a_release);  // a thrown weapon's own animation (src/ThrowAnims.h: 2 the star, 3 the fetish)
+		void                  JavelinCatch(bool a_left, float a_ahead);  // the spear caught, a_ahead seconds from the hand
+		void                  LobFlatLast();  // the last lob spins flat, not end over end
 		void                  JavelinDraw(bool a_left);  // the javelin's overhand throw drawn back, held there
 		void                  JavelinLoose(std::function<void()> a_release);  // ...and whipped through: a_release as it leaves the hand
 		void                  LobChaseLast(RE::Actor* a_target);  // the last thing lobbed steers onto that one

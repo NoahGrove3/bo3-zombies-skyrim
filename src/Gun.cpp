@@ -1,4 +1,5 @@
 #include "CurseOfAlduin.h"
+#include "ThrowAnims.h"
 #include "WorkshopPicks.h"
 #include "CofferSpells.h"
 #include "BakedFx.h"
@@ -1631,7 +1632,7 @@ namespace coa
 		// leaves the hand ahead of you; a follow-through up and out, then home. The glass clinks as it is drawn back, the air
 		// whips past as it goes. Laid over the animation in the body you're seen in; the flask in the hand hidden from the
 		// release until the next is in it
-		struct ThrowPose { bool on = false, left = false, released = false, clinked = false, whooshed = false; float t = 0; std::function<void()> release; bool over = false, hold = false; };
+		struct ThrowPose { bool on = false, left = false, released = false, clinked = false, whooshed = false; float t = 0; std::function<void()> release; bool over = false, hold = false; int clip = -1; float w1 = 0; };
 		ThrowPose g_throw;
 		constexpr float kThrowLen = 0.95f, kThrowRelease = 0.46f;   // (Noah: "a little more weight" - a slower draw back, a heavier swing)
 		// (Noah, 2026-11-21: the Spectral Javelin, "hold to charge it like a bow draw") a javelin's throw is overhand: the arm
@@ -1682,7 +1683,7 @@ namespace coa
 		// last turn on it - turned again on top, the hand jumped between two poses frame by frame. Every bone we turn is kept
 		// with what it was before us and what we left it: found as we left it, it is put back first (by name, in the body it
 		// is in - never a stale pointer)
-		struct KeptRot { std::string name; bool first; RE::NiMatrix3 orig, written; };
+		struct KeptRot { std::string name; bool first; RE::NiMatrix3 orig, written; RE::NiPoint3 at; bool moved = false; };
 		std::unordered_map<RE::NiAVObject*, KeptRot> g_kept, g_keptFrame;
 		bool g_turnFirst = false;
 		void PoseBegin(RE::PlayerCharacter* a_player)
@@ -1695,6 +1696,7 @@ namespace coa
 				if (now != bone) continue;
 				if (std::memcmp(&bone->local.rotate, &k.written, sizeof(RE::NiMatrix3)) == 0) {
 					bone->local.rotate = k.orig;
+					if (k.moved) bone->local.translate = k.at;
 					bone->UpdateDownwardPass(ud, 0);
 				}
 			}
@@ -1987,6 +1989,102 @@ namespace coa
 				TurnBone(hd, AxisAngle(line, ang));
 			}
 		}
+		// (Noah, Dec 24, 17:06: "both are throwable weapons so they need throwing animations for first and third person same goes for the
+		// throwing animation for the spectral spear") the throws are real animations now (tools/throwcast.py, made on Skyrim's own skeletons;
+		// src/ThrowAnims.h): the whole upper body in third person, the arm in first, laid over whatever your legs are doing
+		struct Quat { float x, y, z, w; };
+		RE::NiMatrix3 QuatM(const Quat& q)
+		{
+			RE::NiMatrix3 m;
+			m.entry[0][0] = 1 - 2 * (q.y * q.y + q.z * q.z), m.entry[0][1] = 2 * (q.x * q.y - q.z * q.w), m.entry[0][2] = 2 * (q.x * q.z + q.y * q.w);
+			m.entry[1][0] = 2 * (q.x * q.y + q.z * q.w), m.entry[1][1] = 1 - 2 * (q.x * q.x + q.z * q.z), m.entry[1][2] = 2 * (q.y * q.z - q.x * q.w);
+			m.entry[2][0] = 2 * (q.x * q.z - q.y * q.w), m.entry[2][1] = 2 * (q.y * q.z + q.x * q.w), m.entry[2][2] = 1 - 2 * (q.x * q.x + q.y * q.y);
+			return m;
+		}
+		Quat MatQ(const RE::NiMatrix3& m)
+		{
+			const auto& e = m.entry;
+			const float tr = e[0][0] + e[1][1] + e[2][2];
+			Quat q{};
+			if (tr > 0) { const float s = std::sqrt(tr + 1.0f) * 2; q = { (e[2][1] - e[1][2]) / s, (e[0][2] - e[2][0]) / s, (e[1][0] - e[0][1]) / s, 0.25f * s }; }
+			else if (e[0][0] > e[1][1] && e[0][0] > e[2][2]) { const float s = std::sqrt(std::max(1e-6f, 1.0f + e[0][0] - e[1][1] - e[2][2])) * 2; q = { 0.25f * s, (e[0][1] + e[1][0]) / s, (e[0][2] + e[2][0]) / s, (e[2][1] - e[1][2]) / s }; }
+			else if (e[1][1] > e[2][2]) { const float s = std::sqrt(std::max(1e-6f, 1.0f + e[1][1] - e[0][0] - e[2][2])) * 2; q = { (e[0][1] + e[1][0]) / s, 0.25f * s, (e[1][2] + e[2][1]) / s, (e[0][2] - e[2][0]) / s }; }
+			else { const float s = std::sqrt(std::max(1e-6f, 1.0f + e[2][2] - e[0][0] - e[1][1])) * 2; q = { (e[0][2] + e[2][0]) / s, (e[1][2] + e[2][1]) / s, 0.25f * s, (e[1][0] - e[0][1]) / s }; }
+			return q;
+		}
+		Quat Blend(const Quat& a, Quat b, float k)
+		{
+			if (a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w < 0) b = { -b.x, -b.y, -b.z, -b.w };
+			Quat q{ a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k, a.w + (b.w - a.w) * k };
+			const float n = std::sqrt(q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w);
+			return n > 1e-6f ? Quat{ q.x / n, q.y / n, q.z / n, q.w / n } : a;
+		}
+		void KeepBone(RE::NiAVObject* a_bone) { if (!g_keptFrame.contains(a_bone)) g_keptFrame[a_bone] = { a_bone->name.c_str(), g_turnFirst, a_bone->local.rotate, {}, a_bone->local.translate }; }
+		void PoseClip(RE::PlayerCharacter* a_player, RE::NiAVObject* a_root, bool a_first, int a_kind, float a_t, bool a_left)
+		{
+			const auto& c = throwanim::kClips[std::clamp(a_kind, 0, 3)];
+			const int H = a_left ? 1 : 0;
+			const float fr = std::clamp(a_t * 30.0f, 0.0f, static_cast<float>(c.frames - 1));
+			const int i = std::min(static_cast<int>(fr), c.frames - 2);
+			const float k = fr - i, w = c.on[i] + (c.on[i + 1] - c.on[i]) * k, open = c.open[i] + (c.open[i + 1] - c.open[i]) * k;
+			if (w <= 0.002f) return;
+			auto quat = [&](const std::int16_t* d, int row, int cols, int col) {
+				const auto at = [&](int r) { const auto* p = d + (r * cols + col) * 4; return Quat{ p[0] / 32767.0f, p[1] / 32767.0f, p[2] / 32767.0f, p[3] / 32767.0f }; };
+				return Blend(at(row), at(row + 1), k);
+			};
+			// your own frame: right, ahead, up - or the view's
+			const float yaw = a_player->data.angle.z, pitch = std::clamp(a_player->data.angle.x, -1.0f, 1.0f);
+			RE::NiPoint3 r{ std::cos(yaw), -std::sin(yaw), 0 }, f{ std::sin(yaw), std::cos(yaw), 0 }, u{ 0, 0, 1 }, eye{};
+			auto* cam = RE::PlayerCamera::GetSingleton();
+			if (a_first) {
+				if (!cam || !cam->cameraRoot) return;
+				const auto& e = cam->cameraRoot->world.rotate.entry;
+				r = { e[0][0], e[1][0], e[2][0] }, f = { e[0][1], e[1][1], e[2][1] }, u = { e[0][2], e[1][2], e[2][2] }, eye = cam->cameraRoot->world.translate;
+				if (r.Length() < 0.5f || f.Length() < 0.5f || u.Length() < 0.5f) return;
+			}
+			RE::NiMatrix3 F;
+			F.entry[0][0] = r.x, F.entry[1][0] = r.y, F.entry[2][0] = r.z, F.entry[0][1] = f.x, F.entry[1][1] = f.y, F.entry[2][1] = f.z, F.entry[0][2] = u.x, F.entry[1][2] = u.y, F.entry[2][2] = u.z;
+			const RE::NiMatrix3 tilt = AxisAngle(r, -pitch * 0.55f);   // (third person: the arms and the chest go with your aim)
+			const bool sneak = a_player->IsSneaking();
+			RE::NiUpdateData ud;
+			ud.time = 0.0f;
+			const int n = a_first ? 3 : 11;
+			const auto* const* names = a_first ? (a_left ? throwanim::kBones1L : throwanim::kBones1R) : (a_left ? throwanim::kBones3L : throwanim::kBones3R);
+			const auto* data = a_first ? c.r1[H] : c.r3[H];
+			for (int b = 0; b < n; ++b) {
+				auto* bone = a_root->GetObjectByName(names[b]);
+				if (!bone || !bone->parent) continue;
+				const bool body = !a_first && b < 5;
+				const float wb = body && sneak ? w * 0.35f : w;   // (crouched, the back keeps most of its own bend)
+				KeepBone(bone);
+				if (a_first && b == 0) {   // (what the arm lacks the shoulder gives, as in the animation)
+					const auto* P = c.p1[H];
+					const RE::NiPoint3 p{ P[i * 3] + (P[i * 3 + 3] - P[i * 3]) * k, P[i * 3 + 1] + (P[i * 3 + 4] - P[i * 3 + 1]) * k, P[i * 3 + 2] + (P[i * 3 + 5] - P[i * 3 + 2]) * k };
+					const RE::NiPoint3 want = eye + F * p;
+					const auto& pw = bone->parent->world;
+					const float sc = pw.scale > 1e-4f ? pw.scale : 1.0f;
+					const RE::NiPoint3 loc = pw.rotate.Transpose() * (want - pw.translate) * (1.0f / sc);
+					if (loc.GetDistance(bone->local.translate) < 60.0f) g_keptFrame[bone].moved = true, bone->local.translate = bone->local.translate + (loc - bone->local.translate) * w;
+				}
+				RE::NiMatrix3 W = F * QuatM(quat(data, i, n, b));
+				if (!a_first && b >= 2) W = tilt * W;
+				bone->local.rotate = QuatM(Blend(MatQ(bone->local.rotate), MatQ(bone->parent->world.rotate.Transpose() * W), wb));
+				bone->UpdateDownwardPass(ud, 0);
+			}
+			// the weapon turned in the hand (the spear spun over to its overhand hold), and the fingers letting go
+			if (auto* wn = a_root->GetObjectByName(a_left ? "SHIELD" : "WEAPON")) {
+				KeepBone(wn);
+				wn->local.rotate = QuatM(Blend({ 0, 0, 0, 1 }, quat(a_first ? c.w1[H] : c.w3[H], i, 1, 0), w)) * wn->local.rotate;
+				wn->UpdateDownwardPass(ud, 0);
+			}
+			if (open * w > 0.01f) for (const auto& fg : throwanim::kFingers) {
+				auto* b = a_root->GetObjectByName(a_left ? fg.left : fg.right);
+				if (!b) continue;
+				KeepBone(b);
+				b->local.rotate = QuatM(Blend(MatQ(b->local.rotate), { fg.open[0], fg.open[1], fg.open[2], fg.open[3] }, open * w));
+				b->UpdateDownwardPass(ud, 0);
+			}
+		}
 		void PoseThrow(RE::PlayerCharacter* a_player)
 		{
 			if (!g_throw.on) return;
@@ -1995,6 +2093,14 @@ namespace coa
 			auto* root = a_player->Get3D(first);
 			if (!root) return;
 			g_turnFirst = first;
+			if (g_throw.clip >= 0) {
+				PoseClip(a_player, root, first, g_throw.clip, g_throw.t, g_throw.left);
+				if (g_throw.clip != throwanim::kCatch) for (const bool p1 : { false, true }) {   // (out of the hand from the release until it is back, or the next is in it)
+					auto* rt = a_player->Get3D(p1);
+					if (auto* node = rt ? rt->GetObjectByName(g_throw.left ? "SHIELD" : "WEAPON") : nullptr) node->SetAppCulled(g_throw.released && g_throw.t < throwanim::kClips[g_throw.clip].len);
+				}
+				return;
+			}
 			if (g_throw.over) { PoseJavelin(a_player, root, first); return; }
 			const ThrowKeys k = ThrowAt(g_throw.t);
 			const float yaw = a_player->data.angle.z;
@@ -2234,6 +2340,11 @@ namespace coa
 		{
 			if (!g_throw.on) return;
 			g_throw.t += a_delta;
+			if (g_throw.clip == throwanim::kCatch) {   // (the spear caught: nothing to let go of; put away, it is over)
+				auto* pl = RE::PlayerCharacter::GetSingleton();
+				if (!pl || !pl->AsActorState()->IsWeaponDrawn() || !Classes::JavelinInHand(g_throw.left) || g_throw.t >= throwanim::kClips[throwanim::kCatch].len) g_throw = {};
+				return;
+			}
 			if (g_throw.over) {   // (the javelin: held drawn back while it charges; its own sounds are its thrower's)
 				// (Noah, Dec 15: put away mid-charge, the javelin vanished and every weapon after "started spazzing out ... it looks like there
 				// are afterimages and it stayed broken for all weapons") the charge left on forever posed the arm on whatever was held next: a
@@ -2259,9 +2370,13 @@ namespace coa
 			}
 			// (Noah: "the throwing sound also sounds like a blade cutting through the air like a dagger. make the throw sound a cork
 			// popping") the cork pulled as the flask is drawn back - no blade's whoosh
-			if (!g_throw.clinked) {
+			if (!g_throw.clinked && g_throw.clip < 0) {
 				g_throw.clinked = true;
 				if (auto* pl = RE::PlayerCharacter::GetSingleton()) Audio::At(gen::Sound::alch_corkpop, pl, 0.9f);
+			}
+			if (g_throw.clip >= 0 && !g_throw.whooshed && g_throw.t >= kThrowRelease - 0.10f) {   // (the arm through the air)
+				g_throw.whooshed = true;
+				if (auto* pl = RE::PlayerCharacter::GetSingleton()) Audio::At(gen::Sound::sx_javelin_throw, pl, 0.8f);
 			}
 			if (!g_throw.released && g_throw.t >= kThrowRelease) {
 				g_throw.released = true;
@@ -2276,18 +2391,30 @@ namespace coa
 				g_throw = {};
 			}
 		}
-		void StartThrowImpl(bool a_left, std::function<void()> a_release)
+		void StartThrowImpl(bool a_left, std::function<void()> a_release, int a_clip = -1)
 		{
 			if (g_throw.on) return;
+			g_throw = {};
+			g_throw.clip = a_clip;
 			g_throw.on = true, g_throw.left = a_left, g_throw.released = false, g_throw.t = 0, g_throw.release = std::move(a_release);
 		}
 		bool ThrowingImpl() { return g_throw.on; }
 		void FlaskCurlImpl(float a_k, float a_along, float a_pad, float a_side) { g_curlK = a_k, g_palmAlong = a_along, g_palmPad = a_pad, g_palmSide = a_side; logger::info("dev: flaskcurl {:.2f} along {:.2f} pad {:.2f} side {:.2f}", a_k, a_along, a_pad, a_side); }
 		void JavelinDrawImpl(bool a_left)
 		{
-			if (g_throw.on) return;
+			if (g_throw.on && !(g_throw.clip == throwanim::kCatch && g_throw.t > 0.20f)) return;   // (just caught: it may be drawn back again at once)
 			g_throw = {};
+			g_throw.clip = throwanim::kSpear;
 			g_throw.on = true, g_throw.left = a_left, g_throw.over = true, g_throw.hold = true, g_throw.clinked = true;
+		}
+		// the spear coming home: the arm goes up to meet it a_ahead seconds before it lands in the hand
+		void JavelinCatchImpl(bool a_left, float a_ahead)
+		{
+			if (g_throw.on) return;
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			if (!p || !p->AsActorState()->IsWeaponDrawn()) return;
+			g_throw = {};
+			g_throw.on = true, g_throw.left = a_left, g_throw.clip = throwanim::kCatch, g_throw.t = std::max(0.0f, 0.15f - a_ahead);
 		}
 		void JavelinLooseImpl(std::function<void()> a_release)
 		{
@@ -3865,6 +3992,8 @@ namespace coa
 		void  DevJavAxis(int a_k) { g_javAxis = std::clamp(a_k, 0, 5); logger::info("dev: the javelin's point is its node's axis {}", g_javAxis); }
 		void  DevMagOff(bool a_on, float a_x, float a_y, float a_z) { g_magOn = a_on, g_magOff = { a_x, a_y, a_z }; logger::info("dev: magic node offset {} ({:.1f},{:.1f},{:.1f}) in the hand's frame", a_on ? "on" : "off", a_x, a_y, a_z); }
 		void  StartThrow(bool a_left, std::function<void()> a_release) { StartThrowImpl(a_left, std::move(a_release)); }
+		void  ThrowClip(bool a_left, int a_clip, std::function<void()> a_release) { StartThrowImpl(a_left, std::move(a_release), a_clip); }
+		void  JavelinCatch(bool a_left, float a_ahead) { JavelinCatchImpl(a_left, a_ahead); }
 		void  JavelinDraw(bool a_left) { JavelinDrawImpl(a_left); }
 		void  JavelinLoose(std::function<void()> a_release) { JavelinLooseImpl(std::move(a_release)); }
 		bool  Throwing() { return ThrowingImpl(); }
@@ -3872,7 +4001,7 @@ namespace coa
 		// (Noah: the Alchemist's flasks "explode right in front of my face - there's no travel, it doesn't arc") a thrown
 		// flask is flown here: its model hung in the scene, carried along its arc under gravity, tumbling; it comes down on
 		// the first body or wall or ground its path crosses, and its burst is called there
-		struct Lobbed { Spellcraft::Fx fx; RE::ObjectRefHandle ref; RE::NiPoint3 p, v; float t = 0, spin = 12.0f, scale = 1.0f; std::function<void(const RE::NiPoint3&)> land; bool done = false; bool meteor = false; RE::NiPoint3 target; RE::NiMatrix3 turn; std::vector<std::pair<RE::ObjectRefHandle, FxPart>> trail; RE::ActorHandle chase; float grav = 900.0f; float hold = 0; bool held = false; RE::ActorHandle home; RE::NiPoint3 start; float maxDist = 0; std::function<void(const RE::NiPoint3&)> onFar; std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, float)> wake; };
+		struct Lobbed { Spellcraft::Fx fx; RE::ObjectRefHandle ref; RE::NiPoint3 p, v; bool flat = false; float t = 0, spin = 12.0f, scale = 1.0f; std::function<void(const RE::NiPoint3&)> land; bool done = false; bool meteor = false; RE::NiPoint3 target; RE::NiMatrix3 turn; std::vector<std::pair<RE::ObjectRefHandle, FxPart>> trail; RE::ActorHandle chase; float grav = 900.0f; float hold = 0; bool held = false; RE::ActorHandle home; RE::NiPoint3 start; float maxDist = 0; std::function<void(const RE::NiPoint3&)> onFar; std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, float)> wake; };
 		std::vector<Lobbed> g_lobs;
 		void TickLobs(float a_delta)
 		{
@@ -3982,7 +4111,7 @@ namespace coa
 				}
 				if (auto r = l.ref.get()) {
 					RE::NiMatrix3 tumble;
-					tumble.SetEulerAnglesXYZ(l.t * l.spin, 0.0f, 0.0f);
+					tumble.SetEulerAnglesXYZ(l.flat ? 0.0f : l.t * l.spin, 0.0f, l.flat ? l.t * l.spin : 0.0f);
 					r->SetPosition(l.p);
 					if (auto* o = r->Get3D()) {
 						// (Noah: "visible but only at halfway flights as it fades in") drawn whole from the hand: no fade-in
@@ -3997,7 +4126,7 @@ namespace coa
 					}
 				} else if (l.fx.obj) {
 					RE::NiMatrix3 tumble;
-					tumble.SetEulerAnglesXYZ(l.t * l.spin, 0.0f, 0.0f);
+					tumble.SetEulerAnglesXYZ(l.flat ? 0.0f : l.t * l.spin, 0.0f, l.flat ? l.t * l.spin : 0.0f);
 					l.fx.Place(l.p, Spellcraft::Facing(l.v) * tumble, l.scale);
 				}
 			}
@@ -4035,6 +4164,7 @@ namespace coa
 			g_lobs.push_back(std::move(l));
 		}
 		void LobChaseLast(RE::Actor* a_target) { if (a_target && !g_lobs.empty()) g_lobs.back().chase = a_target->GetHandle(); }
+		void LobFlatLast() { if (!g_lobs.empty()) g_lobs.back().flat = true; }   // (spinning flat, as a thing slung sidearm)
 		void LobHomeLast(RE::Actor* a_to) { if (a_to && !g_lobs.empty()) g_lobs.back().home = a_to->GetHandle(), g_lobs.back().grav = 0.0f; }
 		void LobTrailLast(std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, float)> a_fn) { if (!g_lobs.empty()) g_lobs.back().wake = std::move(a_fn); }
 		void LobReachLast(float a_units, std::function<void(const RE::NiPoint3&)> a_far) { if (!g_lobs.empty()) g_lobs.back().maxDist = a_units, g_lobs.back().onFar = std::move(a_far); }

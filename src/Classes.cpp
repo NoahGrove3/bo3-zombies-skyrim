@@ -1723,8 +1723,13 @@ namespace coa::Classes
 			// it cuts every one of the dead it passes through - each once, a third of a zombie's health and more with the charge
 			auto cut = std::make_shared<std::unordered_set<RE::FormID>>();
 			const float share = (0.3f + 0.3f * std::clamp(g_jav.power, 0.0f, 1.0f)) * JavTop();
-			Gun::LobTrailLast([cut, share](const RE::NiPoint3& at, const RE::NiPoint3& v, float dt) {
+			auto met = std::make_shared<bool>(false);
+			Gun::LobTrailLast([cut, share, met](const RE::NiPoint3& at, const RE::NiPoint3& v, float dt) {
 				WeaponFx::Wake(at, v, dt);
+				if (auto* me = RE::PlayerCharacter::GetSingleton(); me && !*met) {   // (Dec 24: the arm goes up and catches it)
+					const float left = std::max(0.0f, at.GetDistance(JavHand(me, g_jav.left)) - 60.0f) / std::max(400.0f, v.Length());
+					if (left < 0.15f) *met = true, Gun::JavelinCatch(g_jav.left, left);
+				}
 				for (auto* f : NearFoes(at, 110.0f, 12)) {
 					if (!f || f->IsDead() || !cut->insert(f->GetFormID()).second) continue;
 					g_lastHit[f->GetFormID()] = Javelin() ? Javelin()->GetFormID() : 0;
@@ -3650,7 +3655,6 @@ namespace coa::Classes
 		a_w->SetModel(a_model);
 		// (Noah: "The scythes still don't have an inventory model") the item menu shows a weapon by its first-person model: the
 		// same model's own STAT (sheets: 1st_scythe_*), never none
-		a_w->firstPersonModelObject = nullptr;
 		for (const auto& [m, id] : gen::kScytheFirst) {
 			if (_stricmp(std::string(m).c_str(), a_model) == 0) {
 				if (auto* st = Forms::Ours(id) ? Forms::Ours(id)->As<RE::TESObjectSTAT>() : nullptr) a_w->firstPersonModelObject = st;
