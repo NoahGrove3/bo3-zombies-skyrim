@@ -178,7 +178,7 @@
       "effect": "flask_radius",
       "value": 1.25,
       "potionModel": "Clutter\\Potions\\MeadHonningBrew01.nif",
-      "description": "Acid Ball and Acid Shockwave reach 25% wider: 6.25 m instead of 5.",
+      "description": "Acid Ball, Acid Shockwave and every poison's heavy reach 25% wider.",
       "color": "7CFF3C",
       "verify": []
     },

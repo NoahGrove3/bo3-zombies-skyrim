@@ -306,6 +306,8 @@ void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src)
 	(void)pw;
 }
 
+#include "CoatMoves.inl"
+
 // ---- a swing (hit or miss): the Alchemist's sweep, and each class's Heavy
 void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 {
@@ -327,6 +329,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		const auto now = std::chrono::steady_clock::now();
 		if (now - last < std::chrono::milliseconds(2000)) return;
 		last = now;
+		if (const int k = CoatNow(); k >= 0) { CoatLight(k, g_coat.t, pw, me); return; }   // (Dec 24: a poison on the blade has its own)
 		Gun::SlashSpec sl;
 		sl.model = "CurseOfAlduin\\fx\\acid_ball.nif";   // (Dec 23, approved: src/AcidFx.inl)
 		sl.speed = 1250.0f;
@@ -366,6 +369,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		const auto now = std::chrono::steady_clock::now();
 		if (now - last < std::chrono::milliseconds(5000)) return;
 		last = now;
+		if (const int k = CoatNow(); k >= 0) { Tasks::Later(0.10f, [k, ct = g_coat.t, pw, me] { CoatHeavy(k, ct, pw, me); }); return; }
 		// (Dec 23, approved: src/AcidFx.inl) a knee-high wave of it rolls out to 5 m; each of the dead is struck as it reaches them
 		const float share = 0.5f * pw;
 		Tasks::Later(0.10f, [me, t, share] {

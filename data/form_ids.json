@@ -3158,6 +3158,25 @@
   "SNDR:sx_td_slam": "0x7c9",
   "SNDR:sx_td_wave": "0x7ca",
   "SNDR:altar_surge": "0x7cb",
-  "STAT:inv_loreshard": "0x7cc"
+  "STAT:inv_loreshard": "0x7cc",
+  "SNDR:sx_pz_crescent": "0x7cd",
+  "SNDR:sx_pz_blood_hit": "0x7ce",
+  "SNDR:sx_pz_veins": "0x7cf",
+  "SNDR:sx_pz_vein_burst": "0x7d0",
+  "SNDR:sx_pz_flies": "0x7d1",
+  "SNDR:sx_pz_rot": "0x7d2",
+  "SNDR:sx_pz_rot_loop": "0x7d3",
+  "SNDR:sx_pz_rot_pop": "0x7d4",
+  "SNDR:sx_pz_oil": "0x7d5",
+  "SNDR:sx_pz_ring": "0x7d6",
+  "SNDR:sx_pz_lash": "0x7d7",
+  "SNDR:sx_pz_feast": "0x7d8",
+  "SNDR:sx_pz_stinger": "0x7d9",
+  "SNDR:sx_pz_seize": "0x7da",
+  "SNDR:sx_pz_lockdown": "0x7db",
+  "SNDR:sx_pz_spore_cast": "0x7dc",
+  "SNDR:sx_pz_spore": "0x7dd",
+  "SNDR:sx_pz_riot": "0x7de",
+  "SNDR:sx_pz_riot_pop": "0x7df"
  }
 }

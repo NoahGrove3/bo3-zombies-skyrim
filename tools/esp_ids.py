@@ -49,17 +49,17 @@ PRIEST_FIRST = {}   # (a first-person model of its own)
 # (Noah, Dec 18, 18:20-18:50: the Alchemist "a melee support class ... like a rogue" - the six spells' places, slot for slot (keys, form ids,
 # the saves' places and the cities that open them kept), are now six blade poisons cast onto the sickle; src/AlchSpells.inl CoatSickle)
 ALCH_SPELLS = [
-    ('nightshade', 'Bleed', 'Coat your sickle in a bleeding poison for 60 s (replaces its acid). Each blow bleeds them: 7% of one of the dead a second for 5 s. Legendary: a bleeding one that dies sprays blood that bleeds those near.', 1, 30, 'blood',
+    ('nightshade', 'Bleed', 'Coat your sickle for 60 s in place of its acid. Each blow bleeds them: 7% of one of the dead a second for 5 s. Light: Blood Crescent. Heavy: Open Veins. Legendary: a bleeding one that dies sprays blood that bleeds those near.', 1, 30, 'blood',
      'magic\\illusionmassredhandeffects.nif', '', -1),
-    ('firesalts', 'Weakness', 'Coat your sickle in a weakening poison for 60 s (replaces its acid). Weakened: they take 35% more damage for 5 s. Legendary: blows on the weakened land as crits (half again as hard).', 1, 30, 'poison',
+    ('firesalts', 'Weakness', 'Coat your sickle for 60 s in place of its acid. Weakened: they take 35% more damage for 5 s. Light: Blight Flies. Heavy: Rot Cloud. Legendary: blows on the weakened land as crits (half again as hard).', 1, 30, 'poison',
      'magic\\absorbgreenhandfx01.nif', '', 2),
-    ('frostsalts', 'Fire Oil', 'Coat your sickle in fire oil for 60 s (replaces its acid). Each blow sets them alight: burning for 4 s. Legendary: a blow leaves a burning patch at their feet for 3 s.', 1, 30, 'fire',
+    ('frostsalts', 'Fire Oil', 'Coat your sickle for 60 s in place of its acid. Each blow sets them alight: burning for 4 s. Light: Oil Splash. Heavy: Ring of Fire. Legendary: a blow leaves a burning patch at their feet for 3 s.', 1, 30, 'fire',
      'magic\\fireball01handeffects.nif', '', 4),
-    ('voidsalts', 'Drain', 'Coat your sickle in a draining poison for 60 s (replaces its acid). Each blow drains them and heals you 2% of your health. Legendary: healing past full becomes a ward for 5 s.', 1, 30, 'blood',
+    ('voidsalts', 'Drain', 'Coat your sickle for 60 s in place of its acid. Each blow drains them and heals you 2% of your health. Light: Leech Lash. Heavy: Blood Feast. Legendary: healing past full becomes a ward for 5 s.', 1, 30, 'blood',
      'magic\\absorbredhandfx01.nif', '', 6),
-    ('deathbell', 'Paralysis', 'Coat your sickle in a paralysing poison for 60 s (replaces its acid). A blow paralyses them for 1.5 s (once every 6 s each). Legendary: those near the struck are paralysed too.', 1, 30, 'frost',
+    ('deathbell', 'Paralysis', 'Coat your sickle for 60 s in place of its acid. A blow paralyses them for 1.5 s (once every 6 s each). Light: Stinger. Heavy: Lockdown. Legendary: those near the struck are paralysed too.', 1, 30, 'frost',
      'magic\\paralyzefxhand01.nif', '', 8),
-    ('vampiredust', 'Frenzy', 'Coat your sickle in a frenzy poison for 60 s (replaces its acid). A blow sends them into a frenzy for 6 s, attacking their own (once every 6 s each). Legendary: the frenzied explode when killed.', 1, 30, 'corrosion',
+    ('vampiredust', 'Frenzy', 'Coat your sickle for 60 s in place of its acid. A blow sends them into a frenzy for 6 s, attacking their own (once every 6 s each). Light: Mad Spore. Heavy: Riot. Legendary: the frenzied explode when killed.', 1, 30, 'corrosion',
      'magic\\illusionnegfxhand01.nif', '', 9),
 ]
 

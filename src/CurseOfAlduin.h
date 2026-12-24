@@ -1182,6 +1182,36 @@ namespace coa
 		void                  AcidBurst(const RE::NiPoint3& a_at, float a_k = 1.0f);
 		void                  AcidWave(const RE::NiPoint3& a_at, float a_k = 1.0f);
 		float                 AcidWaveReach(float a_far);   // seconds until the wave reaches one that far off
+		// (Dec 24, src/CoatFx.inl) the sickle's twelve poison abilities; the ..At functions: seconds until it reaches one that far off
+		float                 ClearAhead(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir, float a_len);   // how far before a wall
+		RE::NiPoint3          SickleTip();   // the sickle in your hand, where it shows
+		float                 CoatCrescentAt(float a_far);
+		void                  CoatCrescent(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir, float a_range);
+		void                  CoatBloodHit(RE::Actor* a_f);
+		float                 CoatVeinsAt(float a_far);
+		void                  CoatVeins(const RE::NiPoint3& a_at, float a_k);
+		void                  CoatVeinBurst(RE::Actor* a_f);
+		float                 CoatFliesAt(int a_i);
+		void                  CoatFlies(const RE::NiPoint3& a_from, const std::vector<RE::Actor*>& a_foes);
+		void                  CoatRotHit(RE::Actor* a_f);
+		void                  CoatRot(const RE::NiPoint3& a_at, float a_k, float a_secs);
+		float                 CoatOilAt(float a_far);
+		void                  CoatOil(const RE::NiPoint3& a_from, const RE::NiPoint3& a_foot, const RE::NiPoint3& a_dir, float a_len, float a_secs);
+		float                 CoatRingAt(float a_far);
+		void                  CoatRing(const RE::NiPoint3& a_at, float a_k, float a_secs);
+		float                 CoatLashAt(int a_i);
+		void                  CoatLash(std::function<RE::NiPoint3()> a_hand, const std::vector<RE::Actor*>& a_foes);
+		float                 CoatFeastArrive();
+		void                  CoatFeast(const RE::NiPoint3& a_at, float a_k, const std::vector<RE::Actor*>& a_foes);
+		void                  CoatStinger(const RE::NiPoint3& a_from, RE::Actor* a_foe, const RE::NiPoint3& a_to, float a_secs, std::function<void()> a_hit);
+		void                  CoatSeize(RE::Actor* a_f, float a_secs, float a_delay);
+		float                 CoatLockAt(float a_far);
+		void                  CoatLockdown(const RE::NiPoint3& a_at, float a_k, float a_secs);
+		void                  CoatSpore(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, std::function<void(const RE::NiPoint3&)> a_burst);
+		void                  CoatMad(RE::Actor* a_f, float a_secs);
+		float                 CoatRiotAt(float a_far);
+		void                  CoatRiot(const RE::NiPoint3& a_at, float a_k, float a_secs);
+		void                  CoatRiotBurst(RE::Actor* a_f);
 		void                  SoulFall(const RE::NiPoint3& a_at, float a_secs);    // (elites and bosses arrive) a red falling star from the sky, landing in a_secs
 		void                  LightningArc(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_delay);  // a bolt of lightning between two points  // a meteor of ours (tools/meteorfx.py) falling from high above onto a point
 		void                  PurpleFire(const RE::NiPoint3& a_at, float a_scale, float a_delay, float a_life);

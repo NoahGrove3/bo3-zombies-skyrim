@@ -164,7 +164,7 @@ namespace
 	std::vector<std::unique_ptr<Show>> g_shows;
 	void Begin(float a_t0, std::vector<Piece> a_p, std::function<bool(Show&, float)> a_run)
 	{
-		if (g_shows.size() > 24) return;   // (the altar's surge alone is nine)
+		if (g_shows.size() > 72) return;   // (Dec 24: a poison burst on a whole crowd; the altar's surge alone is nine)
 		auto s = std::make_unique<Show>();
 		s->t = a_t0, s->p = std::move(a_p), s->run = std::move(a_run);
 		g_shows.push_back(std::move(s));

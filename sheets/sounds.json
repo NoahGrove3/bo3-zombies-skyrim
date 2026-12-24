@@ -18620,6 +18620,348 @@
    "atten": 0,
    "loop": false,
    "use": "(Dec 24) the cursed altar at rest: the surge round its stones into the heart"
+  },
+  {
+   "id": "sx_pz_crescent",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_crescent",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_crescent.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_crescent.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: Blood Crescent off the blade"
+  },
+  {
+   "id": "sx_pz_blood_hit",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_blood_hit",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_blood_hit.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_blood_hit.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: blood struck"
+  },
+  {
+   "id": "sx_pz_veins",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_veins",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_veins.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_veins.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: Open Veins"
+  },
+  {
+   "id": "sx_pz_vein_burst",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_vein_burst",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_vein_burst.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_vein_burst.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: a bleeding one bursts"
+  },
+  {
+   "id": "sx_pz_flies",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_flies",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_flies.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_flies.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: Blight Flies"
+  },
+  {
+   "id": "sx_pz_rot",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_rot",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_rot.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_rot.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: Rot Cloud breaks out"
+  },
+  {
+   "id": "sx_pz_rot_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_rot_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_rot_loop.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_rot_loop.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: Rot Cloud bubbling"
+  },
+  {
+   "id": "sx_pz_rot_pop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_rot_pop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_rot_pop.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_rot_pop.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: a blister bursts"
+  },
+  {
+   "id": "sx_pz_oil",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_oil",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_oil.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_oil.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: Oil Splash"
+  },
+  {
+   "id": "sx_pz_ring",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_ring",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_ring.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_ring.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: Ring of Fire"
+  },
+  {
+   "id": "sx_pz_lash",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_lash",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_lash.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_lash.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: Leech Lash"
+  },
+  {
+   "id": "sx_pz_feast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_feast",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_feast.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_feast.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: Blood Feast"
+  },
+  {
+   "id": "sx_pz_stinger",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_stinger",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_stinger.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_stinger.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: Stinger"
+  },
+  {
+   "id": "sx_pz_seize",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_seize",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_seize.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_seize.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: one seized"
+  },
+  {
+   "id": "sx_pz_lockdown",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_lockdown",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_lockdown.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_lockdown.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: Lockdown"
+  },
+  {
+   "id": "sx_pz_spore_cast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_spore_cast",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_spore_cast.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_spore_cast.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: Mad Spore thrown"
+  },
+  {
+   "id": "sx_pz_spore",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_spore",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_spore.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_spore.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: Mad Spore bursts"
+  },
+  {
+   "id": "sx_pz_riot",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_riot",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_riot.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_riot.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: Riot"
+  },
+  {
+   "id": "sx_pz_riot_pop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_pz_riot_pop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_riot_pop.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\29_Dec24\\pz_riot_pop.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the sickle's poisons: the maddened burst"
   }
  ]
 }
