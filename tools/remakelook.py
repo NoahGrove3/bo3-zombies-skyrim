@@ -146,6 +146,13 @@ def build(s):
     e = shell(f'{b}_edge_et3', f"tex={wt} color={f2(q['edge'])},1 scale=1.7 blend=add single=0 pulse=3.6,0.75,1.25", (de[F] < .7).any(1), np.exp(-np.maximum(de, 0) / .16) * (de < .7), .010) if (de < 1).any() and not q.get('wonder') else 0
     for nm, src, o, uv2 in q.get('more', ()):
         ms = s.sheet(s.extra[src]); f2_ = cv2.dilate(ms, el(21)); al = ms[px(UV)] if uv2 else np.ones(len(V)); o = dict(o); t_ = o.pop('tex', None); t_ = ML.dds(ML.star_tile(), TEX / 'javelin_stars.dds') if t_ == '@stars' else t_ or NL.dds(ms, TEX / f'{s.key}_{src}.dds'); pal = f' palette={NL.grad_soul()}' if o.pop('palette', None) else ''; c_ = o.pop('color'); shell(f'{b}_{nm}', f"tex={t_}{pal} color={f2(c_)},1 blend=add single=0 " + ' '.join(f'{k}={v}' for k, v in o.items()), (f2_[px(UV)][F] > .04).any(1), al, .014 if uv2 else .009, uv2)
+    for x_, y_, z_, r_ in q.get('eyes', ()):
+        for sg in (1, -1):
+            L.append(f"shape {b}_eye{len(L)} tex={wt} color={f2(q['edge'])},1 scale=1.5 blend=add single=0 pulse=2.80,0.45,1.25"); n1, n2 = 12, 8
+            for i in range(n2 + 1):
+                for j in range(n1 + 1): th, ph = math.pi * i / n2, 2 * math.pi * j / n1; n_ = (math.sin(th) * math.cos(ph), math.cos(th), math.sin(th) * math.sin(ph)); L.append('v %.4f %.4f %.4f %.5f %.5f 1 1 1 1' % (x_ + r_ * n_[0], y_ + r_ * 1.35 * n_[1], (z_ + r_ * n_[2]) * sg, j / n1, i / n2)); L.append('n %.4f %.4f %.4f' % (n_[0], n_[1], n_[2] * sg))
+            for i in range(n2):
+                for j in range(n1): a_ = i * (n1 + 1) + j; c_ = a_ + n1 + 1; L.extend(('t %d %d %d' % t_) if sg > 0 else ('t %d %d %d' % t_[::-1]) for t_ in ((a_, a_ + 1, c_), (a_ + 1, c_ + 1, c_)))
     if q.get('part'):
         lit_ = (lit[F] > .03).any(1); y_ = V[F][:, :, 1].mean(1)
         for i in range(6): shell(f'{b}_charge{i}', f'tex={gt} color={f2(ML.CAST)},1 scale=0.0 blend=add single=0', lit_ & (y_ >= 2.6 + i * 5) & (y_ < 7.6 + i * 5), np.ones(len(V)), .018)

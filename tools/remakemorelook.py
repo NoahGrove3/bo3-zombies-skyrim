@@ -8,13 +8,13 @@ PLAIN = ('riverstone', 'wyrmtooth', 'bonereaper', 'giantclub')
 # colour, its mist, and where the light is: (what, box t0 v0 t1 v1, strength): lip = strokes with pale lips; cut = dark strokes; hue = what the picture drew lit; gem = a stone, lit from inside
 BL, IC, GR, VI, RD, GO, EM, WD = (.30, .55, 1.0), (.50, .80, 1.0), (.30, 1.0, .40), (.56, .26, 1.0), (1.0, .16, .10), (1.0, .72, .28), (1.0, .34, .07), (.55, 1.0, .92)
 G = dict(
-    bane=(EM, (.40, .12, .04), [('rune', .30, .462, .60, .548, 1.0), ('lipthin', .02, .30, .62, .70, .95), ('gem', .655, .405, .682, .475, 1.0), ('gem', .655, .535, .682, .60, 1.0), ('gem', .925, .43, .975, .60, .85)]),
+    bane=(EM, (.40, .12, .04), [('rune', 0.2738, .462, 0.5476, .548, 1.0), ('lipthin', 0.0183, .30, 0.5476, .70, .95), ('gem', 0.9312, .43, 0.9769, .60, .85)]),
     glacier=(IC, (.14, .24, .34), [('rune', .17, .468, .612, .534, 1.0), ('gem', .95, .44, .998, .56, .9), ('eye', .67, .42, .735, .50, 1.0)]),
     stormblade=(BL, (.10, .20, .45), [('rune', .172, .402, .565, .452, 1.0), ('rune', .252, .5475, .565, .5985, 1.0), ('gem', .93, .43, .985, .57, 1.0), ('eye', .715, .50, .76, .60, 1.0)]),
     windcutter=(WD, (.16, .34, .30), [('rise', .265, .466, .67, .534, 1.0), ('wind', .08, .39, .63, .61, .42)]),
     sacrifice=(GR, (.12, .36, .10), [('rune', .118, .464, .49, .560, 1.0), ('gem', .925, .40, .985, .60, .9), ('eye', .59, .43, .645, .50, 1.0)]),
-    griefblade=(RD, (.40, .06, .04), [('rune', .19, .465, .59, .546, 1.0), ('eye', .67, .40, .745, .60, .9)]),
-    mistblade=(IC, (.20, .26, .32), [('rune', .262, .470, .592, .538, 1.0), ('eye', .68, .40, .73, .60, 1.0)]),
+    griefblade=(RD, (.40, .06, .04), [('rune', .19, .465, .59, .546, 1.0), ('eye', .678, .435, .714, .482, .9), ('eye', .676, .535, .714, .580, .9)]),
+    mistblade=(IC, (.20, .26, .32), [('rise', .262, .475, .592, .532, 1.0), ('eye', .675, .462, .73, .507, 1.0)]),
     whisperedge=(VI, (.22, .08, .36), [('hue', .0, 0, 1, 1, 1.2)]),
     fallenstar=((.86, .56, 1.0), (.30, .18, .40), [('hot', .0, 0, .72, 1, .9), ('hot', .93, .2, 1, .8, 1.0)]),
     pistonlance=(EM, (.36, .16, .05), [('amber', .47, .3, .90, .7, 1.1), ('amber', .05, .2, .2, .8, .8), ('amber', .92, .1, 1, .9, 1.0)]),
@@ -28,7 +28,7 @@ G = dict(
     bound=(VI, (.24, .08, .40), [('hue', 0, 0, 1, 1, 1.4)]),
     fetish=(VI, (.22, .08, .34), [('hue', .18, 0, .50, 1, .75), ('eye', .465, .48, .545, .62, 1.0)]),
     nightcaller=((.40, .62, 1.0), (.12, .18, .40), [('hue', 0, 0, 1, 1, 1.2)]),
-    wardshield=(GO, (.36, .24, .08), [('lip', .2, .2, .8, .8, 1.0)]),
+    wardshield=(GO, (.36, .24, .08), [('ward', .2, .15, .6, .85, 1.0)]),
 )
 
 
@@ -48,6 +48,8 @@ def light(s):
             P = g(s.L[q], .9); lo = min(P.shape); Q = cv2.medianBlur((cv2.resize(P, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA) * 255).astype(np.uint8), int(lo / 4 * .9) | 1).astype(np.float32) / 255; dv = P - cv2.resize(Q, P.shape[::-1]); mad = np.median(np.abs(dv)); e = np.where(dv > 0, dv, -dv * (1.35 if what == 'rune' else 0)); th = max(.035, 2.6 * mad); c = (e > th).astype(np.uint8); n, l, st, _ = cv2.connectedComponentsWithStats(c, 8); c = np.isin(l, [i for i in range(1, n) if st[i, 4] > 25]).astype(np.uint8); c = cv2.morphologyEx(c, cv2.MORPH_CLOSE, el(5)); n, l, st, _ = cv2.connectedComponentsWithStats(c, 8); wide = c.shape[1] > c.shape[0]
             def good(i): x, y, w_, h_, ar = st[i]; ac, al_ = (h_, w_) if wide else (w_, h_); edge = (y <= 1 or y + h_ >= c.shape[0] - 1) if wide else (x <= 1 or x + w_ >= c.shape[1] - 1); return ar > 200 and max(w_, h_) > .9 * lo and ar < .5 * w_ * h_ if what == 'vein' else ar > 90 and max(w_, h_) > .24 * lo and al_ < 3.4 * lo and not (edge and ac < .34 * lo)
             m = np.isin(l, [i for i in range(1, n) if good(i)]).astype(np.float32); m = g(m, .8) * (.30 + .70 * np.clip((e - .6 * th) / (1.2 * th), 0, 1))
+        elif what == 'ward':         # (the shield: its dragon, and the runes round it)
+            c0, r0 = a + .3985 * (b - a), .5 * H; yy, xx = np.mgrid[q[0].start:q[0].stop, q[1].start:q[1].stop].astype(np.float32); R_ = np.hypot(xx - c0, yy - r0); dr = np.clip((g(s.L, 2.2)[q] - .395) / .06, 0, 1) * (R_ < 222); k_ = cv2.morphologyEx((dr > .4).astype(np.uint8), cv2.MORPH_OPEN, el(9)); n, l, st, _ = cv2.connectedComponentsWithStats(k_, 8); k_ = cv2.dilate((l == 1 + np.argmax(st[1:, 4])).astype(np.uint8), el(9)); dr = dr * g(k_, 1) * .72; wr = np.clip((r[q] - bl[q] - 34) / 22, 0, 1) * (R_ > 286) * (R_ < 350) * (np.abs(xx - c0) > 48) * (np.abs(yy - r0) > 100); m = np.maximum(dr, wr)
         elif what == 'dark':         # (one rune cut dark, inside its own small window)
             P = g(s.L[q], 1.0); m = np.clip((np.percentile(P, 58) - P - .025) / .045, 0, 1); n, l, st, _ = cv2.connectedComponentsWithStats((m > .3).astype(np.uint8), 8); k_ = [i for i in range(1, n) if st[i, 4] > 60]; m = m * np.isin(l, k_); yy, xx = np.mgrid[-1:1:m.shape[0] * 1j, -1:1:m.shape[1] * 1j]; m = m * np.clip((1.05 - np.maximum(np.abs(xx), np.abs(yy))) / .15, 0, 1)
         elif what == 'cut': m = np.clip((B - .09) / .10, 0, 1); n, l, st, _ = cv2.connectedComponentsWithStats((m > .3).astype(np.uint8), 8); m = m * np.isin(l, [i for i in range(1, n) if st[i, 4] > 90 and max(st[i, 2], st[i, 3]) > 18 and st[i, 2] < 200])
@@ -65,15 +67,18 @@ def light(s):
     m = np.clip(RL.soft(out), 0, 1.0) * s.M; np.save(s.work / 'glow.npy', m.astype(np.float16)); cv2.imwrite(str(s.work / 'glow.jpg'), np.clip(s.U[:, :, ::-1] * .5 + m[..., None] * np.array(col[::-1]) * 255, 0, 255).astype(np.uint8)[::2, ::2]); return m
 
 
+import baneskull as BS
+EYES = dict(bane=[(sx * BS.place([BS.EYE])[0][0], BS.place([BS.EYE])[0][1], BS.place([BS.EYE])[0][2], .36) for sx in (1, -1)])     # (the skull's eyes: embers in its hollows, on both faces)
 def register(key):
     col, mist, _ = G[key]; L = RM.W[key]['y'][1] - RM.W[key]['y'][0]; f = L / 80; z = .8 + .2 * f
-    RL.LOOKS[key] = dict(out=RM.W[key]['nif'], base=key.capitalize(), col=col, edge=col, masks=lambda s: (light(s), np.zeros(s.M.shape, np.float32)), mist=mist, mistk=.5, wonder=True, clusters=5, kits=(('mist', 4 * f, 11 * f, (1.4, .4), (.85 * z, .25), (.9, .5), 1.4, .28, 1.0, None), ('mote', 22 * f, 70 * f, (1.3, .4), (.095 * z, .035), (1.3, .8), 2.0, 1.0, 1.6, None)))
+    RL.LOOKS[key] = dict(out=RM.W[key]['nif'], base=key.capitalize(), col=col, edge=col, masks=lambda s: (light(s), np.zeros(s.M.shape, np.float32)), mist=mist, mistk=.5, wonder=True, clusters=5, eyes=EYES.get(key, ()), kits=(('mist', 4 * f, 11 * f, (1.4, .4), (.85 * z, .25), (.9, .5), 1.4, .28, 1.0, None), ('mote', 22 * f, 70 * f, (1.3, .4), (.095 * z, .035), (1.3, .8), 2.0, 1.0, 1.6, None)))
 
 
 def build(key):
     s = Look(key)
     if key in PLAIN: shutil.copy(s.work / 'new.nif', s.work / 'game.nif'); print(key, 'plain'); return
     register(key); RL.build(s)
+    if key == 'wardshield': C.run(C.T / 'nifbend', s.work / 'game.nif', '0.012')      # (a heater shield's curve, its face bowed out)
 
 
 if __name__ == '__main__':

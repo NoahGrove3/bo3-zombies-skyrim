@@ -23,10 +23,13 @@ class Weapon:
     def __init__(s, key):
         s.key = key; w = R / key; z = np.load(w / 'piece.npz'); V, N, F, UV = z['V'], z['N'], z['F'], z['UV']; n = len(V); s.L = np.ptp(V[:, 1]); s.y1, s.y0 = V[:, 1].max(), V[:, 1].min(); s.cx = (V[:, 0].max() + V[:, 0].min()) / 2; s.wd = np.ptp(V[:, 0]); s.q = RM.W[key]
         P = np.r_[V, V * [1, 1, -1]]; Nn = np.r_[N, N * [1, 1, -1]]; I = np.r_[F, F[:, ::-1] + n].astype('i4')
-        if s.q.get('shield'): c = .03 if s.q.get('shield') is True else s.q['shield']; P[:, 2] -= c * .5 * (P[:, 0]) ** 2
+        if s.q.get('shield'): c = .024 if s.q.get('shield') is True else s.q['shield']; P[:, 2] -= c * .5 * (P[:, 0]) ** 2
         sx, sy = [int(v) for v in z['size']]; TX = ROOT / 'assets/fx/Textures/CurseOfAlduin/remake'; d = dds(TX / f'{key}4k_d.dds', 3).reshape(sy, sx, 3); nm = dds(TX / f'{key}4k_n.dds', 4).reshape(sy, sx, 4); s.plain = key in ML.PLAIN; gp = TX / f'{key}_glow.dds'
-        gl = np.zeros((4, 4), np.uint8) if s.plain else dds(gp, 1).reshape(sy, sx) if gp.exists() else np.zeros((4, 4), np.uint8); s.col = (1, 1, 1) if s.plain else ML.G[key][0]; s.mist = (0, 0, 0) if s.plain else ML.G[key][1]; s.t = tex(d, 3), tex(nm, 4), tex(gl[..., None], 1); s.va = C.vertex_array(pr, [(C.buffer(np.c_[P, Nn, np.r_[UV, UV]].astype('f4').tobytes()), '3f 3f 2f', 'p', 'n', 'u')], C.buffer(I.tobytes())); s.walls = None
-        if (w / 'walls.npz').exists(): q = np.load(w / 'walls.npz'); a_, b_ = cv2.imread(str(w / 'sd.png')), cv2.imread(str(w / 'sn.png'), -1); s.walls = (tex(a_[:, :, ::-1], 3), tex(cv2.cvtColor(b_, cv2.COLOR_BGRA2RGBA), 4), tex(np.zeros((4, 4, 1), np.uint8), 1)), C.vertex_array(pr, [(C.buffer(np.c_[q['V'], q['N'], q['UV']].astype('f4').tobytes()), '3f 3f 2f', 'p', 'n', 'u')], C.buffer(q['F'].astype('i4').tobytes()))
+        gl = np.zeros((4, 4), np.uint8) if s.plain else dds(gp, 1).reshape(sy, sx) if gp.exists() else np.zeros((4, 4), np.uint8); s.col = (1, 1, 1) if s.plain else ML.G[key][0]; s.mist = (0, 0, 0) if s.plain else ML.G[key][1]; s.t = tex(d, 3), tex(nm, 4), tex(gl[..., None], 1); s.va = C.vertex_array(pr, [(C.buffer(np.c_[P, Nn, np.r_[UV, UV]].astype('f4').tobytes()), '3f 3f 2f', 'p', 'n', 'u')], C.buffer(I.tobytes())); s.walls = []; e_ = np.load(w / 'extras.npz') if (w / 'extras.npz').exists() else None
+        for i in range(int(e_['n']) if e_ is not None else 0):
+            nm_ = str(e_['names'][i]); sz = [int(v) for v in subprocess.run(['identify', '-format', '%w %h ', f"{TX.parent / nm_}_d.dds[0]"], capture_output=True, text=True).stdout.split()[:2]]; s.walls.append(((tex(dds(f'{TX.parent / nm_}_d.dds', 3).reshape(sz[1], sz[0], 3), 3), tex(dds(f'{TX.parent / nm_}_n.dds', 4).reshape(-1, sz[0], 4), 4), tex(np.zeros((4, 4, 1), np.uint8), 1)), C.vertex_array(pr, [(C.buffer(np.c_[e_[f'V{i}'], e_[f'N{i}'], e_[f'U{i}']].astype('f4').tobytes()), '3f 3f 2f', 'p', 'n', 'u')], C.buffer(e_[f'F{i}'].astype('i4').tobytes()))))
+        for x_, y_, z_, r_ in ML.EYES.get(key, ()):
+            for sg in (1, -1): th, ph = np.mgrid[0:math.pi:9j, 0:2 * math.pi:13j]; n_ = np.c_[(np.sin(th) * np.cos(ph)).ravel(), np.cos(th).ravel(), (np.sin(th) * np.sin(ph)).ravel()]; v_ = n_ * [r_, r_ * 1.35, r_] + [x_, y_, z_]; q_ = np.array([(i * 13 + j, i * 13 + j + 1, i * 13 + j + 13, i * 13 + j + 1, i * 13 + j + 14, i * 13 + j + 13) for i in range(8) for j in range(12)], 'i4'); s.walls.append(((tex(np.full((4, 4, 3), 10, np.uint8), 3), tex(np.full((4, 4, 4), 128, np.uint8), 4), tex(np.full((4, 4, 1), 255, np.uint8), 1)), C.vertex_array(pr, [(C.buffer(np.c_[v_ * [1, 1, sg], n_ * [1, 1, sg], np.zeros((len(v_), 2))].astype('f4').tobytes()), '3f 3f 2f', 'p', 'n', 'u')], C.buffer(q_.tobytes()))))
         s.sys = json.load(open(w / 'psys.json')) if (w / 'psys.json').exists() and not s.plain else []
     def mat(s, ang, fy, fx, size, roll=90, tilt=0):
         a, r, b = math.radians(ang), math.radians(roll), math.radians(tilt); Ry = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]); Rz = np.array([[math.cos(r), -math.sin(r), 0], [math.sin(r), math.cos(r), 0], [0, 0, 1]]); Q = Rz @ Ry; c = Q @ np.array([fx, fy, 0]); return Q, c, 2 / size
@@ -36,7 +39,7 @@ class Weapon:
         ms, a, b = FB[ss]; ms.use(); C.enable(moderngl.DEPTH_TEST); C.disable(moderngl.BLEND); ms.clear(0, 0, 0, 0); pr['M'].write(M.T.astype('f4').tobytes()); pr['R'].write(Q.T.astype('f4').tobytes()); pr['gc'].value = tuple(s.col); pr['gk'].value = gk
         for i, n in enumerate('TBG'): s.t[i].use(i); pr[n].value = i
         s.va.render()
-        if s.walls: [t.use(i) for i, t in enumerate(s.walls[0])]; s.walls[1].render()
+        for ts, va in s.walls: [t.use(i) for i, t in enumerate(ts)]; va.render()
         out = []
         for i, f in enumerate((a, b)): _blit(ms, f, i, (W * ss, H * ss)); out.append(np.frombuffer(f.read(components=4), np.uint8).reshape(H * ss, W * ss, 4)[::-1])
         return out, (Q, c, k)

@@ -1888,3 +1888,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   **Blight Flies** (jump to 2 more) / **Rot Cloud** (5 m, 5 s, those inside take crits); Fire Oil **Oil Splash** (an 8 m burning line, 4 s) / **Ring of Fire** (5 m, 5 s); Drain **Leech Lash** (the target and 2 more) / **Blood Feast** (6 m,
   heals 5% each); Paralysis **Stinger** (freezes one 2 s) / **Lockdown** (5 m, 2 s, bosses only slowed); Frenzy **Mad Spore** (3 fight each other 5 s) / **Riot** (6 m, 6 s, then they explode). The Echo Shard as the lore shards' inventory
   model: "is cool with me". "Don't forget to get done Alduin's bane, the tablet weapons and dragon priest weapons" - remade next, the same way.
+  (Dec 24, 14:30) From the clips and the picture: the sickle's twelve poison abilities "all approved very good work" (the game must match the clips; installed Dec 24). The two shouts: "make it more of a yell quick shout animation instead of a
+  stream of black smoke, also give it sound effects". Alduin's Bane: "the blade part looks good but the hilt and handle need some work there are smeared textures and the skull needs to look like a dragon skull also its a 2 hand weapon so make the
+  handle a little longer so it can fit 2 hands. Make sure on all the weapons models anything that looks like a skull, mask or face doesn't look distorted." (every face: its paint laid straight, its relief even on both halves; every thick
+  part's sides in plain metal or bone of its own, never the picture drawn down.) The last weapons are built by tools/remakemore.py from the clean 4K views (references/remake/views); the image service refused seven of the sheets, so eleven
+  weapons are built from his own upscaled pictures instead.

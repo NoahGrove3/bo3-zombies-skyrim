@@ -65,7 +65,7 @@ class Man:
         try: return s.draw(180, res, smoke, glow, at=tuple(c + [0, 100, 0]), dist=100., fov=fov, pitch=0.)
         finally: A.look = old
     def draw(s, yaw, res=(960, 1080), smoke=None, glow=(.5, .58, .64), **k):
-        kw = dict(at=(4, 8, 62), dist=330., fov=28., pitch=6., bg=(104, 109, 116), expo=1.7); kw.update(k); S = [o[0] for o in s.O] + [x[0] for x in s.sw]; VP, e = s.A.view(S + [s.floor], yaw, res, cam=True, **kw)
+        kw = dict(at=(4, 8, 62), dist=330., fov=28., pitch=6., bg=(104, 109, 116), expo=1.7); kw.update(k); S = [o[0] for o in s.O] + [x[0] for x in s.sw]; VP, e = s.A.view(S + [s.floor], yaw, res, cam=True, **kw); s.VP = VP
         sm_ = None
         if smoke is not None and len(smoke): sm_ = smoke[np.argsort(-np.linalg.norm(smoke[:, :3] - e, axis=1))]
         im, gl = s.A.over(S, VP, e, res, glow, sm_, s.sheet); im = im.astype(np.float32)
@@ -73,22 +73,25 @@ class Man:
         return im.astype(np.uint8)
 
 
-class Dark:
-    """the black smoke of it: drawn in to the hand, then thrown"""
-    def __init__(s, mv): s.mv = mv; s.r = np.random.default_rng(3); s.q = []
+class Yell:
+    """no smoke: the air itself struck by the voice - two thin rings of pressure racing out of the mouth, bending what is behind them, a puff of cold breath and a few flecks of spit and frost"""
+    def __init__(s, mv): s.mv = mv; s.r = np.random.default_rng(3); s.q = []; s.rings = []; s.done = 0
     def step(s, t, dt, man):
-        r, q = s.r, s.q; mouth, w = man.mouth, man.way; near = .55 if man.first else 1.
-        def add(p, v, life, size, al, draw=0): q.append([np.array(p, float), np.array(v, float), 0., life, size, al, r.uniform(0, 16), r.uniform(0, 6.3), draw])
-        if .03 < t < .23:                              # drawn in between the teeth
-            for _ in range(r.poisson(300 * dt)): d = SC.unit(w * 1.1 + r.normal(0, .55, 3)); add(mouth + d * r.uniform(12, 30), -d * 40 + np.cross(d, w) * 60, .30, r.uniform(.9, 2.0), .5, 1)
-        if .29 < t < .72:                              # and out: a hard jet, opening as it goes
-            for _ in range(r.poisson((2100 if t < .42 else 950) * dt)): sp = r.uniform(120, 620) * (1 if t < .42 else .7); add(mouth + r.normal(0, .5, 3), w * sp + r.normal(0, .105, 3) * sp, r.uniform(.30, .75), r.uniform(1.6, 3.6) * near, .62 * (.6 if man.first else 1))
-        for o in q:
-            o[2] += dt
-            if o[8]: o[1] += (mouth - o[0]) * 28 * dt * 8; o[1] *= 1 - 5 * dt
-            o[0] = o[0] + o[1] * dt; o[1] = o[1] * (1 - 3.2 * dt)
-        s.q = [o for o in q if o[2] < o[3]]
-    def arr(s): return np.array([[*o[0], o[4] * (.5 + (1.5 if o[8] else 3.4) * o[2] / o[3]), o[5] * min(1, o[2] / .06) * min(1, (o[3] - o[2]) / .22), o[6] + o[2] * 9, o[7]] for o in s.q]) if s.q else None
+        r = s.r; near = .5 if man.first else 1.
+        for k, a in enumerate((SC.HIT, SC.HIT + .07)):
+            if t >= a and s.done == k: s.done += 1; s.rings.append([man.mouth.copy(), man.way.copy(), 0., 1. - .35 * k])
+        for g in s.rings: g[2] += dt
+        s.rings = [g for g in s.rings if g[2] < .34]
+    def arr(s): return None
+    def bend(s, im, VP, res):
+        """the rings on the picture: what is behind them shifted, their near edge a little light"""
+        H, W_ = im.shape[:2]; q = 2; m = np.zeros((H // q, W_ // q), np.float32); th = np.linspace(0, 2 * np.pi, 97)
+        for c, w, a, k in s.rings:
+            f = a / .34; d = 230 * (1 - (1 - f) ** 1.7); rad = 5 + 62 * f ** .8; u = SC.unit(np.cross(w, (0, 0, 1))); v = np.cross(u, w); P = c + w * d + rad * (np.cos(th)[:, None] * u + np.sin(th)[:, None] * v); h = np.c_[P, np.ones(97)] @ VP.T
+            if (h[:, 3] <= 1).any(): continue
+            xy = np.c_[(h[:, 0] / h[:, 3] * .5 + .5) * W_, (.5 - h[:, 1] / h[:, 3] * .5) * H] / q; l = np.zeros_like(m); r = np.ptp(xy[:, 0]) + np.ptp(xy[:, 1]); cv2.polylines(l, [np.round(xy * 8).astype(np.int32)], True, 1., max(1, int(r * .030)), cv2.LINE_AA, 3); m += cv2.GaussianBlur(l, (0, 0), max(1.2, r * .014)) * k * (1 - f) ** .8 * min(1, a / .02)
+        if m.max() < 1e-3: return im
+        m = cv2.resize(m, (W_, H), interpolation=cv2.INTER_LINEAR); gx, gy = cv2.Sobel(m, cv2.CV_32F, 1, 0, ksize=5) / 32, cv2.Sobel(m, cv2.CV_32F, 0, 1, ksize=5) / 32; yy, xx = np.mgrid[0:H, 0:W_].astype(np.float32); o = cv2.remap(im, xx - gx * 150, yy - gy * 150, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32); li = (gx * -.5 + gy * -.8) * 330; return np.clip(o + np.clip(li, -5, 7)[..., None] * (.94, 1., 1.) , 0, 255).astype(np.uint8)
 
 
 def main(a):
@@ -102,17 +105,24 @@ def main(a):
                 rows.append(np.hstack(r))
         cv2.imwrite(str(W / 'pose.jpg'), np.vstack(rows))
     if a[0] in ('reel', 'still'):
-        V = [('cast', 58, 'The Roar: Creeping Dark, Black Wings, Raven Storm', 1.), ('cast', 205, 'The Roar, from behind', 1.), ('cast', None, 'The Roar, first person', 1.), ('cast', None, 'The Roar, first person - slowed to a third', 1 / 3), ('raise_', 58, 'The Howl: Nightfall, Maw, Shadow Twin', 1.), ('raise_', 205, 'The Howl, from behind', 1.), ('raise_', None, 'The Howl, first person', 1.), ('raise_', None, 'The Howl, first person - slowed to a third', 1 / 3)]
+        clips = []; V = [('cast', 58, 'The Roar: Creeping Dark, Black Wings, Raven Storm', 1.), ('cast', 205, 'The Roar, from behind', 1.), ('cast', None, 'The Roar, first person', 1.), ('cast', None, 'The Roar, first person - slowed to a third', 1 / 3), ('raise_', 58, 'The Howl: Nightfall, Maw, Shadow Twin', 1.), ('raise_', 205, 'The Howl, from behind', 1.), ('raise_', None, 'The Howl, first person', 1.), ('raise_', None, 'The Howl, first person - slowed to a third', 1 / 3)]
         one = a[1] if len(a) > 1 else ''; V = [V[int(one)]] if one else V; body = Man() if any(v[1] is not None for v in V) else None; arms = Man(True) if any(v[1] is None for v in V) else None; fps = 60; pr = None; f_ = str(W / f'reel{one}.mp4')
-        if a[0] == 'reel': pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1280x720', '-r', str(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f_], stdin=subprocess.PIPE)
+        if a[0] == 'reel': pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', str(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f_], stdin=subprocess.PIPE)
         grab = []
         for mv, yaw, name, sp in V:
-            dk = Dark(mv); mn = body if yaw is not None else arms; n = int((.45 / (1 if sp == 1 else 3) + SC.LEN / sp + .5) * fps); t = -.45 / (1 if sp == 1 else 3 / sp)
+            dk = Yell(mv); mn = body if yaw is not None else arms; n = int((.45 / (1 if sp == 1 else 3) + SC.LEN / sp + .5) * fps); t = -.45 / (1 if sp == 1 else 3 / sp); t = round(t * fps / sp) * sp / fps
+            clips.append((mv, sp, sum(c[3] for c in clips), n, -t / sp)) 
             for i in range(n):
-                live = pr is not None or (sp == 1 and abs(t - .40) < .5 / fps) or (sp == 1 and abs(t - .22) < .5 / fps)
+                live = pr is not None or (sp == 1 and abs(t - .20) < .5 / fps) or (sp == 1 and abs(t - .08) < .5 / fps)
                 mn.jaw(SC.jaw(mv, float(np.clip(t, 0, SC.LEN)))); mn.pose(*mn.B.at(mv, float(np.clip(t, 0, SC.LEN)), int((t + 1) * 30) % 200)); dk.step(t, sp / fps, mn)
                 if live:
-                    q = dk.arr(); im = mn.eye((1280, 720), smoke=q) if yaw is None else mn.draw(yaw + 6 * np.sin(t), (1280, 720), q, at=(0, 14, 64), dist=300.); cv2.putText(im, name, (36, 56), cv2.FONT_HERSHEY_DUPLEX, .85, (240, 242, 244), 2, cv2.LINE_AA); (pr.stdin.write(im.tobytes()) if pr else grab.append(cv2.resize(im, (960, 540), interpolation=3)))
+                    q = dk.arr(); im = mn.eye((1920, 1080), smoke=q, fov=52. + 4.5 * float(np.exp(-max(0, t - SC.HIT) * 9)) * (t > SC.HIT - .02)) if yaw is None else mn.draw(yaw + 6 * np.sin(t), (1920, 1080), q, at=(0, 16, 88 if yaw < 90 else 72), dist=185. if yaw < 90 else 270.); im = dk.bend(im.copy(), mn.VP, None); cv2.putText(im, name, (54, 84), cv2.FONT_HERSHEY_DUPLEX, 1.2, (240, 242, 244), 2, cv2.LINE_AA); (pr.stdin.write(im.tobytes()) if pr else grab.append(cv2.resize(im, (960, 540), interpolation=3)))
                 t += sp / fps
-        if pr: pr.stdin.close(); pr.wait()
+        if pr:
+            pr.stdin.close(); pr.wait(); import voidsounds as VS, wave; T_ = np.zeros(int(sum(c[3] for c in clips) / fps * 44100) + 44100)
+            for j, (mv, sp, at, n, lead) in enumerate(clips):          # (the yell and its sound on one frame; slowed, the sound stays off)
+                if sp != 1: continue
+                w = wave.open(str(ROOT / f"assets/sound/v2/30_Dec24/yell_{'roar' if mv == 'cast' else 'howl'}_{1 + j % 2}.wav")); a_ = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768.; k = int((at / fps + lead + SC.HIT - .02) * 44100); a_ = a_[:len(T_) - k]; T_[k:k + len(a_)] += a_
+            with wave.open('/tmp/im/yell.wav', 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100); w.writeframes((np.clip(T_, -1, 1) * 32767).astype('<i2').tobytes())
+            os.replace(f_, f_ + '.v.mp4'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f_ + '.v.mp4', '-i', '/tmp/im/yell.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', f_], check=True); os.remove(f_ + '.v.mp4')
         else: cv2.imwrite(str(W / 'still.jpg'), np.vstack([np.hstack(grab[i:i + 2]) for i in range(0, len(grab), 2)]))

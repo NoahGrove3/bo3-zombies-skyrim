@@ -45,13 +45,15 @@ class Rig:
         s.turn(T, Q, a, between(B - A, J - A)); R, X = s.fk(T, Q); s.turn(T, Q, b, between(X[c] - X[b], E - X[b]))
 
 
-# the moves: each value over the cast's own seconds (0 the button, HIT the dark let go)
-HIT, LEN = .30, 32 / 30.
-jaw = lambda mv, t: float(key(t, *MOVES[mv]['jaw'])[0]) * (1 + .06 * np.sin(t * 88) * (t > HIT))
+# the moves: each value over the keys' own seconds; LONG the keys' length, and pace() the yell's real time laid on them
+LONG = 32 / 30.; HIT, LEN = .13, 20 / 30.
+# (Noah, Dec 24, 14:30: "make it more of a yell quick shout animation instead of a stream of black smoke") a snatched breath, the yell out at 0.13 s, held a quarter second, and back
+pace = lambda t: float(np.interp(t, (0, .09, .14, .40, .53, LEN), (0, .215, .345, .74, .92, LONG)))
+jaw = lambda mv, t: float(key(pace(t), *MOVES[mv]['jaw'])[0]) * (1 + .06 * np.sin(t * 88) * (t > HIT))
 def key(t, *k):
     ts = [a for a, _ in k]; v = np.array([np.atleast_1d(np.asarray(b, float)) for _, b in k]); i = int(np.clip(np.searchsorted(ts, t, 'right') - 1, 0, len(ts) - 2)); u = np.clip((t - ts[i]) / (ts[i + 1] - ts[i]), 0, 1); m = lambda j: np.zeros_like(v[0]) if j in (0, len(ts) - 1) else np.where((v[j] - v[j - 1]) * (v[j + 1] - v[j]) > 0, (v[j + 1] - v[j - 1]) / (ts[j + 1] - ts[j - 1]), 0); h = ts[i + 1] - ts[i]
     return (2 * u ** 3 - 3 * u * u + 1) * v[i] + (u ** 3 - 2 * u * u + u) * h * m(i) + (3 * u * u - 2 * u ** 3) * v[i + 1] + (u ** 3 - u * u) * h * m(i + 1)
-E_ = LEN
+E_ = LONG
 CAST = dict(  # left hand: place (x right, y ahead, z up, from between the shoulders), where the fingers point, where the palm faces, how open
     on=[(0, 0), (.12, 1), (.80, 1), (E_, 0)],
     lh=[(0, (-20, 10, -30)), (.16, (-17, 14, -10)), (.24, (-9, 11, 6)), (.345, (-8, 48, 8)), (.42, (-7, 52, 7)), (.72, (-8, 49, 5)), (.9, (-16, 24, -14)), (E_, (-10, 16, -26))],
@@ -95,12 +97,12 @@ class Body(Rig):
             R, X = s.fk(T, Q); h = s.L[2]; f = unit(X[s.b('NPC L Finger20')] - X[h]); n = np.cross(f, unit(X[s.b('NPC L Finger10')] - X[s.b('NPC L Finger40')]))
             for nm, a in (('10', 11), ('20', 2), ('30', -7), ('40', -17)): s.turn(T, Q, s.b(f'NPC L Finger{nm}'), aa(n, a * w))
     def at(s, mv, t, f0=0):
-        T, Q = s.base(f0); K = MOVES[mv]; g = {k: key(t, *v) for k, v in K.items()}; on = float(g['on'][0]); R0, X0 = s.fk(T, Q); feet = [(X0[l[2]].copy(), R0[l[2]].copy()) for l in s.legs]
+        T, Q = s.base(f0); K = MOVES[mv]; g = {k: key(pace(t), *v) for k, v in K.items()}; on = float(g['on'][0]); R0, X0 = s.fk(T, Q); feet = [(X0[l[2]].copy(), R0[l[2]].copy()) for l in s.legs]
         T[s.com] = T[s.com] + R0[s.P[s.com]].T @ np.array([0, g['ahead'][0], g['sink'][0]])
         for i, w in zip(s.sp, (.25, .35, .4)): s.turn(T, Q, i, aa((0, 0, 1), g['twist'][0] * w) @ aa((1, 0, 0), g['lean'][0] * w))
         s.turn(T, Q, s.neck, aa((0, 0, 1), -g['twist'][0] * .4) @ aa((1, 0, 0), g['nod'][0] * .4 - g['lean'][0] * .3)); s.turn(T, Q, s.head, aa((0, 0, 1), -g['twist'][0] * .45) @ aa((1, 0, 0), g['nod'][0] * .6 - g['lean'][0] * .3))
         for l, (p, r) in zip(s.legs, feet): s.reach(T, Q, *l, p, np.array([0, 1., .1])); R, _ = s.fk(T, Q); s.turn(T, Q, l[2], r @ R[l[2]].T)
-        R, X = s.fk(T, Q); c = (X[s.L[0]] + X[s.R_[0]]) / 2; shake = (np.sin(t * 93) * .22 + np.sin(t * 61) * .18) * sm(HIT, HIT + .08, t) * (1 - sm(.6, .8, t))
+        R, X = s.fk(T, Q); c = (X[s.L[0]] + X[s.R_[0]]) / 2; shake = (np.sin(t * 93) * .22 + np.sin(t * 61) * .18) * sm(HIT, HIT + .04, t) * (1 - sm(.34, .46, t))
         for arm, k, S, pole in ((s.R_, 'rh', 'R', (1, -.6, -.8)), (s.L, 'lh', 'L', g['pole'])):
             P = X[arm[2]] * (1 - on) + (c + g[k]) * on + shake; s.reach(T, Q, *arm, P, np.asarray(pole, float) * on + (1 - on) * unit(X[arm[1]] - (X[arm[0]] + X[arm[2]]) / 2))
         R, _ = s.fk(T, Q); s.turn(T, Q, s.R_[2], between(R[s.wp] @ np.array([0, 1., 0]), g['blade'], on)); s.hand(T, Q, s.L[2], 'L', g['lf'], g['lp'], on)
@@ -129,7 +131,7 @@ class Arms(Body):
         Rig.__init__(s, 'first.json', '_1stperson_animations_2hm_idle.hkx'); o = load('_1stperson_animations_mlh_selfrelease.hkx'); f = int(.45 * o['frames']); s.openq = {i: np.asarray(o['tracks'][i][1][min(f, len(o['tracks'][i][1]) - 1)], float) for i, b in enumerate(s.B) if b.startswith('NPC L Finger')}
         s.L, s.R_ = [[s.b(f'NPC {S} {n}') for n in ('UpperArm [', 'Forearm [', 'Hand [')] for S in 'LR']; s.wp = s.ix.get('Weapon', s.ix.get('WEAPON')); s.head = s.b('NPC Head'); s.cam = s.b('Camera1st')
     def at(s, mv, t, f0=0):
-        T, Q = s.base(f0); g = {k: key(t, *v) for k, v in MOVES1[mv].items()}; on = float(g['on'][0]); R, X = s.fk(T, Q); c = X[s.cam]; shake = (np.sin(t * 93) * .16 + np.sin(t * 61) * .13) * sm(HIT, HIT + .08, t) * (1 - sm(.6, .8, t))
+        T, Q = s.base(f0); g = {k: key(pace(t), *v) for k, v in MOVES1[mv].items()}; on = float(g['on'][0]); R, X = s.fk(T, Q); c = X[s.cam]; shake = (np.sin(t * 93) * .16 + np.sin(t * 61) * .13) * sm(HIT, HIT + .04, t) * (1 - sm(.34, .46, t))
         for arm, k, S, pole in ((s.R_, 'rh', 'R', (1, -.3, -1)), (s.L, 'lh', 'L', g['pole'])):
             R, X = s.fk(T, Q); P = X[arm[2]] * (1 - on) + (c + g[k]) * on + shake * 1.4; d = P - X[arm[0]]; l = np.linalg.norm(X[arm[1]] - X[arm[0]]) + np.linalg.norm(X[arm[2]] - X[arm[1]]); far = max(0, np.linalg.norm(d) - .97 * l)      # (what the arm lacks the shoulder gives)
             if far > 0: p = s.P[arm[0]]; T[arm[0]] = T[arm[0]] + R[p].T @ (unit(d) * far); R, X = s.fk(T, Q)
@@ -144,7 +146,7 @@ def hkx(out=W / 'Data/Meshes/actors/character'):
     n = 0
     for rig, pre in ((Body(), ''), (Arms(), '_1stperson/')):
         for mv, folder in (('cast', 'The Roar'), ('raise_', 'The Howl')):
-            d = out / pre / 'animations/OpenAnimationReplacer/CurseOfAlduin' / folder; d.mkdir(parents=True, exist_ok=True); fr = 33; ps = [rig.at(mv, min(i / 30, LEN)) for i in range(fr)]; Tt = np.array([p[0] for p in ps]); Qq = np.array([p[1] for p in ps])
+            d = out / pre / 'animations/OpenAnimationReplacer/CurseOfAlduin' / folder; d.mkdir(parents=True, exist_ok=True); fr = 21; ps = [rig.at(mv, min(i / 30, LEN)) for i in range(fr)]; Tt = np.array([p[0] for p in ps]); Qq = np.array([p[1] for p in ps])
             for k in range(1, fr): f = (Qq[k] * Qq[k - 1]).sum(-1) < 0; Qq[k][f] *= -1
             tr = []
             for b in range(len(rig.B)):
