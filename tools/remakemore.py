@@ -13,7 +13,7 @@ W = dict(
     sacrifice=dict(nif=PR + 'rahgot_dagger.nif', y=(-9.9, 36.2), blade=(0, .55), T=.42, xw=(3.2, .5), cap=.75, grip=(.65, .90), gr=1.05, pom=1.1, mask=1.0, faces=[('t', .6165, .50, .030, .195, .85)]),
     glacier=dict(nif=PR + 'zahkriisos_greatsword.nif', y=(-18.5, 91.5), blade=(0, .655), T=.80, xw=(6.0, .62), cap=1.4, grip=(.752, .925), gr=1.25, pom=1.9, mask=1.5, faces=[('t', .7075, .52, .031, .135, 1.3)]),
     stormblade=dict(nif=PR + 'otar_stormblade.nif', y=(-16.7, 50.5), blade=(0, .60), T=.55, xw=(3.6, .60), cap=1.0, grip=(.775, .94), gr=1.05, pom=1.5, mask=.7, wrap=.55, glint=.75, faces=[('t', .742, .585, .026, .14, .9)]),
-    mistblade=dict(nif=PR + 'nahkriin_mistblade.nif', y=(-14.9, 13.3), blade=(0, .63), T=.24, xw=(2.2, .6), cap=.45, grip=(.735, .925), gr=.62, pom=.8, mask=.5, faces=[('t', .6985, .50, .0275, .11, .42)]),
+    mistblade=dict(nif=PR + 'nahkriin_mistblade.nif', y=(-15.6, 57.0), blade=(0, .63), T=.58, xw=(5.6, .6), cap=1.12, grip=(.735, .925), gr=1.08, pom=1.8, mask=1.25, faces=[('t', .6985, .50, .0275, .11, 1.05)]),
     griefblade=dict(nif=PR + 'krosis_griefblade.nif', y=(-13.5, 71.8), blade=(0, .63), T=.66, xw=(4.8, .6), cap=1.2, grip=(.755, .935), gr=1.10, pom=1.7, mask=1.1, faces=[('v', .688, .5035, .048, .115, .95)]),
     whisperedge=dict(nif=TD + 'whisperedge.nif', y=(-13.0, 71.0), blade=(0, .72), T=.50, xw=(3.2, .7), cap=1.0, grip=(.79, .935), gr=1.05, pom=1.5, mask=.5),
     fallenstar=dict(nif=TD + 'fallenstar.nif', y=(-9.0, 39.0), blade=(0, .63), T=1.0, slope=.55, xw=(9, .6), cap=.8, grip=(.735, .92), gr=1.0, pom=1.1, mask=.35),

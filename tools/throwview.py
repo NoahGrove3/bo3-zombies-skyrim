@@ -35,4 +35,34 @@ def main(a):
             for t in ts: m.show(a[1], t, fly); r.append(cv2.resize(shot(m, y, (960, 540)), (600, 338), interpolation=3))
             rows.append(np.hstack(r))
         cv2.imwrite('/tmp/im/throw.jpg', np.vstack(rows))
+    if a[0] in ('reel', 'still'):
+        fps = 60; V = [(58, 'from the side'), (150, 'from behind'), (None, 'first person')]; T = [(('spear', 'catch'), 'Spectral Javelin: thrown, and caught as it comes home'), (('star',), "Azura's Fallen Star: over the shoulder"), (('fetish',), "Hagraven's Fetish: slung sidearm")]
+        body, arms = Hurler(), Hurler(True); f_ = str(W / 'throws.mp4'); at = 0; hits = []; grab = []; res = (1920, 1080)
+        pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', str(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p', f_ + '.v.mp4'], stdin=subprocess.PIPE) if a[0] == 'reel' else None
+        for mvs, name in T:
+            for yaw, vn in V:
+                m = arms if yaw is None else body
+                for mv in mvs:
+                    fly = {}; pre = .35 if mv != 'catch' else .12; post = .35; n = int((pre + TC.LEN[mv] + post) * fps)
+                    if mv != 'catch': hits.append(((at / fps) + pre + TC.REL[mv] - .06, 'throw'))
+                    else: hits.append(((at / fps) + pre + .08, 'return'))
+                    for i in range(n):
+                        t = i / fps - pre
+                        if pr or (i % 12 == 0):
+                            m.show(mv, float(np.clip(t, 0 if mv != 'catch' else -.12, TC.LEN[mv])), fly)
+                            im = shot(m, yaw, res); cv2.putText(im, f'{name} - {vn}', (54, 84), cv2.FONT_HERSHEY_DUPLEX, 1.2, (240, 242, 244), 2, cv2.LINE_AA)
+                            if pr: pr.stdin.write(im.tobytes())
+                            else: grab.append(cv2.resize(im, (480, 270), interpolation=3))
+                        at += 1
+        if pr:
+            pr.stdin.close(); pr.wait(); import wave; S = ROOT / 'assets/sound'; snd = {}
+            for k, g in (('throw', 'javelin_throw_1.wav'), ('return', 'javelin_return_1.wav')): snd[k] = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', str(next(S.rglob(g))), '-ac', '1', '-ar', '44100', '-f', 's16le', '-'], capture_output=True).stdout, '<i2') / 32768.
+            A_ = np.zeros(int((at / fps + .1) * 44100))
+            for t, k in hits: i = int(t * 44100); x = snd[k][:len(A_) - i]; A_[i:i + len(x)] += x * .7
+            with wave.open('/tmp/im/throws.wav', 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100); w.writeframes((np.clip(A_, -1, 1) * 32767).astype('<i2').tobytes())
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f_ + '.v.mp4', '-i', '/tmp/im/throws.wav', '-c:v', 'copy', '-c:a', 'aac', '-shortest', '-movflags', '+faststart', f_], check=True); import os; os.remove(f_ + '.v.mp4')
+        else:
+            while len(grab) % 8: grab.append(np.zeros_like(grab[0]))
+            cv2.imwrite('/tmp/im/throws.jpg', np.vstack([np.hstack(grab[i:i + 8]) for i in range(0, len(grab), 8)]))
 main_ = main
+if __name__ == '__main__': main(sys.argv[1:])
