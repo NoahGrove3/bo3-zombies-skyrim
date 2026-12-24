@@ -337,7 +337,7 @@ def rB(t, S, du, dt):
     def M(p):
         if p.grp == 'heart': return trs((0, 0, z), G.rotz(spun(6, t, sh * .6)))
         if p.grp == 'stone':
-            k = p.idx; H = home(k, t); a = PA[k] + math.radians(sh * .75) * 1.; R = 194 - 96 * cl; o = np.array([math.cos(a) * R, math.sin(a) * R, H[2] + (250 - H[2]) * cl * .8]); w = float(ss(.02, .2, cl)); bk = PA[k] + ((math.radians(sh * .75) + math.pi) % (2 * math.pi) - math.pi) * w; o[:2] = np.array([math.cos(a), math.sin(a)]) * R; return trs(o, G.rotz(spun(k, t, sh * 1.4)))
+            k = p.idx; H = home(k, t); a = PA[k] + 12.56637 * sh / whirl(0, 8.6, 250); R = 194 - 96 * cl; o = np.array([math.cos(a) * R, math.sin(a) * R, H[2] + (250 - H[2]) * cl * .8]); return trs(o, G.rotz(spun(k, t, sh * 1.4)))
         R = EDGE[p.lv] if p.grp == 'plat' else 200.; d = q - R / 300.; hop = (30 if p.grp == 'plat' and p.name.startswith('poly') else 9) * math.sin(math.pi * np.clip(d / .34, 0, 1)) if d > 0 else 0
         return np.eye(4) if hop == 0 else about(p, rx(.10 * hop / 30 * math.sin(p.ang)) @ ry(-.10 * hop / 30 * math.cos(p.ang)), np.array([0, 0, hop]))
     bl = lambda R: float(ss(R - 16, R + 16, wv)) if q > 0 else 0.
