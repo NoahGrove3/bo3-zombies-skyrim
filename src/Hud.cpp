@@ -558,6 +558,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			dl->AddQuadFilled({ cx, y - 5 * k }, { cx + 5 * k, y }, { cx, y + 5 * k }, { cx - 5 * k, y }, Fade(kGold, alpha));
 		}
 #include "HudTally.inl"
+#include "HudAltar.inl"
 
 		// Slim stat bar with a lagging "ghost" that shows recent loss.
 		// A red fire licking round a health bar's border: tier 1 (the specials) a low smoulder, 2 (elites) a steady
@@ -3374,7 +3375,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			};
 			(void)keyCap;  // (the altar is driven by its focus now: Shops Row)
 			if (s.perkMenu && Hud::kTally) {
-				TallyAltar(dl, s, size, now);   // (Noah, Nov 27: the new altar menu, in Ember Tally)
+				StoneAltar(dl, s, size, now);   // (Noah, Dec 24: the altar's menu in its own stone - HudAltar.inl; TallyAltar is the one before it)
 			} else if (s.perkMenu) {
 				const float w = 470 * k;
 				const bool  shout = s.shrineShout >= 0 && s.shrineShout < static_cast<int>(gen::kShouts.size());
@@ -4147,8 +4148,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					ImU32       sc = kCursedC;
 					if (!c.found) st = "Not yet found", sc = Fade(kMutedC, 0.6f);
 					else if (c.freed) st = hover ? "Freed  \xC2\xB7  travel there" : "Freed", sc = kFreedC;
-					else if (c.steps >= 4) st = "Cursed  \xC2\xB7  its Priest waits";
-					else if (c.steps > 0) st = fmt::format("Cursed  \xC2\xB7  {} of 4 trials", c.steps);
+					else if (c.steps >= 3) st = "Cursed  \xC2\xB7  its Priest waits";
+					else if (c.steps > 0) st = fmt::format("Cursed  \xC2\xB7  {} of 3 trials", c.steps);
 					else st = "Cursed";
 					Txt(a_dl, g_body, 13 * k, { x, y + 23 * k }, sc, st);
 					if (hover && can && a_click) {

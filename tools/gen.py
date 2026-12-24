@@ -306,11 +306,11 @@ o.append('\t} };')
 o.append('\tinline constexpr std::array<std::uint32_t, ' + str(len(towns)) + '> kCurseDrawGlobals{ ' + ', '.join(f'0x{IDS[("GLOB", "cursedraw_" + t)]:03X}' for t in towns) + ' };   // (Dec 16) the four trials drawn for each city')
 o.append(f'\tinline constexpr std::uint32_t kCursePoolGlobal = 0x{IDS[("GLOB", "curse_pool")]:03X};   // the pool\'s trials already drawn')
 o.append('\tinline constexpr std::array<std::uint32_t, ' + str(len(towns)) + '> kRiteQuests{ ' + ', '.join(f'0x{IDS[("QUST", "rites_" + t)]:03X}' for t in towns) + ' };   // the cities\' quests in the journal')
-o.append('\tstruct TrialDef { std::string_view id, title, shortText, goal, text; std::array<int, 6> n, seconds; };  // per Skyrim difficulty, Novice..Legendary')
+o.append('\tstruct TrialDef { std::string_view id, title, shortText, goal, text; std::array<int, 6> n, seconds; bool pool; };  // per Skyrim difficulty, Novice..Legendary')
 o.append(f'\tinline constexpr std::array<TrialDef, {len(CU["trials"])}> kTrials{{ {{')
 for r in CU['trials']:
     assert len(r['n']) == 6 and len(r['seconds']) == 6, r['id']
-    o.append(f'\t\tTrialDef{{ {cs(r["id"])}, {cs(r["title"])}, {cs(r["short"])}, {cs(r["goal"])}, {cs(r["text"])}, {{ ' + ', '.join(map(str, r['n'])) + ' }, { ' + ', '.join(map(str, r['seconds'])) + ' } },')
+    o.append(f'\t\tTrialDef{{ {cs(r["id"])}, {cs(r["title"])}, {cs(r["short"])}, {cs(r["goal"])}, {cs(r["text"])}, {{ ' + ', '.join(map(str, r['n'])) + ' }, { ' + ', '.join(map(str, r['seconds'])) + ' }, ' + ('true' if r.get('pool', True) else 'false') + ' },')
 o.append('\t} };')
 o.append('\tenum TrialId : int { ' + ', '.join(f'kTrial_{r["id"]} = {i}' for i, r in enumerate(CU['trials'])) + ' };')
 enemyIds = {r['id'] for r in S['enemies']['rows']}

@@ -1717,17 +1717,17 @@ for c in CU['cities']:
     # (Noah, 2026-11-23: the trials remade to the story) four, one after another, the last calling the Dragon Priest out
     # (Noah, Dec 16: the trials redesigned - four drawn from a pool of twelve at each altar, then the Dragon Priest) the journal can't
     # know which four: it names them by their place in the order; the altar's menu and the line under the compass name each one
-    overview = (f"Win the four trials the Echo Altar of {c['town']} sets, one after another, at night. Then {boss['name']}, "
+    overview = (f"Win the three trials the Echo Altar of {c['town']} sets, one after another, at night. Then {boss['name']}, "
                 f"its Dragon Priest, comes for you - slay it to free the city.")
     stages = [(10, overview)]
-    ordn = ('first', 'second', 'third', 'fourth')
-    stages += [(20 + i, overview + f"\n\nNow: the altar's {ordn[i]} trial - its task is carved on the altar, and shown under the compass at night.") for i in range(4)]
-    stages += [(100, f"The four trials are won. {boss['name']} walks the night in {c['town']} - slay it and the altar wakes.")]
+    ordn = ('first', 'second', 'third')
+    stages += [(20 + i, overview + f"\n\nNow: the altar's {ordn[i]} trial - its task is carved on the altar, and shown under the compass at night.") for i in range(3)]
+    stages += [(100, f"The three trials are won. {boss['name']} walks the night in {c['town']} - slay it and the altar wakes.")]
     for st, text in stages:
         assert '{' not in text, text
         subs += [sub('INDX', struct.pack('<HBB', st, 0, 0)), sub('QSDT', b'\x00'), sub('CNAM', z(text))]
     subs += [sub('INDX', struct.pack('<HBB', 200, 0, 0)), sub('QSDT', b'\x01'), sub('CNAM', z(c['town'] + ' is free. ' + CU['liftedText'].replace('{city}', c['town'])))]
-    objectives = [f"Take up the trials at the Echo Altar of {c['town']}"] + [f"Win the altar's {o} trial" for o in ('first', 'second', 'third', 'fourth')] + [f"Slay {boss['name']}, the Dragon Priest"]
+    objectives = [f"Take up the trials at the Echo Altar of {c['town']}"] + [f"Win the altar's {o} trial" for o in ('first', 'second', 'third')] + [f"Slay {boss['name']}, the Dragon Priest"]
     for i, text in enumerate(objectives):
         subs += [sub('QOBJ', struct.pack('<H', i)), sub('FNAM', struct.pack('<I', 0)), sub('NNAM', z(text)),
                  sub('QSTA', struct.pack('<iI', 0, 1))]
@@ -1776,8 +1776,8 @@ def lore_text():
            "<p>Alduin's return woke the altars only halfway. Each one is held silent by a <b>Dragon Priest</b>, still bound by his old oath to Alduin.</p>",
            "<p>{freed>=2}The altars are older than the Empire, older than the first Emperor's grandfathers. They were raised while dragons still ruled the sky.</p>",   # (Dec 15: Felldir's lore removed)
            "[pagebreak]", "<p align='center'><font size='24'>IV. Waking an Altar</font></p>",
-           "<p>Stand at an altar and it sets you four <b>trials</b>, one after another, chosen from the twelve the Tongues left behind - no two altars "
-           "the same until all twelve have been asked. Fill its ring of runes with souls, break the rot it has spread, hold it against the dead, "
+           "<p>Stand at an altar and it sets you three <b>trials</b>, one after another, chosen from those the Tongues left behind - no two altars "
+           "the same until all have been asked. Fill its ring of runes with souls, break the rot it has spread, hold it against the dead, "
            "chase down the one that stole its stone. When the fourth is won its Dragon Priest comes for you. Kill him and the altar wakes.</p>",
            "<p>A woken altar makes its city a <b>sanctuary</b>: none of the curse's dead rise inside it, by night or by day. Step outside its walls and they find you again.</p>",
            "[pagebreak]", "<p align='center'><font size='24'>V. The Dragonborn's Road</font></p>",
@@ -1817,7 +1817,7 @@ def guide_text():
            p("<b>The Armory</b> - each class has six spells (or summons, or touch spells) of its own: the first is free, the rest open with your 2nd, 4th, 6th, 8th and 9th city freed, and each grows from Base to Legendary."),
                       p("<b>Relics</b> - every Dragon Priest you slay leaves a relic for your class: take it at any altar."),
            p("<b>Perks</b> - one of each a life: death takes them all."),
-           p("<b>Trials</b> - the quest that wakes the altar. It sets four, drawn from a pool of twelve, won one after another (take up the first in its Trials section). "
+           p("<b>Trials</b> - the quest that wakes the altar. It sets three, drawn from a pool, won one after another (take up the first in its Trials section). "
              "After the fourth the city's Dragon Priest comes. Slay it and the night ends at once - dawn breaks and the city is safe for good. Skyrim's difficulty sets how hard the trials are."),
            "[pagebreak]", h("The Twelve Trials"),
            p("Every trial is won at night, and your party shares them. A failed trial begins again 30 s later."),

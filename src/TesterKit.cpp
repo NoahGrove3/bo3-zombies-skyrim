@@ -475,8 +475,8 @@ namespace coa::Tester
 				Row r;
 				r.name = std::string(gen::kTowns[t]);
 				const int steps = Curse::Steps(t);
-				r.state = Curse::Freed(t) ? "FREED" : fmt::format("{} OF 4", std::min(steps, 4));
-				r.sub = Curse::Freed(t) ? "Its Echo Altar is awake" : fmt::format("{} of its four trials done", std::min(steps, 4));
+				r.state = Curse::Freed(t) ? "FREED" : fmt::format("{} OF 3", std::min(steps, 3));
+				r.sub = Curse::Freed(t) ? "Its Echo Altar is awake" : fmt::format("{} of its three trials done", std::min(steps, 3));
 				r.acts = { "FREE", "PRIEST NEXT", "CURSE AGAIN", "GO THERE" };
 				r.run = [t](int a) {
 					if (a == 3) {

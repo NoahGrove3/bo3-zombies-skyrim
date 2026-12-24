@@ -616,9 +616,9 @@ void TallyBrews(ImDrawList* dl, const Hud::State& s, ImVec2 size, ID3D11ShaderRe
 	// make the perk limit 5") every slot shown: the ones you've drunk filled with their brew, the rest empty sockets after them
 	int drawn = 0;
 	const auto socket = [&](ImVec2 c, bool a_open) {
-		dl->AddCircleFilled(c, d * 0.5f, IM_COL32(0, 0, 0, a_open ? 110 : 60), 32);
-		dl->AddCircle(c, d * 0.5f, Fade(kTGold, a_open ? 0.55f : 0.22f), 40, 0.09f * u);
-		dl->AddCircle(c, d * 0.36f, Fade(kTGold, a_open ? 0.18f : 0.08f), 32, 0.05f * u);
+		// (Noah, Dec 24: the perk row in the altar's stone look) a dark socket cut in stone, a silver rim
+		dl->AddCircleFilled(c, d * 0.5f, IM_COL32(9, 11, 12, a_open ? 170 : 90), 40);
+		dl->AddCircle(c, d * 0.5f, IM_COL32(150, 158, 168, a_open ? 150 : 60), 40, 0.07f * u);
 	};
 	for (std::size_t q = 0; q < a_n && q < s.perkStacks.size(); ++q) {
 		if (s.perkStacks[q] <= 0) continue;
@@ -627,10 +627,11 @@ void TallyBrews(ImDrawList* dl, const Hud::State& s, ImVec2 size, ID3D11ShaderRe
 		const std::uint32_t pc = q < gen::kPerkColor.size() ? gen::kPerkColor[q] : 0xC8B48CFF;   // (0xRRGGBBAA)
 		const ImU32 glow = IM_COL32((pc >> 24) & 0xFF, (pc >> 16) & 0xFF, (pc >> 8) & 0xFF, 255);
 		for (int g = 3; g >= 1; --g) dl->AddCircleFilled(c, d * 0.5f + g * 0.16f * u, Fade(glow, 0.09f), 32);
-		dl->AddCircleFilled(c, d * 0.5f + 0.1f * u, IM_COL32(0, 0, 0, 153), 32);
+		dl->AddCircleFilled(c, d * 0.5f, IM_COL32(9, 11, 12, 200), 40);
+		dl->AddCircle(c, d * 0.5f, IM_COL32(190, 197, 206, 210), 40, 0.07f * u);
 		if (auto* icon = a_icons[q]) {
-			const float r = d * 0.5f;
-			dl->AddImageRounded(ImTextureID(reinterpret_cast<std::uintptr_t>(icon)), { c.x - r, c.y - r }, { c.x + r, c.y + r }, { 0, 0 }, { 1, 1 }, IM_COL32_WHITE, r);
+			const float r = d * 0.44f;   // (the rune's own stone, whole)
+			dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(icon)), { c.x - r, c.y - r }, { c.x + r, c.y + r });
 		} else {
 			dl->AddCircleFilled(c, d * 0.5f, glow, 32);
 		}
@@ -870,7 +871,9 @@ int Emblem(const std::string& a_name)
 	auto has = [&](const char* w) { return a_name.find(w) != std::string::npos; };
 	if (has("Sickle")) return 0;
 	if (has("Scythe")) return 1;
-	if (has("Greatblade") || has("Dragon Slayer") || has("Greatsword") || has("Bane")) return 2;
+	if (has("Draugr") || has("Ghost Warrior") || has("Wrathman") || has("Dragon Priest") || has("Bonelord")) { if (!has("Greatblade")) return 7; }   // (Dec 24: his six undead)
+	if (has("Creeping Dark") || has("Black Wings") || has("Raven Storm") || has("Nightfall") || has("Maw") || has("Shadow Twin")) return 13;   // (the Doomcaller's shouts)
+	if (has("Word-Wall") || has("Greatblade") || has("Dragon Slayer") || has("Greatsword") || has("Bane")) return 2;
 	if (has("Wand")) return 3;
 	if (has("Javelin")) return 4;
 	if (has("Rapier") || has("Sword") || has("Blade")) return 5;

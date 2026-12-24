@@ -50,6 +50,46 @@ namespace coa::Audio
 		std::atomic<int> g_statSteps{ 0 }, g_statStepEvents{ 0 }, g_statFlesh{ 0 }, g_statPlays{ 0 }, g_statFails{ 0 };  // DevTools 'audio'
 		std::deque<Clock::time_point>              g_idles;  // horde-wide idle chatter
 
+		// (Noah, Dec 24, his playtest: "my audio completely cut off and heard a constant high pitch sound until I closed the game" - as on Dec
+		// 16) what can wedge Skyrim's mixer, each now shut out here, for every sound of ours:
+		//  - a loop asked for every frame that would not hold (its owner's body not there for a moment - a wraith still in its portal - or its
+		//    voice taken by the game) was started afresh every frame, eighty a second, past every budget: a key waits longer after each
+		//    failed start (RetryAt), and only kMostLoops play at once
+		//  - footfalls and Skyrim's own sounds played by us went round the budget: every start now passes Room()
+		//  - a volume or a place that is not a number (a ragdoll's bone thrown to infinity) poisons the whole mix: never handed on
+		//  - footfalls came on the animation's own threads while the main one played: they are played on the main thread now
+		constexpr std::size_t kMostLoops = 28;
+		std::unordered_map<std::uint64_t, std::pair<Clock::time_point, float>> g_retry;   // (when a key may start again; how long it waits after that)
+		std::atomic<int> g_statRefused{ 0 }, g_statBadNumber{ 0 }, g_statLoopStarts{ 0 }, g_statLoopHeld{ 0 };
+		bool Sound3(const RE::NiPoint3& a_p) { return std::isfinite(a_p.x) && std::isfinite(a_p.y) && std::isfinite(a_p.z) && std::abs(a_p.x) < 1.0e7f && std::abs(a_p.y) < 1.0e7f && std::abs(a_p.z) < 1.0e7f; }
+		float Vol(float a_v)
+		{
+			if (std::isfinite(a_v)) return std::clamp(a_v, 0.0f, 1.0f);
+			++g_statBadNumber;
+			return 0.0f;
+		}
+		// room for one more start in the mix: at most 24 of ours in any second (the small ones - footfalls - only while there's plenty)
+		bool Room(bool a_small)
+		{
+			static std::deque<Clock::time_point> all;
+			const auto now = Clock::now();
+			while (!all.empty() && now - all.front() > std::chrono::seconds(1)) all.pop_front();
+			if (all.size() >= (a_small ? 14u : 24u)) { ++g_statRefused; return false; }
+			all.push_back(now);
+			return true;
+		}
+		bool MayLoop(std::uint64_t a_key)
+		{
+			const auto now = Clock::now();
+			auto& [at, wait] = g_retry[a_key];
+			if (now < at || g_loops.size() >= kMostLoops) { ++g_statLoopHeld; return false; }
+			// (a key that lasted a good while starts from the beginning again; one asked for again at once waits 0.5, 1, 2, then 4 s)
+			wait = now - at > std::chrono::seconds(10) ? 0.5f : std::clamp(wait * 2.0f, 0.5f, 4.0f);
+			at = now + std::chrono::milliseconds(static_cast<int>(wait * 1000.0f));
+			++g_statLoopStarts;
+			return true;
+		}
+
 		RE::BGSSoundDescriptorForm* Desc(gen::Sound a_s)
 		{
 			static std::array<RE::BGSSoundDescriptorForm*, gen::kSounds.size()> cache{};
@@ -107,6 +147,7 @@ namespace coa::Audio
 				}
 				g_world.push_back(now);
 			}
+			if (!Room(false)) return false;
 			last = now;
 			return true;
 		}
@@ -133,6 +174,8 @@ namespace coa::Audio
 
 		bool Start(RE::BSSoundHandle& a_h, gen::Sound a_s, RE::TESObjectREFR* a_follow, const RE::NiPoint3* a_at, float a_vol)
 		{
+			if (a_at && !Sound3(*a_at)) { ++g_statBadNumber; return false; }
+			if (a_follow && !Sound3(a_follow->GetPosition())) { ++g_statBadNumber; return false; }
 			auto* d = Desc(a_s);
 			NextTake(d);
 			if (!d || !RE::BSAudioManager::GetSingleton()->GetSoundHandle(a_h, static_cast<RE::BSISoundDescriptor*>(d))) {
@@ -142,14 +185,14 @@ namespace coa::Audio
 			++g_statPlays;
 			if (a_follow) {
 				a_h.SetPosition(a_follow->GetPosition());
-				if (auto* node = a_follow->Get3D()) {
+				if (auto* node = a_follow->Get3D(); node && Sound3(node->world.translate)) {
 					a_h.SetObjectToFollow(node);
 				}
 			} else if (a_at) {
 				a_h.SetPosition(*a_at);
 			}
 			if (a_vol < 0.999f) {
-				a_h.SetVolume(std::clamp(a_vol, 0.0f, 1.0f));
+				a_h.SetVolume(Vol(a_vol));
 			}
 			return a_h.Play();
 		}
@@ -239,6 +282,8 @@ namespace coa::Audio
 			it->second.handle.Stop();
 			g_loops.erase(it);
 		}
+		// (an owner with no body yet, or none left: Tick would let the loop go at once, and it would be asked for again next frame)
+		if ((a_owner && !Alive(a_owner)) || !MayLoop(a_key)) return;
 		Loop l;
 		if (Start(l.handle, a_s, a_owner, nullptr, 0.01f)) {
 			l.owned = a_owner != nullptr;
@@ -263,7 +308,7 @@ namespace coa::Audio
 	{
 		if (auto it = g_loops.find(a_key); it != g_loops.end()) {
 			auto& l = it->second;
-			l.target = std::clamp(a_vol, 0.0f, 1.0f);
+			l.target = Vol(a_vol);
 			if (l.rampT >= kLoopFadeIn) l.handle.SetVolume(l.target);   // (still easing in: Tick carries it up to this)
 		}
 	}
@@ -274,8 +319,9 @@ namespace coa::Audio
 		if (g_loops.contains(a_key)) {
 			return;
 		}
+		if (!MayLoop(a_key)) return;
 		Loop l;
-		l.target = std::clamp(a_vol, 0.0f, 1.0f);
+		l.target = Vol(a_vol);
 		if (Start(l.handle, a_s, nullptr, &a_at, 0.01f)) {
 			g_loops[a_key] = std::move(l);
 		}
@@ -283,7 +329,7 @@ namespace coa::Audio
 	void LoopMove(std::uint64_t a_key, const RE::NiPoint3& a_at)
 	{
 		if (auto it = g_loops.find(a_key); it != g_loops.end()) {
-			it->second.handle.SetPosition(a_at);
+			if (Sound3(a_at)) it->second.handle.SetPosition(a_at);
 		}
 	}
 
@@ -342,6 +388,25 @@ namespace coa::Audio
 		};
 		std::deque<Clock::time_point> g_steps;  // footfalls heard in the last moment (a horde must not drum)
 
+		void Footfall(RE::ActorHandle a_h, bool a_ran)
+		{
+			auto  ap = a_h.get();
+			auto* a = ap.get();
+			if (!a || a->IsDead() || a->IsDisabled() || !Director::IsRoundUndead(a)) return;
+			auto* player = RE::PlayerCharacter::GetSingleton();
+			const float d = player ? a->GetPosition().GetDistance(player->GetPosition()) : 0.0f;
+			const int   v = VoiceOf(a);
+			if (v < 0 || d > (v == 10 ? 6000.0f : 2200.0f)) return;
+			const auto now = Clock::now();
+			while (!g_steps.empty() && now - g_steps.front() > 200ms) g_steps.pop_front();
+			if (g_steps.size() >= (d < 700.0f ? 4u : 2u) || !Room(true)) return;  // the nearest few carry the horde's tread
+			g_steps.push_back(now);
+			const bool run = a_ran || a->AsActorState()->IsSprinting() || a->IsRunning();
+			RE::BSSoundHandle h;
+			Start(h, run ? kSteps[v].run : kSteps[v].walk, a, nullptr, d < 400.0f ? 1.0f : 0.8f);
+			++g_statSteps;
+		}
+
 		// Skyrim tells every footfall of every animated body (the foot hitting the ground in the animation):
 		// our undead step with the mod's own sounds (their skins carry a silent footstep set, so the race's are gone)
 		class StepSink : public RE::BSTEventSink<RE::BGSFootstepEvent>
@@ -353,31 +418,13 @@ namespace coa::Audio
 					return RE::BSEventNotifyControl::kContinue;
 				}
 				++g_statStepEvents;
-				auto  ap = a_e->actor.get();
-				auto* a = ap.get();
-				if (!a || a->IsDead() || a->IsDisabled() || !Director::IsRoundUndead(a)) {
-					return RE::BSEventNotifyControl::kContinue;
-				}
-				auto* player = RE::PlayerCharacter::GetSingleton();
-				const float d = player ? a->GetPosition().GetDistance(player->GetPosition()) : 0.0f;
-				const int   v = VoiceOf(a);
-				if (v < 0 || d > (v == 10 ? 6000.0f : 2200.0f)) {
-					return RE::BSEventNotifyControl::kContinue;
-				}
-				const auto now = Clock::now();
-				while (!g_steps.empty() && now - g_steps.front() > 200ms) {
-					g_steps.pop_front();
-				}
-				if (g_steps.size() >= (d < 700.0f ? 6u : 3u)) {
-					return RE::BSEventNotifyControl::kContinue;  // the nearest few carry the horde's tread
-				}
-				g_steps.push_back(now);
+				// (told on the animation's own threads: only noted here, played on the main one)
+				static std::atomic<int> waiting{ 0 };
+				if (waiting.load() >= 8) return RE::BSEventNotifyControl::kContinue;
+				++waiting;
 				const std::string_view tag = a_e->tag.c_str() ? a_e->tag.c_str() : "";
-				const bool run = tag.find("Sprint") != std::string_view::npos || tag.find("Run") != std::string_view::npos || a->AsActorState()->IsSprinting() ||
-				                 a->IsRunning();
-				RE::BSSoundHandle h;
-				Start(h, run ? kSteps[v].run : kSteps[v].walk, a, nullptr, d < 400.0f ? 1.0f : 0.8f);
-				++g_statSteps;
+				const bool ran = tag.find("Sprint") != std::string_view::npos || tag.find("Run") != std::string_view::npos;
+				Tasks::Add([h = a_e->actor, ran] { --waiting; Footfall(h, ran); });
 				return RE::BSEventNotifyControl::kContinue;
 			}
 		};
@@ -417,14 +464,20 @@ namespace coa::Audio
 		auto* d = RE::TESForm::LookupByID<RE::BGSSoundDescriptorForm>(a_sndr);
 		auto* am = RE::BSAudioManager::GetSingleton();
 		RE::BSSoundHandle h;
-		if (!d || !am || !am->GetSoundHandle(h, static_cast<RE::BSISoundDescriptor*>(d))) {
+		{   // (the same of Skyrim's own sounds at most every 60 ms, and only while the mix has room)
+			static std::unordered_map<RE::FormID, Clock::time_point> lastOf;
+			auto& t = lastOf[a_sndr];
+			if (Clock::now() - t < 60ms || !Room(false)) return;
+			t = Clock::now();
+		}
+		if ((a_at && !Sound3(a_at->GetPosition())) || !d || !am || !am->GetSoundHandle(h, static_cast<RE::BSISoundDescriptor*>(d))) {
 			return;
 		}
 		if (a_at) {
 			h.SetPosition(a_at->GetPosition());
-			if (auto* node = a_at->Get3D()) h.SetObjectToFollow(node);
+			if (auto* node = a_at->Get3D(); node && Sound3(node->world.translate)) h.SetObjectToFollow(node);
 		}
-		if (a_vol < 0.999f) h.SetVolume(a_vol);
+		if (a_vol < 0.999f) h.SetVolume(Vol(a_vol));
 		h.Play();
 	}
 	void Flesh(RE::Actor* a_actor, bool a_death)
@@ -562,6 +615,17 @@ namespace coa::Audio
 		TickDuck(a_delta);
 		TickFreed(a_delta);
 		TickNightMusic(a_delta);
+		{   // (what the mix was asked for, once a minute: if the sound ever dies again the log says what led up to it)
+			static float minute = 60.0f;
+			static int   plays = 0, starts = 0, held = 0, refused = 0;
+			if ((minute -= a_delta) <= 0) {
+				minute = 60.0f;
+				logger::info("audio: the last minute - {} started, {} refused for room, {} loops playing, {} loop starts ({} held back), {} bad numbers so far", g_statPlays - plays, g_statRefused - refused, g_loops.size(),
+					g_statLoopStarts - starts, g_statLoopHeld - held, g_statBadNumber.load());
+				plays = g_statPlays, starts = g_statLoopStarts, held = g_statLoopHeld, refused = g_statRefused;
+				std::erase_if(g_retry, [](const auto& e) { return Clock::now() - e.second.first > 30s; });
+			}
+		}
 		for (auto& p : g_pending) {
 			p.delay -= a_delta;
 		}

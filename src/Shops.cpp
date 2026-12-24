@@ -2072,6 +2072,11 @@ namespace coa
 		// (Noah: one way to drive the altar) a focus moved up and down its rows - D-pad or W/S - and A / Enter to take it
 		enum Row { kRowSpell = 0, kRowBow, kRowForge, kRowPerk, kRowShout, kRowBond, kRowTrial = 10, kRowLeave = 20, kRowClass = 30, kRowWhisper = 300, kRowWhGroup = 400, kRowTalkTopic = 500, kRowTalk = 600 };  // (the altar rework: Kit rows are 40.. your kit, 100.. the Armory)
 		int g_focus = kRowClass;
+		int FirstRow()   // where the altar's menu begins: your kit's first thing (the class picker before you have one)
+		{
+			if (Classes::Get() >= 0) for (int id : Kit::Rows()) if (id < 100) return id;
+			return kRowClass;
+		}
 		// (Noah: "different sections that show a drop down of what's in that section") the one section open (0: none)
 		enum Sec { kSecKit = 210, kSecArmory = 211, kSecPerks = 212, kSecVoice = 213, kSecTrials = 214, kSecWhispers = 215, kSecGlider = 216, kSecTalk = 217 };
 		int g_open = kSecKit;
@@ -2323,7 +2328,7 @@ namespace coa
 				const bool trials = t >= 0 && Curse::Altar(t).on;
 				if (trials) {
 					rows.push_back(kSecTrials);
-					if (g_open == kSecTrials) for (int q : { 0, 1, 2, 3 }) rows.push_back(kRowTrial + q);  // (the four trials, in order)
+					if (g_open == kSecTrials) for (int q : { 0, 1, 2 }) rows.push_back(kRowTrial + q);  // (the four trials, in order)
 				}
 				// (Noah, 2026-11-24: "a Talk row in the altar menu") speak with the voice: its four topics, each opening to what you can ask
 				// (Noah, 2026-11-24: "the echo altar should be freed first to really converse with the echo altar") only a freed altar talks
@@ -2377,14 +2382,15 @@ namespace coa
 						if (g_open == kSecTalk) Eggs::TalkOpen(t);
 					}
 					rows.clear();
-					if (g_open == kSecKit || Classes::Get() < 0) rows.push_back(kRowClass);
 					if (g_open == kSecKit) {
 						for (int id : kit) if (id < 100) rows.push_back(id);
-						rows.push_back(kRowBond);
+						if (Classes::Get() >= 0) rows.push_back(kRowBond);
 					}
+					if (g_open == kSecKit || Classes::Get() < 0) rows.push_back(kRowClass);   // (Dec 24: last, as the stone menu draws it)
+					if (g_open == kSecVoice && shoutRow) rows.push_back(kRowShout);
 					if (g_open == kSecArmory) for (int id : kit) if (id >= 100) rows.push_back(id);
 					if (g_open == kSecPerks) rows.push_back(kRowPerk);
-					if (g_open == kSecTrials) for (int q : { 0, 1, 2, 3 }) rows.push_back(kRowTrial + q);
+					if (g_open == kSecTrials) for (int q : { 0, 1, 2 }) rows.push_back(kRowTrial + q);
 					if (g_open == kSecTalk) {
 						for (int g = 1; g <= 4; ++g) {
 							rows.push_back(kRowTalkTopic + g);
@@ -2635,7 +2641,7 @@ namespace coa
 				g_pickAltar.reset();
 				if (pr && Classes::Get() >= 0 && OnAltarBase(pr.get()) && !g_menu) {
 					g_menu = true;
-					g_focus = kRowClass, g_sel = 0;
+					g_focus = FirstRow(), g_sel = 0;
 					// (Noah, 2026-11-21: "After a player selects a class it should go back to the echo alter UI under the kit section")
 					// Your Kit open, on its Claim all (or its first row)
 					g_open = kSecKit;
@@ -3267,7 +3273,7 @@ namespace coa
 					Classes::OpenPicker(false);
 				} else {
 					g_menu = true;
-					g_focus = kRowClass;
+					g_focus = FirstRow();
 					g_menuRef = a_ref->CreateRefHandle();
 					Forms::PlayAt(gen::Sound::coffer_open, a_ref);
 					PlayUi(UiSnd::kOpen, 0.6f);
@@ -3276,7 +3282,7 @@ namespace coa
 			case 1: BuyPerk(o.ref, a_ref); break;
 			case 4:
 				if (!g_menu) {
-					g_menu = true, g_sel = 0, g_focus = kRowClass;
+					g_menu = true, g_sel = 0, g_focus = FirstRow();
 					g_menuRef = a_ref->CreateRefHandle();
 					Forms::Play(gen::Sound::coffer_open);
 				} else {

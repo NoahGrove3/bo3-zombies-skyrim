@@ -91,6 +91,9 @@ void ClearTrialRun()
 	if (R.kind == gen::kTrial_marked) {   // (the Marked One left behind: let go, its stone with it)
 		if (auto a = R.target.get(); a && !a->IsDead()) a->Disable();
 	}
+	if (R.kind == gen::kTrial_wraiths) {   // (Dec 24: those of last night stayed on after dawn, hunting you and counting for nothing)
+		for (auto& h : R.foes) if (auto a = h.get(); a && !a->IsDead()) a->Disable();
+	}
 	R = {};
 }
 bool TrialOwns(RE::TESObjectREFR* a_r)
@@ -571,13 +574,32 @@ void TickRavens(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 	(void)cam;
 }
 
-void TickWraiths(RE::PlayerCharacter* a_p, int a_z, const St& a_s, int a_kind, const RE::NiPoint3& a_c, float a_dt)
+void TickWraiths(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE::NiPoint3& a_c, float a_dt)
 {
 	auto& R = g_run;
-	const int n = N(a_kind), left = std::max(0, n - a_s.prog);
+	const int n = N(a_kind);
+	// (Noah, Dec 24: "I got stuck on my trials after not completing them in one night") the fallen are counted here, from the wraiths
+	// themselves: the kill was told a moment later, when the list below had already dropped the dead one - six fell and two counted
+	for (auto& pc : R.pieces) {
+		if (pc.gone || pc.foes.empty()) continue;
+		auto a = pc.foes[0].get();
+		if (!a || !a->IsDead()) continue;
+		const auto at = a->GetPosition();
+		pc.gone = true;
+		Gun::RemoveModel(pc.ref);
+		TLoopStop(6, static_cast<int>(&pc - R.pieces.data()), 800);
+		Gun::FxBlastSized("lightmassive", at + RE::NiPoint3{ 0, 0, 120.0f }, 0.7f);
+		SendSoul(at, AltarStone(a_z, a_c));
+		a_s.prog = std::min(n, a_s.prog + 1);
+		Put(a_z, a_s);
+		logger::info("curse: The Wraiths - one falls ({} of {})", a_s.prog, n);
+		if (a_s.prog >= n) { CompleteTrial(a_z); return; }
+		Hud::Banner(fmt::format("A wraith falls - {} left", n - a_s.prog), 2.5f);
+	}
+	const int left = std::max(0, n - a_s.prog);
 	Alive(R.foes);
 	if ((R.spawnT -= a_dt) <= 0.0f) {
-		R.spawnT = 5.0f;
+		R.spawnT = static_cast<int>(R.foes.size()) < std::min(2, left) ? 1.0f : 5.0f;   // (no ground found, or no room yet: tried again at once)
 		if (static_cast<int>(R.foes.size()) < std::min(2, left)) {
 			if (const auto at = TrialSpot(a_p, a_c, 1800.0f, 2600.0f, {}, 0.0f)) {
 				// (Dec 17, 16:51, his pick "Wispmother": Skyrim's own floating spectre - EncWispMother - made violet, our mist and motes
@@ -593,6 +615,7 @@ void TickWraiths(RE::PlayerCharacter* a_p, int a_z, const St& a_s, int a_kind, c
 					mist.foes.push_back(h);
 					mist.ref = Gun::PlaceModel("CurseOfAlduin\\trial\\wraith.nif", *at);
 					R.pieces.push_back(mist);
+					R.spawnT = 5.0f;
 				}
 			}
 		}
@@ -842,16 +865,6 @@ void TrialDeath(int a_z, int a_kind, RE::Actor* a_actor)
 		g_ring.flash = 0;
 		if (++s.prog >= n) CompleteTrial(a_z);
 		else Put(a_z, s);
-		break;
-	case gen::kTrial_wraiths:
-		for (auto& h : R.foes) {
-			if (h.get().get() != a_actor) continue;
-			Gun::FxBlastSized("lightmassive", at + RE::NiPoint3{ 0, 0, 120.0f }, 0.7f);
-			SendSoul(at, AltarStone(a_z, c));
-			if (++s.prog >= n) CompleteTrial(a_z);
-			else Put(a_z, s), Hud::Banner(fmt::format("A wraith falls - {} left", n - s.prog), 2.5f);
-			break;
-		}
 		break;
 	case gen::kTrial_marked:
 		if (R.target.get().get() == a_actor) {

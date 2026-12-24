@@ -1869,3 +1869,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   stones **approved** ("Perfect"): "these new runes should be in the UI and echo alter UI which I also want to remake to better match my mods theme"; Grasping Dead and Black Tide **approved** (the game must match the clips). The crush holds
   **that perk's own stone**; Grasping Dead: the normal sword hit plus the 1.5 s hold, bosses only slowed; Black Tide: half a zombie's health, 5 s cooldown. **Testing:** "you can instal whenver you need but dont test in game until everything
   is complete. then you can go through the entire mod one last time before release."
+  (Dec 24, 01:42) the cursed idle's second round **kept** ("Keep looks great"); the altar's stone menu **kept** ("keep looks amazing"), and **all** the other screens to match it (class picker, Codex, the perk row). "I also want the alchemist
+  sickle to have different abilites based on the magic spell coated on it" - the six coats' abilities to be picked by him from a list. "I want to remake the trials for the echo alter with 8 total and each alter needs 3 then the boss to free
+  the echo alter" - three a city built; which 8 (and how each is remade) his to pick. His playtest: the sound cut out to a constant high tone (found: a loop whose owner had no body yet was restarted every frame; src/Audio.cpp Room, MayLoop),
+  and The Wraiths could never be finished (six killed, two counted; now counted in TickWraiths). (01:54) moving to Claude Code: **HANDOFF.md** is the sheet to read first.

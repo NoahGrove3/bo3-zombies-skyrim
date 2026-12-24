@@ -22,9 +22,11 @@ namespace coa
 		// (Noah, Dec 16: the trials redesigned - "random from a pool of 12 different quests 4 at each alter then the dragon priest
 		// fight") four slots a city, each holding one of the pool's twelve kinds (its draw: KindOf)
 		constexpr int kKinds = static_cast<int>(gen::kTrials.size());
-		constexpr int kTrialCount = 4;        // the four slots
-		constexpr int kNeeded = kTrialCount;  // trials won before the Dragon Priest (all four, in order)
-		constexpr int kFreed = kNeeded + 1;   // steps: four trials and the Dragon Priest
+		// (Noah, Dec 24: "I want to remake the trials for the echo alter with 8 total and each alter needs 3 then the boss to free the echo
+		// alter") three slots a city; the pool: the sheet's trials with "pool" on (curse.json)
+		constexpr int kTrialCount = 3;        // the three slots
+		constexpr int kNeeded = kTrialCount;  // trials won before the Dragon Priest (all three, in order)
+		constexpr int kFreed = kNeeded + 1;   // steps: three trials and the Dragon Priest
 		constexpr int kOldBase = 1'000'000;   // (the old trials' values: a city part-way through them starts fresh - Noah)
 		constexpr int kBase = 5'000'000, kFreedValue = 9'000'000, kBossActive = 6;
 		static_assert(kKinds == 12);
@@ -55,7 +57,7 @@ namespace coa
 		{
 			bool freed{ false };
 			int  done{ 0 }, active{ 0 }, prog{ 0 };
-			int  Count() const { return std::popcount(static_cast<unsigned>(done & 15)); }
+			int  Count() const { return std::popcount(static_cast<unsigned>(done & ((1 << kTrialCount) - 1))); }
 			int  Trial() const { return active >= 1 && active <= kTrialCount ? active - 1 : -1; }
 			bool Boss() const { return !freed && active == kBossActive; }
 		};
@@ -91,27 +93,34 @@ namespace coa
 			if (v >= 1 && v <= 20736) {
 				v -= 1;
 				for (int i = 0; i < 4; ++i) d[i] = v % 12, v /= 12;
+				// (Dec 24) a draw from before the pool was cut: a slot whose trial has left it gets one the city doesn't have, the same each time
+				for (int i = 0; i < kTrialCount; ++i)
+					for (int k = 0; k < kKinds && !gen::kTrials[d[i]].pool; ++k) {
+						const int q = (d[i] + 1 + k + a_town) % kKinds;
+						if (gen::kTrials[q].pool && std::find(d.begin(), d.begin() + kTrialCount, q) == d.begin() + kTrialCount) d[i] = q;
+					}
 				return d;
 			}
-			// drawn now: the kinds not yet used first; when fewer than four are left the pool refills for the rest
+			// drawn now: the kinds not yet used first; when fewer than three are left the pool refills for the rest
 			static std::mt19937 r{ std::random_device{}() };
 			int used = GlobInt(gen::kCursePoolGlobal) & 0xFFF;
 			std::vector<int> fresh;
-			for (int k = 0; k < kKinds; ++k) if (!((used >> k) & 1)) fresh.push_back(k);
+			for (int k = 0; k < kKinds; ++k) if (gen::kTrials[k].pool && !((used >> k) & 1)) fresh.push_back(k);
 			std::shuffle(fresh.begin(), fresh.end(), r);
 			int n = 0;
-			for (int k : fresh) if (n < 4) d[n++] = k;
-			if (n < 4) {
+			for (int k : fresh) if (n < kTrialCount) d[n++] = k;
+			if (n < kTrialCount) {
 				used = 0;
 				std::vector<int> rest;
-				for (int k = 0; k < kKinds; ++k) if (std::find(d.begin(), d.begin() + n, k) == d.begin() + n) rest.push_back(k);
+				for (int k = 0; k < kKinds; ++k) if (gen::kTrials[k].pool && std::find(d.begin(), d.begin() + n, k) == d.begin() + n) rest.push_back(k);
 				std::shuffle(rest.begin(), rest.end(), r);
-				for (int k : rest) if (n < 4) d[n++] = k;
+				for (int k : rest) if (n < kTrialCount) d[n++] = k;
 			}
+			d[3] = d[0];   // (the old fourth place, kept in the number so older saves still read)
 			for (int k : d) used |= 1 << k;
 			GlobSet(gen::kCursePoolGlobal, used);
 			GlobSet(gen::kCurseDrawGlobals[a_town], 1 + d[0] + 12 * d[1] + 144 * d[2] + 1728 * d[3]);
-			logger::info("curse: {} draws its four trials: {}, {}, {}, {} (the pool's used: {:03X})", gen::kTowns[a_town], gen::kTrials[d[0]].id, gen::kTrials[d[1]].id, gen::kTrials[d[2]].id, gen::kTrials[d[3]].id, used);
+			logger::info("curse: {} draws its three trials: {}, {}, {} (the pool's used: {:03X})", gen::kTowns[a_town], gen::kTrials[d[0]].id, gen::kTrials[d[1]].id, gen::kTrials[d[2]].id, used);
 			return d;
 		}
 		int KindOf(int a_town, int a_slot) { return a_slot >= 0 && a_slot < kTrialCount ? DrawFor(a_town)[a_slot] : -1; }
@@ -119,7 +128,7 @@ namespace coa
 		// (co-save 'MINE') the trials you were there for, per city
 		std::array<std::uint8_t, 16> g_mine{};
 		// (Noah, 2026-11-23: the trials remade - "shared") every trial is the party's: anyone's work counts for all
-		constexpr int kSharedMask = 15;
+		constexpr int kSharedMask = (1 << kTrialCount) - 1;
 		int  Mine(int) { return 1; }  // (told to the party: no class trial left to wait on, nobody is ever short of one)
 		[[maybe_unused]] bool InParty() { return Party::FriendCount() > 0; }
 		// the first trial not yet won (kTrialCount: all four)
@@ -1300,7 +1309,7 @@ namespace coa
 				return;
 			}
 			if (s.Boss() || s.Count() >= kNeeded) {
-				Hud::Banner("The four trials are done - " + std::string(BossName(a_town)) + " must fall", 3.0f);
+				Hud::Banner("The three trials are done - " + std::string(BossName(a_town)) + " must fall", 3.0f);
 				return;
 			}
 			if (s.Trial() == a_trial && Dark(a_town)) {
@@ -1340,7 +1349,7 @@ namespace coa
 				v.kind[i] = k;
 			}
 			v.boss = std::string(BossName(a_town));
-			v.bossLine = s.Boss() ? std::string(Director::ChampionActive(a_town) ? "Out in the city - slay it to wake the altar" : "Called by the four trials - it comes for you at night") : fmt::format("Comes when the four trials are won ({} of {})", s.Count(), kNeeded);
+			v.bossLine = s.Boss() ? std::string(Director::ChampionActive(a_town) ? "Out in the city - slay it to wake the altar" : "Called by the three trials - it comes for you at night") : fmt::format("Comes when the three trials are won ({} of {})", s.Count(), kNeeded);
 			return v;
 		}
 
@@ -1713,11 +1722,18 @@ namespace coa
 				g_zone = z;
 				// the four trials won (a friend's, say) with no Dragon Priest called yet: he is called now
 				if (z >= 0) {
+					// (Dec 24: a save from when there were four: the fourth under way is no trial now)
+					if (St cs = Get(z); !cs.freed && cs.active > kTrialCount && cs.active != kBossActive) {
+						const int nx = NextTrial(cs);
+						cs.active = nx < kTrialCount ? nx + 1 : 0, cs.prog = 0;
+						Put(z, cs);
+						logger::info("curse: {} - the old fourth trial let go", gen::kTowns[z]);
+					}
 					if (St cs = Get(z); !cs.freed && cs.active == 0 && PriestReady(z, cs)) {
 						cs.active = kBossActive;
 						Put(z, cs);
 						Forms::Play(gen::Sound::quest_step);
-						logger::info("curse: {} - the four trials are won: the Dragon Priest", gen::kTowns[z]);
+						logger::info("curse: {} - the three trials are won: the Dragon Priest", gen::kTowns[z]);
 					}
 				}
 				Arcana::RefreshPower();  // (the spells grow with the altars woken)
