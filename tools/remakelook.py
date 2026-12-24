@@ -1,0 +1,203 @@
+"""the remade weapons' tier looks and their previews (Dec 24) - the looks he approved Dec 21, on the new models: Base just the weapon; Tier I its engravings and
+cracks pulse in its colour; Tier II mist and fine motes come out of them; Legendary its edges glow.
+    python3 tools/remakelook.py <key> masks | build | passes | reel      (build/remake/<key>; the game's nif is written by `build` to build/remake/<key>/game.nif, never installed from here)"""
+import json, math, os, pathlib, shutil, subprocess, sys
+import numpy as np, cv2
+import sculpt as C, necrolook as NL, doomlook as DL, weaponvfx as W
+from sculpt import g, sm
+from necrolook import f2, el, sysd, clusters
+from scipy.ndimage import map_coordinates
+rng = np.random.default_rng(77)
+
+
+class Look:
+    def __init__(s, key):
+        s.key = key; s.work = C.ROOT / 'build/remake' / key; z = np.load(s.work / 'piece.npz'); s.z = {k: z[k] for k in z.files}; s.x0, s.y1, s.K, s.sc, s.cx, s.cy, s.sg = s.z['view']; s.U = cv2.imread(str(C.REF / f'{key}_front.png'))[:, :, ::-1]
+        s.D = np.load(s.work / 'depth.npy').astype(np.float32); s.M = s.z['Mp']; s.L = s.U @ np.array([.3, .59, .11], np.float32) / 255; s.at = s.z['at']; s.size = s.z['size']; s.k = float(s.z['k'])
+        yy, xx = np.mgrid[0:s.M.shape[0], 0:s.M.shape[1]].astype(np.float32); s.Y, s.X = (s.sg * (s.cx - xx) / s.sc).astype(np.float32), ((s.cy - yy) / s.sc).astype(np.float32)
+    def pic(s, A):                       # a field in cells -> the picture
+        return cv2.remap(A.astype(np.float32), ((s.X - s.x0) * s.K - .5).astype(np.float32), ((s.y1 - s.Y) * s.K - .5).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    def sheet(s, A):                     # the picture -> the sheet
+        w, h = s.size; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); return cv2.remap(A.astype(np.float32), xx / s.k + float(s.at[0]), yy / s.k + float(s.at[1]), cv2.INTER_AREA if 0 else cv2.INTER_LINEAR, borderValue=0)
+    def poly(s, pts, soft=0):
+        m = np.zeros(s.M.shape, np.uint8); cv2.fillPoly(m, [np.array(pts, np.int32)], 1); return g(m, soft) if soft else m.astype(np.float32)
+    def groove(s, sig=34, lo=.012, hi=.05):    # what is cut in, deepest brightest
+        d = s.D - C.mblur(s.D, s.M, sig); return np.clip((-d - lo) / (hi - lo), 0, 1)
+
+
+def soft(m): m = np.clip(m, 0, 1); return np.clip(m + .30 * g(m, 6) + .22 * g(m, 20), 0, 1)
+
+
+def sickle_masks(s):
+    z = np.load(s.work / 'zones.npz'); gl = s.pic(g(z['gl'], 1.5)); th = cv2.morphologyEx((s.L * 255).astype(np.uint8), cv2.MORPH_TOPHAT, el(15)).astype(np.float32) / 255; ck = np.clip((g(th, .8) - .035) / .07, 0, 1) * np.clip((gl - .6) / .3, 0, 1) * np.clip((s.pic(z['de'].astype(np.float32)) - .35) / .3, 0, 1); k = NL.comps(ck > .35, 70, 26); ck = ck * cv2.dilate(k.astype(np.uint8), el(5))
+    P = s.poly([(1090, 345), (1300, 262), (1500, 208), (1690, 200), (1800, 235), (1880, 330), (1850, 470), (1700, 505), (1500, 420), (1250, 415), (1110, 390)], 6); d = s.D - C.mblur(s.D, s.M, 30); band = g((d > .004).astype(np.float32), 1.5) > .5; ring = np.exp(-np.clip(cv2.distanceTransform((~band).astype(np.uint8), cv2.DIST_L2, 5), 0, 60) / 6.0) * ~band; kn = ring * P * np.clip((-d + .012) / .02, 0, 1)
+    return soft(kn), soft(ck * .9)
+
+
+def trace(s, lines, off, w, amp=26):
+    """a crack followed along its own darkest line between the points it was read at"""
+    out = np.zeros(s.M.shape, np.float32); cost = .02 + np.clip(g(s.L, 1.2), 0, 1) ** 1.5
+    for q in lines:
+        q = (np.array(q) + off).astype(int)
+        for A, B in zip(q, q[1:]):
+            lo, hi = np.minimum(A, B) - amp, np.maximum(A, B) + amp; sub = cost[lo[1]:hi[1] + 1, lo[0]:hi[0] + 1]; path, _ = NL.route_through_array(sub, tuple((A - lo)[::-1]), tuple((B - lo)[::-1]), fully_connected=True, geometric=True); cv2.polylines(out, [np.array([(x + lo[0], y + lo[1]) for y, x in path], np.int32)], False, 1.0, w, cv2.LINE_AA)
+    return g(out, w * .28)
+def strokes(s, boxes, off, big=11, lo=.05, hi=.12, ln=26):
+    """runes cut with pale lips: what stands off the ground inside its box, the long strokes only"""
+    out = np.zeros(s.M.shape, np.float32); L = (s.L * 255).astype(np.uint8); hat = np.maximum(cv2.morphologyEx(L, cv2.MORPH_TOPHAT, el(big)), 0).astype(np.float32) / 255; hat = g(hat, 1.0)
+    for x0, y0, x1, y1 in boxes:
+        q = np.s_[y0 + off[1]:y1 + off[1], x0 + off[0]:x1 + off[0]]; m = np.clip((hat[q] - lo) / (hi - lo), 0, 1); c = cv2.morphologyEx((m > .35).astype(np.uint8), cv2.MORPH_CLOSE, el(7)); k = NL.comps(c > 0, ln * 5, ln); out[q] = np.maximum(out[q], np.clip(g(k.astype(np.float32), 1.2) * 1.3, 0, 1))
+    return out
+def drawn(s, lines, off, w):
+    """strokes read off the picture, laid as smooth lines"""
+    m = np.zeros(s.M.shape, np.uint8)
+    for q in lines: cv2.polylines(m, [np.round((np.array(q, float) + off) * 8).astype(np.int32)], False, 255, w, cv2.LINE_AA, 3)
+    return g(m.astype(np.float32) / 255, w * .22)
+SRUNES = [[(447, 538), (445, 708)], [(388, 603), (505, 604), (512, 597)], [(446 + 28 * math.cos(a), 597 + 29 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40)], [(440, 626), (420, 648), (415, 662)], [(453, 626), (468, 643), (482, 660)],
+    [(345, 706), (345, 800)], [(346, 715), (370, 741)], [(347, 744), (375, 767)], [(343, 742), (327, 750)], [(284, 762), (283, 855)], [(286, 770), (300, 790), (315, 816)], [(287, 801), (302, 792)],
+    [(198, 919), (246, 890), (256, 901), (237, 922)], [(198, 919), (268, 922)], [(210, 924), (252, 966)], [(157, 1067), (201, 1022), (221, 1042), (158, 1091)], [(170, 1082), (196, 1108)], [(133, 1169), (163, 1146), (190, 1173), (160, 1184)], [(143, 1168), (185, 1213)], [(155, 1166), (152, 1182), (143, 1214)],
+    [(129, 1298), (127, 1272), (145, 1290)], [(146, 1272), (144, 1327)], [(146, 1290), (176, 1284)], [(157, 1265), (161, 1281)], [(172, 1288), (157, 1307), (167, 1328)], [(136, 1386), (151, 1366), (170, 1384), (138, 1386)], [(163, 1386), (138, 1418)]]
+def scythe_masks(s):
+    o = (100, 200); r = drawn(s, SRUNES, o, 7)
+    c = trace(s, [[(330, 640), (345, 658), (370, 665), (395, 690), (398, 740), (412, 775), (380, 808), (340, 842), (318, 870)], [(412, 775), (437, 768)], [(540, 610), (585, 598), (605, 640), (605, 690)], [(585, 598), (590, 560), (580, 530)], [(605, 600), (635, 645)], [(690, 450), (692, 520), (640, 565)]], o, 6)
+    k = trace(s, [[(990, 50), (985, 100), (965, 130), (985, 190), (985, 240)], [(965, 130), (905, 140), (850, 180)], [(985, 100), (1035, 75)]], o, 6)
+    e = np.zeros(s.M.shape, np.float32)
+    for (x, y), (a, b), w in (((985, 292), (44, 32), 1.), ((1112, 335), (17, 24), .9)):
+        yy, xx = np.mgrid[0:e.shape[0], 0:e.shape[1]].astype(np.float32); q = ((xx - x - o[0]) / a) ** 2 + ((yy - y - o[1]) / b) ** 2; e = np.maximum(e, w * np.clip(1.05 - q, 0, 1) ** 1.3)
+    return soft(np.maximum(r, .85 * c)), np.maximum(soft(.8 * k), e)
+
+
+def silver(s, at, r=38):
+    """runes inlaid in grey on warm bone: whatever in their small window has lost its warmth"""
+    out = np.zeros(s.M.shape, np.float32); warm = g(s.U[..., 0].astype(np.float32) - s.U[..., 2], .8)
+    for x, y in at: q = np.s_[y - r - 4:y + r + 4, x - r:x + r]; bg = np.median(warm[q]); m = np.clip((bg * .62 - warm[q]) / (bg * .25 + 1), 0, 1) * (s.L[q] > .33); out[q] = m * NL.comps(m > .3, 40, 24)
+    return np.clip(cv2.dilate(g(out, .8), el(3)) * 1.25, 0, 1)
+def greatblade_masks(s):
+    r = silver(s, [(1568, 1065), (1784, 1065), (1971, 1066), (2190, 1068), (2286, 1063), (2560, 1065), (2698, 1063), (2908, 1062), (3088, 1064)]); e = np.zeros(s.M.shape, np.float32); yy, xx = np.mgrid[0:e.shape[0], 0:e.shape[1]].astype(np.float32)
+    for x, y in ((1090, 1006), (1090, 1125)): e = np.maximum(e, np.clip(1.15 - ((xx - x) / 23) ** 2 - ((yy - y) / 23) ** 2, 0, 1) ** 1.2)
+    # the hollows between the ribs: what lies deep and dark, never on the spine
+    a = s.M & (s.Y > 9) & (s.Y < 88); up_ = C.mblur(s.D, s.M, 26); dk = np.clip((.30 - g(s.L, 3)) / .12, 0, 1); h = a & ((s.D < up_ - .012) | (g(s.D, 2) < up_ - .03)) & (dk > .25) & (np.abs(s.X) > .95); h = cv2.morphologyEx(h.astype(np.uint8), cv2.MORPH_OPEN, el(5)); h = NL.comps(cv2.morphologyEx(h, cv2.MORPH_CLOSE, el(9)), 260); q = cv2.distanceTransform(h.astype(np.uint8), cv2.DIST_L2, 5); cage = g(np.clip(q / 9, 0, 1), 2.5) * cv2.dilate(h.astype(np.uint8), el(5)); s.extra = dict(cage=cage, soul=cage); return np.maximum(soft(r), e), np.zeros_like(e)
+def dragonslayer_masks(s):
+    b = s.M & (s.Y > 20.9); w = s.U[..., 0].astype(np.float32) - s.U[..., 2]; m = np.clip((w - 28) / 40, 0, 1) * b; m = m * NL.comps(m > .4, 20, 8); de = np.maximum(s.pic(s.z['dep'].astype(np.float32)), 0); s.extra = dict(fire=np.clip(np.exp(-de / .55) * 1.15, 0, 1) * b * sm(20.9, 24, s.Y)); return soft(g(cv2.dilate(m, el(3)), .8)), np.zeros_like(m)
+
+
+V, DV, PV = NL.VIOLET, NL.DEEP, NL.PALE
+GOLD, PGOLD = (1.0, .66, .16), (1.0, .82, .38)
+LOOKS = dict(
+    greatblade=dict(out='classweap/soulcaller.nif', base='Soulcaller', col=V, edge=PV, masks=greatblade_masks, mist=(.34, .14, .60), mistk=.55, wonder=True, clusters=5, faces=True, kits=(('mist', 11, 24, (1.6, .4), (1.6, .4), (1.5, .6), 2.0, .34, 1.1, None), ('mote', 40, 95, (1.4, .4), (.13, .05), (1.7, .9), 2.6, 1.0, 1.5, None)), src='cage',
+                more=(('cagelight', 'cage', dict(color=DV, scale=.9, pulse='4.6,0.55,1.15'), None), ('cagesoul', 'soul', dict(color=(1, 1, 1), scale=1.7, tex='Effects\\CloudTile.dds', palette=1, vscroll=5.5), (13.0, 22.0))), extra=(('cage', .9, (4.6, .55, 1.15), DV), ('soul', 1.7, (4, 1, 1), (.70, .36, 1.0))),
+                focus=(37, 128), close=(21, 46), shift=0, cshift=0, title="Bonelord's Greatblade", say=('souls caged between the ribs', 'more wisps escape')),
+    dragonslayer=dict(out='slayer/dragonslayer.nif', base='Dragonslayer', col=GOLD, edge=PGOLD, masks=dragonslayer_masks, mist=(.62, .40, .12), mistk=.35, wonder=True, clusters=6, kits=(('mist', 5, 14, (1.0, .3), (.7, .2), (2.0, .7), 3.0, .22, 1.0, None), ('mote', 60, 150, (1.0, .35), (.10, .04), (2.6, 1.2), 3.4, 1.0, 1.7, None)), src='fire',
+                more=(('flow', 'fire', dict(color=(1.0, .60, .14), scale=1.5, tex='Effects\\FXFireScrollTileGrey.dds', vscroll=1.6), (4.0, 14.0)),), extra=(('fire', 1.5, (4, 1, 1), (1.0, .60, .14)),),
+                focus=(30, 112), close=(26, 26), shift=0, cshift=0, title="Dragon Slayer", say=('gold runes breathe, golden fire runs up the edge', 'the fire throws more sparks')),
+    scythe=dict(out='classweap/staff.nif', base='Staff', col=V, edge=PV, masks=scythe_masks, mist=(.30, .12, .55), mistk=.6, clusters=8, kits=(('mist', 9, 20, (1.7, .4), (1.9, .5), (1.2, .6), 1.8, .34, 1.0, None), ('mote', 44, 110, (1.4, .4), (.13, .05), (1.3, .8), 2.8, 1.0, 1.6, None)),
+                focus=(11, 134), close=(52, 50), shift=-5.5, cshift=7, title="Necromancer's Scythe", say=('just the weapon', 'runes, cracks and the skull\'s eyes pulse', '+ violet mist and motes out of them', '+ the cutting edge glows')),
+    sickle=dict(out='classweap/sickle.nif', base='Sickle', col=(0.42, 1.0, 0.22), edge=(0.55, 1.0, 0.35), masks=sickle_masks, mist=(.20, .52, .13), mistk=.55, clusters=7, kits=(('mist', 7, 16, (1.6, .4), (1.1, .3), (.9, .5), 1.5, .30, 1.0, None), ('mote', 34, 90, (1.3, .4), (.10, .04), (1.0, .7), 2.5, 1.0, 1.6, None)),
+                focus=(14.5, 60), close=(24, 26), shift=-1.2, cshift=8, title="Herbalist's Sickle", say=('just the weapon', 'the knotwork and the glass cracks pulse', '+ acid mist and motes out of them', '+ the cutting edge glows')),
+)
+
+
+def edgemask(s): return np.exp(-np.maximum(s.pic(s.z['dep'].astype(np.float32)), 0) / .16) * cv2.dilate(s.M.astype(np.uint8), el(9)) * (s.pic(s.z['dep'].astype(np.float32)) < 1)
+def masks(s):
+    a, b = LOOKS[s.key]['masks'](s); m = np.clip(np.maximum(a, b), 0, 1) * s.M; np.save(s.work / 'glow.npy', m.astype(np.float16)); cv2.imwrite(str(s.work / 'glow.jpg'), np.clip(s.U[:, :, ::-1] * .45 + m[..., None] * np.array(LOOKS[s.key]['col'][::-1]) * 255, 0, 255).astype(np.uint8)[::2, ::2]); return m
+
+
+def build(s):
+    q = LOOKS[s.key]; m = masks(s); sh = s.sheet(m); nm = q['out'][:-4].replace('/', '_'); TEX = C.TEX / 'remake'; TEX.mkdir(exist_ok=True); NL.WORK = s.work
+    gt = NL.dds(sh, TEX / f'{s.key}_glow.dds'); wt = NL.dds(np.ones((32, 32), np.float32), TEX / 'edgeline.dds', mips=1); fat = cv2.dilate(sh, el(31)); V, N, F, UV, de = [s.z[k] for k in ('V', 'N', 'F', 'UV', 'de')]; L = []; out = s.work / 'game.nif'
+    px = lambda uv: (np.clip((uv[:, 1] * s.size[1]).astype(int), 0, s.size[1] - 1), np.clip((uv[:, 0] * s.size[0]).astype(int), 0, s.size[0] - 1))
+    def shell(name, opts, keep, al, lift, uv2=None):
+        f = F[keep]; u, inv = np.unique(f, return_inverse=True); f = inv.reshape(-1, 3)
+        for sg, t in ((1, ''), (-1, 'b')):
+            UV_ = UV if uv2 is None else np.c_[V[:, 0] / uv2[0] + (.37 if sg > 0 else 0), V[:, 1] / uv2[1]]
+            L.append(f'shape {name}{t} {opts}'); fc = f if sg > 0 else f[:, ::-1]
+            for p, n, uv, a in zip(V[u], N[u], UV_[u], al[u]): p = p + n * lift; L.append('v %.4f %.4f %.4f %.5f %.5f 1 1 1 %.3f' % (p[0], p[1], p[2] * sg, *uv, a)); L.append('n %.4f %.4f %.4f' % (n[0], n[1], n[2] * sg))
+            L.extend('t %d %d %d' % tuple(t_) for t_ in fc)
+        return len(f)
+    lit = fat[px(UV)]; b = q['base']; a = shell(f'{b}_glow', f"tex={gt} color={f2(q['col'])},1 scale=1.3 blend=add single=0 pulse=2.80,0.15,1.25", (lit[F] > .03).any(1), np.ones(len(V)), .012)
+    e = shell(f'{b}_edge_et3', f"tex={wt} color={f2(q['edge'])},1 scale=1.7 blend=add single=0 pulse=3.6,0.75,1.25", (de[F] < .7).any(1), np.exp(-np.maximum(de, 0) / .16) * (de < .7), .010) if (de < 1).any() and not q.get('wonder') else 0
+    for nm, src, o, uv2 in q.get('more', ()):
+        ms = s.sheet(s.extra[src]); f2_ = cv2.dilate(ms, el(21)); al = ms[px(UV)] if uv2 else np.ones(len(V)); o = dict(o); t_ = o.pop('tex', None) or NL.dds(ms, TEX / f'{s.key}_{src}.dds'); pal = f' palette={NL.grad_soul()}' if o.pop('palette', None) else ''; c_ = o.pop('color'); shell(f'{b}_{nm}', f"tex={t_}{pal} color={f2(c_)},1 blend=add single=0 " + ' '.join(f'{k}={v}' for k, v in o.items()), (f2_[px(UV)][F] > .04).any(1), al, .014 if uv2 else .009, uv2)
+    NL.write(L, s.work / 'new.nif', out); cen = V[F].mean(1); w = (s.sheet(s.extra[q['src']]) if 'src' in q else sh)[px(UV[F].mean(1))]; P = cen[w > .22]; P = np.r_[P, P * [1, 1, -1]]; P = P[rng.choice(len(P), min(3600, len(P)), replace=False)]; sy = []
+    for i, c in enumerate(clusters(P, q['clusters'])):
+        r = len(c) / len(P)
+        for kit, idle, fight, life, size, speed, grav, al, hot, sc in q['kits']:
+            for when, rt in (('i', idle), ('f', fight - idle)): sy.append(sysd(f"PSYS_t{0 if q.get('wonder') else 2}_{when}_{kit}{i}", kit, c, rt * r, life, size, speed, grav, q['col'], al, hot, (0, 1, 0) if kit != 'mote' else None, (.6, .4) if kit != 'mote' else None, (.2, .55), sc))
+    W.BLSHEET = q.get('sheets', {}); NL.graft(out, sy, s.key); json.dump([dict(name=t['name'], kit=t['kit'], P=np.asarray(t['P']).tolist(), rate=t['rate'], life=t['life'], size=t['size'], speed=t['speed'], grav=t['grav'], axis=t['axis'], decl=t['decl'], alpha=t['alpha'], fade=t['fade'], scale=t['scale']) for t in sy], open(s.work / 'psys.json', 'w'))
+    print(s.key, 'glow', a, 'edge', e, 'faces; systems', len(sy), '|', C.run(C.T / 'meshaudit', out).strip().splitlines()[-1])
+
+
+# ------------------------------------------------------------------ previews
+FLOW = dict(soul=((13.0, 22.0), 5.5, 'cloud'), fire=((4.0, 14.0), 1.6, 'fire')); _fl = {}
+def flowing(s, k, m, t):
+    """Skyrim's own tile running up the blade inside the mask, as the game's shader scrolls it"""
+    (a, b), per, tl = FLOW[k]
+    if k not in _fl or _fl[k][0].shape != m.shape:
+        c = cv2.imread(str(C.ROOT / f'build/skytex/{tl}.png'), 0).astype(np.float32) / 255; c = np.interp(c, np.linspace(0, 1, 256), np.clip((np.linspace(0, 1, 256) - .30) / .45, 0, 1) ** 1.5).astype(np.float32) if k == 'soul' else c
+        h, w = s.size[1], s.size[0]; X, Y = s.sheet(np.where(True, s.X, 0) + 100) - 100, s.sheet(s.Y + 100) - 100; _fl[k] = (X / a * c.shape[1], Y / b * c.shape[0], c)
+    X, Y, c = _fl[k]; H, W_ = c.shape; return m * cv2.remap(c, np.mod(X, W_).astype(np.float32), np.mod(Y - t / per * H, H).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+def passes(s, name, n, res, rx, foc, ang, spp=12, layers=True, shift=0, tilt=0):
+    import bpy, blendturn as BT, weaponvfx as WV
+    os.environ['FOCUS'] = '%g,%g' % foc; BT.RES, BT.SPP, BT.OUT = res, spp, C.ROOT / 'build/remake/_pv'; BT.OUT.mkdir(parents=True, exist_ok=True); rel = f'_pv_{s.key}.nif'; shutil.copy(s.work / 'new.nif', WV.MESH / rel); piv, w = BT.scene_for(f'{s.key}_{name}', rel); (WV.MESH / rel).unlink(); sc = bpy.context.scene; sc.render.resolution_x = rx
+    sc.render.film_transparent = True; sc.render.use_persistent_data = True; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'; sc.world.node_tree.nodes['Background'].inputs[0].default_value = (.16, .17, .19, 1); sc.camera.location.x += shift
+    parts = [o for o in sc.objects if o.type == 'MESH']; plain = {o.name: [m.material for m in o.material_slots] for o in parts}; mats = {}; imgs = {}; clip = []; fr = w / 'p'; fr.mkdir(exist_ok=True)
+    if layers:
+        for ln, im in (('glow', s.sheet(np.load(s.work / 'glow.npy').astype(np.float32))), *((('edge', s.sheet(edgemask(s))),) if not LOOKS[s.key].get('wonder') else [(k, s.sheet(v)) for k, v in s.extra.items()])):
+            p = w / f'{ln}.png'; cv2.imwrite(str(p), (np.clip(im, 0, 1) * 255).astype(np.uint8)); m = bpy.data.materials.new(ln); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(str(p)); t.image.colorspace_settings.name = 'Non-Color'; e = nt.nodes.new('ShaderNodeEmission'); o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(t.outputs['Color'], e.inputs['Color']); nt.links.new(e.outputs[0], o.inputs['Surface']); mats[ln] = m; imgs[ln] = (t.image, p, im)
+    for f in range(n):
+        piv.rotation_euler = (0, 0, math.radians(ang(f))); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); cam = sc.camera; clip.append(np.array(cam.calc_matrix_camera(dg, x=rx, y=res)) @ np.array(cam.matrix_world.inverted()) @ np.array(parts[0].matrix_world))
+        twin = next((k for k in range(f) if abs(ang(k) - ang(f)) < 1e-6), None)
+        moving = [k for k in mats if k in FLOW]; todo = [k for k in mats if twin is None or k in moving]
+        if twin is not None: [shutil.copy(fr / f'{k}{twin:03d}.png', fr / f'{k}{f:03d}.png') for k in ('b', *mats) if k not in moving]
+        for k in moving: im_, p_, m_ = imgs[k]; cv2.imwrite(str(p_), (np.clip(flowing(s, k, m_, f / 30), 0, 1) * 255).astype(np.uint8)); im_.reload()
+        if twin is not None and not moving: continue
+        sc.cycles.samples = spp; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.render.filepath = str(fr / f'b{f:03d}.png')
+        if twin is None: bpy.ops.render.render(write_still=True)
+        for ln in todo:
+            sc.view_settings.view_transform = 'Raw'; sc.view_settings.look = 'None'; sc.cycles.samples = 4; sc.cycles.use_denoising = False
+            for o in parts:
+                for m in o.material_slots: m.material = mats[ln]
+            sc.render.filepath = str(fr / f'{ln}{f:03d}.png'); bpy.ops.render.render(write_still=True)
+        for o in parts:
+            for i, m in enumerate(o.material_slots): m.material = plain[o.name][i]
+    np.save(w / 'clip.npy', np.array(clip)); return w
+
+
+N1, N2, N3 = 72, 84, 84
+def allpasses(s, which='tiers close turn'):
+    q = LOOKS[s.key]; sw = lambda a, b=0: (lambda f: round(b + a * math.sin(2 * math.pi * f / N2), 4))
+    if 'tiers' in which: passes(s, 'tiers', N2, 1080, 960 if q.get('wonder') else 480, q['focus'], sw(32), shift=q.get('shift', 0))
+    if 'close' in which: passes(s, 'close', N3, 1080, 1920, q['close'], sw(34, 6), spp=14, shift=q.get('cshift', q.get('shift', 0)))
+    if 'turn' in which: passes(s, 'turn', N1, 1080, 960, q['focus'], lambda f: 360 * f / N1, layers=False)
+
+
+def systems(s, fight=False):
+    import blendlook as B; out = []
+    for t in json.load(open(s.work / 'psys.json')):
+        if '_f_' in t['name'] and not fight: continue
+        c, ax, half = B.box_of(np.array(t['P'])); t = dict(t, c=c, ax=ax, half=half, kind=t['kit'], decl=(t['decl'] or (0, 0))[0]); t.pop('P'); out.append(t)
+    return out
+
+
+def reel(s):
+    q = LOOKS[s.key]; DL.COLD, DL.PALE, DL.SMOKE = q['col'], q['edge'], q['mist']; DL.WORK = C.ROOT / 'build/doomsword'; pv = C.ROOT / 'build/remake/_pv'; ld = lambda n: (pv / f'{s.key}_{n}', np.load(pv / f'{s.key}_{n}/clip.npy')); (wt, ct), (wc, cc), (wu, cu) = ld('tiers'), ld('close'), ld('turn')
+    DL.EXTRA = q.get('extra', ()); won = q.get('wonder'); fix = lambda live: [[(p, z, a * (q['mistk'] if k != 'mote' else 1), 'mote' if k == 'mote' else 'smoke', d) for p, z, a, k, d in fr] for fr in live]; live = fix(DL.sim(systems(s), 2 * N2, 5)); hot = fix(DL.sim(systems(s, True), 2 * N2, 6)) if won else live; T_ = (('At rest', q['say'][0], 0), ('In a fight', q['say'][1], 1)) if won else tuple(); T_ = T_ or tuple(zip(('Base', 'Tier I', 'Tier II', 'Legendary'), q['say'], range(4)))
+    pic = s.U[::2, ::2, ::-1].astype(np.float32) / 255; y, x = np.nonzero(s.M[::2, ::2]); a = pic[max(y.min() - 40, 0):y.max() + 40, max(x.min() - 40, 0):x.max() + 40]; a = cv2.rotate(a, cv2.ROTATE_90_CLOCKWISE if s.sg > 0 else cv2.ROTATE_90_COUNTERCLOCKWISE); k = min(1040 / a.shape[0], 900 / a.shape[1]); a = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); left = np.full((1080, 960, 3), a[2, 2], np.float32); oy, ox = (1080 - a.shape[0]) // 2, (960 - a.shape[1]) // 2; left[oy:oy + a.shape[0], ox:ox + a.shape[1]] = a; left = DL.label(left, q['title'], 'the clean 4K view of your design')
+    def gen():
+        for f in range(2 * N1):
+            b = cv2.imread(str(wu / 'p' / f'b{(f // 2):03d}.png'), -1).astype(np.float32) / 255; al = b[..., 3:]; yield np.hstack([left, DL.label(DL.backdrop(1080, 960) * (1 - al) + b[..., :3] * al, 'The new 3D model', 'no effects')]).copy()
+        for f in range(2 * N2): yield np.hstack([DL.label(DL.compose(wt, f % N2, 1 if won else t, (hot if t else live)[f] if won or t >= 2 else None, f / 30, ct[f % N2]), a_, b_) for a_, b_, t in T_]).copy()
+        for t, a_, b_ in ((3, 'At rest, close', q['say'][0]), (4, 'In a fight, close', q['say'][1])) if won else ((1, 'Tier I, close', q['say'][1]), (3, 'Legendary, close', q['say'][3])):
+            for f in range(N3 if t == 1 else 2 * N3): yield DL.label(DL.compose(wc, f % N3, 1 if won else t, (hot if t == 4 else live)[f] if t >= 2 else None, f / 30, cc[f % N3]), a_, b_, 1.2).copy()
+    o = C.ROOT / f"build/remake/{q['title']}.mp4"; DL.reel(o, gen()); shutil.copy(o, f"/mnt/user-data/outputs/{q['title'].replace(chr(39), '')}.mp4"); print(o)
+
+
+if __name__ == '__main__':
+    s = Look(sys.argv[1]); a = sys.argv[2:]
+    if LOOKS[s.key].get('wonder'): masks(s)
+    if 'masks' in a: masks(s)
+    if 'build' in a: build(s)
+    if 'passes' in a: allpasses(s)
+    if 'still' in a:
+        q = LOOKS[s.key]; [passes(s, n, 1, 1080, rx, q[c], lambda f: 12, shift=q.get('cshift' if n == 'close' else 'shift', q.get('shift', 0))) for n, rx, c in (('tiers', 960 if q.get('wonder') else 480, 'focus'), ('close', 1920, 'close'))]
+    if 'reel' in a: reel(s)

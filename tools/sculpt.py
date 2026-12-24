@@ -43,7 +43,7 @@ def deep(U, M, work, tile=1000, over=360):
     if f.exists(): return np.load(f).astype(np.float32)
     import depthmap
     y, x = np.nonzero(M); x0, x1, y0, y1 = max(x.min() - 60, 0), min(x.max() + 60, U.shape[1]), max(y.min() - 60, 0), min(y.max() + 60, U.shape[0])
-    A = depthmap.depth(np.ascontiguousarray(U[y0:y1, x0:x1]), tile=1022); acc = np.zeros(M.shape, np.float32); ws = acc.copy(); W = np.zeros(M.shape, np.float32); W[y0:y1, x0:x1] = A
+    a, b = sorted((y1 - y0, x1 - x0)); A = depthmap.depth(np.ascontiguousarray(U[y0:y1, x0:x1]), tile=int(1022 * (a / b) ** .5) // 14 * 14); acc = np.zeros(M.shape, np.float32); ws = acc.copy(); W = np.zeros(M.shape, np.float32); W[y0:y1, x0:x1] = A
     step = tile - over; ys = sorted({min(v, max(y0, y1 - tile)) for v in range(y0, y1, step)}); xs = sorted({min(v, max(x0, x1 - tile)) for v in range(x0, x1, step)})
     for b in ys:
         for a in xs:
@@ -113,6 +113,15 @@ class Piece:
         """a round section on the outline, k as deep as it is wide"""
         r = s.half[:, None]; return k * np.sqrt(np.clip(r ** 2 - (s.X - s.mid[:, None]) ** 2, 0, None)).astype(np.float32)
 
+    def region(s, pts, off=(0, 0), soft=0):
+        """a shape drawn on the picture (its pixels), as cells"""
+        m = np.zeros(s.Mp.shape, np.uint8); cv2.fillPoly(m, [np.round(np.array(pts, np.float32) + off).astype(np.int32)], 1); m = cv2.remap(m.astype(np.float32), s.px, s.py, cv2.INTER_LINEAR); return g(m, soft * s.K) if soft else m > .5
+
+    def shaft(s, win=2.5, k=.95, q=40):
+        """a round shaft where straps and bones stand past it: its radius the usual one near by, what stands out rounded on its own"""
+        w = int(win * s.K) | 1; h = np.lib.stride_tricks.sliding_window_view(np.pad(s.half, w // 2, mode='edge')[::1], w)[::1]; r = np.percentile(h[:, ::max(1, w // 40)], q, axis=1); c = np.median(np.lib.stride_tricks.sliding_window_view(np.pad(s.mid, w // 2, mode='edge'), w)[:, ::max(1, w // 40)], axis=1)
+        r, c = [gaussian_filter1d(v, .35 * s.K).astype(np.float32)[:, None] for v in (r, c)]; H = k * np.sqrt(np.clip(r ** 2 - (s.X - c) ** 2, 0, None)); rr = np.minimum(s.R, .75); return np.maximum(H, rr * dome(s.d / rr) * .95).astype(np.float32)
+
     def relief(s, sig, k, lo=-.8, hi=2.5):
         """what stands out of or sinks into its surroundings within sig units"""
         return np.clip(k * (s.D - mblur(s.D, s.M, sig * s.K)), lo, hi)
@@ -125,14 +134,15 @@ class Piece:
             h = g(H, 1.0); sh = sh + keep * .85 * (np.hypot(s.d, h) - s.d) * (1 - sm(.45, 1.5, s.d))
         s.WX, s.WY = s.X + g(gx / l * sh, 1.2), s.Y - g(gy / l * sh, 1.2)
 
-    def mesh(s, H, fine=.115, coarse=.24, relief=None):
+    def mesh(s, H, fine=.115, coarse=.24, ring=.14):
         """rings that follow the outline, then an even fill, closer where the surface turns; both faces share the rim"""
         K = s.K; H = np.where(s.M, g(H, .8), 0) * np.clip(s.d / .05, 0, 1) ** .5; s.H = H; ds = g(s.d, .7); pts = []; lv = (.02, .06, .14, .27, .45)
         for l in lv:
             for q in find_contours(np.pad(ds, 1), l):
                 q = q - 1; a = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))] / K
                 if a[-1] < .3: continue
-                u = np.linspace(0, a[-1], max(6, int(a[-1] / .14)))[:-1]; pts.append(np.c_[np.interp(u, a, q[:, 1]), np.interp(u, a, q[:, 0]), np.full(len(u), l)])
+                if len(q) > 40: u = np.linspace(0, a[-1], len(q)); q = np.c_[np.interp(u, a, q[:, 0]), np.interp(u, a, q[:, 1])]; q[:-1] = gaussian_filter1d(q[:-1], 3.2, axis=0, mode='wrap'); q[-1] = q[0]; a = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))] / K       # (the cells' stairs smoothed out of the line)
+                u = np.linspace(0, a[-1], max(6, int(a[-1] / ring)))[:-1]; pts.append(np.c_[np.interp(u, a, q[:, 1]), np.interp(u, a, q[:, 0]), np.full(len(u), l)])
         h2 = g(H, 1.5); bend = np.abs(cv2.Laplacian(h2, cv2.CV_32F)) * K; bend = cv2.dilate(bend, np.ones((5, 5)))
         for st, keep in ((coarse, None), (fine, .035)):
             gx, gy = np.meshgrid(np.arange(0, H.shape[1], st * K), np.arange(0, H.shape[0], st * K * .87)); gx = gx + (np.arange(gx.shape[0]) % 2)[:, None] * st * K / 2; p = np.c_[gx.ravel(), gy.ravel()]
@@ -140,7 +150,7 @@ class Piece:
             if keep is not None: k &= at(bend) > keep
             pts.append(np.c_[p[k], np.ones(k.sum())])
         P = np.concatenate(pts); at = lambda A: map_coordinates(A, [P[:, 1], P[:, 0]], order=1, mode='nearest'); tri = Delaunay(P[:, :2] + rng.normal(0, 1e-4, (len(P), 2))).simplices
-        cen = P[tri][:, :, :2].mean(1); tri = tri[map_coordinates(ds, [cen[:, 1], cen[:, 0]], order=1) > .021]; tri = tri[~(P[tri][:, :, 2] == lv[0]).all(1)]
+        cen = P[tri][:, :, :2].mean(1); tri = tri[map_coordinates(ds, [cen[:, 1], cen[:, 0]], order=1) > .006]; tri = tri[~(P[tri][:, :, 2] == lv[0]).all(1)]
         z = at(H); rim = P[:, 2] == lv[0]; z[rim] = 0; V = np.c_[(P[:, 0] + .5) / K + s.x0, s.y1 - (P[:, 1] + .5) / K, z]
         a = V[tri]; e1, e2 = a[:, 1] - a[:, 0], a[:, 2] - a[:, 0]; c = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]; tri = np.where((c < 0)[:, None], tri[:, ::-1], tri)
         q = V[tri]; fn = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]); N = np.zeros_like(V)

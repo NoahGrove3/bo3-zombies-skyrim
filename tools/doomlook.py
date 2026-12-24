@@ -93,6 +93,7 @@ def backdrop(h, w):
     y, x = np.mgrid[0:h, 0:w].astype(np.float32); d = np.hypot((x / w - .5) * 1.1, y / h - .45); a = np.clip(.40 - .30 * d, .1, 1); return np.dstack([a * 1.10, a, a * .93]).astype(np.float32)
 
 
+EXTRA = ()          # (another weapon's own lights: name, gain, pulse, colour - tools/remakelook.py)
 def compose(w, f, tier, parts, t, clip, seed=0):
     """the frame as the game lays it: smoke and motes behind the blade, the model with its lights, then those in front"""
     global _sheet
@@ -112,7 +113,7 @@ def compose(w, f, tier, parts, t, clip, seed=0):
             if xa >= xb or ya >= yb: continue
             c = c[ya - Y:yb - Y, xa - X:xb - X]; al = c[..., 3:] * a; img[ya:yb, xa:xb] = img[ya:yb, xa:xb] * (1 - al) + c[..., :3] * np.array(SMOKE[::-1]) * 1.45 * al
     lay(True); a = b[..., 3:]; img = img * (1 - a) + b[..., :3] * a; pulse = lambda per, lo, hi: lo + (hi - lo) * .5 * (1 - math.cos(2 * math.pi * t / per))
-    for ln, on, gain, col in (('glow', tier >= 1, 1.6 * pulse(2.8, .15, 1.25), COLD), ('edge', tier >= 3, 1.8 * pulse(3.6, .75, 1.25), PALE)):
+    for ln, on, gain, col in (('glow', tier >= 1, 1.6 * pulse(2.8, .15, 1.25), COLD), ('edge', tier >= 3, 1.8 * pulse(3.6, .75, 1.25), PALE), *((n_, True, g_ * pulse(*pu), c_) for n_, g_, pu, c_ in EXTRA)):
         if not on: continue
         e = cv2.imread(str(w / 'p' / f'{ln}{f:03d}.png'), -1).astype(np.float32) / 255; e = (e[..., 0] * e[..., 3])[..., None] * np.array(col[::-1], np.float32) * gain; add += e * .8 + cv2.GaussianBlur(e, (0, 0), h / 260) * .4 + cv2.GaussianBlur(e, (0, 0), h / 70) * .16
     img = 1 - (1 - np.clip(img, 0, 1)) * np.exp(-add); lay(False); return np.clip(img, 0, 1)
