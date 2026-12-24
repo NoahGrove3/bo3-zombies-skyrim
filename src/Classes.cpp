@@ -3058,8 +3058,8 @@ namespace coa::Classes
 			const bool ok = Get() == coffer::kDestruction;
 			held = g_wandButton && ok;
 			if (static float told = 0; (told -= a_delta) <= 0 && g_wandButton && !ok) {
-				told = 4.0f;
-				Hud::Banner("Only a Battle-mage can use the Carian Wand", 2.5f);
+				told = 12.0f;
+				Hud::Moment("THE CARIAN WAND ANSWERS ONLY A BATTLE-MAGE", "Change your class at an Echo Altar, or on the Tester's Kit's \"Your class\" row.", 7.0f);   // (Dec 23: he held it as a Doomcaller, and nothing told him why)
 			}
 			if (!held && casting && c) c->InterruptCast(false);
 		}

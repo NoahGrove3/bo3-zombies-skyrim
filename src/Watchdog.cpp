@@ -297,9 +297,12 @@ namespace coa::Watchdog
 			auto& v = (&a_ctx->Rax)[reg];
 			if (v >= 0x1000) return false;
 			static std::atomic_int tries{ 0 };
-			if (tries.fetch_add(1) > 400) return false;  // (never a loop)
+			if (tries.fetch_add(1) > 20000) return false;  // (never a loop)
 			static std::atomic_int told{ 0 };
 			if (told.fetch_add(1) < 12) logger::warn("load: a register held nothing ({:X}) at {:X} - pointed at a spare block", v, a_ctx->Rip - REL::Module::get().base());
+			// (Dec 23, 18:32: his save loading after his second fall took the game down) the spare kept what the load before had written into it - a pointer to
+			// Skyrim's own "no zone" record among it - and the next load wrote through that. Empty again for every nothing it stands in for
+			std::memset(g_spare, 0, sizeof(g_spare));
 			ArmSpare(v);
 			v = reinterpret_cast<std::uintptr_t>(g_spare) + v;
 			return true;
