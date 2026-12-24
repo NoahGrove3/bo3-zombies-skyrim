@@ -1012,6 +1012,7 @@ namespace coa
 		std::vector<std::pair<std::string, std::string>> MainWhispers() { return MGlob(gen::kMainEgg) ? MainWhisperCards() : std::vector<std::pair<std::string, std::string>>{}; }
 		bool  MainEchoCalled() { return MBit(kMSouls); }
 		bool  MainHallOpen() { return MGlob(gen::kMainEgg) && HallCalled(); }
+		bool SimonOn(int a_town) { return g_simon.town == a_town || g_simon.winGlow > 0; }
 		float SimonGlow(int a_town, int a_piece)
 		{
 			const auto& S = g_simon;

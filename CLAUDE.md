@@ -1863,3 +1863,5 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Battle-mage: every 3rd spell free, spell kills explode, magicka 40% faster, 15% chance a spell casts twice; Necromancer: one more summon, summons hit 25% harder, summons explode as they die, Soul Rip heals double and gives magicka;
   Doomcaller: shouts hit 25% harder, shouts recharge 25% faster, sword hits heal 5%, kills stagger the dead within 4 m. His sword: light **B, Grasping Dead** (a shadow hand comes up and holds the struck one 1.5 s), heavy **C, Black Tide**
   (a low wave of black smoke knocks down everything 8 m ahead) - in Afterimage's and Long Cut's places. The weapon remake **A: the same designs**, rebuilt at the Doomcaller sword's quality. The Alchemist Set **kept, approved**.
+  (00:09) "I also want better sound effects for the echo alter and rune crush animations and make the echo alter tranistions between aniamtions are as smooth and seamless as possible." - new ElevenLabs sounds for every altar moment and
+  the crush; one altar state always melts into the next (never a jump in place, turn, light, colour or sound).

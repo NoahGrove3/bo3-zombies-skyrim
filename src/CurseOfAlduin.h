@@ -856,6 +856,7 @@ namespace coa
 		std::vector<std::pair<std::string, std::string>> MainWhispers();   // its whisper cards: title, words
 		bool  MainEchoCalled();                 // the soul fill is done: the Echo of Alduin waits on the summit
 		bool  MainHallOpen();                   // the Hall of the Awakened opens: your first shout, the Greybeards' call
+		bool  SimonOn(int a_town);                  // its Simon-says is being played
 		float SimonGlow(int a_town, int a_piece);   // an altar piece's extra light from its Simon-says (1: none) - 0 platform, 1 heart, 2-7 stones
 		void  MainDev(std::string_view a_cmd, std::string_view a_arg);   // mainegg <step> (dev)
 		void  DevSet(int a_town, int a_value);  // dev (trailer filming): a city's curse value as is (1010000 = Ward under way, 3760000 = its Dragon Priest walks)
@@ -1074,6 +1075,15 @@ namespace coa
 		void                  MageChainOff();
 		void                  MageSun(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_grown, bool a_struck, float a_delta);
 		void                  MageSunOff(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);
+		// (Dec 24, src/AltarShow.inl) the Echo Altar's picked moments
+		void                  AltarSky(const RE::NiPoint3& a_a, const RE::NiPoint3& a_b, bool a_blue, float a_w, float a_life);   // a bolt between the sky and a point
+		void                  AltarArc(const RE::NiPoint3& a_a, const RE::NiPoint3& a_b);   // a slow bolt crawling from a stone to the heart
+		void                  AltarRing(const RE::NiPoint3& a_at, float a_yaw, float a_t0);   // the ring of runes burnt round the ground
+		void                  AltarBeamLay(int a_k, const RE::NiPoint3& a_a, const RE::NiPoint3& a_b, float a_grown, float a_light, float a_t);   // a stone's light driven into the heart
+		void                  AltarHeartSpit(const RE::NiPoint3& a_at, float a_secs);
+		void                  AltarSparks(const char* a_n, const RE::NiPoint3& a_at, float a_life);   // one of its spark or dust kits
+		void                  AltarRunes(int a_town, const RE::NiPoint3& a_at, float a_yaw, const std::array<float, 16>* a_lit, const RE::NiColor& a_c);   // the light rolling over its runes
+		void                  AltarShowReset();
 		void                  MageSunSear(RE::Actor* a_f);
 		void                  MageSunScorch(const RE::NiPoint3& a_at, float a_size);
 		void                  MageOverGather(int a_left, int a_right, float a_secs, std::function<RE::NiPoint3(bool)> a_palm);

@@ -16155,15 +16155,15 @@
    "verify": [],
    "space": "3d",
    "cat": "sfx",
-   "file": "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_rise_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_rise_2.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_rise_1.wav"
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_rise_2.wav"
    ],
    "shift": 0,
    "layer": "none",
    "atten": 0,
    "loop": false,
-   "use": "(Dec 17, his approved discovery) the Echo Altar rises out of the ground: the platform, then its six pillars (ElevenLabs, made for him)"
+   "use": "(Dec 24, his pick C) the whole discovery, called down by lightning: 8.4 s, tools/altarshow.py sound"
   },
   {
    "id": "altar_discover",
@@ -16227,15 +16227,15 @@
    "verify": [],
    "space": "3d",
    "cat": "sfx",
-   "file": "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_freeing_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_freeing_2.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_freeing_1.wav"
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_freeing_2.wav"
    ],
    "shift": 0,
    "layer": "none",
    "atten": 0,
    "loop": false,
-   "use": "(Dec 17) the freeing - the heart's flare lands on its burst (3.28 s)"
+   "use": "(Dec 24, his pick C) the freeing: six stones strike the heart, the burst 3.28 s in"
   },
   {
    "id": "seal_emerge",
@@ -18457,6 +18457,24 @@
    "atten": 0,
    "loop": false,
    "use": "(Dec 23, approved with its clip) Sickle's acid: the Shockwave rolls out"
+  },
+  {
+   "id": "altar_arc",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_altar_arc",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_arc_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_arc_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) cursed, at rest: a slow bolt crawling from a stone to the heart"
   }
  ]
 }

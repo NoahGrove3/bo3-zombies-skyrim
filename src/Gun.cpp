@@ -4323,6 +4323,7 @@ namespace coa
 #include "MageFx.inl"
 #include "DoomFx.inl"
 #include "MageSpells.inl"
+#include "AltarShow.inl"
 #include "NecroFx.inl"
 #include "AcidFx.inl"
 		void FireCyclone(const RE::NiPoint3& a_from, const RE::NiPoint3& a_fwd, float a_dist, float a_life, float a_share,
