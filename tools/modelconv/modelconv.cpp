@@ -178,6 +178,16 @@ int main(int argc, char** argv)
 		for (unsigned f = 0; f < me->mNumFaces; ++f)
 			if (me->mFaces[f].mNumIndices == 3)
 				tris.emplace_back(me->mFaces[f].mIndices[0], me->mFaces[f].mIndices[1], me->mFaces[f].mIndices[2]);
+		// (Dec 23: the quench stone and the brass fitting were cut off at a shape's 65,535 triangles) one too big goes on in a shape after it, each with only its own points
+		const std::vector<Triangle> allTris = std::move(tris);
+		const auto allV = verts; const auto allN = norms; const auto allU = uvs;
+		for (std::size_t t0_ = 0; t0_ < std::max<std::size_t>(allTris.size(), 1); t0_ += 60000) {
+		tris.assign(allTris.begin() + t0_, allTris.begin() + std::min(allTris.size(), t0_ + 60000));
+		if (allTris.size() > 60000) {
+			std::vector<int> at(allV.size(), -1); verts.clear(), norms.clear(), uvs.clear();
+			auto pt = [&](uint16_t i) { if (at[i] < 0) at[i] = static_cast<int>(verts.size()), verts.push_back(allV[i]), norms.push_back(allN[i]), uvs.push_back(allU[i]); return static_cast<uint16_t>(at[i]); };
+			for (auto& q : tris) q = Triangle(pt(q.p1), pt(q.p2), pt(q.p3));
+		}
 		const std::string name = std::string(me->mName.C_Str()) + ":" + std::to_string(n++);
 		NiShape*          shape = nif.CreateShapeFromData(name, &verts, &tris, &uvs, &norms);
 		nif.CalcTangentsForShape(shape);
@@ -206,6 +216,7 @@ int main(int argc, char** argv)
 			if (mat.alpha == "add") if (auto* ls = dynamic_cast<BSLightingShaderProperty*>(nif.GetShader(shape))) ls->shaderFlags2 &= ~SLSF2_ZBUFFER_WRITE;
 			a->threshold = 96;
 			nif.AssignAlphaProperty(shape, std::move(a));
+		}
 		}
 	}
 	auto* root = nif.GetRootNode();
