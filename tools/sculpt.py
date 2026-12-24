@@ -134,7 +134,7 @@ class Piece:
             h = g(H, 1.0); sh = sh + keep * .85 * (np.hypot(s.d, h) - s.d) * (1 - sm(.45, 1.5, s.d))
         s.WX, s.WY = s.X + g(gx / l * sh, 1.2), s.Y - g(gy / l * sh, 1.2)
         if lathe is not None:                               # (a turned part: its paint goes round it, never along it - a ring stays a ring)
-            r = np.maximum(s.half[:, None], .05); q = np.clip((s.X - s.mid[:, None]) / r, -1, 1); w = s.mid[:, None] + r * ((1 - amount) * q + amount * np.arcsin(q) * 2 / np.pi) * .975; k = np.asarray(lathe, np.float32); s.WX = (s.WX * (1 - k) + w * k).astype(np.float32); s.WY = (s.WY * (1 - k) + s.Y * k).astype(np.float32)
+            r = np.maximum(s.half[:, None], .05); q = np.clip((s.X - s.mid[:, None]) / r, -1, 1); w = s.mid[:, None] + r * ((1 - amount) * q + amount * np.arcsin(q) * 2 / np.pi) * .94; k = np.asarray(lathe, np.float32); s.WX = (s.WX * (1 - k) + w * k).astype(np.float32); s.WY = (s.WY * (1 - k) + s.Y * k).astype(np.float32)
 
     def mesh(s, H, fine=.115, coarse=.24, ring=.14):
         """rings that follow the outline, then an even fill, closer where the surface turns; both faces share the rim"""
@@ -189,6 +189,6 @@ class Piece:
                 f.write_text(''.join('v %.4f %.4f %.4f %.4f %.4f %.4f %.6f %.6f\n' % (p[0], p[1], p[2] * sg, m[0], m[1], m[2] * sg, *t_) for p, m, t_ in zip(s.V[u], s.N[u], s.UV[u])) + ''.join('t %d %d %d\n' % tuple(t_) for t_ in fc))
                 run(T / 'nifaddmesh', nif, nif, like, n, f); names.append(n)
                 run(T / 'settex', nif, n, *[f'textures\\CurseOfAlduin\\{s.name}_{q}.dds'.replace('/', '\\') for q in ('d', 'n', 'g')])
-        for i, (V, N, UV, F) in enumerate(getattr(s, 'extra', ())):      # (a part of its own, whole all round)
-            n = f'{prefix}_x{i}'; f.write_text(''.join('v %.4f %.4f %.4f %.4f %.4f %.4f %.6f %.6f\n' % (*a, *b, *c) for a, b, c in zip(V, N, UV)) + ''.join('t %d %d %d\n' % tuple(q) for q in F)); run(T / 'nifaddmesh', nif, nif, like, n, f); names.append(n); run(T / 'settex', nif, n, *[f'textures\\CurseOfAlduin\\{s.name}_{q}.dds'.replace('/', '\\') for q in ('d', 'n', 'g')])
+        for i, (V, N, UV, F, *own) in enumerate(getattr(s, 'extra', ())):      # (a part of its own, whole all round; its own sheet, its own shader's twin)
+            n = f'{prefix}_x{i}'; f.write_text(''.join('v %.4f %.4f %.4f %.4f %.4f %.4f %.6f %.6f\n' % (*a, *b, *c) for a, b, c in zip(V, N, UV)) + ''.join('t %d %d %d\n' % tuple(q) for q in F)); run(T / 'nifaddmesh', nif, nif, own[1] if len(own) > 1 else like, n, f); names.append(n); run(T / 'settex', nif, n, *[f'textures\\CurseOfAlduin\\{own[0] if own else s.name}_{q}.dds'.replace('/', '\\') for q in ('d', 'n', 'g')])
         return names

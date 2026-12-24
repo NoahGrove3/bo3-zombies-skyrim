@@ -276,7 +276,7 @@ def catalyst_passes():
     import blendturn as BT, catalystlook as CL
     BT.RES = RES; BT.SPP = SPP; BT.OUT = OUT
     os.environ['FOCUS'] = '20,15'
-    piv, work = BT.scene_for('catalyst', os.environ.get('CATNIF', 'alchemist/catalystwand.nif'))
+    piv, work = BT.scene_for(os.environ.get('CATNAME', 'catalyst'), os.environ.get('CATNIF', 'alchemist/catalystwand.nif'))
     sc = bpy.context.scene
     parts = [o for o in sc.objects if o.type == 'MESH']
     for o in parts:   # (the glass ball: see-through, as the game draws it)
@@ -400,7 +400,7 @@ def catalyst_passes():
 
 def catalyst():
     import catalystlook as CL
-    work = OUT / 'catalyst'
+    work = OUT / os.environ.get('CATNAME', 'catalyst')
     if not (work / 'clip.npy').exists() or os.environ.get('REDO'):
         catalyst_passes()
     clip = np.load(work / 'clip.npy')
@@ -445,7 +445,7 @@ def catalyst():
                 add[ya:yb, xa:xb] += spr[ya - y0:yb - y0, xa - x0:xb - x0, None] * np.array(s['tint']) * s['hot'] * a
             img = 1 - (1 - img) * np.exp(-add)
             frames.append(label((np.clip(img, 0, 1) * 255).astype(np.uint8), title, sub))
-    path = OUT / 'catalyst_reel.mp4'; write_reel(frames, path); print('reel', path)
+    path = OUT / (os.environ.get('CATNAME', 'catalyst') + '_reel.mp4'); write_reel(frames, path); print('reel', path)
 
 
 if __name__ == '__main__':

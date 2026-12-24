@@ -25,7 +25,7 @@ NIF = ROOT / 'assets/fx/Meshes/CurseOfAlduin/alchemist/catalystwand.nif'
 FXTEX = ROOT / 'assets/fx/Textures/CurseOfAlduin/fx'
 WORK = ROOT / 'build' / 'catalystlook'; WORK.mkdir(parents=True, exist_ok=True)
 SRC = WORK / 'src.nif'
-CEN = np.array([0.0, 14.85, 0.0]); R = 2.38     # (the glass ball: its liquid swirl's own middle and the ball's radius)
+CEN = np.array([0.0, 14.85, 0.0]); R = float(__import__('os').environ.get('CATR', 2.38))     # (the glass ball: its liquid swirl's own middle and the ball's radius)
 POISONS = [('bleed', (0.9, 0.06, 0.05)), ('weakness', (0.95, 0.85, 0.25)), ('fireoil', (1.0, 0.5, 0.12)),
            ('drain', (0.8, 0.1, 0.45)), ('paralysis', (0.5, 0.92, 1.0)), ('frenzy', (1.0, 0.18, 0.85))]
 COLS = np.array([c for _, c in POISONS])

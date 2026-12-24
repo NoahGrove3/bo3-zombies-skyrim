@@ -112,20 +112,33 @@ def goldring(p, nt=96, nr=12, r=.19):
     for i in range(nt):
         for j in range(nr): q0 = i * (nr + 1) + j; q1 = q0 + nr + 1; F += [[q0, q1, q0 + 1], [q0 + 1, q1, q1 + 1]]
     V, N, UV, F = np.array(V), np.array(N), np.array(UV), np.array(F); fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); F[(fn * N[F[:, 0]]).sum(1) < 0] = F[(fn * N[F[:, 0]]).sum(1) < 0][:, ::-1]; return V, N, UV, F
+def katana(U, M):
+    """the blade's back and edge as the two clean curves they are, up to where the point begins"""
+    M = goldguard(U, M).copy(); a, b = 190, 2372; c = M[:, a:b].astype(bool); h = M.shape[0]; x = np.arange(b - a); y = np.arange(h)[:, None]; e = []
+    c = cv2.morphologyEx(c.astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)) > 0
+    for v in (c.argmax(0), h - 1 - c[::-1].argmax(0)):
+        v = v.astype(float); ok = c.any(0); t = x / len(x) * 2 - 1
+        for _ in range(8): f = np.polynomial.chebyshev.chebfit(t[ok], v[ok], 7); r = np.abs(v - np.polynomial.chebyshev.chebval(t, f)); ok = c.any(0) & (r < max(2.0, 2.2 * np.median(r[ok])))
+        s_ = np.polynomial.chebyshev.chebval(t, f); k = sm(0, 160, x); e.append(v * (1 - k) + s_ * k)
+    q = (y >= e[0]) & (y <= e[1]); M[:, a:b] = np.where(x[None] < 160, M[:, a:b] & (y >= e[0] - 1) & (y <= e[1] + 1), q); return M
+def steel(I, mx, my):
+    """brushed steel under the gold: what was crumpled in the painted blade drawn out along it"""
+    k = (1 - sm(2340, 2372, mx)) * sm(70, 150, mx); go = np.clip((g(I[..., 0] - I[..., 2], .8) - 20) / 26, 0, 1); go = cv2.dilate(go, np.ones((5, 5), np.uint8)); w = (1 - go)[..., None]; bl = lambda A: cv2.GaussianBlur(A, (0, 0), sigmaX=46, sigmaY=.9); S = bl(I * w) / np.maximum(bl(np.repeat(w, 3, 2)), 1e-3)
+    n = cv2.GaussianBlur(np.random.default_rng(4).random(I.shape[:2]).astype(np.float32), (0, 0), sigmaX=60, sigmaY=.6); n = (n - n.mean()) / n.std(); S = S * (1 + .055 * n[..., None]); m = (k * (1 - g(go, .8)))[..., None]; return I * (1 - m) + S * m
 def dragonslayer():
-    p = C.Piece('dragonslayer', dict(scale=35.9, origin=(3020, 1048), K=30, thr=34, close=0, edge=False, mask=goldguard, sheet=dict(size=(4096, 1024), at=(-120, 540))))
+    p = C.Piece('dragonslayer', dict(scale=35.9, origin=(3020, 1048), K=30, thr=34, close=0, edge=False, mask=katana, sheet=dict(size=(4096, 1024), at=(-120, 540))))
     X, Y, d, M = p.X, p.Y, p.d, p.M; r, gr, b = [p.pic[..., i] / 255 for i in range(3)]
     blade = Y > 17.6; low = np.full(M.shape[0], np.nan)
     for q in np.nonzero((M & blade).any(1))[0]: low[q] = X[q][M[q]].min()                   # (its tempered edge: the blade's lower line, guard to point)
     lo = np.where(np.isfinite(low), low, 1e3)[:, None]; ed = M & blade & (d < .10) & (X < lo + .35 + .8 * sm(78, 83, Y)); de = np.maximum(0, g(C.distance_transform_edt(~ed) / p.K, 1.4) - .05)
     Hb = np.minimum(.46 * dome(d / .22), .015 + np.where(de < .85, .30 * de, .255 + .075 * (de - .85))); ring = np.minimum(p.R, .95); Hg = ring * dome(d / ring) * (.62 + .30 * sm(.3, .9, p.R)); col = p.turned(.86); grip = (Y < 9.4) | ((Y > 16.6) & (Y < 17.6) & 0)
     k = g((Y > 17.0).astype(np.float32), 5); q = g((Y < 9.3).astype(np.float32), 5); H = Hb * k + (1 - k - q) * Hg + q * col
-    gold = sm(.10, .22, g(r - b, 1.5)) * M; det = p.relief(.55, 5.0, -.35, .55) * (1 - k - q) + p.relief(.45, 3.2, -.16, .24) * q; fine = np.clip(g(p.lum, .6) - g(p.lum, 3), -.2, .2) * (.10 * k + .13 * (1 - k)) + .035 * k * g(sm(.12, .3, r - b), .7)
+    gold = sm(.10, .22, g(r - b, 1.5)) * M; det = p.relief(.55, 5.0, -.35, .55) * (1 - k - q) + p.relief(.45, 3.2, -.16, .24) * q; fine = np.clip(g(p.lum, .6) - g(p.lum, 3), -.2, .2) * (.13 * (1 - k)) + .05 * k * g(sm(.12, .3, r - b), .7)
     H = np.maximum(H + (det + fine) * sm(0, .2, d) * np.clip(H / .3, 0, 1) * np.clip(de / .9, 0, 1), np.minimum(H, .05))
     p.wrap(.75, keep=k, H=H); p.mesh(H, fine=.15, coarse=.42, ring=.17)
     def metal(I, L, X_, Y_):
         go = np.clip((I[..., 0] - I[..., 2] - .08) * 6, 0, 1) * (I[..., 1] > I[..., 0] * .42); cloth = (Y_ < 7.0) & (Y_ > -19.8); return np.where(cloth, .04, go * (.35 + .5 * L) + (1 - go) * (.30 + .75 * np.clip(L - .15, 0, .8)))
-    p.dev = p.at(np.where(Y > 17, de, 99)); p.dep = np.where(Y > 17, de, 99).astype(np.float32); p.cuts = (9.0, 17.6, 50.0); p.extra = [goldring(p)]; p.sheet(metal, 'slayer/dragonslayer4k', nk=1.1); return p
+    p.dev = p.at(np.where(Y > 17, de, 99)); p.dep = np.where(Y > 17, de, 99).astype(np.float32); p.cuts = (9.0, 17.6, 50.0); p.extra = [goldring(p)]; p.sheet(metal, 'slayer/dragonslayer4k', nk=1.1, paint=steel); return p
 
 
 # ------------------------------------------------------------------ the Carian Wand
@@ -147,16 +160,25 @@ def carianwand():
 
 
 # ------------------------------------------------------------------ the Spectral Javelin
+def polewood(U, M):
+    """grey wood on a grey ground: the pole's two sides followed smoothly along it, everything between them filled"""
+    from scipy.ndimage import median_filter; M = M.copy(); a, b = 1500, 3452; c = M[:, a:b]; h = M.shape[0]; top = np.where(c.any(0), c.argmax(0), h // 2).astype(float); bot = np.where(c.any(0), h - 1 - c[::-1].argmax(0), h // 2).astype(float); y = np.arange(h)[:, None]
+    wd = slice(2010 - a, 2960 - a)                                             # (the bare wood: its outline a straight taper between the bands on either side of it)
+    for q, s_ in ((top, 1), (bot, -1)):
+        v = q[wd]; x = np.arange(len(v)); ok = np.ones(len(v), bool)
+        for _ in range(8): f = np.polyfit(x[ok], v[ok], 1); e = (v - np.polyval(f, x)) * s_; ok = np.abs(e - np.median(e[ok])) < 4
+        q[wd] = np.polyval(f, x)
+    M[:, a:b] = (y >= median_filter(top, 9)) & (y <= median_filter(bot, 9)); return M
 def javelin():
-    p = C.Piece('javelin', dict(scale=33.24, origin=(2075, 1088), K=33, thr=34, edge=False, sheet=dict(size=(4096, 1024), at=(-120, 576))))
+    p = C.Piece('javelin', dict(scale=33.24, origin=(2075, 1088), K=33, thr=34, edge=False, mask=polewood, sheet=dict(size=(4096, 1024), at=(-120, 576))))
     X, Y, d, M = p.X, p.Y, p.d, p.M; r, gr, b = [p.pic[..., i] / 255 for i in range(3)]; H0 = p.half
     ed = (d < .10) & M & (Y > 33.6) & (np.abs(X) > .0) & (np.abs(np.abs(X) - p.half[:, None]) < .5); de = np.maximum(0, g(C.distance_transform_edt(~ed) / p.K, 1.4) - .05)
     head = sm(17.4, 18.4, Y); butt = 1 - sm(-42.0, -41.0, Y); mid = np.interp(Y, [17, 21, 26, 31, 34, 45, 56, 60.7], [1.5, 1.35, 1.45, 1.35, 1.15, .95, .60, .05]); x = np.clip(np.abs(X) / np.maximum(p.half[:, None], .2), 0, 1); w = np.minimum(p.R, 1.1)
-    Hb = mid * (.45 + .55 * np.clip(1 - np.abs(X) / 2.0, 0, 1)) * dome(d / np.minimum(w, .5)); blade = sm(33.0, 34.0, Y); lens = np.minimum(mid * (1 - .72 * x), .02 + .42 * de); Hb = Hb * (1 - blade) + lens * blade
-    pk = np.interp(Y, [-51.3, -48.6, -46, -42], [.04, 1.0, 1.25, 1.35]); Ht = np.minimum(pk * (.4 + .6 * np.clip(1 - np.abs(X) / 1.9, 0, 1)), .04 + .75 * d); H = p.shaft(2.0, k=1.0, q=50); H = H * (1 - head - butt) + Hb * head + np.maximum(Ht, np.where((np.abs(X) < 1.42) & (Y > -47), H * np.clip((Y + 47) / 3, 0, 1), 0)) * butt
-    det = p.relief(.6, 3.6, -.26, .30) * np.maximum(head, butt) + p.relief(.5, 3.0, -.16, .16) * (1 - np.maximum(head, butt)); fine = np.clip(g(p.lum, .6) - g(p.lum, 4), -.2, .2) * .16
-    H = np.maximum(H + (det + fine) * sm(0, .2, d) * np.clip(H / .3, 0, 1) * np.where(Y > 33.6, np.clip(de / .8, 0, 1), 1), np.minimum(H, .05))
-    p.wrap(.80, keep=np.maximum(head, butt), H=H, lathe=(1 - np.maximum(head, butt))); p.mesh(H, fine=.17, coarse=.40, ring=.17)
+    Hb = mid * (.45 + .55 * np.clip(1 - np.abs(X) / 2.0, 0, 1)) * dome(d / np.minimum(w, .5)); blade = sm(33.0, 34.0, Y); lens = np.minimum(mid * (1 - .72 * x), .02 + .42 * de); wing = sm(1.5, 2.1, np.abs(X)); Hb = Hb * (1 - wing) + np.minimum(Hb, .015 + .50 * np.maximum(d - .02, 0)) * wing; Hb = Hb * (1 - blade) + lens * blade      # (the wings ground to an edge, his Dec 11 words)
+    pk = np.interp(Y, [-51.3, -48.6, -46, -42], [.04, 1.0, 1.25, 1.35]); Ht = np.minimum(pk * (.4 + .6 * np.clip(1 - np.abs(X) / 1.9, 0, 1)), .04 + .75 * d); H = p.shaft(2.0, k=1.0, q=50); H = H * (1 - head - butt) + Hb * head + np.maximum(Ht, H * sm(-47.5, -42.5, Y) * (1 - sm(1.0, 1.42, np.abs(X)))) * butt
+    det = p.relief(.6, 3.6, -.26, .30) * np.maximum(head, .45 * butt) + p.relief(.5, 3.0, -.16, .16) * (1 - np.maximum(head, butt)); fine = np.clip(g(p.lum, .6) - g(p.lum, 4), -.2, .2) * .16
+    H = np.maximum(H + (det + fine) * sm(0, .2, d) * np.clip(H / .3, 0, 1) * np.where(Y > 33.6, np.clip(de / .8, 0, 1), 1), np.minimum(H, .05)); H = np.where((Y > 18.4) & (Y < 33.6) & (np.abs(X) > 2.1), np.minimum(H, .02 + .62 * d), H)
+    p.wrap(.80, keep=np.maximum(head, butt), H=H, lathe=(1 - np.maximum(head, butt))); p.mesh(H, fine=.13, coarse=.40, ring=.10)
     def metal(I, L, X_, Y_):
         go = np.clip((I[..., 0] - I[..., 2] - .10) * 6, 0, 1) * (I[..., 1] > I[..., 0] * .55); bl = np.clip((I[..., 2] - I[..., 0] - .06) * 9, 0, 1); return go * (.30 + .55 * L) + bl * .55 + (1 - np.clip(go + bl, 0, 1)) * .06
     p.dev = p.at(np.where(Y > 33.6, de, 99)); p.dep = np.where(Y > 33.6, de, 99).astype(np.float32); p.cuts = (-10.0, 18.0, 34.0); p.sheet(metal, 'wyrmspine/javelin4k', nk=1.15); return p
@@ -170,23 +192,13 @@ def brass(U, M):
         if st[i, 4] < 1500: m[lab == i] = True
     M = M.copy(); M[q] = m; cv2.imwrite('/tmp/im/brass.png', m.astype(np.uint8) * 255); return M
 def catalystwand():
+    import catcage as K
     p = C.Piece('catalystwand', dict(scale=144.6, origin=(2707, 1070), K=110, thr=34, edge=False, mask=brass, sheet=dict(size=(4096, 1024), at=(-120, 556))))
-    X, Y, d, M = p.X, p.Y, p.d, p.M; r, gr, b = [p.pic[..., i] / 255 for i in range(3)]; cy, Rc = 14.93, 3.05
-    rad = np.hypot(X, Y - cy); ball = (Y > 12.05) & (rad < Rc * 1.1); bars = ball & (rad < Rc * .90) & M; keep = M & ~bars
-    # the wand itself, and the cage's outer hoop: round
-    dk = C.distance_transform_edt(keep) / p.K; hoop = np.minimum(np.maximum(p.R * 0 + .16, 0), .16) * dome(dk / .13); nose = sm(17.55, 17.75, Y); H = p.shaft(.5, k=.98, q=50); H = np.where(Y < -5.1, p.turned(.98), H); neck = sm(9.6, 10.0, Y); Hn = p.turned(.92); H = H * (1 - neck) + Hn * neck; H = np.where(ball & (Y < 17.7), hoop, H); H = H * (1 - nose) + p.turned(.95) * nose
-    det = p.relief(.14, 1.5, -.05, .07) + np.clip(g(p.lum, .8) - g(p.lum, 7), -.2, .2) * .085; H = np.maximum(H + det * sm(0, .06, dk) * np.clip(H / .12, 0, 1), np.minimum(H, .02)); H = np.where(keep, H, 0)
-    p.wrap(.80, lim=1.6, keep=(ball & (Y < 17.6)).astype(np.float32), H=H, lathe=(Y < 11.6).astype(np.float32)); allM, alld = p.M, p.d; p.M, p.d = keep, np.where(keep, np.maximum(g(dk, 1.6) - .004, 0), 0).astype(np.float32); p.mesh(H, fine=.045, coarse=.11, ring=.055); main = (p.V, p.N, p.F, p.UV, p.H)
-    # the cage's bars across the front and the back: a strap of brass lying on the ball, not a wall down to its middle
-    fat = cv2.dilate(bars.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0; fat &= allM & ball; db = C.distance_transform_edt(fat) / p.K; p.M, p.d = fat, np.maximum(g(db, 1.4) - .004, 0).astype(np.float32); hb = .10 * dome(p.d / .09) + (det * .8) * sm(0, .05, p.d); p.mesh(np.maximum(hb, 0), fine=.05, coarse=.10, ring=.055); V, N, F, UV = p.V, p.N, p.F, p.UV; S_ = np.sqrt(np.clip(Rc ** 2 * .955 - V[:, 0] ** 2 - (V[:, 1] - cy) ** 2, .01, None)); q = np.c_[V[:, 0], V[:, 1] - cy, S_]; q /= np.linalg.norm(q, axis=1, keepdims=True); base = np.c_[V[:, 0], V[:, 1], S_]
-    p.extra = []
-    for face in (1, -1):
-        for side in (1, -1):
-            P = base + q * (V[:, 2:] * side); n = (N[:, :2] @ np.eye(2)[:, :]) if 0 else N[:, :2]; m = np.c_[n, np.zeros(len(n))] + q * (N[:, 2:] * side); m /= np.linalg.norm(m, axis=1, keepdims=True) + 1e-9; f = F if side > 0 else F[:, ::-1]; flip = np.array([1, 1, face]); p.extra.append((P * flip, m * flip, UV, f if face > 0 else f[:, ::-1]))
-    p.V, p.N, p.F, p.UV, p.H = main; p.M, p.d = allM, alld
+    X, Y, d, M = p.X, p.Y, p.d, p.M; r, gr, b = [p.pic[..., i] / 255 for i in range(3)]; p.M = M & (Y < 10.24); p.d = np.where(p.M, d, 0).astype(np.float32); H = p.shaft(.5, k=.98, q=50); H = np.where((Y < -5.1) | (Y > 9.4), p.turned(.98), H)      # (his picture up to the riveted collar; the head above it is modelled whole: tools/catcage.py)
+    det = p.relief(.14, 1.5, -.05, .07) + np.clip(g(p.lum, .8) - g(p.lum, 7), -.2, .2) * .085; H = np.maximum(H + det * sm(0, .06, d) * np.clip(H / .12, 0, 1), np.minimum(H, .02)); H = np.where(p.M, H, 0); p.wrap(.80, lim=1.6, H=H, lathe=np.ones_like(X)); p.mesh(H, fine=.045, coarse=.11, ring=.055)
     def metal(I, L, X_, Y_):
         br = np.clip((I[..., 0] - I[..., 2] - .16) * 6, 0, 1) * np.clip((L - .18) * 6, 0, 1); lea = (Y_ > -3.9) & (Y_ < 2.35); return np.where(lea, .05, br * (.30 + .55 * L) + (1 - br) * .06)
-    p.cuts = (2.4, 9.8); p.sheet(metal, 'alchemist/catalyst4k', nk=1.15); return p
+    p.cuts = (2.4,); p.sheet(metal, 'alchemist/catalyst4k', nk=1.15); K.textures(p.U); p.extra = [(*K.cage(), K.TB), (*K.wood(p), 'alchemist/catalyst4k'), (*K.glass(), K.TG, 'M6:3')]; print('cage faces', len(p.extra[0][3])); return p
 
 
 BASE = dict(sickle='classweap/sickle.nif', scythe='classweap/staff.nif', greatblade='classweap/soulcaller.nif', dragonslayer='slayer/dragonslayer.nif', carianwand='classweap/wand.nif', javelin='wyrmspine/wyrmspine.nif', catalystwand='alchemist/catalystwand.nif')
@@ -194,11 +206,11 @@ KEYS = dict(sickle=sickle, scythe=scythe, greatblade=greatblade, dragonslayer=dr
 def build(key):
     p = KEYS[key](); nif = p.work / 'new.nif'; src = C.MESH / BASE[key]; keep = p.work / 'base.nif'
     if not keep.exists(): shutil.copy(src, keep)
-    shutil.copy(keep, nif); names = [l.split("'")[1] for l in C.run(C.T / 'nifdump', nif).splitlines() if l.strip().startswith('shape ')]; like = next(n for n in names if n.startswith(('M', 'RM', 'JV', 'WD')) and 'Emit' not in n)
+    shutil.copy(keep, nif); names = [l.split("'")[1] for l in C.run(C.T / 'nifdump', nif).splitlines() if l.strip().startswith('shape ')]; like = next(n for n in names if n.startswith(('M', 'RM', 'JV', 'JM', 'WD')) and 'Emit' not in n)
     made = p.add(nif, like, 'RM', cuts=p.cuts)
     if key == 'carianwand':                                                                  # (its crystal and claws, their lights, the cast's: approved Dec 21, stay; the shaft and the bell are new)
         shutil.copy(nif, p.work / 'part.nif'); C.run(C.T / 'nifdrop', p.work / 'part.nif', p.work / 'part.nif', 'MW_shaft', 'Wand_glow', 'Wand_charge'); C.run(C.T / 'nifdrop', nif, nif, 'MW_shaft', 'Wand_', 'PSYS', 'Emit_'); C.run(C.T / 'nifprune', nif, 'PSYS', 'EmitBox', 'EME_', 'EMC_')
-    elif key == 'catalystwand': C.run(C.T / 'nifdrop', nif, nif, 'M3:0', 'M5:1', 'M4:2')          # (its glass, liquid and motes, approved Dec 21, stay as they are)
+    elif key == 'catalystwand': C.run(C.T / 'nifdrop', nif, nif, 'M3:0', 'M5:1', 'M4:2', 'M6:3'); C.run(C.T / 'glassz', nif)          # (its liquid and motes, approved Dec 21, stay as they are)
     else: C.run(C.T / 'nifdrop', nif, nif, *names, 'PSYS'); C.run(C.T / 'nifprune', nif, 'PSYS', 'EmitBox', 'EME_', 'EMC_')
     np.savez_compressed(p.work / 'piece.npz', V=p.V, N=p.N, F=p.F, UV=p.UV, de=getattr(p, 'dev', np.full(len(p.V), 99.0)), dep=getattr(p, 'dep', np.full(p.M.shape, 99.0)).astype(np.float16), view=np.array([p.x0, p.y1, p.K, p.sc, p.cx, p.cy, p.sg]), at=np.array(p.spec['sheet']['at']), size=np.array(p.spec['sheet']['size']), k=p.spec['sheet'].get('k', 1), Mp=p.Mp)
     print(key, made); return p
