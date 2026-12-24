@@ -1,6 +1,6 @@
 {
  "sheet": "curse",
- "about": "The Curse of Alduin: lore, and the trials every city's Echo Altar sets before it wakes. (Noah, Dec 16: the trials redesigned) a pool of twelve; each altar draws four of them, never one another altar has had until all twelve have come up (then the pool refills); one after another, all at night, shared by the party; a failed trial can be taken up again 30 s later; after the fourth the city's Dragon Priest comes. The twelve: hold (Hold the Light: kills inside the floating ring of runes round the altar fill it), rot (Purge the Rot: n rot-seals, seconds = the blows each takes), defend (Defend the Altar: seconds to hold, the dead go for the altar), stones (Capture the Stones: three, seconds each), totems (Shoot the Totems: n hidden skulls), bloodmoon (Blood Moon: seconds to survive), ravens (Spirit Ravens: n), wraiths (The Wraiths: n, hurt only in the altar's light, lightRadius), marked (The Marked One: escapes after seconds), challenge (The Altar's Challenge: n kills by a rule), carry (Carry the Souls: n), shards (Echo Shards: n). n and seconds per Skyrim difficulty, Novice to Legendary. Progress: one global per city (5000000 + doneBits*100000 + active*10000 + progress, 9000000 freed) and one for its draw (cursedraw: 1 + the four kinds in base 12). {city} is filled per city, {n} with the count. A freed city is a sanctuary: no undead rise within zoneRadius of its station.",
+ "about": "The Curse of Alduin: lore, and the trials every city's Echo Altar sets before it wakes. (Noah, Dec 24) a pool of eight (hold, rot, defend, totems, bloodmoon, ravens, marked, carry; the other four of his Dec 16 twelve kept for old saves but never drawn: pool false); each altar draws three of them, never one another altar has had until all eight have come up (then the pool refills); one after another, all at night, shared by the party; a failed trial can be taken up again 30 s later; after the third the city's Dragon Priest comes. The twelve: hold (Hold the Light: kills inside the floating ring of runes round the altar fill it), rot (Purge the Rot: n rot-seals, seconds = the blows each takes), defend (Defend the Altar: seconds to hold, the dead go for the altar), stones (Capture the Stones: three, seconds each), totems (Shoot the Totems: n hidden skulls), bloodmoon (Blood Moon: seconds to survive), ravens (Spirit Ravens: n), wraiths (The Wraiths: n, hurt only in the altar's light, lightRadius), marked (The Marked One: escapes after seconds), challenge (The Altar's Challenge: n kills by a rule), carry (Carry the Souls: n), shards (Echo Shards: n). n and seconds per Skyrim difficulty, Novice to Legendary. Progress: one global per city (5000000 + doneBits*100000 + active*10000 + progress, 9000000 freed) and one for its draw (cursedraw: 1 + the four kinds in base 12). {city} is filled per city, {n} with the count. A freed city is a sanctuary: no undead rise within zoneRadius of its station.",
  "prologueTitle": "THE CURSE OF ALDUIN",
  "prologue": "Helgen burned, and you lived. Alduin did not stay to finish what he started: he flew north over the smoke, and as he went he shouted three words into the earth - SLEN TIID VO, Flesh, Time, Undo. It is the shout he uses to raise his dragons from their burial mounds, but this time it fell on every grave in Skyrim, and every barrow answered. His shout hangs like a mist over every road the dead walk - to Shor's hall and every other - and now the dead of Skyrim cannot pass: the mist turns them back, and when the sun goes down Alduin's voice throws them down to Skyrim again in beams of red light. The Dragon Priests who swore themselves to Alduin in the Merethic Era remember their oaths and wake with them. Only the Echo Altars the ancient Tongues raised in every hold can still his voice, and they have gone dark. Wake them, city by city, and their dead will sleep again.",
  "liftedBanner": "THE ECHO ALTAR OF {CITY} AWAKENS",
@@ -401,7 +401,7 @@
    ]
   },
   {
-   "id": "stones",
+   "id": "stones", "pool": false,
    "title": "Capture the Stones",
    "short": "Hold each runestone until it is yours",
    "goal": "Stand at each of the three runestones of {city} until it wakes",
@@ -493,7 +493,7 @@
    ]
   },
   {
-   "id": "wraiths",
+   "id": "wraiths", "pool": false,
    "title": "The Wraiths",
    "short": "Slay the wraiths in the altar's light",
    "goal": "Lure the wraiths of {city} into the altar's light and slay them",
@@ -539,7 +539,7 @@
    ]
   },
   {
-   "id": "challenge",
+   "id": "challenge", "pool": false,
    "title": "The Altar's Challenge",
    "short": "Slay the risen by the altar's rule",
    "goal": "Slay the risen of {city} by the rule the altar sets",
@@ -585,7 +585,7 @@
    ]
   },
   {
-   "id": "shards",
+   "id": "shards", "pool": false,
    "title": "Echo Shards",
    "short": "Gather the shards before they fade",
    "goal": "Gather the Echo Shards the dead of {city} drop",

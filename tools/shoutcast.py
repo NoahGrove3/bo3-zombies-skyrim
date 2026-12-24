@@ -1,9 +1,9 @@
 """(Noah, Dec 24, 03:01: "Can you also make a shout casting animation for the doomcaller classes abilities?") real animations, written as Skyrim's own files
 (tools/hkx/write.py), in the place of Skyrim's shout pose while one of the Doomcaller's six is on the shout button. The Word-Wall Blade swings back out of the
-way in the right hand, the left does the calling:
+way in the right hand; no hand casts - it all comes out of the mouth (his Dec 24, 10:51 words):
 
-  cast   (Creeping Dark, Black Wings, Raven Storm) the dark is drawn in to the mouth through a clawed hand, then thrown forward off an open palm, the whole body behind it
-  raise  (Nightfall, Maw, Shadow Twin) the hand sweeps low, hauls the dark up off the ground and opens above the head
+  cast   the roar, thrown out ahead (Creeping Dark, Black Wings, Raven Storm)
+  raise  the howl, at the sky (Nightfall, Maw, Shadow Twin)
 
     python3 tools/shoutcast.py pose <t,...>   | reel | hkx         (build/shoutcast; the idle it starts from is Skyrim's own, read here, never committed)"""
 import json, pathlib, sys, os
@@ -47,6 +47,7 @@ class Rig:
 
 # the moves: each value over the cast's own seconds (0 the button, HIT the dark let go)
 HIT, LEN = .30, 32 / 30.
+jaw = lambda mv, t: float(key(t, *MOVES[mv]['jaw'])[0]) * (1 + .06 * np.sin(t * 88) * (t > HIT))
 def key(t, *k):
     ts = [a for a, _ in k]; v = np.array([np.atleast_1d(np.asarray(b, float)) for _, b in k]); i = int(np.clip(np.searchsorted(ts, t, 'right') - 1, 0, len(ts) - 2)); u = np.clip((t - ts[i]) / (ts[i + 1] - ts[i]), 0, 1); m = lambda j: np.zeros_like(v[0]) if j in (0, len(ts) - 1) else np.where((v[j] - v[j - 1]) * (v[j + 1] - v[j]) > 0, (v[j + 1] - v[j - 1]) / (ts[j + 1] - ts[j - 1]), 0); h = ts[i + 1] - ts[i]
     return (2 * u ** 3 - 3 * u * u + 1) * v[i] + (u ** 3 - 2 * u * u + u) * h * m(i) + (3 * u * u - 2 * u ** 3) * v[i + 1] + (u ** 3 - u * u) * h * m(i + 1)
@@ -60,13 +61,24 @@ CAST = dict(  # left hand: place (x right, y ahead, z up, from between the shoul
     rh=[(0, (18, 12, -26)), (.18, (27, -4, -25)), (.34, (29, -9, -23)), (.72, (28, -7, -24)), (E_, (16, 12, -27))],
     blade=[(0, (0, .6, .7)), (.10, (.6, .5, .45)), (.2, (.72, -.42, -.22)), (.34, (.62, -.70, -.30)), (.72, (.64, -.68, -.28)), (.86, (.7, .2, .3)), (E_, (0, .6, .7))],
     twist=[(0, 0), (.22, 26), (.35, -26), (.72, -20), (E_, 0)], lean=[(0, 0), (.22, 9), (.35, -17), (.42, -15), (.72, -13), (E_, 0)], nod=[(0, 0), (.22, -16), (.34, 24), (.72, 18), (E_, 0)], sink=[(0, 0), (.22, -5), (.35, -8), (.72, -7), (E_, 0)], ahead=[(0, 0), (.22, -4), (.35, 7), (.72, 6), (E_, 0)])
-RAISE = dict(CAST,
-    lh=[(0, (-20, 10, -30)), (.15, (-26, 10, -40)), (.22, (-18, 22, -38)), (.34, (-14, 23, 16)), (.44, (-15, 16, 28)), (.72, (-16, 14, 27)), (.9, (-22, 16, -8)), (E_, (-10, 16, -26))],
-    lf=[(0, (.2, .9, -.3)), (.15, (-.2, .5, -.85)), (.22, (.2, .97, -.1)), (.34, (.1, .6, .8)), (.44, (.12, -.1, .99)), (.72, (.12, -.15, .98)), (.9, (.1, .8, .5)), (E_, (.3, .9, -.2))],
-    lp=[(0, (1, 0, 0)), (.15, (.3, .8, .4)), (.22, (.1, .1, .99)), (.34, (.2, -.6, .75)), (.44, (.5, .78, .2)), (.72, (.5, .80, .2)), (.9, (.4, .3, -.6)), (E_, (1, 0, -.2))],
-    open=[(0, .3), (.15, .9), (.22, .75), (.32, .1), (.40, .15), (.47, 1.12), (.72, 1.0), (.95, .5), (E_, .2)], pole=[(0, (-1, -.2, -1)), (.22, (-1, -.4, -.4)), (.44, (-1, .3, -.3)), (E_, (-1, -.2, -1))],
-    twist=[(0, 0), (.18, 20), (.42, -12), (.72, -10), (E_, 0)], lean=[(0, 0), (.18, -24), (.42, 9), (.72, 8), (E_, 0)], nod=[(0, 0), (.18, -10), (.42, 20), (.72, 16), (E_, 0)], sink=[(0, 0), (.18, -13), (.42, 0), (.72, -1), (E_, 0)], ahead=[(0, 0), (.18, 5), (.42, -1), (.72, 0), (E_, 0)])
-MOVES = dict(cast=CAST, raise_=RAISE)
+# (Noah, Dec 24, 10:51: "a custom shouting animation instead of a hand cast") no hand does anything: the breath hauled in with the whole chest, then the shout thrown out of the mouth,
+# head and body behind it, both arms flung down and back, fists shut. ROAR goes out ahead (Creeping Dark, Black Wings, Raven Storm); HOWL up at the sky (Nightfall, Maw, Shadow Twin)
+ROAR = dict(on=[(0, 0), (.10, 1), (.84, 1), (E_, 0)], open=[(0, 0), (E_, 0)],
+    lh=[(0, (-20, 10, -30)), (.12, (-22, 12, -27)), (.22, (-20, 9, -20)), (.345, (-31, -17, -33)), (.45, (-32, -20, -32)), (.74, (-31, -17, -33)), (.92, (-24, 6, -34)), (E_, (-10, 16, -26))],
+    lf=[(0, (.2, .9, -.3)), (.20, (.45, .75, .35)), (.345, (-.30, -.42, -.86)), (.74, (-.30, -.36, -.88)), (.92, (0, .5, -.8)), (E_, (.3, .9, -.2))],
+    lp=[(0, (1, 0, 0)), (.20, (.7, -.6, .2)), (.345, (.86, -.45, -.10)), (.74, (.86, -.45, -.1)), (E_, (1, 0, -.2))], pole=[(0, (-1, -.2, -1)), (.22, (-1, -.9, -.4)), (.345, (-1, -.5, .2)), (.74, (-1, -.5, .2)), (E_, (-1, -.2, -1))],
+    rh=[(0, (18, 12, -26)), (.20, (24, 6, -23)), (.345, (32, -12, -30)), (.74, (31, -10, -31)), (E_, (16, 12, -27))],
+    blade=[(0, (0, .6, .7)), (.12, (.5, .5, .5)), (.22, (.72, .1, .1)), (.345, (.60, -.76, -.22)), (.74, (.62, -.74, -.20)), (.90, (.7, .2, .2)), (E_, (0, .6, .7))],
+    twist=[(0, 0), (.22, 7), (.35, -7), (.74, -5), (E_, 0)], lean=[(0, 0), (.23, 21), (.35, -25), (.45, -22), (.74, -19), (E_, 0)], nod=[(0, 0), (.15, -10), (.24, -15), (.34, 43), (.45, 38), (.74, 33), (E_, 0)], sink=[(0, 0), (.22, 1), (.35, -9), (.74, -7), (E_, 0)], ahead=[(0, 0), (.22, -6), (.35, 9), (.74, 7), (E_, 0)],
+    jaw=[(0, 0), (.08, .22), (.21, .34), (.27, .12), (.335, 1.0), (.45, .92), (.74, .84), (.92, .1), (E_, 0)])
+HOWL = dict(ROAR,
+    lh=[(0, (-20, 10, -30)), (.12, (-22, 16, -36)), (.22, (-16, 20, -40)), (.36, (-38, -7, -28)), (.46, (-40, -9, -26)), (.74, (-38, -8, -28)), (.92, (-26, 8, -32)), (E_, (-10, 16, -26))],
+    lf=[(0, (.2, .9, -.3)), (.20, (.35, .55, -.75)), (.36, (-.62, -.12, -.77)), (.74, (-.60, -.1, -.79)), (.92, (0, .5, -.8)), (E_, (.3, .9, -.2))],
+    lp=[(0, (1, 0, 0)), (.20, (.8, -.5, .1)), (.36, (.55, .72, -.42)), (.74, (.55, .72, -.42)), (E_, (1, 0, -.2))], pole=[(0, (-1, -.2, -1)), (.22, (-1, 0, -.3)), (.36, (-.6, -1, -.1)), (.74, (-.6, -1, -.1)), (E_, (-1, -.2, -1))],
+    rh=[(0, (18, 12, -26)), (.20, (19, 18, -34)), (.36, (37, -5, -28)), (.74, (36, -4, -29)), (E_, (16, 12, -27))],
+    blade=[(0, (0, .6, .7)), (.12, (.3, .6, .4)), (.22, (.55, .6, .1)), (.36, (.80, -.56, -.20)), (.74, (.80, -.55, -.18)), (.90, (.7, .2, .2)), (E_, (0, .6, .7))],
+    twist=[(0, 0), (.22, 4), (.36, -4), (.74, -3), (E_, 0)], lean=[(0, 0), (.22, -30), (.36, 19), (.46, 16), (.74, 13), (E_, 0)], nod=[(0, 0), (.22, -18), (.36, 36), (.46, 33), (.74, 28), (E_, 0)], sink=[(0, 0), (.22, -15), (.36, -3), (.74, -3), (E_, 0)], ahead=[(0, 0), (.22, 5), (.36, -4), (.74, -3), (E_, 0)])
+MOVES = dict(cast=ROAR, raise_=HOWL)
 
 
 class Body(Rig):
@@ -90,9 +102,9 @@ class Body(Rig):
         for l, (p, r) in zip(s.legs, feet): s.reach(T, Q, *l, p, np.array([0, 1., .1])); R, _ = s.fk(T, Q); s.turn(T, Q, l[2], r @ R[l[2]].T)
         R, X = s.fk(T, Q); c = (X[s.L[0]] + X[s.R_[0]]) / 2; shake = (np.sin(t * 93) * .22 + np.sin(t * 61) * .18) * sm(HIT, HIT + .08, t) * (1 - sm(.6, .8, t))
         for arm, k, S, pole in ((s.R_, 'rh', 'R', (1, -.6, -.8)), (s.L, 'lh', 'L', g['pole'])):
-            P = X[arm[2]] * (1 - on) + (c + g[k]) * on + (shake if S == 'L' else 0); s.reach(T, Q, *arm, P, np.asarray(pole, float) * on + (1 - on) * unit(X[arm[1]] - (X[arm[0]] + X[arm[2]]) / 2))
+            P = X[arm[2]] * (1 - on) + (c + g[k]) * on + shake; s.reach(T, Q, *arm, P, np.asarray(pole, float) * on + (1 - on) * unit(X[arm[1]] - (X[arm[0]] + X[arm[2]]) / 2))
         R, _ = s.fk(T, Q); s.turn(T, Q, s.R_[2], between(R[s.wp] @ np.array([0, 1., 0]), g['blade'], on)); s.hand(T, Q, s.L[2], 'L', g['lf'], g['lp'], on)
-        s.fingers(T, Q, float(np.clip(g['open'][0], 0, 1.15)) * on); return T, Q
+        s.turn(T, Q, s.head, aa((1, 0, 0), float(shake) * 5)); return T, Q
 
 
 # first person: only the arms are seen; places are from the eye (x right, y ahead, z up)
@@ -101,11 +113,15 @@ CAST1 = dict(on=CAST['on'], open=CAST['open'],
     lf=[(0, (.2, .9, -.3)), (.13, (.5, .5, .7)), (.24, (.85, .1, .5)), (.345, (.10, .25, .97)), (.72, (.10, .30, .95)), (.9, (.1, .9, .2)), (E_, (.3, .9, -.2))],
     lp=[(0, (1, 0, 0)), (.13, (.4, -.8, .2)), (.24, (.1, -.98, .1)), (.345, (.10, .97, -.25)), (.72, (.10, .95, -.3)), (.9, (.3, .3, -.9)), (E_, (1, 0, -.2))], pole=[(0, (-1, -.2, -1)), (E_, (-1, -.2, -1))],
     rh=[(0, (13, 18, -22)), (.18, (17, 22, -20)), (.34, (17, 21, -18)), (.72, (17, 21, -18)), (E_, (13, 18, -22))], blade=[(0, (0, .5, .8)), (.12, (.45, .6, .45)), (.22, (.70, .6, .22)), (.34, (.74, .62, .16)), (.72, (.73, .62, .18)), (.88, (.5, .6, .5)), (E_, (0, .5, .8))])
-RAISE1 = dict(CAST1, open=RAISE['open'],
-    lh=[(0, (-14, 14, -26)), (.14, (-16, 26, -24)), (.22, (-10, 33, -17)), (.34, (-9, 34, -7)), (.44, (-9, 34, -3)), (.72, (-9, 33, -3)), (.9, (-14, 22, -20)), (E_, (-6, 18, -28))],
-    lf=[(0, (.2, .9, -.3)), (.14, (0, .7, -.7)), (.22, (.3, .95, 0)), (.34, (.25, .35, .9)), (.44, (.16, .1, .98)), (.72, (.16, .05, .98)), (.9, (.1, .8, .5)), (E_, (.3, .9, -.2))],
-    lp=[(0, (1, 0, 0)), (.14, (.3, .3, .8)), (.22, (.1, -.1, .99)), (.34, (.35, -.85, .3)), (.44, (.25, -.95, .1)), (.72, (.25, -.95, .1)), (.9, (.4, .3, -.6)), (E_, (1, 0, -.2))])
-MOVES1 = dict(cast=CAST1, raise_=RAISE1)
+# (the arms brace either side of the view and shake with it; what comes out of the mouth comes from under the eye)
+ROAR1 = dict(on=ROAR['on'], open=ROAR['open'],
+    lh=[(0, (-14, 14, -26)), (.13, (-15, 19, -19)), (.22, (-13, 19, -13)), (.345, (-22, 23, -19)), (.45, (-23, 23, -18)), (.74, (-22, 22, -19)), (.92, (-15, 18, -27)), (E_, (-6, 18, -28))],
+    lf=[(0, (.2, .9, -.3)), (.20, (.62, .55, .55)), (.345, (.22, .86, -.30)), (.74, (.22, .86, -.30)), (E_, (.3, .9, -.2))], lp=[(0, (1, 0, 0)), (.20, (.55, -.8, .1)), (.345, (.80, -.25, -.45)), (.74, (.80, -.25, -.45)), (E_, (1, 0, -.2))], pole=[(0, (-1, -.2, -1)), (E_, (-1, -.2, -1))],
+    rh=[(0, (13, 18, -22)), (.20, (13, 20, -17)), (.345, (22, 22, -19)), (.74, (21, 22, -19)), (E_, (13, 18, -22))], blade=[(0, (0, .5, .8)), (.20, (.25, .5, .75)), (.345, (.80, .52, .28)), (.74, (.78, .53, .30)), (.90, (.45, .55, .6)), (E_, (0, .5, .8))])
+HOWL1 = dict(ROAR1,
+    lh=[(0, (-14, 14, -26)), (.13, (-14, 20, -26)), (.22, (-11, 23, -24)), (.36, (-23, 25, -13)), (.46, (-24, 25, -12)), (.74, (-23, 24, -13)), (.92, (-15, 18, -27)), (E_, (-6, 18, -28))],
+    lf=[(0, (.2, .9, -.3)), (.22, (.5, .8, -.1)), (.36, (.10, .62, .70)), (.74, (.10, .62, .70)), (E_, (.3, .9, -.2))], rh=[(0, (13, 18, -22)), (.22, (11, 23, -23)), (.36, (23, 24, -14)), (.74, (22, 24, -14)), (E_, (13, 18, -22))])
+MOVES1 = dict(cast=ROAR1, raise_=HOWL1)
 
 
 class Arms(Body):
@@ -115,7 +131,7 @@ class Arms(Body):
     def at(s, mv, t, f0=0):
         T, Q = s.base(f0); g = {k: key(t, *v) for k, v in MOVES1[mv].items()}; on = float(g['on'][0]); R, X = s.fk(T, Q); c = X[s.cam]; shake = (np.sin(t * 93) * .16 + np.sin(t * 61) * .13) * sm(HIT, HIT + .08, t) * (1 - sm(.6, .8, t))
         for arm, k, S, pole in ((s.R_, 'rh', 'R', (1, -.3, -1)), (s.L, 'lh', 'L', g['pole'])):
-            R, X = s.fk(T, Q); P = X[arm[2]] * (1 - on) + (c + g[k]) * on + (shake if S == 'L' else 0); d = P - X[arm[0]]; l = np.linalg.norm(X[arm[1]] - X[arm[0]]) + np.linalg.norm(X[arm[2]] - X[arm[1]]); far = max(0, np.linalg.norm(d) - .97 * l)      # (what the arm lacks the shoulder gives)
+            R, X = s.fk(T, Q); P = X[arm[2]] * (1 - on) + (c + g[k]) * on + shake * 1.4; d = P - X[arm[0]]; l = np.linalg.norm(X[arm[1]] - X[arm[0]]) + np.linalg.norm(X[arm[2]] - X[arm[1]]); far = max(0, np.linalg.norm(d) - .97 * l)      # (what the arm lacks the shoulder gives)
             if far > 0: p = s.P[arm[0]]; T[arm[0]] = T[arm[0]] + R[p].T @ (unit(d) * far); R, X = s.fk(T, Q)
             s.reach(T, Q, *arm, P, np.asarray(pole, float) * on + (1 - on) * unit(X[arm[1]] - (X[arm[0]] + X[arm[2]]) / 2))
         R, _ = s.fk(T, Q); s.turn(T, Q, s.R_[2], between(R[s.wp] @ np.array([0, 1., 0]), g['blade'], on)); s.hand(T, Q, s.L[2], 'L', g['lf'], g['lp'], on)
@@ -127,7 +143,7 @@ def hkx(out=W / 'Data/Meshes/actors/character'):
     from write import write_hkx
     n = 0
     for rig, pre in ((Body(), ''), (Arms(), '_1stperson/')):
-        for mv, folder in (('cast', 'The Call'), ('raise_', 'The Raising')):
+        for mv, folder in (('cast', 'The Roar'), ('raise_', 'The Howl')):
             d = out / pre / 'animations/OpenAnimationReplacer/CurseOfAlduin' / folder; d.mkdir(parents=True, exist_ok=True); fr = 33; ps = [rig.at(mv, min(i / 30, LEN)) for i in range(fr)]; Tt = np.array([p[0] for p in ps]); Qq = np.array([p[1] for p in ps])
             for k in range(1, fr): f = (Qq[k] * Qq[k - 1]).sum(-1) < 0; Qq[k][f] *= -1
             tr = []

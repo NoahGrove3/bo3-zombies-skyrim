@@ -1285,7 +1285,7 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 		for (int q = 0; q < 4; ++q) done += (s.trialDone >> q) & 1;
 		const bool full = done >= 4 || s.trialActive == 6;
 		TTextC(dl, Inter(), 0.75f * u, (L0 + R0) * 0.5f, y, Fade(s.trialLock.empty() ? kTTxt : IM_COL32(200, 120, 100, 255), bodyA),
-			!s.trialLock.empty() ? "Locked - " + s.trialLock : std::string(Party::FriendCount() > 0 ? "Four trials, shared with your party, one after another, at night" : "Four trials, one after another, at night"));
+			!s.trialLock.empty() ? "Locked - " + s.trialLock : std::string(Party::FriendCount() > 0 ? "Three trials, shared with your party, one after another, at night" : "Three trials, one after another, at night"));
 		y += 2.0f * u;
 		static constexpr const char* kRoman[4] = { "I", "II", "III", "IV" };
 		const float sw = 10.0f * u, gap = 3.0f * u, total = sw * 4 + gap * 3, x0 = (L0 + R0) * 0.5f - total * 0.5f;

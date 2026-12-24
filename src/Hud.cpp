@@ -3691,7 +3691,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					const bool full = doneCount >= 4 || s.trialActive == 6;
 					y -= 34 * k;  // (the section's header names the city)
 					if (!s.trialLock.empty()) TxtC(dl, g_body, 16 * k, tcx, y + 34 * k, kLockedCol, "LOCKED  -  " + s.trialLock);
-					else TxtC(dl, g_body, 16 * k, tcx, y + 34 * k, IM_COL32(196, 182, 160, 235), std::string(party ? "Four trials, shared with your party, one after another, at night" : "Four trials, one after another, at night") + "  -  " + std::to_string(std::min(doneCount, 4)) + " of 4 done");
+					else TxtC(dl, g_body, 16 * k, tcx, y + 34 * k, IM_COL32(196, 182, 160, 235), std::string(party ? "Three trials, shared with your party, one after another, at night" : "Three trials, one after another, at night") + "  -  " + std::to_string(std::min(doneCount, 4)) + " of 4 done");
 					float ty = y + 66 * k;
 					static constexpr const char* kRoman[4] = { "I", "II", "III", "IV" };
 					for (int qi = 0; qi < 4; ++qi) {

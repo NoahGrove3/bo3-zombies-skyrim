@@ -497,7 +497,7 @@ namespace coa::Tester
 			}
 			v.push_back(Head("A trial, taken up now in the city you're in"));
 			Row tr;
-			tr.name = "The twelve trials (the pool)";
+			tr.name = "The eight trials (the pool)";
 			for (int t = 0; t < Curse::TrialKinds(); ++t) tr.acts.push_back(Curse::TrialTitle(t));
 			tr.run = [](int a) { Curse::DevTrial(a); Said(fmt::format("the trial: {}", Curse::TrialTitle(a))); };
 			v.push_back(std::move(tr));

@@ -2328,7 +2328,7 @@ namespace coa
 				const bool trials = t >= 0 && Curse::Altar(t).on;
 				if (trials) {
 					rows.push_back(kSecTrials);
-					if (g_open == kSecTrials) for (int q : { 0, 1, 2 }) rows.push_back(kRowTrial + q);  // (the four trials, in order)
+					if (g_open == kSecTrials) for (int q : { 0, 1, 2 }) rows.push_back(kRowTrial + q);  // (the three trials, in order)
 				}
 				// (Noah, 2026-11-24: "a Talk row in the altar menu") speak with the voice: its four topics, each opening to what you can ask
 				// (Noah, 2026-11-24: "the echo altar should be freed first to really converse with the echo altar") only a freed altar talks
