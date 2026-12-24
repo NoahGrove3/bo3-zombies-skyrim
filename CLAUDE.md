@@ -1903,3 +1903,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Spectral Javelin spun to an overhand hold, thrown, and caught as it comes home; Azura's Fallen Star over the shoulder, end over end; the Fetish slung sidearm, spinning flat - from the reel **waiting on his Keep**. Every other
   weapon checked against how it is swung: the Nightcaller, Bonereaper and Wyrmtooth still swung as battleaxes, now the greatsword's way (his Dec 16 pick); the Mistblade was a dagger's length, now a sword's. The Bane untouched. The
   yells' new sound wave (no rings) previewed, waiting on his Keep, then into the game.
+  (Dec 24, 18:00) From the reels: the catch "I really like"; the javelin "looks like it's throwing the weapon with the bottom facing forward instead of the blade going first" - the blade now leads from the first moment, the hand turning
+  round the shaft; the Star and the Fetish "spin faster to match the throw speed and make them rotate vertically so it's not spinning at an angle" - end over end, upright, a turn every 3 m. The yell's new wave **"New shout look is
+  perfect!"** - built into the game on Skyrim's own refraction (tools/yellfx.py, src/DoomFx.inl DoomYell). Both installed (Dec 24, ~18:22; not seen in game, by his rule); the throws' second reel **waiting on his Keep**. He allowed deleting the
+  staged un_tmp copies and the old blendlook frames: done, but the 18 with no exact match on his PC were kept.
