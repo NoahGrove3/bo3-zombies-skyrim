@@ -3157,6 +3157,7 @@
   "SNDR:sx_gr_crumble": "0x7c8",
   "SNDR:sx_td_slam": "0x7c9",
   "SNDR:sx_td_wave": "0x7ca",
-  "SNDR:altar_surge": "0x7cb"
+  "SNDR:altar_surge": "0x7cb",
+  "STAT:inv_loreshard": "0x7cc"
  }
 }

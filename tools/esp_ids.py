@@ -176,6 +176,7 @@ def assign(S=None, write=False):
     # (Noah, Nov 29: every spell its own animated model in the Magic menu, tools/spellmenu.py - one per ladder and rung; the Grasp of
     # Apocrypha's book in Green Mist, and that mist on the casting hand)
     wanted += [('STAT', f"sm_{r['ladder']}_{r['rung']}") for r in S['coffer_spells']['rows']] + [('STAT', 'sm_apocrypha'), ('STAT', 'sm_testerkit'), ('ARTO', 'apoc_hand')]
+    wanted += [('STAT', 'inv_loreshard')]   # (Dec 24: what the inventory shows for a lore shard - the shard, not a book)
     for kind, key in wanted:
         k = f'{kind}:{key}'
         if k not in frozen:
