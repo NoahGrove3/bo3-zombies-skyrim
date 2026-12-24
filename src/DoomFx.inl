@@ -944,6 +944,7 @@ void DoomReset()
 {
 	for (auto& s : g_shows) for (auto& p : s->p) p.Gone();
 	g_shows.clear(), g_shaded.clear(), g_twin = {};
+	CrushReset();
 	DoomAwake(false);
 	Hud::Shade(0.0f);
 	auto* pc = RE::PlayerCharacter::GetSingleton();

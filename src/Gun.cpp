@@ -2308,6 +2308,7 @@ namespace coa
 					if constexpr (kPalmHold) PoseFlaskHand(a_this, a_delta);
 					PoseThrow(a_this);
 					PoseSprintArm(a_this);
+					Gun::PoseCrush(a_this, a_delta);
 					PoseMagicNodes(a_this);
 					PoseEnd();
 					if constexpr (kPalmHold) PlaceHeldFlask(a_this);
@@ -4324,6 +4325,7 @@ namespace coa
 #include "DoomFx.inl"
 #include "MageSpells.inl"
 #include "AltarShow.inl"
+#include "PerkCrush.inl"
 #include "NecroFx.inl"
 #include "AcidFx.inl"
 		void FireCyclone(const RE::NiPoint3& a_from, const RE::NiPoint3& a_fwd, float a_dist, float a_life, float a_share,

@@ -1078,6 +1078,10 @@ namespace coa
 		void                  MageSunOff(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);
 		// (Dec 24, src/AltarShow.inl) the Echo Altar's picked moments
 		void                  AltarSky(const RE::NiPoint3& a_a, const RE::NiPoint3& a_b, bool a_blue, float a_w, float a_life);   // a bolt between the sky and a point
+		void                  PerkCrush(int a_perk);   // (Dec 24, src/PerkCrush.inl) a bought perk's rune in your hand, crushed, its light drawn into you
+		void                  PoseCrush(RE::PlayerCharacter* a_p, float a_delta);
+		bool                  Crushing();
+		void                  CrushReset();
 		void                  AltarArc(const RE::NiPoint3& a_a, const RE::NiPoint3& a_b);   // a bolt snapping from a stone to another, or to the heart
 		void                  AltarRing(const RE::NiPoint3& a_at, float a_yaw, float a_t0);   // the ring of runes burnt round the ground
 		void                  AltarBeamLay(int a_k, const RE::NiPoint3& a_a, const RE::NiPoint3& a_b, float a_grown, float a_light, float a_t);   // a stone's light driven into the heart
@@ -1697,6 +1701,7 @@ namespace coa
 		void        QuestBanner(std::string a_text, float a_seconds);  // (log only, 2026-11-23: no quest lines across the screen)
 		void        Subtitle(std::string a_text, float a_seconds);     // a spoken line in the HUD's own subtitle line (Edge UI), if the MCM's subtitles are on
 		void        WeaponCard(std::string a_title, std::string a_text, float a_seconds);   // (Noah, Nov 26 doc) the held weapon's lore card, bottom right
+		void        Edge(std::uint32_t a_rgb, float a_k);   // (a crushed perk rune's light going into you) a breath of its colour at the screen's edge, now
 		void        Shade(float a_k);   // (Dec 22, Nightfall) how deep in your own shadow you are: the view's edges dim and cold
 		void        Hint(std::string a_text, float a_seconds);         // a weapon's hint across the screen (the Carian Wand, the Flask Lock Pistol - the only ones left)
 		void        ShoutLearned(std::string_view a_name, std::string_view a_words);  // the shout-learned pop-up (the one banner still shown)

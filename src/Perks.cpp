@@ -147,10 +147,10 @@ namespace coa
 				static_assert(std::size(kKick) == gen::kPerks.size(), "a kick-in sound for every brew, in the sheet's order");
 				// (Noah, Dec 2: the bottle drink taken out - his pick, the altar's blessing: Skyrim's blessing sound now, the brew's own
 				// kick-in a moment after; his bought and drunk sounds no longer play)
-				Tasks::Later(0.9f, [s = kKick[a_perk]] { Forms::Play(s); });
+				Tasks::Later(4.1f, [s = kKick[a_perk]] { Forms::Play(s); });
 			}
 			Brew::Start(a_perk);   // (the altar's blessing: its sound and a rising light in the brew's colour - src/Brew.cpp)
-			Hud::Banner(std::string(p.label), 3.0f);
+			Tasks::Later(4.1f, [l = std::string(p.label)] { Hud::Banner(l, 3.0f); });   // (as its light goes in)
 			logger::info("perk: {} granted", p.id);
 			return true;
 		}

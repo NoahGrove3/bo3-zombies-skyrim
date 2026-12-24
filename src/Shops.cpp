@@ -2044,6 +2044,8 @@ namespace coa
 		}
 
 		bool g_menu = false;
+		std::chrono::steady_clock::time_point g_closedAt{};
+		bool g_afterCrush = false;   // (the altar opens again once the rune is spent)
 		RE::ObjectRefHandle g_menuRef;
 
 		constexpr int kRollTowns = 16;   // (the co-save's old roll counts: their bytes kept, zero, so the Tablet's state after them reads as before)
@@ -2100,7 +2102,9 @@ namespace coa
 				return;
 			}
 			Forms::PlayAt(Forms::Brew(perk), a_ref);
-			Perks::Grant(perk);  // at once, the altar's blessing (src/Brew.cpp)
+			Perks::Grant(perk);  // at once; its rune crushed in your hand (src/PerkCrush.inl), the menu out of the way until it is done
+			g_menu = false, g_afterCrush = true;
+			g_closedAt = std::chrono::steady_clock::now();
 		}
 	}
 
@@ -2193,7 +2197,6 @@ namespace coa
 			}
 		}
 		// (a key that closed the menu is still eaten a moment after, so Activate does not open it again behind you)
-		std::chrono::steady_clock::time_point g_closedAt{};
 		bool MenuEats(RE::InputEvent* a_event)
 		{
 			// (Noah, Dec 2: "I should be able to navigate the UI for the echo alter using my left stick") while the altar's menu is
@@ -2610,6 +2613,12 @@ namespace coa
 		{
 			TickRise(RE::PlayerCharacter::GetSingleton(), a_delta);
 			TickStick(a_delta);
+			if (g_afterCrush && !Gun::Crushing()) {
+				g_afterCrush = false;
+				auto r = g_menuRef.get();
+				auto* pl = RE::PlayerCharacter::GetSingleton();
+				if (r && pl && !pl->IsDead() && !pl->IsInCombat() && OnAltarBase(r.get())) g_menu = true;
+			}
 			if (g_menu) {
 				auto r = g_menuRef.get();
 				auto* player = RE::PlayerCharacter::GetSingleton();

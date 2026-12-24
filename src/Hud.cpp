@@ -36,6 +36,9 @@ namespace coa
 
 		using PresentFn = HRESULT(WINAPI*)(IDXGISwapChain*, UINT, UINT);
 		PresentFn            g_present = nullptr;
+		std::atomic<float>   g_edge{ 0 };   // (Hud::Edge)
+		std::atomic<std::uint32_t> g_edgeRgb{ 0 };
+		std::chrono::steady_clock::time_point g_edgeAt{};
 		std::mutex           g_lock;
 		float                g_loadCover = 0;   // (a saved game from the main menu) our loading screen's alpha
 		float                g_doorCover = 0;   // (Dec 19) every other loading screen - doors, fast travel - ours over Skyrim's: its alpha
@@ -1854,6 +1857,16 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			if (hurt > 0.01f) {
 				const ImU32 r = IM_COL32(210, 30, 30, static_cast<int>(105 * hurt)), z = IM_COL32(210, 30, 30, 0);
 				const float e = size.y * (0.045f + 0.025f * hurt);
+				dl->AddRectFilledMultiColor({ 0, 0 }, { size.x, e }, r, r, z, z);
+				dl->AddRectFilledMultiColor({ 0, size.y - e }, size, z, z, r, r);
+				dl->AddRectFilledMultiColor({ 0, 0 }, { e, size.y }, r, z, z, r);
+				dl->AddRectFilledMultiColor({ size.x - e, 0 }, size, z, r, r, z);
+			}
+
+			if (g_edge > 0.01f && std::chrono::steady_clock::now() - g_edgeAt < std::chrono::milliseconds(200)) {   // (the crushed rune's light, drawn into you)
+				const int cr = (g_edgeRgb >> 16) & 255, cg = (g_edgeRgb >> 8) & 255, cb = g_edgeRgb & 255;
+				const ImU32 r = IM_COL32(cr, cg, cb, static_cast<int>(150 * std::min(1.0f, g_edge.load()))), z = IM_COL32(cr, cg, cb, 0);
+				const float e = size.y * 0.20f;
 				dl->AddRectFilledMultiColor({ 0, 0 }, { size.x, e }, r, r, z, z);
 				dl->AddRectFilledMultiColor({ 0, size.y - e }, size, z, z, r, r);
 				dl->AddRectFilledMultiColor({ 0, 0 }, { e, size.y }, r, z, z, r);
@@ -8727,6 +8740,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			logger::info("quest (not shown): {}", a_text);
 		}
 		// (Noah, Nov 26 doc: the hints - "dont include this only the Lore Cards") the log only
+		void Edge(std::uint32_t a_rgb, float a_k) { g_edgeRgb = a_rgb, g_edge = a_k, g_edgeAt = std::chrono::steady_clock::now(); }
 		void Shade(float a_k) { g_shade = std::clamp(a_k, 0.0f, 1.0f); }
 		void Hint(std::string a_text, float a_seconds) { (void)a_seconds; logger::info("hint (not shown): {}", a_text); }
 		namespace { std::string g_wcTitle, g_wcText; std::chrono::steady_clock::time_point g_wcAt{}; float g_wcLen = 0; }
