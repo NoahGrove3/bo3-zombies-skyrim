@@ -10,8 +10,12 @@ a point, an inset groove round it, a diamond rune notch at each end, a rounded b
   assets/ui/menu2_plate_glow.png  the green light of his cracks, the groove and the two notches, RGBA (laid on as light, pulsed in game)"""
 import os, math, numpy as np, cv2
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PANEL = os.environ.get('PANEL') == '1'
-if PANEL:
+PANEL = os.environ.get('PANEL') == '1'; ALTAR = os.environ.get('ALTAR') == '1'      # (ALTAR=1, Dec 24: the Echo Altar's own menu slab, assets/ui/altar_slab*.png, its glow white: green cursed, blue freed in game)
+if ALTAR:
+    PANEL = True; W, H = 2200, 1190
+    BX0, BX1, BY0, BY1, TIP = 40, 2160, 30, 1130, 84
+    poly = np.array([[BX0, BY0 + TIP], [BX0 + TIP, BY0], [BX1 - TIP, BY0], [BX1, BY0 + TIP], [BX1, BY1 - TIP], [BX1 - TIP, BY1], [BX0 + TIP, BY1], [BX0, BY1 - TIP]], np.int32)
+elif PANEL:
     W, H = 1600, 720
     BX0, BX1, BY0, BY1, TIP = 60, 1540, 40, 650, 56
     poly = np.array([[BX0, BY0 + TIP], [BX0 + TIP, BY0], [BX1 - TIP, BY0], [BX1, BY0 + TIP], [BX1, BY1 - TIP], [BX1 - TIP, BY1], [BX0 + TIP, BY1], [BX0, BY1 - TIP]], np.int32)
@@ -19,7 +23,7 @@ else:
     W, H = 1600, 320                      # (the bar 1480 x 210, room for its side and shadow)
     BX0, BX1, BY0, BY1, TIP = 60, 1540, 40, 250, 90
     poly = np.array([[BX0, (BY0 + BY1) // 2], [BX0 + TIP, BY0], [BX1 - TIP, BY0], [BX1, (BY0 + BY1) // 2], [BX1 - TIP, BY1], [BX0 + TIP, BY1]], np.int32)
-NAME = 'menu2_panel' if PANEL else 'menu2_plate'
+NAME = 'altar_slab' if ALTAR else 'menu2_panel' if PANEL else 'menu2_plate'
 m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [poly * 4], 255, cv2.LINE_AA, shift=2)
 M = m.astype(np.float32) / 255; inside = M > 0.5
 dist = cv2.distanceTransform(inside.astype(np.uint8), cv2.DIST_L2, 5)
@@ -33,14 +37,14 @@ for cx in ((BX0 + 40, BX1 - 40) if PANEL else (BX0 + 72, BX1 - 72)):
     notch = np.maximum(notch, np.clip((1 - dd) * 6, 0, 1) - np.clip((0.55 - dd) * 6, 0, 1))   # (a diamond outline, its middle uncut)
 # his stone: one window of the picture where a crack or two runs (as the title's letters)
 pic = cv2.imread(os.path.join(ROOT, 'build/titlestone/up4.png')).astype(np.float32) / 255
-SC = 1.3
+SC = 1.95 if ALTAR else 1.3
 pic = cv2.resize(pic, (int(pic.shape[1] * SC / 4), int(pic.shape[0] * SC / 4)), interpolation=cv2.INTER_AREA)
 pg = np.clip(pic[..., 1] - np.maximum(pic[..., 0], pic[..., 2]) - 0.10, 0, 1)
 rng = np.random.default_rng(1919); best = None
 for _ in range(200):
     ox, oy = rng.integers(0, pic.shape[1] - W), rng.integers(0, pic.shape[0] - H)
     s = pg[oy:oy + H, ox:ox + W].mean()
-    if best is None or abs(s - 0.02) < best[0]: best = (abs(s - 0.02), ox, oy)
+    if best is None or abs(s - (.012 if ALTAR else 0.02)) < best[0]: best = (abs(s - (.012 if ALTAR else 0.02)), ox, oy)
 _, ox, oy = best
 band = pic[oy:oy + H, ox:ox + W].copy(); gr = pg[oy:oy + H, ox:ox + W]
 glow_m = cv2.GaussianBlur(np.clip(gr * 3.0, 0, 1), (0, 0), 0.6)
@@ -49,7 +53,7 @@ lum = band.mean(2, keepdims=True)
 stone = band * (1 - glow_m[..., None]) + np.minimum(lum, 0.18) * glow_m[..., None] * np.array([0.9, 1.0, 0.9])
 stone = stone * (1 - 0.75 * crack_dark[..., None])
 stone = cv2.cvtColor(np.clip(stone, 0, 1).astype(np.float32), cv2.COLOR_BGR2HSV); stone[..., 1] *= 0.35; stone = cv2.cvtColor(stone, cv2.COLOR_HSV2BGR)
-stone *= (0.48 if PANEL else 0.62)                                                  # (a touch darker than the letters: the word stands on it)
+stone *= (0.36 if ALTAR else 0.48 if PANEL else 0.62)                                                  # (a touch darker than the letters: the word stands on it)
 cut = np.clip(groove + notch, 0, 1)
 bev = np.sin(np.clip(dist / 16.0, 0, 1) * math.pi / 2)
 rel = cv2.GaussianBlur(lum[..., 0], (0, 0), 1.0)
@@ -79,6 +83,7 @@ hot = band * glow_m[..., None] * M[..., None] + (cut * M)[..., None] * np.array(
 bleed = cv2.GaussianBlur(gin, (0, 0), 4) * 0.35 + cv2.GaussianBlur(gin, (0, 0), 14) * 0.2
 col = hot + bleed[..., None] * np.array([0.30, 0.95, 0.38])
 ga = np.clip(col.max(2), 0, 1)
+if ALTAR: col = np.repeat(ga[..., None], 3, 2)
 g = np.dstack([np.clip(col / np.maximum(ga[..., None], 1e-3), 0, 1), ga])
 cv2.imwrite(os.path.join(ROOT, f'assets/ui/{NAME}_glow.png'), (g * 255).astype(np.uint8))
 print(f'plate {W}x{H}, bar x {BX0}..{BX1}, y {BY0}..{BY1}')
