@@ -108,7 +108,7 @@ def compose(w, f, tier, parts, t, clip, seed=0):
             if kind == 'mote':
                 px = float(np.clip(px * .55, .55, 4)); n = int(px * 7) | 1; g = cv2.getGaussianKernel(n, px * .62); g = (g @ g.T); g = g / g.max() * a * 1.5 * min(1, px / .8); X, Y = int(x - n / 2), int(y - n / 2)
                 if X < 0 or Y < 0 or X + n >= wd or Y + n >= h: continue
-                img[Y:Y + n, X:X + n] += g[..., None] * np.array(COLD[::-1]) * .95; continue
+                img[Y:Y + n, X:X + n] += g[..., None] * np.array(tuple(s.get('tint') or COLD)[::-1]) * .95; continue
             k = (hash((round(float(s['c'][0]), 3), s['name'], round(size * 0, 1))) ^ s.get('_i', 0)); idn = parts_id(p, s); fr_ = int(min(15, (1 - a_age(a, s)) * 16)) if 0 else idn % 16; ang = idn * 37 % 360; n = max(4, int(px * 2)); X, Y = int(x - n / 2), int(y - n / 2); i, j = divmod(fr_, 4); c = cv2.resize(_sheet[i * 512:i * 512 + 512, j * 512:j * 512 + 512], (n, n), interpolation=cv2.INTER_AREA if n < 512 else cv2.INTER_LINEAR); c = cv2.warpAffine(c, cv2.getRotationMatrix2D((n / 2, n / 2), ang, 1), (n, n)); xa, ya, xb, yb = max(X, 0), max(Y, 0), min(X + n, wd), min(Y + n, h)
             if xa >= xb or ya >= yb: continue
             c = c[ya - Y:yb - Y, xa - X:xb - X]; al = c[..., 3:] * a; img[ya:yb, xa:xb] = img[ya:yb, xa:xb] * (1 - al) + c[..., :3] * np.array(SMOKE[::-1]) * 1.45 * al

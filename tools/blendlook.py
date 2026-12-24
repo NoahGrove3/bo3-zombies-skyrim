@@ -276,7 +276,7 @@ def catalyst_passes():
     import blendturn as BT, catalystlook as CL
     BT.RES = RES; BT.SPP = SPP; BT.OUT = OUT
     os.environ['FOCUS'] = '20,15'
-    piv, work = BT.scene_for('catalyst', 'alchemist/catalystwand.nif')
+    piv, work = BT.scene_for('catalyst', os.environ.get('CATNIF', 'alchemist/catalystwand.nif'))
     sc = bpy.context.scene
     parts = [o for o in sc.objects if o.type == 'MESH']
     for o in parts:   # (the glass ball: see-through, as the game draws it)

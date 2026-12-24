@@ -91,10 +91,23 @@ def carianwand_masks(s):
     pale = g(pale.astype(np.float32) / 255, 1.2) * (.45 + .75 * np.clip((s.L - .3) / .3, 0, 1)); s.extra = {}; ease = 1 - sm(1500, 1640, x_) * (1 - sm(2430, 2570, x_)); line, star = line * ease, star * ease; line = np.clip(1.5 * g(cv2.dilate(line, el(5)), 1.0), 0, 1); return np.clip(soft(np.maximum(line, star)) + soft(.9 * pale), 0, 1), np.zeros_like(line)
 
 
+def javelin_masks(s):
+    """every rune: the gold ones in the blade's dark windows, the small black ones down its two gold bands, the deep ones along the shaft; and the windows, for the stars"""
+    I = s.U.astype(np.float32); warm = g(I[..., 0] - I[..., 2], .8); L8 = (s.L * 255).astype(np.uint8); blue = (g(warm, 1.5) < 4) & s.M & (s.L < .42); xx = np.arange(s.M.shape[1])[None]; bz = ((xx > 370) & (xx < 1330)) | ((xx > 3520) & (xx < 3680)); win = NL.comps(cv2.morphologyEx((blue & bz).astype(np.uint8), cv2.MORPH_OPEN, el(5)) > 0, 900, 40); win = cv2.morphologyEx(win.astype(np.uint8), cv2.MORPH_CLOSE, el(25))
+    inner = cv2.erode(win, el(5)) > 0; r1 = np.clip((warm - 12) / 22, 0, 1) * inner; r1 = r1 * cv2.dilate(NL.comps(r1 > .3, 24, 12).astype(np.uint8), el(3))
+    hole = g(cv2.morphologyEx(L8, cv2.MORPH_BLACKHAT, el(17)).astype(np.float32) / 255, .7); band = s.poly([(385, 1050), (500, 1034), (700, 1022), (925, 994), (925, 1012), (840, 1035), (700, 1040), (500, 1049), (385, 1072)]) + s.poly([(385, 1102), (560, 1132), (740, 1138), (900, 1164), (944, 1168), (944, 1180), (900, 1176), (740, 1156), (560, 1149), (385, 1120)]); r2 = np.clip((hole - .12) / .14, 0, 1) * np.clip(band, 0, 1)
+    sh = np.zeros(s.M.shape, np.float32); q = np.s_[1064:1116, 2068:2864]; far = cv2.medianBlur(L8[1040:1140, 2040:2890], 61)[24:76, 28:824].astype(np.float32) / 255; dk = np.clip((far - g(s.L, 1.2)[q] - .07) / .08, 0, 1); k = NL.comps(cv2.morphologyEx((dk > .4).astype(np.uint8), cv2.MORPH_CLOSE, el(5)) > 0, 170, 24); sh[q] = dk * cv2.dilate(k.astype(np.uint8), el(3))
+    e = edgemask(s) * (s.Y > 34) * sm(34, 37, s.Y); s.extra = dict(stars=g(cv2.erode(win, el(5)).astype(np.float32), 3), rim=e); return soft(np.maximum(np.maximum(1.0 * r1, .8 * r2), .95 * g(sh, 1.0))), np.zeros_like(e)
+
+
 V, DV, PV = NL.VIOLET, NL.DEEP, NL.PALE
 GOLD, PGOLD = (1.0, .66, .16), (1.0, .82, .38)
 import magelook as ML
+CY, GH, JG = ML.CYAN, ML.GHOST, ML.GOLD
 LOOKS = dict(
+    javelin=dict(out='wyrmspine/wyrmspine.nif', base='Wyrmspine', col=CY, edge=GH, masks=javelin_masks, mist=(.10, .34, .48), mistk=.45, wonder=True, clusters=6, faces=True, kits=(('mote', 34, 90, (1.5, .5), (.105, .035), (1.6, 1.0), 1.4, 1.0, 1.9, None, 'cyan', CY), ('mote', 11, 30, (1.6, .5), (.10, .03), (1.4, .9), 1.2, 1.0, 1.9, None, 'gold', JG), ('mist', 5, 12, (1.6, .4), (1.2, .3), (.9, .5), 1.4, .34, 1.0, None, 'ghost', (.10, .34, .48))), src='rim',
+                 more=(('window', 'stars', dict(color=(1, 1, 1), scale=1.5, tex='@stars', vscroll=9.0), (5.0, 10.0)), ('edge', 'rim', dict(color=GH, scale=1.4, pulse='4.3,0.6,1.15'), None)), extra=(('stars', 2.0, (5.1, .75, 1.15), (.55, .92, 1.0)), ('rim', 1.3, (4.3, .6, 1.15), GH)),
+                 focus=(5, 122), close=(43, 40), shift=0, cshift=0, title='Spectral Javelin', say=('runes lit, stars drifting in the blade', 'it sheds more of its stars')),
     carianwand=dict(out='classweap/wand.nif', base='Wand', col=ML.BLUE, edge=ML.PALE, masks=carianwand_masks, mist=(.12, .22, .60), mistk=.5, part=True, clusters=0, kits=(), focus=(12, 62), close=(31, 21), shift=0, cshift=0, title='Carian Wand', say=('just the wand', 'the star charts and the crystal pulse', '+ blue mist and fine stars', '+ the crystal\'s edges and the claws glow')),
     greatblade=dict(out='classweap/soulcaller.nif', base='Soulcaller', col=V, edge=PV, masks=greatblade_masks, mist=(.34, .14, .60), mistk=.55, wonder=True, clusters=5, faces=True, kits=(('mist', 11, 24, (1.6, .4), (1.6, .4), (1.5, .6), 2.0, .34, 1.1, None), ('mote', 40, 95, (1.4, .4), (.13, .05), (1.7, .9), 2.6, 1.0, 1.5, None)), src='cage',
                 more=(('cagelight', 'cage', dict(color=DV, scale=.9, pulse='4.6,0.55,1.15'), None), ('cagesoul', 'soul', dict(color=(1, 1, 1), scale=1.7, tex='Effects\\CloudTile.dds', palette=1, vscroll=5.5), (13.0, 22.0))), extra=(('cage', .9, (4.6, .55, 1.15), DV), ('soul', 1.7, (4, 1, 1), (.70, .36, 1.0))),
@@ -129,7 +142,7 @@ def build(s):
     lit = fat[px(UV)]; b = q['base']; a = shell(f'{b}_glow', f"tex={gt} color={f2(q['col'])},1 scale=1.3 blend=add single=0 pulse=2.80,0.15,1.25", (lit[F] > .03).any(1), np.ones(len(V)), .012)
     e = shell(f'{b}_edge_et3', f"tex={wt} color={f2(q['edge'])},1 scale=1.7 blend=add single=0 pulse=3.6,0.75,1.25", (de[F] < .7).any(1), np.exp(-np.maximum(de, 0) / .16) * (de < .7), .010) if (de < 1).any() and not q.get('wonder') else 0
     for nm, src, o, uv2 in q.get('more', ()):
-        ms = s.sheet(s.extra[src]); f2_ = cv2.dilate(ms, el(21)); al = ms[px(UV)] if uv2 else np.ones(len(V)); o = dict(o); t_ = o.pop('tex', None) or NL.dds(ms, TEX / f'{s.key}_{src}.dds'); pal = f' palette={NL.grad_soul()}' if o.pop('palette', None) else ''; c_ = o.pop('color'); shell(f'{b}_{nm}', f"tex={t_}{pal} color={f2(c_)},1 blend=add single=0 " + ' '.join(f'{k}={v}' for k, v in o.items()), (f2_[px(UV)][F] > .04).any(1), al, .014 if uv2 else .009, uv2)
+        ms = s.sheet(s.extra[src]); f2_ = cv2.dilate(ms, el(21)); al = ms[px(UV)] if uv2 else np.ones(len(V)); o = dict(o); t_ = o.pop('tex', None); t_ = ML.dds(ML.star_tile(), TEX / 'javelin_stars.dds') if t_ == '@stars' else t_ or NL.dds(ms, TEX / f'{s.key}_{src}.dds'); pal = f' palette={NL.grad_soul()}' if o.pop('palette', None) else ''; c_ = o.pop('color'); shell(f'{b}_{nm}', f"tex={t_}{pal} color={f2(c_)},1 blend=add single=0 " + ' '.join(f'{k}={v}' for k, v in o.items()), (f2_[px(UV)][F] > .04).any(1), al, .014 if uv2 else .009, uv2)
     if q.get('part'):
         lit_ = (lit[F] > .03).any(1); y_ = V[F][:, :, 1].mean(1)
         for i in range(6): shell(f'{b}_charge{i}', f'tex={gt} color={f2(ML.CAST)},1 scale=0.0 blend=add single=0', lit_ & (y_ >= 2.6 + i * 5) & (y_ < 7.6 + i * 5), np.ones(len(V)), .018)
@@ -141,19 +154,19 @@ def build(s):
     NL.write(L, s.work / 'new.nif', out); cen = V[F].mean(1); w = (s.sheet(s.extra[q['src']]) if 'src' in q else sh)[px(UV[F].mean(1))]; P = cen[w > .22]; P = np.r_[P, P * [1, 1, -1]]; P = P[rng.choice(len(P), min(3600, len(P)), replace=False)]; sy = []
     for i, c in enumerate(clusters(P, q['clusters'])):
         r = len(c) / len(P)
-        for kit, idle, fight, life, size, speed, grav, al, hot, sc in q['kits']:
-            for when, rt in (('i', idle), ('f', fight - idle)): sy.append(sysd(f"PSYS_t{0 if q.get('wonder') else 2}_{when}_{kit}{i}", kit, c, rt * r, life, size, speed, grav, q['col'], al, hot, (0, 1, 0) if kit != 'mote' else None, (.6, .4) if kit != 'mote' else None, (.2, .55), sc))
-    W.BLSHEET = q.get('sheets', {}); NL.graft(out, sy, s.key); json.dump([dict(name=t['name'], kit=t['kit'], P=np.asarray(t['P']).tolist(), rate=t['rate'], life=t['life'], size=t['size'], speed=t['speed'], grav=t['grav'], axis=t['axis'], decl=t['decl'], alpha=t['alpha'], fade=t['fade'], scale=t['scale']) for t in sy], open(s.work / 'psys.json', 'w'))
+        for kit, idle, fight, life, size, speed, grav, al, hot, sc, *own in q['kits']:
+            for when, rt in (('i', idle), ('f', fight - idle)): sy.append(sysd(f"PSYS_t{0 if q.get('wonder') else 2}_{when}_{own[0] if own else kit}{i}", kit, c, rt * r, life, size, speed, grav, own[1] if own else q['col'], al, hot, (0, 1, 0) if kit != 'mote' else None, (.6, .4) if kit != 'mote' else None, (.2, .55), sc))
+    W.BLSHEET = q.get('sheets', {}); NL.graft(out, sy, s.key); tn = {k_[10]: k_[11] for k_ in q['kits'] if len(k_) > 10}; json.dump([dict(name=t['name'], kit=t['kit'], tint=next((list(v) for k_, v in tn.items() if f'_{k_}' in t['name']), None), P=np.asarray(t['P']).tolist(), rate=t['rate'], life=t['life'], size=t['size'], speed=t['speed'], grav=t['grav'], axis=t['axis'], decl=t['decl'], alpha=t['alpha'], fade=t['fade'], scale=t['scale']) for t in sy], open(s.work / 'psys.json', 'w'))
     print(s.key, 'glow', a, 'edge', e, 'faces; systems', len(sy), '|', C.run(C.T / 'meshaudit', out).strip().splitlines()[-1])
 
 
 # ------------------------------------------------------------------ previews
-FLOW = dict(soul=((13.0, 22.0), 5.5, 'cloud'), fire=((4.0, 14.0), 1.6, 'fire')); _fl = {}
+FLOW = dict(soul=((13.0, 22.0), 5.5, 'cloud'), fire=((4.0, 14.0), 1.6, 'fire'), stars=((5.0, 10.0), 9.0, '@stars')); _fl = {}
 def flowing(s, k, m, t):
     """Skyrim's own tile running up the blade inside the mask, as the game's shader scrolls it"""
     (a, b), per, tl = FLOW[k]
     if k not in _fl or _fl[k][0].shape != m.shape:
-        c = cv2.imread(str(C.ROOT / f'build/skytex/{tl}.png'), 0).astype(np.float32) / 255; c = np.interp(c, np.linspace(0, 1, 256), np.clip((np.linspace(0, 1, 256) - .30) / .45, 0, 1) ** 1.5).astype(np.float32) if k == 'soul' else c
+        c = ML.star_tile().max(2).astype(np.float32) if tl == '@stars' else cv2.imread(str(C.ROOT / f'build/skytex/{tl}.png'), 0).astype(np.float32) / 255; c = np.interp(c, np.linspace(0, 1, 256), np.clip((np.linspace(0, 1, 256) - .30) / .45, 0, 1) ** 1.5).astype(np.float32) if k == 'soul' else c
         h, w = s.size[1], s.size[0]; X, Y = s.sheet(np.where(True, s.X, 0) + 100) - 100, s.sheet(s.Y + 100) - 100; _fl[k] = (X / a * c.shape[1], Y / b * c.shape[0], c)
     X, Y, c = _fl[k]; H, W_ = c.shape; return m * cv2.remap(c, np.mod(X, W_).astype(np.float32), np.mod(Y - t / per * H, H).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
 def gemmesh():
