@@ -294,6 +294,8 @@ The helper programs go to `/home/claude/tools` in WSL (`sudo mkdir -p /home/clau
 
 **Test commands:** write lines to `CurseOfAlduin-cmd.txt` in that SKSE folder while the game runs: `shot <name>`, `rec <name> <seconds>`, `kit <class> <tier>`, `spawn zombie 1`, `hour 21`, `god on`, `tp`, and more at the top of `src/DevTools.cpp`.
 
+**CLAUDE.md is very big (about 250 KB).** Claude Code loads it at the start of every session, which uses up a lot of each session's room. Suggested first job, **ask Noah before doing it**: move the dated history, word for word, to `notes/decisions.md`, and keep `CLAUDE.md` to the current rules, the current state of each class and a pointer to both files. Lose nothing: check that every line is in one of the two.
+
 ---
 
 ## 10. How approved effects are made
