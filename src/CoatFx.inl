@@ -304,7 +304,7 @@ void  CoatRing(const RE::NiPoint3& a_at, float a_k, float a_secs)
 		s.p[1].Light(AcidLit() * (1 - k)), s.p[1].Place(g + kUp * 0.6f, Squashed(m, a_k, a_k, std::min(1.0f, s.t / 0.2f) * (1 - k)), 1.0f);
 		return true;
 	});
-	Tasks::Later(3.0f, [g] { Sfx(gen::Sound::sx_fire_patch, &g, 0.7f, 0.0f); });
+	Tasks::Later(3.0f, [g] { Sfx(gen::Sound::sx_mg_fire_patch, &g, 0.7f, 0.0f); });
 }
 // ---- Drain: Leech Lash. Out in 0.17 s, held 1.05 s, back in 0.26 s; what it drinks runs back along it
 constexpr float kLashOut = 0.17f, kLashHold = 1.05f, kLashBack = 0.26f;
