@@ -1291,19 +1291,25 @@ namespace coa
 		float LockAt(float t, float at, float w) { const float q = t - at; return std::exp(-std::max(0.0f, q) / w) * SmoothStep(-0.02f, 0.03f, q); }
 		void  WaveOver(AltarPose& p, float w, float width, float k) { for (int j = 0; j < 10; ++j) p.lit[j] += k * Bump(8.0f + 17.0f * j - w, width); }
 		constexpr float kBurstAt = AltarSync::kFreeingBurst;
-		// (his "make the lightning strike slower") one bolt about every two seconds, each over a second long
-		struct Restless { float next = 1.6f; int n = 0; std::array<float, 7> hit{}; };
+		// (Noah, Dec 24, 01:05: the cursed idle "is way to slow and it doesnt match the rest of the animations") one round of it, kRest long: three bolts snap from
+		// a stone to the heart, then a surge runs round the ring stone to stone, into the heart, and out over the runes (tools/altarseq.py)
+		constexpr float kRest = 4.6f, kSurge = 2.75f, kSurgeIn = 3.42f;
+		constexpr std::pair<float, int> kRestArc[] = { { 0.45f, 1 }, { 1.20f, 4 }, { 1.95f, 2 } };
+		struct Restless { int n = 0; std::array<float, 7> hit{}; };
 		AltarPose CursedPose(float t, const Restless& r)
 		{
-			auto n = [&](int k, float q) { return std::sin(t * (7.1f + k) + q) * std::sin(t * (2.3f + 0.37f * k) + 2 * q); };
+			auto n = [&](int k, float q) { return std::sin(t * (9.3f + 1.3f * k) + q) * std::sin(t * (3.1f + 0.47f * k) + 2 * q); };
+			const float u = std::fmod(std::max(0.0f, t), kRest), q = t > 1 ? u - kSurgeIn : -9.0f, ch = q < 0 ? SmoothStep(kSurge - 0.5f, kSurgeIn, u) : 0.0f;
 			AltarPose p;
 			for (int k = 0; k < 7; ++k) {
 				auto& s = p.s[k];
-				const float a = (k < 6 ? 1.6f : 1.0f) * (1 + 2.4f * r.hit[k]), b = 0.035f * (1 + 3.0f * r.hit[k]);
-				s.off = { n(k, 1) * a, n(k, 2) * a, n(k, 3) * a }, s.tx = b * n(k, 4), s.ty = b * n(k, 5);
-				s.gain = 0.62f + 0.30f * n(k, 7) + 2.0f * r.hit[k];
+				const float h = r.hit[k], a = (k < 6 ? 2.6f : 1.4f) * (1 + 2.2f * h + 1.2f * ch), b = 0.05f * (1 + 2.4f * h + ch);
+				s.off = { n(k, 1) * a, n(k, 2) * a, n(k, 3) * a + (k < 6 ? 9.0f : 7.0f) * h * h }, s.tx = b * n(k, 4), s.ty = b * n(k, 5);
+				s.gain = 0.66f + 0.34f * n(k, 7) + 2.3f * h + 0.5f * ch;
 			}
-			p.base = 0.62f + 0.34f * n(0, 1) + 0.18f * n(2, 3) + 0.5f * r.hit[6];
+			p.base = 0.60f + 0.30f * n(0, 1) + 0.16f * n(2, 3) + 0.35f * ch + r.hit[6] * r.hit[6];
+			p.spin = 26.0f + 120.0f * ch + (q >= 0 ? 150.0f * std::exp(-q / 0.5f) : 0.0f);
+			if (q > 0) WaveOver(p, q * 300.0f, 26.0f, 1.7f * (1 - SmoothStep(150, 215, q * 300.0f)));
 			return p;
 		}
 		AltarPose FreedPose(float t)
@@ -1404,20 +1410,31 @@ namespace coa
 				const bool cut = n.now == AltarNow::kNone || n.now == AltarNow::kHidden || want == AltarNow::kHidden;
 				n.was = n.now, n.tWas = n.t, n.now = want, n.t = 0, n.blend = cut ? 1.0f : 0.0f;
 				n.over = want == AltarNow::kFreeing ? 0.9f : want == AltarNow::kFreed ? 2.4f : 1.8f;
-				if (want == AltarNow::kCursed) n.r.next = 2.6f;
 			}
 			if (want == AltarNow::kFound) n.t = g_riseT[a_town];
 			else if (want == AltarNow::kFreeing) n.t = a_el;
 			n.blend = std::min(1.0f, n.blend + a_dt / n.over);
-			for (auto& h : n.r.hit) h = std::max(0.0f, h - a_dt / 1.1f);
-			if (want == AltarNow::kCursed && a_near && a_altar && n.t > n.r.next) {
-				const int j = n.r.n++, k = (j * 5 + j / 3) % 6;
-				n.r.next = n.t + 1.9f + 0.6f * static_cast<float>((j * 7919) % 13) / 13.0f;
-				const auto a = AltarLocal(a_altar, kCols[k][0], kCols[k][1], kStoneTop[k] - 4.0f), b = AltarLocal(a_altar, 0, 0, 187.0f + (j % 2 ? -10.0f : 20.0f));
-				Gun::AltarArc(a, b);
-				Gun::Sfx(gen::Sound::altar_arc, &a, 0.55f, 0.08f);
-				n.r.hit[k] = 1.0f;
-				Tasks::Later(0.35f, [a_town] { g_altarNow[a_town].r.hit[6] = 1.0f; });
+			for (auto& h : n.r.hit) h = std::max(0.0f, h - a_dt / 0.6f);
+			if (want == AltarNow::kCursed && a_near && a_altar && a_dt < 0.5f) {
+				const float u0 = std::fmod(std::max(0.0f, n.t - a_dt), kRest), u1 = u0 + a_dt;
+				const int   round = static_cast<int>(std::max(0.0f, n.t - a_dt) / kRest);
+				auto now = [&](float x) { return u0 <= x && x < u1; };
+				auto stone = [&](int k) { return k == 6 ? AltarLocal(a_altar, 0, 0, 187.0f + (n.r.n % 2 ? -10.0f : 20.0f)) : AltarLocal(a_altar, kCols[k][0], kCols[k][1], kStoneTop[k] - 4.0f); };
+				auto bolt = [&](int k, int to) {
+					Gun::AltarArc(stone(k), stone(to)), ++n.r.n, n.r.hit[k] = 1.0f;
+					Tasks::Later(0.07f, [a_town, to] { g_altarNow[a_town].r.hit[to] = 1.0f; });
+				};
+				const RE::NiPoint3 heart = AltarLocal(a_altar, 0, 0, 187.0f);
+				for (const auto& [x, k0] : kRestArc) if (now(x)) { const int k = (k0 + 3 * round) % 6; bolt(k, 6); const auto at = stone(k); Gun::Sfx(gen::Sound::altar_arc, &at, 0.55f, 0.08f); }
+				if (now(kSurge)) Gun::Sfx(gen::Sound::altar_surge, &heart, 0.85f, 0.03f);
+				for (int k = 0; k < 6; ++k) if (now(kSurge + 0.10f * k)) bolt(k, (k + 1) % 6);
+				if (now(kSurgeIn - 0.06f)) for (int k : { 5, 1, 3 }) bolt(k, 6);
+				if (now(kSurgeIn)) {
+					n.r.hit.fill(1.0f);
+					Gun::AltarSparks("altar_surgein", heart, 2.2f);
+					Gun::AltarSparks("altar_surgedust", AltarLocal(a_altar, 0, 0, 4.0f), 2.4f);
+					Gun::FlashLight(gen::kLightCurse, heart, 0.6f, 1.6f, 0.15f), Gun::Shake(0.10f, heart, 0.25f);
+				}
 			}
 			if (want == AltarNow::kFreed && a_near && a_altar && std::floor(n.t / 3.6f) != std::floor((n.t - a_dt) / 3.6f)) {
 				const auto c = AltarLocal(a_altar, 0, 0, 90.0f);

@@ -164,7 +164,7 @@ namespace
 	std::vector<std::unique_ptr<Show>> g_shows;
 	void Begin(float a_t0, std::vector<Piece> a_p, std::function<bool(Show&, float)> a_run)
 	{
-		if (g_shows.size() > 14) return;
+		if (g_shows.size() > 24) return;   // (the altar's surge alone is nine)
 		auto s = std::make_unique<Show>();
 		s->t = a_t0, s->p = std::move(a_p), s->run = std::move(a_run);
 		g_shows.push_back(std::move(s));
@@ -249,6 +249,145 @@ void DoomBite(RE::Actor* a_f, const RE::NiMatrix3& a_r, bool a_first)
 	const RE::NiPoint3 c = FoeCentre(a_f);
 	Sfx(gen::Sound::sx_shade_cut, &c, a_first ? 1.0f : 0.6f, 0.06f);
 	if (a_first) Shake(0.45f, c, 0.25f);
+}
+
+// ---- (Noah, Dec 24, 01:05: "4. looks great approved. 5. also approved good work") the sword's two moves, number for number tools/doomgrasp.py
+// Tier I, Grasping Dead: a hand of black stone up out of the ground behind the struck one, forearm first, closing round it as a fist does on a staff
+namespace
+{
+	constexpr const char* kHandKeys[] = { "A0", "A1", "M0", "M1", "M2", "M3", "F00", "F01", "F02", "F10", "F11", "F12", "F20", "F21", "F22", "F30", "F31", "F32", "T0", "T1", "T2" };
+	using Joint = std::pair<RE::NiPoint3, RE::NiPoint3>;
+	RE::NiPoint3 Unit(RE::NiPoint3 v) { v.Unitize(); return v; }
+	// every bone from its joint to the next, about the struck one's feet (y+ behind it); a_o 1 open .. 0 closed
+	std::array<Joint, 21> HandJoints(float a_o)
+	{
+		std::array<Joint, 21> o;
+		const RE::NiPoint3 W0{ 3, 40, 47 }, E{ -6, 92, -46 };
+		o[0] = { E + RE::NiPoint3{ 7, 0, 0 }, W0 + RE::NiPoint3{ 4, 3, -2 } }, o[1] = { E + RE::NiPoint3{ -8, 4, 2 }, W0 + RE::NiPoint3{ -5, 4, -2 } };
+		static const RE::NiPoint3 cd[3] = { Unit({ .10f, -1, .02f }), Unit({ -.93f, -.42f, -.03f }), Unit({ -.62f, .78f, -.05f }) };
+		constexpr float LF[3] = { 35, 29, 24 }, kf[4] = { .90f, 1.0f, 1.05f, .98f };
+		for (int f = 0; f < 4; ++f) {
+			const RE::NiPoint3 K0{ 25, 17 - 1.5f * std::abs(f - 1.6f), 42 + 13.2f * f };
+			const RE::NiPoint3 od[3] = { Unit({ .95f, .05f, .55f + .12f * f }), Unit({ .80f, -.10f, .85f }), Unit({ .55f, -.20f, 1 }) };
+			o[2 + f] = { W0 + RE::NiPoint3{ 1 + f * .6f, -1, -5.0f + 4 * f }, K0 };
+			RE::NiPoint3 p = K0;
+			for (int q = 0; q < 3; ++q) {
+				const float lag = std::clamp(a_o * (1 + .35f * q) + (a_o > 0 && a_o < 1 ? .10f * std::sin(f * 2.1f + q) : 0.0f), 0.0f, 1.0f);
+				const RE::NiPoint3 n = p + Unit(cd[q] * (1 - lag) + od[q] * lag) * (LF[q] * kf[f]);
+				o[6 + f * 3 + q] = { p, n }, p = n;
+			}
+		}
+		static const RE::NiPoint3 ct[3] = { Unit({ -.72f, -.66f, .28f }), Unit({ .18f, -.97f, .16f }), Unit({ .92f, -.36f, -.02f }) }, ot[3] = { Unit({ -1, .1f, .55f }), Unit({ -.8f, -.2f, .9f }), Unit({ -.5f, -.4f, 1 }) };
+		constexpr float LT[3] = { 30, 28, 25 };
+		RE::NiPoint3 p = W0 + RE::NiPoint3{ -9, -8, 10 };
+		for (int q = 0; q < 3; ++q) {
+			const float lag = std::clamp(a_o * (1 + .3f * q), 0.0f, 1.0f);
+			const RE::NiPoint3 n = p + Unit(ct[q] * (1 - lag) + ot[q] * lag) * LT[q];
+			o[18 + q] = { p, n }, p = n;
+		}
+		return o;
+	}
+	void HandPose(Piece& a_pc, float a_open, float a_up, float a_sq, float t)
+	{
+		const auto J = HandJoints(a_open);
+		const RE::NiPoint3 off = RE::NiPoint3{ 0, .40f, -.92f } * (165.0f * (1 - a_up));
+		for (int i = 0; i < 21; ++i) {
+			const auto& [a, b] = J[i];
+			const RE::NiPoint3 z = Unit(b - a), m = (a + b) * 0.5f;
+			RE::NiPoint3 c = RE::NiPoint3{ 0, i < 2 ? 40.0f : 2.0f, m.z } - m;
+			if (c.Length() <= 1) c = { 0, -1, 0 };
+			RE::NiPoint3 x = Unit(c - z * c.Dot(z));
+			x += z.Cross(x) * (.02f * a_sq * std::sin(t * 29 + i));
+			a_pc.Set(kHandKeys[i], a + off + RE::NiPoint3{ 0, .5f * a_sq * std::sin(t * 33 + i * 1.3f), 0 }, Cols(x, z.Cross(x), z), 1.0f);
+		}
+	}
+}
+void DoomGrasp(RE::Actor* a_f, float a_hold)
+{
+	if (!a_f) return;
+	constexpr float SH = 0.19f;
+	auto* pl = RE::PlayerCharacter::GetSingleton();
+	const RE::NiPoint3 k = Floor(a_f->GetPosition());
+	const Stand w = Before(k, k - pl->GetPosition());
+	const float kz = std::clamp(a_f->GetScale() * std::max(60.0f, a_f->GetHeight()) / 128.0f, 0.7f, 1.8f);   // (as big as the one it holds)
+	auto h = a_f->GetHandle();
+	Begin(-0.065f, Pieces(Piece("grasp_hand", true), Piece("grasp_glow", false), Piece("grasp_crack", false), Piece("grasp_wisps", false)), [w, h, kz, k, rel = SH + a_hold](Show& s, float) mutable {
+		const float a = s.t;
+		if (a <= 0) return true;
+		if (auto q = h.get(); a < rel && (!q || q->IsDead())) rel = std::min(rel, a);   // (it died in its grip: the hand has nothing left to hold)
+		const float up = 1 - std::pow(1 - std::clamp(a / .13f, 0.0f, 1.0f), 3.0f), cl = std::pow(std::clamp((a - .09f) / (SH - .09f), 0.0f, 1.0f), 2.2f), dn = std::clamp((a - rel) / .50f, 0.0f, 1.0f);
+		const float sq = a > SH ? (.6f + .4f * std::sin(a * 5)) * (1 - dn) : 0.0f;
+		const RE::NiPoint3 root = w.At({ 0, 62 * kz, 0 }), chest = k + RE::NiPoint3{ 0, 0, 60 * kz };
+		if (s.At(1, 0)) {
+			Sfx(gen::Sound::sx_gr_burst, &k, 1.0f, 0.05f);
+			Shake(0.40f, k, 0.3f);
+			Smoke("grasp_dust", k, kz, 2.4f, w.r * kFwd);
+			ThrowStones(root, 260.0f, 0.7f);
+		}
+		if (s.At(2, SH)) Sfx(gen::Sound::sx_gr_clench, &k, 1.0f, 0.05f), Shake(0.55f, k, 0.3f), FlashLight(gen::kLightGhost, chest, 0.35f, 1.1f, 0.2f);
+		if (s.At(3, rel)) Sfx(gen::Sound::sx_gr_crumble, &k, 0.9f, 0.05f), Smoke("grasp_crumble", k, kz, 2.4f, w.r * kFwd), s.p[3].Pour(false);
+		const RE::NiMatrix3 r = w.r * Yaw(-.18f);
+		if (dn < 1) {
+			const float open = 1 - cl + .7f * std::pow(dn, .7f), u = up * (1 - std::pow(dn, 1.6f));
+			for (int i = 0; i < 2; ++i) HandPose(s.p[i], open, u, sq, a), s.p[i].Place(k, r, kz);
+			s.p[1].Light((.55f + (a > SH ? .7f * std::exp(-(a - SH) * 5) : 0.0f)) * (1 - dn));
+		} else if (s.At(4, 0)) s.p[0].Gone(), s.p[1].Gone();
+		s.p[2].Light((.07f * std::exp(-a * 2.2f) + .02f) * (1 - dn));
+		s.p[2].Place(root + RE::NiPoint3{ 0, 0, 1.5f }, LandLie(root, 60.0f) * w.r * Yaw(.7f), .8f * kz * std::min(1.0f, a * 12));
+		if (a > .06f) s.p[3].Place(k, w.r, kz);
+		return a < rel + 1.6f;
+	});
+}
+
+// ---- Tier II, Black Tide: a low breaking wave of black smoke, run eight metres ahead of the blade
+void DoomTideTook(RE::Actor* a_f)
+{
+	const RE::NiPoint3 c = FoeCentre(a_f);
+	Smoke("shade_smoke", c - RE::NiPoint3{ 0, 0, 25 }, 0.5f, 1.4f);
+	Shake(0.22f, c, 0.15f);
+}
+void DoomTide(std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, float, float)> a_over)
+{
+	constexpr float T0 = 0.52f, RUN = 0.92f, D0 = 70.0f, D1 = 610.0f;
+	const Stand w = You(0.0f);
+	const float wall = SolidHit(w.At({ 0, 0, 50 }), w.At({ 0, D1 + 60, 50 })), far = wall <= 1.0f ? std::max(D0 + 30.0f, wall * (D1 + 60) - 45.0f) : D1;
+	auto yAt = [](float a) { return D0 + (D1 - D0) * (1 - std::pow(1 - std::clamp(a / RUN, 0.0f, 1.0f), 1.55f)); };
+	const float run = far >= D1 ? RUN : RUN * (1 - std::pow(1 - (far - D0) / (D1 - D0), 1 / 1.55f));   // (a wall in the way: it breaks there)
+	Begin(0.15f, Pieces(Piece("tide_wave", false), Piece("tide_smoke", false)), [w, yAt, run, a_over, was = 0.0f](Show& s, float) mutable {
+		constexpr int NT = 11;
+		const float a = s.t - T0;
+		if (s.At(1, T0)) {
+			Sfx(gen::Sound::sx_td_slam, nullptr, 0.95f, 0.03f), Sfx(gen::Sound::sx_td_wave, nullptr, 1.0f, 0.03f);
+			Shake(0.85f, w.o, 0.5f);
+			const RE::NiPoint3 g = Floor(w.At({ 0, D0 - 10, 0 }));
+			Smoke("tide_slam", g, 1.0f, 2.6f, w.r * kFwd);
+			ThrowStones(g, 280.0f, 0.9f);
+			FlashLight(gen::kLightGhost, g + RE::NiPoint3{ 0, 0, 50 }, 0.4f, 1.4f, 0.2f);
+		}
+		if (a <= 0) return true;
+		const float y = yAt(std::min(a, run)), dn = std::clamp((a - run + .06f) / .42f, 0.0f, 1.0f), wd = .42f + .58f * Sm(a / .45f), g = Sm(a / .16f);
+		for (auto [i, d, x] : { std::tuple{ 0, 230.0f, -60.0f }, { 1, 400.0f, 70.0f }, { 2, 540.0f, -20.0f } }) if (y >= d && s.At(10 + i, 0)) ThrowStones(Floor(w.At({ x, d, 0 })), 190.0f, 0.55f);
+		const RE::NiPoint3 at = Floor(w.At({ 0, y, 0 }));
+		const RE::NiMatrix3 lie = LandLie(at, 110.0f) * w.r;
+		RE::NiMatrix3 wide = lie;
+		for (int i = 0; i < 3; ++i) wide.entry[i][0] *= wd;
+		if (dn < 1) {
+			for (int k = 0; k < NT; ++k) {
+				const float ph = k * 1.7f, h = g * (1 - std::pow(dn, 1.3f)) * (1 + .15f * std::sin(a * 13 + ph) + .08f * std::sin(a * 23 + 2 * ph));
+				const std::string nm = fmt::format("T{}", k);
+				RE::NiMatrix3 m;
+				m.entry[1][1] = 1 + .5f * dn, m.entry[2][2] = std::max(.01f, h);
+				s.p[0].Set(nm, s.p[0].Rest(nm) + RE::NiPoint3{ 0, 8 * std::sin(a * 9 + ph) + 14 * dn, 0 }, m, 1.0f);
+			}
+			s.p[0].Light(1 - dn);
+			s.p[0].Place(at + lie * RE::NiPoint3{ 0, 46 * dn, -1 }, wide, 1.0f);
+		} else if (s.At(2, 0)) s.p[0].Gone();
+		s.p[1].Place(at, wide, 1.0f);
+		if (s.At(3, T0 + std::max(0.05f, run - 0.05f))) s.p[1].Pour(false);
+		if (s.At(4, T0 + run)) Smoke("tide_fall", at, 1.0f, 2.8f, w.r * kFwd);
+		if (a_over && y > was) a_over(w.o, w.r * kFwd, was, y), was = y;
+		return a < run + 1.4f;
+	});
 }
 
 // ---- Tier II, Long Cut: a blade of shadow nine metres long gathers over your shoulder, hangs, and comes down through everything ahead

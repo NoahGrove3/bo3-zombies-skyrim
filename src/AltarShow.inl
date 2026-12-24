@@ -32,19 +32,18 @@ void AltarSky(const RE::NiPoint3& a_a, const RE::NiPoint3& a_b, bool a_blue, flo
 		return true;
 	});
 }
-// (cursed, at rest: "make the lightning strike slower") a bolt crawling out of a stone to the heart over a third of a second, holding there, turning
-// over slowly, and dying away
+// (cursed, at rest; Noah, Dec 24, 01:05: "way to slow and it doesnt match the rest of the animations") a bolt snapping from one stone to another, or to
+// the heart: across in 0.07 s, flickering, gone in 0.46 (tools/altarseq.py)
 void AltarArc(const RE::NiPoint3& a_a, const RE::NiPoint3& a_b)
 {
 	Begin(0.0f, AltarBolts("altar_arc"), [a_a, a_b, r = Rnd(0, 6.28f), k0 = std::rand() % 4](Show& s, float) {
-		constexpr float kOut = 0.35f, kHold = 0.85f, kEnd = 1.25f;
+		constexpr float kOut = 0.07f, kEnd = 0.46f;
 		if (s.t >= kEnd) return false;
-		const float g = std::max(0.05f, std::pow(std::min(1.0f, s.t / kOut), 0.7f));
-		const int   k = static_cast<int>(s.t * 7.0f);
-		const RE::NiPoint3 tip = a_a + (a_b - a_a) * g;
+		const int k = static_cast<int>(s.t * 22.0f);
+		const RE::NiPoint3 tip = a_a + (a_b - a_a) * std::clamp(s.t / kOut, 0.1f, 1.0f);
 		if (s.At(1, 0.0f)) Smoke("altar_arcspark", a_a, 1.0f, 1.0f);
-		if (s.At(2, kOut)) Smoke("altar_arcspark", a_b, 1.0f, 1.0f), FlashLight(gen::kLightCurse, (a_a + a_b) * 0.5f, 0.55f, 0.9f, 0.2f);
-		OneOf(s, 4, (k0 + k) % 4, a_a, tip, r + k * 2.1f, 1.0f, 200.0f, (0.75f + 0.25f * std::sin(s.t * 19.0f)) * std::clamp((kEnd - s.t) / (kEnd - kHold), 0.0f, 1.0f));
+		if (s.At(2, kOut)) Smoke("altar_arcspark", a_b, 1.4f, 1.0f), FlashLight(gen::kLightCurse, (a_a + a_b) * 0.5f, 0.5f, 1.2f, 0.12f);
+		OneOf(s, 4, (k0 + k) % 4, a_a, tip, r + k * 2.1f, 1.45f, 200.0f, (1.0f - s.t / kEnd) * (static_cast<int>(s.t * 30.0f) % 3 ? 1.25f : 0.75f));
 		return true;
 	});
 }

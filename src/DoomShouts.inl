@@ -320,31 +320,39 @@ void DoomSwing(bool a_power, int a_t, float)
 {
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	if (g_doom.twin > 0) Gun::DoomTwinSwing(a_power, [half = 0.5f * DoomHit(p) * (a_power ? 1.8f : 1.0f)](const RE::NiPoint3& o, const RE::NiPoint3& f, const RE::NiMatrix3& r) { ShadowCut(o, f, r, half, true); });
-	if (!a_power) {
-		// Afterimage (Tier I): half a second behind you your shadow makes the same cut, half your hit
-		if (a_t >= 1) Gun::DoomAfterimage([half = 0.5f * DoomHit(p)](const RE::NiPoint3& o, const RE::NiPoint3& f, const RE::NiMatrix3& r) { ShadowCut(o, f, r, half, false); });
-		return;
-	}
-	// Long Cut (Tier II): half a zombie's health along a 9 m line, every 5 s
-	if (a_t < 2) return;
+	// Black Tide (Dec 24, his pick; Tier II): a low wave of black smoke runs 8 m ahead and takes everything off its feet, half a zombie's health to each, every 5 s
+	if (!a_power || a_t < 2) return;
 	static auto last = std::chrono::steady_clock::now() - std::chrono::seconds(10);
 	const auto now = std::chrono::steady_clock::now();
 	if (now - last < std::chrono::milliseconds(5000)) return;
 	last = now;
-	Gun::DoomLongCut([share = 0.5f](const RE::NiPoint3& o, const RE::NiPoint3& fwd) {
+	Gun::DoomTide([struck = std::make_shared<std::unordered_set<RE::FormID>>()](const RE::NiPoint3& o, const RE::NiPoint3& fwd, float a_was, float a_is) {
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		auto* w = p->GetEquippedObject(false);
-		int n = 0;
-		for (auto* f : NearFoes(o + fwd * 340.0f, 420.0f, 24)) {
+		for (auto* f : NearFoes(o + fwd * a_is, 260.0f, 24)) {
 			RE::NiPoint3 to = f->GetPosition() - o;
 			const float along = to.Dot(fwd), side = to.x * fwd.y - to.y * fwd.x;
-			if (along < 0 || along > 690.0f || std::abs(side) > 125.0f) continue;
+			if (along < std::min(20.0f, a_was) || along > a_is + 34.0f || along < a_was - 60.0f || std::abs(side) > 170.0f || std::abs(to.z) > 150.0f || !struck->insert(f->GetFormID()).second) continue;
 			if (w) g_lastHit[f->GetFormID()] = w->GetFormID();
-			Gun::HurtOne(f, share);
-			Hurl(f, o + fwd * along - RE::NiPoint3{ fwd.y, -fwd.x, 0 } * (side >= 0 ? 70.0f : -70.0f), 11.0f), ++n;
+			Gun::DoomTideTook(f);
+			Gun::HurtOne(f, 0.5f);
+			Hurl(f, f->GetPosition() - fwd * 80.0f, 9.0f);
+			logger::info("doomcaller: Black Tide takes {} at {:.0f}", f->GetName(), along);
 		}
-		logger::info("doomcaller: Long Cut through {}", n);
 	});
+}
+// Grasping Dead (Dec 24, his pick; Tier I): the light cut that lands calls a dead hand up round the struck one; it holds it 1.5 s. A boss is only slowed
+void DoomGrab(RE::Actor* a_f)
+{
+	if (!a_f || a_f->IsDead()) return;
+	static std::unordered_map<RE::FormID, std::chrono::steady_clock::time_point> held;   // (one just let go is not caught again at once)
+	const auto now = std::chrono::steady_clock::now();
+	std::erase_if(held, [&](const auto& e) { return now - e.second > std::chrono::milliseconds(3000); });
+	if (Director::IsBoss(a_f) || a_f->HasKeywordString("ActorTypeDragon")) { Slow(a_f, 3.0f); return; }
+	if (held.size() >= 3 || !held.emplace(a_f->GetFormID(), now).second) return;
+	Gun::DoomGrasp(a_f, 1.5f);
+	Tasks::Later(0.25f, [h = a_f->GetHandle()] { if (auto q = h.get(); q && !q->IsDead()) Gun::Hold(q.get(), 1.5f); });
+	logger::info("doomcaller: Grasping Dead on {}", a_f->GetName());
 }
 // a kill of the sword's: Rising Voice, and Doom's count
 void DoomKill(RE::TESForm* a_src)

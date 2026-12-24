@@ -4489,8 +4489,8 @@ namespace coa::Classes
 				  "Tier II - Acid Ball: a light swing throws a glob of acid where you look; it bursts on what it strikes, a quarter of a zombie's health and the acid's burn to all within 5 m (every 2 s).",
 				  "Legendary - Acid Shockwave: a heavy blow sends a ring of acid out 5 m round you - half a zombie's health and the burn to each (every 5 s)." } },
 			{ "Word-Wall Blade", "The Doomcaller's greatsword: black stone in a dark iron frame, the old words cut down its blade. Every kill with it takes 2 s off the shout you are waiting on.",
-				{ "Tier I - Afterimage: half a second after each light cut your shadow makes the same cut again, for half your hit.",
-				  "Tier II - Long Cut: a heavy brings down a blade of shadow through everything 9 m ahead - half a zombie's health to each (every 5 s).",
+				{ "Tier I - Grasping Dead: a light cut that lands calls a dead hand up out of the ground; it closes round the struck one and holds it 1.5 s. Bosses are slowed instead.",
+				  "Tier II - Black Tide: a heavy sends a low wave of black smoke 8 m ahead; everything in its way is knocked down and loses half a zombie's health (every 5 s).",
 				  "Legendary - Doom: every 15 kills the sword wakes. Your next shout costs no cooldown and strikes twice as hard." } },
 			// (Noah, 2026-11-21: the descriptions approved) Skyrim's own staff, its card in our words
 			{ "Spectral Javelin", "The Battle-mage's wonder, carried on your back like a staff. Hold attack to charge it overhand, let go to throw: it bursts in a spectral blast, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.", {} },
@@ -4518,9 +4518,9 @@ namespace coa::Classes
 				"Light: acid burn for 5 s, and every 2 s an Acid Ball that bursts 5 m wide for a quarter of a zombie's health.",
 				"Light: acid burn and Acid Ball (5 m, a quarter of a zombie's health, every 2 s). Heavy: Acid Shockwave, 5 m round you, half a zombie's health, every 5 s." } },
 			{ "Word-Wall Blade", { "Black stone in dark iron. Each kill with it takes 2 s off the shout you are waiting on.",
-				"Each kill takes 2 s off your shout. Light: Afterimage - your shadow repeats the cut for half your hit.",
-				"Kills take 2 s off your shout. Light: Afterimage, the cut repeated for half your hit. Heavy: Long Cut, half a zombie's health to all 9 m ahead, every 5 s.",
-				"Light: Afterimage repeats the cut. Heavy: Long Cut, 9 m ahead, every 5 s. Every 15 kills Doom wakes: your next shout is free and strikes twice as hard." } },
+				"Each kill takes 2 s off your shout. Light: Grasping Dead - a hand comes up and holds the struck one 1.5 s.",
+				"Kills take 2 s off your shout. Light: a dead hand holds the struck 1.5 s. Heavy: Black Tide knocks down all 8 m ahead, half a zombie's health, every 5 s.",
+				"Light: a hand holds the struck 1.5 s. Heavy: Black Tide, 8 m, every 5 s. Every 15 kills Doom wakes: your next shout is free and strikes twice as hard." } },
 		};
 	}
 	// (Noah, Nov 26 doc: "only the Lore Cards to show players what the weapon theyre holding does") the card of the weapon in

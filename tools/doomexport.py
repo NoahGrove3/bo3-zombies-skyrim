@@ -84,7 +84,7 @@ def wings():
     H.append(f'\tinline constexpr int kWingParts = {NW};')
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and sys.argv[1:] != ['grasp']:
     for n in ('thorn', 'maw_rock', 'maw_gum', 'maw_pit', 'maw_fang', 'raven_top', 'raven_front', 'feather'): dds(n)
     thorns(); maw(); raven(); wings(); H.append('}'); (ROOT / 'src/DoomShapes.h').write_text('\n'.join(H) + '\n')
 
@@ -94,4 +94,9 @@ def cloak():
     from doommoves import smoke, psys
     r = np.random.default_rng(12); u = r.random(500); z = 8 + 92 * u ** 1.6; P = np.c_[r.normal(0, 1, 500).clip(-1.6, 1.6) * (19 - .10 * z), -13 - (100 - z) * .13 + r.normal(0, 2.2, 500), z]
     psys('cloak_smoke', [smoke('PSYS_cloak', P, 70, (1.5, .4), (6.5, 2.2), (13, 7), 11, al=.55, scale=(.45, 2.4))])
-if __name__ == '__main__': cloak()
+def grasp():
+    """(Dec 24, approved) Grasping Dead's hand: every bone solid on its own node, as tools/doomgrasp.py moves them (src/DoomFx.inl DoomGrasp)"""
+    import doomgrasp as Q; L, nodes = [], []
+    for k in Q.KEYS: V, N, U, T = Q.BONES[k]; nodes.append((k, 'FX', 0, 0, 0)); lit(L, f'Bone_{k}', 'thorn', (.185, .19, .205), V, N, U, T, k, spec=.32, gloss=60)
+    write('grasp_hand', L, nodes)
+if __name__ == '__main__': grasp() if sys.argv[1:] == ['grasp'] else cloak()

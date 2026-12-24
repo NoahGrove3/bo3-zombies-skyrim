@@ -59,6 +59,11 @@ def doom():        # the Doomcaller's two sword moves (tools/doomgrasp.py)
     m = Mix(1.9); m.put(take('dm_crumble0'), 0, .8, .85, fi=.03, fo=.7); m.put(take('dm_crumble1'), .06, .5, .65, fi=.05, fo=.7, hi=2800); m.out('gr_crumble', .20, .50, .8)
     m = Mix(2.6); m.put(take('dm_wave0'), 0, .8, .92, fi=.06, fo=.9); m.put(take('dm_wave1'), .04, .55, .68, fi=.06, fo=.9, hi=2200); m.out('td_wave', .16, .74, 1.)
     m = Mix(2.0); m.put(take('dm_slam0'), .03, .9, .88, peak=True, fo=.5); m.put(take('dm_slam1'), .05, .55, .6, peak=True, fo=.7, hi=1500); m.out('td_slam', .18, .86, .7); OUT = keep
+def quick():       # (Noah, Dec 24, 01:05: the cursed idle "is way to slow and it doesnt match the rest of the animations") its bolts snap, and every few seconds a surge runs round the ring into the heart
+    for i in (1, 2): m = Mix(1.1); m.put(take(f'al_arc_{i}'), .02, .8, 1.05, peak=True, fo=.3, dur=.7); m.put(take('al_strike_2'), .02, .30, 1.5 + .1 * i, peak=True, dur=.6, fo=.4, lo=400); m.out(f'altar_arc_{i + 2}', .24, .50, .4)
+    m = Mix(3.0)
+    for k in range(6): m.put(take(f'al_arc_{1 + k % 2}'), .05 + .10 * k, .40 + .05 * k, .85 + .07 * k, peak=True, dur=.5, fo=.3); m.put(take('al_strike_2'), .05 + .10 * k, .14 + .02 * k, 1.3 + .05 * k, peak=True, dur=.5, fo=.3, lo=500)
+    m.put(take('al_charge_2'), .68, .30, 1.4, peak=True, fi=.3, fo=.05); m.put(take('al_strike_1'), .70, .60, 1.1, peak=True, dur=1.2, fo=.7); m.put(take('al_burst_2'), .72, .50, 1.05, peak=True, dur=1.8, fo=1.2); m.put(take('al_roll_1'), .72, .40, .95, fi=.1, fo=1.); m.out('altar_surge_1', .26, .72, 1.)
 def crush():
     C_ = 1.95; m = Mix(5.4); hum = take('al_freed_2')
     m.put(hum, .1, .10, .75, fi=.5, fo=.12, dur=C_ - .12); m.put(take('pk_rune_1'), .15, .30, .6, fi=.3, fo=.3, hi=6500); m.put(take('al_charge_2'), C_ - .06, .26, 1.6, peak=True, fi=.4, fo=.05)
@@ -67,4 +72,4 @@ def crush():
     m.put(take('al_burst_1'), C_ + 2.25, .38, 1.2, peak=True, fi=.1, fo=1.); m.put(take('al_heart_1'), C_ + 2.25, .12, .75, fi=.02, fo=1.2, dur=2.); return m.out('perk_crush_1', .14, .82, .7)
 
 
-if __name__ == '__main__': discovery(); loops(); freeing(); bits(); crush()
+if __name__ == '__main__': discovery(); loops(); freeing(); bits(); quick(); crush()

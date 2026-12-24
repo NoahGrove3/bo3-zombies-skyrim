@@ -18466,10 +18466,10 @@
    "verify": [],
    "space": "3d",
    "cat": "sfx",
-   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_arc_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_arc_3.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_arc_1.wav",
-    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_arc_2.wav"
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_arc_3.wav",
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_arc_4.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -18512,6 +18512,114 @@
    "atten": 0,
    "loop": false,
    "use": "(Dec 24) buying a perk: its rune hums, is crushed, and its soul goes into you (the crush 1.95 s in)"
+  },
+  {
+   "id": "sx_gr_burst",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_gr_burst",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\gr_burst.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\gr_burst.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24, approved with its clip) Grasping Dead: the hand bursts up"
+  },
+  {
+   "id": "sx_gr_clench",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_gr_clench",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\gr_clench.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\gr_clench.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24, approved with its clip) Grasping Dead: it closes"
+  },
+  {
+   "id": "sx_gr_crumble",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_gr_crumble",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\gr_crumble.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\gr_crumble.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24, approved with its clip) Grasping Dead: it crumbles"
+  },
+  {
+   "id": "sx_td_slam",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_td_slam",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\td_slam.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\td_slam.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24, approved with its clip) Black Tide: the blade strikes the ground"
+  },
+  {
+   "id": "sx_td_wave",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_td_wave",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\28_Dec22\\td_wave.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\28_Dec22\\td_wave.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24, approved with its clip) Black Tide: the wave runs"
+  },
+  {
+   "id": "altar_surge",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_altar_surge",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_surge_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\30_Dec24\\altar_surge_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 24) the cursed altar at rest: the surge round its stones into the heart"
   }
  ]
 }

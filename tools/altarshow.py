@@ -92,6 +92,8 @@ def sparks():
     psys('altar_arcspark', burst('', ball(60, 3), 26, (150, 80), GP, GC, (.45, .2)))
     psys('altar_strike', burst('', ball(100, [9, 9, 4]), 190, (400, 190), GP, GC) + [sysd('PSYS_du', 'smoke', ball(60, [14, 14, 3]) + [0, 0, 6], 22 / .08, (1.3, .5), (34, 10), (110, 60), 14, DUST, .48, 1.0, (0, 0, 1), (.9, .3), fade=(.05, .8), scale=(.45, 2.), once=.08)])
     psys('altar_heartin', burst('', ball(120, 8), 260, (430, 200), GP, GC) + fans('rs', 60, 300, (440, 200), (.40, .16), (.9, .4), 'streak', GP, 1.0, .12, -170, 2.0, .06))
+    psys('altar_surgein', burst('', ball(100, 8), 160, (400, 190), GP, GC, (.75, .3)) + fans('rs', 60, 190, (300, 140), (.36, .14), (.7, .3), 'streak', GP, 1.0, .12, -170, 2.0, .06))       # (the cursed idle's surge, Dec 24)
+    psys('altar_surgedust', fans('du', 205, 54, (190, 70), (32, 11), (1.2, .4), al=.30))
     psys('altar_heartdust', fans('du', 205, 90, (190, 80), (40, 14), (1.4, .5), al=.36))
     psys('altar_rimdust', fans('du', 212, 60, (12, 8), (26, 9), (1.4, .5), al=.36, up=1.6, grav=8, once=1.6, m=12))
     psys('altar_blueburst', burst('', ball(160, 9), 620, (560, 270), BP, BC, (1.4, .7), (.42, .18), -70) + fans('rs', 100, 460, (440, 180), (.38, .15), (1.1, .4), 'streak', BP, 1.0, .12, -130, 2.0, .06))

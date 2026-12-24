@@ -1078,7 +1078,7 @@ namespace coa
 		void                  MageSunOff(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);
 		// (Dec 24, src/AltarShow.inl) the Echo Altar's picked moments
 		void                  AltarSky(const RE::NiPoint3& a_a, const RE::NiPoint3& a_b, bool a_blue, float a_w, float a_life);   // a bolt between the sky and a point
-		void                  AltarArc(const RE::NiPoint3& a_a, const RE::NiPoint3& a_b);   // a slow bolt crawling from a stone to the heart
+		void                  AltarArc(const RE::NiPoint3& a_a, const RE::NiPoint3& a_b);   // a bolt snapping from a stone to another, or to the heart
 		void                  AltarRing(const RE::NiPoint3& a_at, float a_yaw, float a_t0);   // the ring of runes burnt round the ground
 		void                  AltarBeamLay(int a_k, const RE::NiPoint3& a_a, const RE::NiPoint3& a_b, float a_grown, float a_light, float a_t);   // a stone's light driven into the heart
 		void                  AltarHeartSpit(const RE::NiPoint3& a_at, float a_secs);
@@ -1094,6 +1094,9 @@ namespace coa
 		using DoomHitFn = std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, const RE::NiMatrix3&)>;
 		void                  DoomAfterimage(DoomHitFn a_hit);   // the shadow's cut half a second after yours; a_hit(where it stands, ahead, its turn) as it bites
 		void                  DoomBite(RE::Actor* a_f, const RE::NiMatrix3& a_r, bool a_first);
+		void                  DoomGrasp(RE::Actor* a_f, float a_hold);   // (Dec 24) the dead hand up out of the ground round the struck one
+		void                  DoomTide(std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, float, float)> a_over);   // the black wave; a_over(from, ahead, how far its front was, how far it is) as it runs
+		void                  DoomTideTook(RE::Actor* a_f);
 		void                  DoomLongCut(std::function<void(const RE::NiPoint3&, const RE::NiPoint3&)> a_slam);
 		void                  DoomAwake(bool a_on);
 		void                  DoomThorns(const RE::NiPoint3& a_from, const RE::NiPoint3& a_fwd, int a_n, float a_hold, std::function<void(int, const RE::NiPoint3&)> a_rise);

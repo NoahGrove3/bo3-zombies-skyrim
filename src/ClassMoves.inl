@@ -3,7 +3,7 @@
 //   Summoner     Radiant Strike / Pillar of Dawn / Radiant Orbit             (holy)
 //   Destruction  Seeker Motes (tap) / Forking Beam (hold, costs magicka) / Arcane Familiar   (arcane)
 //   Alchemist    Hooking Slash (I), Acid Slash (II) / no heavy / Melt (Leg.) (acid - the Herbalist's Sickle; Dec 9 picks)
-//   Doomcaller   Afterimage / Long Cut / Doom                                 (living shadow - Dec 22, src/DoomShouts.inl)
+//   Doomcaller   Grasping Dead / Black Tide / Doom                             (living shadow - Dec 22, src/DoomShouts.inl)
 // (his picks of Nov 29, from six designs per tier, each in the weapon's own element; Seeker Motes "cast time .75" - one tap every
 // 0.75 s, two homing bolts)
 // (included in Classes.cpp's unnamed namespace, after the Soulcaller's: it uses its spectral look)
@@ -174,6 +174,7 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 		}
 		return;
 	}
+	if (cls == 3) { if (!a_power) DoomGrab(a_target); return; }   // (Grasping Dead, Tier I - src/DoomShouts.inl)
 	if (cls == 0) {
 		// Death Mark (Tier I): a light blow that lands marks the struck; while the scythe is Soul-fed (Legendary) every blow marks and rips at once
 		const int t = std::clamp(Kit::TierOfWeapon(a_src), 0, 3);

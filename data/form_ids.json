@@ -3151,6 +3151,12 @@
   "ALCH:plaguebearer": "0x7c2",
   "ALCH:bloodletter": "0x7c3",
   "ALCH:darkecho": "0x7c4",
-  "ALCH:longbreath": "0x7c5"
+  "ALCH:longbreath": "0x7c5",
+  "SNDR:sx_gr_burst": "0x7c6",
+  "SNDR:sx_gr_clench": "0x7c7",
+  "SNDR:sx_gr_crumble": "0x7c8",
+  "SNDR:sx_td_slam": "0x7c9",
+  "SNDR:sx_td_wave": "0x7ca",
+  "SNDR:altar_surge": "0x7cb"
  }
 }
