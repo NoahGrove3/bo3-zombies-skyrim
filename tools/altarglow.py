@@ -34,10 +34,19 @@ for n in ['heartstone'] + [f'runestone{i}' for i in range(1, 7)]:
     halo = cv2.GaussianBlur(core, (0, 0), 9 * u) * .22 + cv2.GaussianBlur(core, (0, 0), 26 * u) * .12   # (its light on the rock round it)
     glow = np.clip(np.maximum(core, halo), 0, 1)
     pale = np.clip(core * 1.15, 0, 1)[..., None]; grain = np.clip(lum / (cv2.GaussianBlur(lum, (0, 0), 6 * u) + .02), .6, 1.4)[..., None]
-    out = d * (1 - pale) + pale * (.66 * (.8 + .2 * grain))
+    out = d * (1 - pale) + pale * (.45 * (.8 + .2 * grain))
     wr(out, T / f'{n}_d.dds'); wr(np.repeat(glow[..., None], 3, 2), T / f'{n}_g.dds')
     nm = rd(W / f'{n}_n.dds') if (W / f'{n}_n.dds').exists() else None
     print(n, 'lit', round(float((core > .3).mean()) * 100, 2), '% (was', round(float((g > .3).mean()) * 100, 2), ')')
     if n in ('heartstone', 'runestone1'):
         lit = d.copy() * .55; lit = out * (.55 + glow[..., None] * np.array([.26, .80, .16], np.float32) * 2.2)
         cv2.imwrite(str(W / f'see_{n}.jpg'), cv2.resize(np.clip(np.hstack([d * .9, lit]), 0, 1) * 255, None, fx=900 / h, fy=900 / h, interpolation=cv2.INTER_AREA))
+# (Noah, Dec 23, 22:10: "the engravings in all of the floating stones and the altar's base should be pulsing green. And then when it's freed, it'll be pulsing blue") the
+# base's carvings were painted blue under the light, so its green came out teal by day: their paint now plain grey; and the base's and pillars' sheets get their smaller copies too
+for f in ('altar_platform_d', 'altar_platform_g', 'altar_platform_n', 'altar_pillars_d', 'altar_pillars_n'):
+    if not (W / f'{f}.dds').exists(): shutil.copy(T / f'{f}.dds', W / f'{f}.dds')
+d, g = rd(W / 'altar_platform_d.dds'), rd(W / 'altar_platform_g.dds').max(-1); g = cv2.resize(g, d.shape[1::-1], interpolation=cv2.INTER_CUBIC)
+blue = np.clip((d[..., 0] - d[..., 2]) * 14, 0, 1); blue = cv2.GaussianBlur(cv2.dilate(blue, np.ones((5, 5), np.uint8)), (0, 0), 2.)[..., None]
+d = d * (1 - blue) + d.mean(-1, keepdims=True) * blue; k = np.clip(g * 1.25, 0, 1)[..., None]
+wr(d * (1 - k) + k * .34, T / 'altar_platform_d.dds'); wr(np.repeat(g[..., None], 3, 2), T / 'altar_platform_g.dds'); wr(rd(W / 'altar_pillars_d.dds'), T / 'altar_pillars_d.dds')
+for f in ('altar_platform_n', 'altar_pillars_n'): subprocess.run(['convert', f'{W / f}.dds[0]', '-define', 'dds:compression=dxt5', '-define', 'dds:mipmaps=12', str(T / f'{f}.dds')], check=True)   # (its alpha is its shine: kept)

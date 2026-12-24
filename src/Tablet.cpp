@@ -2404,7 +2404,12 @@ namespace coa::Tablet
 			Classes::AdoptLook(w, s);
 			if (ours) w->SetModel(own.c_str()), w->firstPersonModelObject = ownFirst;
 			// (Noah: "the wandering star weapon should be a wand") Fulcimentum's wood wand, held and cast as a wand (its held cast: TickStarWand)
-			if (auto* show = Forms::Ours(d.show) ? Forms::Ours(d.show)->As<RE::TESObjectSTAT>() : nullptr) show->SetModel(ours ? own.c_str() : s->GetModel());
+			if (auto* show = Forms::Ours(d.show) ? Forms::Ours(d.show)->As<RE::TESObjectSTAT>() : nullptr) {
+				show->SetModel(ours ? own.c_str() : s->GetModel());
+				// (Dec 23: the Piston Lance, Eclipse, Rimewick and Riverstone had no model in the inventory - the item menu shows a weapon by its
+				// first-person model, and these four had none) the pedestal's own copy of the same model
+				if (!w->firstPersonModelObject) w->firstPersonModelObject = show;
+			}
 			logger::info("tablet: the {} takes the look of {}", d.label, s->GetName());
 		}
 	}

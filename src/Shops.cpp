@@ -319,14 +319,15 @@ namespace coa
 			// (Noah, Dec 17: "the glow pulsing in rhythm with the idle sound") the cursed glow swells and ebbs with the cursed hum, the
 			// freed one breathes with the freed loop - each read off its own sound (AltarSync.h), in step with where the loop is playing
 			const float ht = a_clock - g_humT0;
-			const float flick = 0.78f + 0.44f * AltarSync::Pulse(AltarSync::kCursedPulse.data(), static_cast<int>(AltarSync::kCursedPulse.size()), AltarSync::kCursedSecs, ht);
+			// (Noah, Dec 23, 22:10: "the altar's base should be pulsing green. And then when it's freed, it'll be pulsing blue") a pulse you can see: a third up to half over again, still each loop's own
+			const float flick = 0.34f + 1.16f * AltarSync::Pulse(AltarSync::kCursedPulse.data(), static_cast<int>(AltarSync::kCursedPulse.size()), AltarSync::kCursedSecs, ht);
 			if (a_el < 0.0f) return { kCurseGreen, flick };
 			const float x = a_el - a_d, k = SmoothStep(0.0f, 1.1f, x);
 			const float front = std::exp(-((x - 0.5f) / 0.22f) * ((x - 0.5f) / 0.22f)) * 1.1f;
 			const float burstAt = AltarSync::kFreeingBurst;
 			const float blaze = SmoothStep(burstAt - 0.3f, burstAt, a_el) * std::exp(-std::max(0.0f, a_el - burstAt) / 0.9f) * 1.6f;
 			const float fp = AltarSync::Pulse(AltarSync::kFreedPulse.data(), static_cast<int>(AltarSync::kFreedPulse.size()), AltarSync::kFreedSecs, ht);
-			const float breathe = 1.0f + (0.32f * fp - 0.16f) * SmoothStep(AltarSync::kFreeingBurst + 2.0f, AltarSync::kFreeingBurst + 3.0f, a_el);
+			const float breathe = 1.0f + (0.96f * fp - 0.60f) * SmoothStep(AltarSync::kFreeingBurst + 2.0f, AltarSync::kFreeingBurst + 3.0f, a_el);
 			const float s = ((1.0f - k) * flick + 1.55f * k + front) * breathe + blaze * (a_heart ? 1.0f : 0.5f);
 			const float w = front * 0.35f;
 			RE::NiColor c{ kCurseGreen.red * (1 - k) + kFreedBlue.red * k, kCurseGreen.green * (1 - k) + kFreedBlue.green * k, kCurseGreen.blue * (1 - k) + kFreedBlue.blue * k };
@@ -2849,7 +2850,8 @@ namespace coa
 						m *= Curse::SimonGlow(l.town, i);   // (Dec 19: the main egg's Simon-says - a stone flaring with its note)
 						// (Noah, Dec 20, in game: "the echo alter green particle effect in the rune symbols aren't glowing") the seven stones
 						// were built at a third of the platform's light (emitmult 1.0, thin rune lines) and read dark by day: carried up to it
-						if (i >= 1) m *= 2.8f;
+						if (i >= 1) m *= 4.1f;   // (Dec 23: their paint a third darker, so the colour is the light's and not the sun's)
+						else m *= 1.25f;
 						AltarTint(r.get(), c, m);
 					}
 				}

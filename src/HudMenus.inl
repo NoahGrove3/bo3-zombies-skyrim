@@ -177,17 +177,26 @@ void InvModelTouch()
 }
 // (Noah, Dec 23, 19:14: "the 3D model above the card should be the perfect size so it's centered with the card") the turning model stood a little to the right of
 // the card under it: moved this much, once each time a menu sets its place (dev invx <n>)
-float g_invDX = -1.6f;
+// (its place is read once, from Skyrim's interface settings, as an item menu opens - so the settings themselves are set over, as its size is)
+float g_invDX = -11.5f;
 void InvModelPlace()
 {
-	auto* m = RE::Inventory3DManager::GetSingleton();
-	if (!m) return;
-	static float mine = 1e9f, add = 0;
-	if (std::abs(m->itemPos.x - mine) < 0.001f && add == g_invDX) return;
-	const float base = std::abs(m->itemPos.x - mine) < 0.001f ? mine - add : m->itemPos.x;
-	add = g_invDX, mine = base + add;
-	if (static int said = 0; said++ < 6) logger::info("menus: the model's place ({:.1f}, {:.1f}, {:.1f}) scale {:.2f} - x now {:.1f}", m->itemPos.x, m->itemPos.y, m->itemPos.z, m->itemScale, mine);
-	m->itemPos.x = mine;
+	static constexpr const char* kX[2] = { "fInventory3DItemPosXWide:Interface", "fMagic3DItemPosXWide:Interface" };
+	static float mine[2] = { 1e9f, 1e9f }, add[2] = {};
+	auto* ini = RE::INISettingCollection::GetSingleton();
+	if (!ini) return;
+	bool moved = false;
+	for (int i = 0; i < 2; ++i) {
+		auto* st = ini->GetSetting(kX[i]);
+		if (!st) { if (static bool told = false; !told) told = true, logger::warn("menus: no setting {}", kX[i]); continue; }
+		const float now = st->GetFloat();
+		if (std::abs(now - mine[i]) < 0.001f && add[i] == g_invDX) continue;
+		const float base = std::abs(now - mine[i]) < 0.001f ? mine[i] - add[i] : now;
+		add[i] = g_invDX, mine[i] = base + add[i], st->data.f = mine[i], moved = true;
+		if (static int said = 0; said++ < 8) logger::info("menus: {} {:.1f} -> {:.1f}", kX[i], now, mine[i]);
+	}
+	if (auto* m = RE::Inventory3DManager::GetSingleton(); m && moved)
+		logger::info("menus: the model's place now ({:.1f}, {:.1f}, {:.1f}) copy ({:.1f}, {:.1f}, {:.1f}), zoom {:.1f}", m->itemPos.x, m->itemPos.y, m->itemPos.z, m->itemPosCopy.x, m->itemPosCopy.y, m->itemPosCopy.z, m->GetRuntimeData().zoomDistance);
 }
 // (Dec 23, every card looked at: the Piston Lance, the Eclipse Edge, the Rimewick and the Riverstone showed the item before them) the chosen item's model
 // asked for again when the menu still holds another's
