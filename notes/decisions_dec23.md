@@ -1,4 +1,4 @@
-# Waiting on his picks (sent Dec 23, late)
+# His picks came Dec 24, 00:05 (in CLAUDE.md). What was offered:
 1. Altar, three of each (tools/altaropts.py, clips "Altar - ..."): cursed idle, freed idle, discovery, freeing - a letter each, or keep today's.
 2. Perk crush (tools/perkcrush.py): keep or change.
 3. The 8 perks. Proposed - general: Troll's Hide (+50 health), Stormrunner (15% faster), Quick Revive (as now), Gilded Tongue (+15% essence).
