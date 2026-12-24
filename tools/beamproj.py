@@ -18,7 +18,7 @@ catalystbeam.TWIST = 2.2
 catalystbeam.BRAID_R = 6.5
 catalystbeam.STRANDS = tuple((n, t, g, r * 1.5, a, sc * 1.35, vs) for n, t, g, r, a, sc, vs in catalystbeam.STRANDS)
 arcaneray.LEN = LEN
-arcaneray.TUBES = tuple((n, t, g, r * 1.6, c, sc * 1.4, vs) for n, t, g, r, c, sc, vs in arcaneray.TUBES)
+arcaneray.TUBES = tuple((n, t, g, r * 1.9, c, sc * 1.5, vs) for n, t, g, r, c, sc, vs in arcaneray.TUBES)
 catalystbeam.write(FX / 'catalyst_beam_base.nif', True, True)
 arcaneray.write(FX / 'arcane_ray_base.nif', True, True)
 

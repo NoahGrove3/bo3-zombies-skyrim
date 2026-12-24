@@ -34,7 +34,7 @@ def tiles():
 LD = np.array([.25, -.35, .9]) / np.linalg.norm([.25, -.35, .9])
 def wet(N, k=1.):   # (lit from above, dark under, a hard wet glint)
     d = np.clip(N @ LD, 0, 1); g = np.clip(N @ LD, 0, 1) ** 26; e = .34 + .75 * d; return np.clip(np.c_[e * .95 + g * 1.6, e + g * 1.5, e * .85 + g * 1.4] * k, 0, 2.5)
-def solid(L, name, P, uv, k=1., closed=True, alpha=None, blend='opaque', opt='color=1,1,1,1 scale=1.0', tex=ACID, flip=False, keep=None):
+def solid(L, name, P, uv, k=1., closed=True, alpha=None, blend='opaque', opt='color=1,1,1,1 scale=2.5', tex=ACID, flip=False, keep=None):
     """a grid of points as one shape with its own normals: opaque ones shaded wet"""
     m, n = P.shape[:2]; a = np.gradient(P, axis=0); Q = np.concatenate([P[:, -2:-1], P, P[:, 1:2]], 1) if closed else P; b = np.gradient(Q, axis=1); b = b[:, 1:-1] if closed else b; N = np.cross(a, b); N /= np.linalg.norm(N, axis=2, keepdims=True) + 1e-9
     if flip: N = -N
@@ -95,7 +95,7 @@ def pool():
     H = np.full_like(X, 0.); 
     for k in range(150): a, d = r.uniform(0, 6.283), 335 * r.random() ** .62; s = r.uniform(12, 46) * (1.12 - .72 * d / 350); el = r.uniform(1, 2.6); c, s_ = np.cos(a), np.sin(a); x, y = (X - d * c) * c + (Y - d * s_) * s_, -(X - d * c) * s_ + (Y - d * s_) * c; H += np.exp(-((x / (s * el)) ** 2 + (y / s) ** 2) * 1.5)
     H -= .62 + .75 * np.clip(q - .55, 0, 1) ** 2 * 2; H = np.where(q > .995, -1, H); keep = H > -.10; dg = g[1] - g[0]; gy, gx = np.gradient(H, dg); m2 = gx ** 2 + gy ** 2 + 1e-7; pd = np.pad(keep, 1); edge = keep & ~(pd[:-2, 1:-1] & pd[2:, 1:-1] & pd[1:-1, :-2] & pd[1:-1, 2:] & pd[:-2, :-2] & pd[2:, 2:] & pd[:-2, 2:] & pd[2:, :-2]); st = np.where(edge, -(H + .10) / m2, 0); ln = np.abs(st) * np.sqrt(m2); st *= np.minimum(1, 1.1 * dg / (ln + 1e-6)); X, Y = X + gx * st, Y + gy * st; H = np.where(edge, -.10, H); z = 1.0 + 3.6 * np.tanh(np.clip(H, -.1, 3) * 2.2) + .30 * np.sin(X / 13 + np.sin(Y / 17) * 2) * np.sin(Y / 11) * np.clip(H * 3, 0, 1) - 2.4 * edge; P = np.dstack([X, Y, z]); L = []; ix = lambda A: A
-    uv = (X / 118, Y / 118); solid(L, 'Pool', P, uv, 1.0, closed=False, keep=keep, opt='color=1,1,1,1 scale=1.0 uscroll=23 vscroll=31', flip=False)
+    uv = (X / 118, Y / 118); solid(L, 'Pool', P, uv, 1.0, closed=False, keep=keep, opt='color=1,1,1,1 scale=2.5 uscroll=23 vscroll=31', flip=False)
     rim = np.clip(1 - np.abs(H - .10) / .30, 0, 1); solid(L, 'Froth', P + [0, 0, .5], (X / 95, Y / 95), closed=False, keep=keep, alpha=rim * .9 + .10, blend='add', opt=f'color={f2(np.array(HOT) * .7)},1 scale=.8 uscroll=23 vscroll=31', tex=FOAM)
     solid(L, 'Glow', P + [0, 0, .8], (X / 260, Y / 260), closed=False, keep=keep, alpha=np.clip(H * 1.4, 0, 1), blend='add', opt=f'color={f2(np.array(GRN) * .5)},1 scale=.42 uscroll=9 vscroll=-7 pulse=1.7,.65,1.15', tex=WISP)
     m = 0

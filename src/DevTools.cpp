@@ -201,6 +201,7 @@ namespace coa
 				logger::info("dev: turn {} px a frame ({} up) for {:.1f}s", dx, dy, secs);
 				return;
 			}
+			if (cmd == "invx") { float v = 0; in >> v; Hud::DevInvX(v); return; }   // invx <n>: the inventory model moved sideways by that much
 			if (cmd == "iset") {   // iset <setting> [number]: one of Skyrim's own interface/ini numbers read or set, for this session only (Dec 23, the item models' place)
 				std::string nm; float v = 0;
 				in >> nm;

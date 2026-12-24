@@ -35,6 +35,15 @@ def write(out, fade_in, fade_out):
                 a0 = j * (sides + 1) + i
                 b0 = a0 + sides + 1
                 L += [f't {a0} {a0 + 1} {b0 + 1}', f't {a0} {b0 + 1} {b0}']
+    # (Noah, Dec 23: "doesn't shoot anything when holding down the attack" - it did, but the ray was a hair of white, lost against a bright sky) two threads of
+    # it winding round the core, one turn every 85 units, and a deep-blue body behind it all that shows on any background
+    for name, tex, r, ph, col, sc, blend, vs in (('RayBack', 'CurseOfAlduin\\fx\\doom_smoke.dds', None, 0, '0.06,0.16,0.80,0.85', 1.0, 'alpha', 1.1),
+                                                 ('RayWindA', 'CurseOfAlduin\\fx\\void_wisp.dds', 1.15, 0, '0.35,0.62,1,1', 3.0, 'add', 2.2), ('RayWindB', 'CurseOfAlduin\\fx\\void_wisp.dds', .95, math.pi, '0.55,0.45,1,1', 2.6, 'add', 1.7)):
+        n = 7 if r is None else int(LEN / 5); m = 14 if r is None else 6; L.append(f'shape {name} tex={tex} color={col} scale={sc} blend={blend} vscroll={vs}')
+        for j in range(n + 1):
+            y = LEN * j / n; a = (min(1.0, y / 30.0) if fade_in else 1.0) * (min(1.0, (LEN - y) / (LEN * .15)) if fade_out else 1.0); t = 2 * math.pi * y / (LEN / max(1, round(LEN / 85))) + ph; q = 5.2 * (min(1.0, y / 40) if fade_in else 1); cx, cz = (q * math.cos(t), q * math.sin(t)) if r else (0, 0); w = (r if r else 6.4) * (min(1.0, .35 + y / 60) if fade_in else 1)
+            L += [f'v {cx + w * math.cos(2 * math.pi * i / m):.3f} {y:.3f} {cz + w * math.sin(2 * math.pi * i / m):.3f} {i / m:.4f} {y / 64:.4f} 1 1 1 {a:.3f}' for i in range(m + 1)]
+        L += [x for j in range(n) for i in range(m) for a0 in (j * (m + 1) + i,) for x in (f't {a0} {a0 + 1} {a0 + m + 2}', f't {a0} {a0 + m + 2} {a0 + m + 1}')]
     WORK.mkdir(parents=True, exist_ok=True)
     jf = WORK / (out.stem + '.job'); jf.write_text('\n'.join(L) + '\n')
     r = subprocess.run(['/home/claude/tools/fxwrite', str(jf)], capture_output=True, text=True)

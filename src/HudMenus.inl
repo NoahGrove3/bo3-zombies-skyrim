@@ -77,7 +77,8 @@ std::vector<MenuRow> ReadList(RE::GFxMovieView* mv, const std::string& a_path, i
 		if (e.GetMember("text", &t) && t.IsString()) r.text = t.GetString();
 		const int count = e.GetMember("count", &c) && c.IsNumber() ? static_cast<int>(c.GetNumber()) : 1;
 		if (e.GetMember("equipState", &eq) && eq.IsNumber()) r.equipped = eq.GetNumber() > 0.5;
-		r.index = e.GetMember("itemIndex", &ii) && ii.IsNumber() ? static_cast<int>(ii.GetNumber()) : idx;
+		const bool own = e.GetMember("itemIndex", &ii) && ii.IsNumber();
+		r.index = own ? static_cast<int>(ii.GetNumber()) : idx;
 		if (e.GetMember("formId", &fid) && fid.IsNumber()) r.form = static_cast<RE::FormID>(fid.GetNumber());
 		r.count = count;
 		{
@@ -94,7 +95,7 @@ std::vector<MenuRow> ReadList(RE::GFxMovieView* mv, const std::string& a_path, i
 			else if (e.GetMember("infoArmor", &a) && a.IsNumber() && a.GetNumber() > 0) r.right = fmt::format("{:.0f}", a.GetNumber());
 			else if (e.GetMember("infoValue", &v) && v.IsNumber() && v.GetNumber() > 0) r.right = fmt::format("{:.0f}", v.GetNumber());
 		}
-		r.selected = r.index == selIdx || idx == selIdx;
+		r.selected = own ? r.index == selIdx : idx == selIdx;   // (Dec 23: either number took the match - in the Magic menu another spell's debuffs and dots were shown)
 		return r;
 	};
 	RE::GFxValue en2;
@@ -174,6 +175,42 @@ void InvModelTouch()
 	RE::NiUpdateData ud;
 	node->Update(ud);
 }
+// (Noah, Dec 23, 19:14: "the 3D model above the card should be the perfect size so it's centered with the card") the turning model stood a little to the right of
+// the card under it: moved this much, once each time a menu sets its place (dev invx <n>)
+float g_invDX = -1.6f;
+void InvModelPlace()
+{
+	auto* m = RE::Inventory3DManager::GetSingleton();
+	if (!m) return;
+	static float mine = 1e9f, add = 0;
+	if (std::abs(m->itemPos.x - mine) < 0.001f && add == g_invDX) return;
+	const float base = std::abs(m->itemPos.x - mine) < 0.001f ? mine - add : m->itemPos.x;
+	add = g_invDX, mine = base + add;
+	if (static int said = 0; said++ < 6) logger::info("menus: the model's place ({:.1f}, {:.1f}, {:.1f}) scale {:.2f} - x now {:.1f}", m->itemPos.x, m->itemPos.y, m->itemPos.z, m->itemScale, mine);
+	m->itemPos.x = mine;
+}
+// (Dec 23, every card looked at: the Piston Lance, the Eclipse Edge, the Rimewick and the Riverstone showed the item before them) the chosen item's model
+// asked for again when the menu still holds another's
+void InvModelEnsure(RE::FormID a_form)
+{
+	static RE::FormID last = 0;
+	static auto since = std::chrono::steady_clock::now();
+	static int tries = 0;
+	const auto now = std::chrono::steady_clock::now();
+	if (a_form != last) { last = a_form, since = now, tries = 0; return; }
+	auto* m = RE::Inventory3DManager::GetSingleton();
+	auto* f = RE::TESForm::LookupByID(a_form);
+	auto* b = f ? f->As<RE::TESBoundObject>() : nullptr;
+	if (!m || !b || tries >= 2 || now - since < std::chrono::milliseconds(350 + 900 * tries)) return;
+	auto& lm = m->GetRuntimeData().loadedModels;
+	if (!lm.empty() && lm.back().itemBase == f && lm.back().spModel) { tries = 9; return; }
+	++tries;
+	logger::info("menus: {} is not the model shown ({} loaded, {} the last{}) - asked for again", f->GetName(), lm.size(), lm.empty() || !lm.back().itemBase ? "none" : lm.back().itemBase->GetName(),
+		!lm.empty() && !lm.back().spModel ? ", empty" : "");
+	if (tries == 2) { if (auto* w = f->As<RE::TESObjectWEAP>()) logger::info("menus: its model {}, first person {}", w->GetModel() ? w->GetModel() : "-", w->firstPersonModelObject && w->firstPersonModelObject->GetModel() ? w->firstPersonModelObject->GetModel() : "-"); }
+	m->UnloadInventoryItem();
+	m->LoadInventoryItem(b, nullptr);
+}
 // (Dec 16, his: "I also still don't see the tier indicators on the item cards for my weapons and armor or spells in my mod") an item of
 // ours that has tiers: its tier (0 Base .. 3 Legendary), -1 none - a class weapon, the class's armour set, one of our spells
 int TierOfItem(RE::TESForm* a_f)
@@ -215,7 +252,7 @@ std::string CardWords(RE::FormID a_form, const std::string& a_name)
 // under its name on it (filled up to its tier), and the turning model is centred and tiered as in ours
 void DiaryItemCard(RE::UI* a_ui, ImVec2 size)
 {
-	SKSE::GetTaskInterface()->AddUITask([] { InvModelTouch(); });
+	SKSE::GetTaskInterface()->AddUITask([] { InvModelTouch(); InvModelPlace(); });
 	const bool magic = a_ui->IsMenuOpen(RE::MagicMenu::MENU_NAME) && !a_ui->IsMenuOpen(RE::InventoryMenu::MENU_NAME);
 	const char* mname = magic ? RE::MagicMenu::MENU_NAME.data() : a_ui->IsMenuOpen(RE::InventoryMenu::MENU_NAME) ? RE::InventoryMenu::MENU_NAME.data() :
 	                    a_ui->IsMenuOpen(RE::ContainerMenu::MENU_NAME) ? RE::ContainerMenu::MENU_NAME.data() : RE::BarterMenu::MENU_NAME.data();
@@ -228,6 +265,7 @@ void DiaryItemCard(RE::UI* a_ui, ImVec2 size)
 	int sel = -1;
 	auto rows = ReadList(mv, L.items, sel, false);
 	if (sel < 0 || sel >= static_cast<int>(rows.size()) || !rows[sel].form) return;
+	if (!magic) SKSE::GetTaskInterface()->AddUITask([f = rows[sel].form] { InvModelEnsure(f); });
 	const int tier = TierOfItem(RE::TESForm::LookupByID(rows[sel].form));
 	const auto dbl = DebuffsOfItem(RE::TESForm::LookupByID(rows[sel].form));   // (Dec 18: the debuffs it lays, under its name)
 	const std::string own = CardWords(rows[sel].form, rows[sel].text);
@@ -267,17 +305,18 @@ void DiaryItemCard(RE::UI* a_ui, ImVec2 size)
 			}
 		}
 	}
+	cx += size.x * 0.0262f;   // (Dec 23, seen in game: the name's field runs past its words - the card's own middle is this much to the right)
 	auto* dl = ImGui::GetForegroundDrawList();
 	const float u = TU(size), dr = 0.3f * u, gap = 1.05f * u;
 	if (!dbl.empty()) {   // (under the dots, as wide as the card's middle)
 		const float half = std::min(9.0f * u, size.x * 0.12f);
 		// (Dec 20, seen in game: under the name they lay over the card's DAMAGE / WEIGHT line) above the card, clear of it
-		const float rowsH = 1.75f * u * static_cast<float>(dbl.size()) + 0.4f * u;
+		const float rowsH = 1.75f * u * static_cast<float>(dbl.size() > 2 ? 1.6f : dbl.size()) + 0.4f * u;
 		const float top = cardTop > 0.0f ? cardTop - rowsH - 0.3f * u : cy - 3.2f * u - rowsH;
 		DrawDebuffRows(dl, dbl, cx - half, cx + half, top, u);
 	}
 	if (!own.empty()) {   // (where the card writes a weapon's words, in its own colour)
-		const float px = 0.78f * u, lead = px * 1.5f, tw = size.x * 0.19f;
+		const float px = 0.94f * u, lead = px * 1.45f, tw = size.x * 0.235f;
 		float y = cy + size.y * 0.092f;
 		std::string row;
 		auto put = [&] { if (!row.empty()) TTextC(dl, HF(), px, cx, y, IM_COL32(222, 150, 92, 255), row, 0.02f), y += lead, row.clear(); };

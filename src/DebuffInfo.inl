@@ -109,6 +109,23 @@ float DrawDebuffRows(ImDrawList* dl, const std::vector<DebuffLine>& a_lines, flo
 {
 	if (a_lines.empty()) return 0.0f;
 	const float rh = 1.75f * u, r = 0.7f * u;
+	if (a_lines.size() > 2) {   // (Dec 23, seen in game: six rows of them covered the Catalyst Wand's own model) more than two: their emblems in one line, each its time under it
+		const float step = (a_x1 - a_x0) * 1.35f / static_cast<float>(a_lines.size()), hh = 2.8f * u, mid = (a_x0 + a_x1) * 0.5f;
+		dl->AddRectFilledMultiColor({ a_x0, a_top }, { mid, a_top + hh }, IM_COL32(12, 7, 4, 0), IM_COL32(12, 7, 4, 200), IM_COL32(12, 7, 4, 200), IM_COL32(12, 7, 4, 0));
+		dl->AddRectFilledMultiColor({ mid, a_top }, { a_x1, a_top + hh }, IM_COL32(12, 7, 4, 200), IM_COL32(12, 7, 4, 0), IM_COL32(12, 7, 4, 0), IM_COL32(12, 7, 4, 200));
+		for (std::size_t i = 0; i < a_lines.size(); ++i) {
+			const auto& l = a_lines[i];
+			if (l.kind < 0 || l.kind >= Gun::kDebuffKinds) continue;
+			const ImVec2 c{ mid + (static_cast<float>(i) - (static_cast<float>(a_lines.size()) - 1) * 0.5f) * step, a_top + 1.0f * u };
+			if (g_debuffIcons) {
+				const float u0 = static_cast<float>(l.kind % 4) * 0.25f, v0 = static_cast<float>(l.kind / 4) * 0.25f, q = 0.82f * u;
+				dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_debuffIcons)), { c.x - q, c.y - q }, { c.x + q, c.y + q }, { u0, v0 }, { u0 + 0.25f, v0 + 0.25f });
+			}
+			const float x = Gun::DebuffExtra(l.kind) + l.secs;
+			TTextC(dl, HF(), 0.62f * u, c.x, a_top + 1.95f * u, kTGold, l.secs <= 0 ? std::string("held") : fmt::format("{:g} s", std::round(x * 10) / 10));
+		}
+		return hh;
+	}
 	const float h = rh * static_cast<float>(a_lines.size()) + 0.4f * u;
 	dl->AddRectFilledMultiColor({ a_x0, a_top }, { a_x1, a_top + h }, IM_COL32(12, 7, 4, 0), IM_COL32(12, 7, 4, 200), IM_COL32(12, 7, 4, 200), IM_COL32(12, 7, 4, 0));
 	float y = a_top + 0.2f * u;

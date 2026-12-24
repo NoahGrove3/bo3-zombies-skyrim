@@ -1477,6 +1477,7 @@ namespace coa
 
 	namespace Hud
 	{
+		void DevInvX(float a_x);   // (Dec 23) the inventory model's sideways nudge, tried live
 		bool DataReady();   // Skyrim has read its data (our plugin's forms can be looked up)
 		// (Noah: Edge UI is the game's UI) our compass, vitals, equip cards, health and boss bars, quest list and markers,
 		// crosshair and party panel stand down: Skyrim's own HUD (Edge UI, TrueHUD) shows them

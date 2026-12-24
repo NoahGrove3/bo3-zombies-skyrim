@@ -12,7 +12,7 @@ picture, as near identical as it can be:
 
     python3 tools/spellrefmodels.py [name ...]   -> textures spellmenu/ref_<name>.dds, meshes spellmenu/<name>_1.nif
 """
-import math, pathlib, sys
+import subprocess, math, pathlib, sys
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter, map_coordinates
@@ -137,8 +137,28 @@ def animate(a, kind, t):
     return np.clip(out * gain[..., None], 0, 1)
 
 
+# (Dec 23, every spell's card looked at in his game: light added over the menu can't draw a dark thing - the summons and the shouts hardly showed by day) these are
+# laid over it as solid pictures instead, on their own outline
+SOLID = tuple(n for n in MOTION if n.startswith(('spellsword_touch', 'summoner_undead')))
+def matte(a):
+    """the thing itself out of the black it was painted on: its lit parts and all they enclose"""
+    import cv2
+    lum = cv2.GaussianBlur(a.max(-1).astype(np.float32), (0, 0), 1.2); m = (lum > .045).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m); m = np.isin(lab, [i for i in range(1, n) if st[i, 4] > 60]).astype(np.uint8)
+    f = np.pad(m, 1); ff = f.copy(); cv2.floodFill(ff, None, (0, 0), 2); hole = (ff[1:-1, 1:-1] == 0); n, lab, st, _ = cv2.connectedComponentsWithStats(hole.astype(np.uint8)); m |= np.isin(lab, [i for i in range(1, n) if st[i, 4] < CELL * CELL * .03]).astype(np.uint8)
+    return np.clip(cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.6) * np.clip(np.maximum(lum * 7, .25 + cv2.distanceTransform(m, cv2.DIST_L2, 5) / 26), 0, .96) + np.clip(lum * 1.4 - .1, 0, 1), 0, 1)
+
+
 def sheet(name):
     a = cut(name)
+    if name in SOLID:
+        from assets import write_dds_mips
+        S = np.zeros((GRID * CELL, GRID * CELL, 4), np.uint8); al = matte(a); b = 1 - (1 - a) ** 1.35
+        for i in range(GRID * GRID):
+            r, cc = divmod(i, GRID); S[r * CELL:(r + 1) * CELL, cc * CELL:(cc + 1) * CELL] = (np.dstack([animate(b, MOTION[name], i / (GRID * GRID)), al]) * 255).astype(np.uint8)
+        write_dds_mips(Image.fromarray(S), sm.TEX / f'ref_{name}.dds', 'DXT5')
+        return a
     S = np.zeros((GRID * CELL, GRID * CELL, 3), np.float32)
     for i in range(GRID * GRID):
         r, cc = divmod(i, GRID)
@@ -177,8 +197,9 @@ def build(name):
     # (Dec 18, his: "Stop making them spin ... there's no way to do it in Skyrim for spells ... keep them flat. Face up, because that's
     # the way they would be viewed") the touches' and summons' models a flat card facing the menu, no relief
     V, UV, F, A = relief(a, flat=name.startswith(('spellsword_touch', 'summoner_undead', 'alchemist_')))
-    J.mesh('Spell', f'tex={sm.tex("ref_" + name)} color=1,1,1,1 scale=1.0 blend=add flip={GRID}x{GRID} fps={FPS} phase=0', V, UV, F, A)
+    J.mesh('Spell', f'tex={sm.tex("ref_" + name)} color=1,1,1,1 scale=1.0 blend={"alpha" if name in SOLID else "add"} flip={GRID}x{GRID} fps={FPS} phase=0', V, UV, F, A)
     sm.build(f'{name}_1', J)
+    subprocess.run(['/home/claude/tools/invfit', '1.5', str(sm.MESH / f'{name}_1.nif')], check=True, stdout=subprocess.DEVNULL)   # (nearer: it stood small over its card)
     print(name)
 
 

@@ -4569,6 +4569,24 @@ namespace coa::Classes
 		if (a_movie) a_movie->Invoke(a_update, nullptr, &a_card->obj, 1);
 		if (static int said = 0; said++ < 20) logger::info("cards: {} read undefined - filled: {}", a_name, want);
 	}
+	// (Dec 23: the Carian Wand III's card still showed "undefined" with its words in both of the card's fields - Dear Diary's card writes the word itself) every text on
+	// the card itself that reads undefined given the item's words
+	void SweepUndefined(RE::GFxValue a_obj, const std::string& a_want, int a_depth, int& a_left)
+	{
+		if (a_depth > 4 || --a_left < 0) return;
+		std::vector<std::pair<std::string, RE::GFxValue>> kids;
+		a_obj.VisitMembers([&](const char* n, const RE::GFxValue& v) { if (n && n[0] != '_' && v.IsDisplayObject()) kids.emplace_back(n, v); });
+		for (auto& [n, k] : kids) {
+			RE::GFxValue t;
+			if (k.GetMember("text", &t) && t.IsString() && t.GetString()) {
+				const std::string_view x(t.GetString());
+				if (x.find("undefined") != std::string_view::npos) {
+					k.SetText(a_want.c_str());
+					if (static int said = 0; said++ < 8) logger::info("cards: the field {} read undefined - given its words", n);
+				}
+			} else SweepUndefined(k, a_want, a_depth + 1, a_left);
+		}
+	}
 	// the Magic menu's card too: a spell of ours that reads "undefined" gets its own words
 	void TickMagicCard()
 	{
@@ -4581,6 +4599,21 @@ namespace coa::Classes
 		RE::GFxValue name;
 		if (!card->obj.GetMember("name", &name) || !name.IsString() || !name.GetString()) return;
 		FixBlankCard(card, menu->uiMovie.get(), "_root.Menu_mc.UpdateItemCardInfo", name.GetString());
+		// (Dec 23) a spell of ours you tap costs its magicka once: the card said "per sec" (it is carried by a held cast)
+		static const std::unordered_set<std::string> kHeld{ "Chain Lightning", "Sunbeam" };
+		RE::GFxValue ct;
+		if (card->obj.GetMember("castTime", &ct) && ct.IsNumber() && ct.GetNumber() == 0.0 && !kHeld.contains(name.GetString())) {
+			static const std::unordered_set<std::string> kTapped = [] {
+				std::unordered_set<std::string> o;
+				if (auto* dh = RE::TESDataHandler::GetSingleton()) for (auto* sp : dh->GetFormArray<RE::SpellItem>())
+					if (sp && sp->GetFile(0) && sp->GetFile(0)->GetFilename() == gen::kPlugin && sp->GetName() && sp->GetName()[0]) o.insert(sp->GetName());
+				return o;
+			}();
+			if (kTapped.contains(name.GetString())) {
+				card->obj.SetMember("castTime", RE::GFxValue(0.5));
+				menu->uiMovie->Invoke("_root.Menu_mc.UpdateItemCardInfo", nullptr, &card->obj, 1);
+			}
+		}
 	}
 	void TickItemCard()
 	{
@@ -4671,6 +4704,11 @@ namespace coa::Classes
 		const auto now = std::chrono::steady_clock::now();
 		if (nm != lastNm) lastNm = nm, lastAt = now, beats = 0;
 		if (same && beats < 6 && now - lastAt > std::chrono::milliseconds(120 + 180 * beats)) same = false, ++beats;
+		for (const char* c : { "_root.Menu_mc.itemCard", "_root.Menu_mc.itemCardFadeHolder.ItemCard_mc", "_root.Menu_mc.ItemCardFadeHolder_mc.ItemCard_mc" }) {
+			RE::GFxValue cv;
+			int left = 80;
+			if (menu->uiMovie->GetVariable(&cv, c) && cv.IsDisplayObject()) { SweepUndefined(cv, want, 0, left); break; }
+		}
 		if (same && full) { HideCardCharge(menu->uiMovie.get()); return; }
 		RE::GFxValue text;
 		card->view->CreateString(&text, want.c_str());
@@ -6336,9 +6374,11 @@ namespace coa::Classes
 				a->weight = 1.0f;
 				if (lightKw && !a->HasKeyword(lightKw)) a->AddKeyword(lightKw);
 				if (heavyKw && a->HasKeyword(heavyKw)) a->RemoveKeyword(heavyKw);
-				if (k != c) continue;
-				const bool inSet = std::find(set.begin(), set.end(), a) != set.end();
-				const auto want = static_cast<std::uint32_t>(inSet && !set.empty() ? std::lround(100.0 * rating / static_cast<double>(set.size())) : 0);
+				// (Dec 23: only your own class's set showed any armour on its card - the other three read 0) each set by its own tier
+				const auto kset = k == c ? set : SetForms(k, std::max(0, Kit::ArmourTier(k)));
+				const int  krate = k == c ? rating : std::max(10, Kit::ArmourRating(k));
+				const bool inSet = std::find(kset.begin(), kset.end(), a) != kset.end();
+				const auto want = static_cast<std::uint32_t>(inSet && !kset.empty() ? std::lround(100.0 * krate / static_cast<double>(kset.size())) : 0);
 				if (a->armorRating != want) a->armorRating = want;
 			}
 		}
