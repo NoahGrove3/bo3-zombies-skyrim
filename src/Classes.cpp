@@ -4663,6 +4663,14 @@ namespace coa::Classes
 		// reading a charge that wasn't there) its charge kept, full
 		RE::GFxValue ch;
 		const bool full = !card->obj.HasMember("charge") || (card->obj.GetMember("charge", &ch) && ch.IsNumber() && ch.GetNumber() >= 100.0);
+		// (Dec 23, every card looked at in his game: Carian Wand III and Herbalist's Sickle III still showed "undefined" - their words were in the card's
+		// fields, but Dear Diary had written its text a moment later, from before them) written again a few times over the second after an item is chosen
+		static std::string lastNm;
+		static auto lastAt = std::chrono::steady_clock::now();
+		static int  beats = 0;
+		const auto now = std::chrono::steady_clock::now();
+		if (nm != lastNm) lastNm = nm, lastAt = now, beats = 0;
+		if (same && beats < 6 && now - lastAt > std::chrono::milliseconds(120 + 180 * beats)) same = false, ++beats;
 		if (same && full) { HideCardCharge(menu->uiMovie.get()); return; }
 		RE::GFxValue text;
 		card->view->CreateString(&text, want.c_str());

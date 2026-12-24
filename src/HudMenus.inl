@@ -192,6 +192,25 @@ int TierOfItem(RE::TESForm* a_f)
 	}
 	return -1;
 }
+// (Noah, Dec 23, 19:14: "make sure all the items weapons spells and armor in my mod have descriptions in their inventory card") what Skyrim's card has no
+// words for - our books, the Echo Shards, the dragon's harness - in a line or two of our own
+std::string CardWords(RE::FormID a_form, const std::string& a_name)
+{
+	auto* f = a_form ? RE::TESForm::LookupByID(a_form) : nullptr;
+	if (!f) return {};
+	const std::string_view n = a_name.empty() ? std::string_view(f->GetName()) : std::string_view(a_name);
+	auto has = [&](std::string_view k) { return n.find(k) != std::string_view::npos; };
+	if (has("Dragon Harness")) return "Calls your dragon to you in the air. Jump from a height, then press Activate: it catches you and carries you. A closer bond makes it faster and stronger.";
+	if (!f->Is(RE::FormType::Book)) return {};
+	auto* file = f->GetFile(0);
+	if (!file || !std::string_view(file->fileName).starts_with("CurseOfAlduin")) return {};
+	if (has("Echo Shard:")) return "A splinter of Alduin's Echo that holds a memory of the curse. Read it to see and hear what it remembers. Twelve are hidden across Skyrim.";
+	if (has("The Broken Words:")) return "The words carved on this city's Echo Altar, copied out. Read them for what the altar asks.";
+	if (n == "The Curse of Alduin") return "Your book of the curse: the nights, the altars, the dead and every weapon in it, written as you find them.";
+	if (has("Survivor's Guide")) return "How to live through the long night: read this first.";
+	if (has("'s Path")) return "Your class's own book: its weapon, its spells and what each tier of them does.";
+	return {};
+}
 // Dear Diary's own Inventory and Magic menus (his pick): their item card is theirs - the chosen item of ours with tiers gets three dots
 // under its name on it (filled up to its tier), and the turning model is centred and tiered as in ours
 void DiaryItemCard(RE::UI* a_ui, ImVec2 size)
@@ -211,7 +230,8 @@ void DiaryItemCard(RE::UI* a_ui, ImVec2 size)
 	if (sel < 0 || sel >= static_cast<int>(rows.size()) || !rows[sel].form) return;
 	const int tier = TierOfItem(RE::TESForm::LookupByID(rows[sel].form));
 	const auto dbl = DebuffsOfItem(RE::TESForm::LookupByID(rows[sel].form));   // (Dec 18: the debuffs it lays, under its name)
-	if (tier < 0 && dbl.empty()) return;
+	const std::string own = CardWords(rows[sel].form, rows[sel].text);
+	if (tier < 0 && dbl.empty() && own.empty()) return;
 	// where its name stands on the card: the card's name field's bounds, from the movie, put on the screen
 	float cx = size.x * 0.7335f, cy = size.y * 0.698f;
 	float cardTop = -1.0f;   // (Dec 20: the card's own top edge on the screen - the debuff rows stand above it)
@@ -255,6 +275,19 @@ void DiaryItemCard(RE::UI* a_ui, ImVec2 size)
 		const float rowsH = 1.75f * u * static_cast<float>(dbl.size()) + 0.4f * u;
 		const float top = cardTop > 0.0f ? cardTop - rowsH - 0.3f * u : cy - 3.2f * u - rowsH;
 		DrawDebuffRows(dl, dbl, cx - half, cx + half, top, u);
+	}
+	if (!own.empty()) {   // (where the card writes a weapon's words, in its own colour)
+		const float px = 0.78f * u, lead = px * 1.5f, tw = size.x * 0.19f;
+		float y = cy + size.y * 0.092f;
+		std::string row;
+		auto put = [&] { if (!row.empty()) TTextC(dl, HF(), px, cx, y, IM_COL32(222, 150, 92, 255), row, 0.02f), y += lead, row.clear(); };
+		for (std::size_t p0 = 0, p1; p0 < own.size(); p0 = p1 + 1) {
+			p1 = std::min(own.find(' ', p0), own.size());
+			const std::string wd = own.substr(p0, p1 - p0);
+			if (!row.empty() && Measure(HF(), px, row + " " + wd).x > tw) put();
+			if (!wd.empty()) row += (row.empty() ? "" : " ") + wd;
+		}
+		put();
 	}
 	if (tier < 0) return;
 	for (int i = 0; i < 3; ++i) {

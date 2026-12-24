@@ -201,6 +201,17 @@ namespace coa
 				logger::info("dev: turn {} px a frame ({} up) for {:.1f}s", dx, dy, secs);
 				return;
 			}
+			if (cmd == "iset") {   // iset <setting> [number]: one of Skyrim's own interface/ini numbers read or set, for this session only (Dec 23, the item models' place)
+				std::string nm; float v = 0;
+				in >> nm;
+				const bool set = static_cast<bool>(in >> v);
+				RE::Setting* st = nullptr;
+				if (auto* c = RE::INISettingCollection::GetSingleton()) st = c->GetSetting(nm.c_str());
+				if (!st) { logger::info("dev: iset {} - no such setting", nm); return; }
+				logger::info("dev: iset {} was {:.3f}", nm, st->data.f);
+				if (set) st->data.f = v;
+				return;
+			}
 			if (cmd == "zonewatch") { Watchdog::WatchZone(); return; }   // (Dec 23) who writes over Skyrim's own "no zone" record
 			if (cmd == "facestone" && player) {   // facestone <0-6>: stand 2.6 m from this city's altar stone (6 the heart) and look at it (Dec 20 tests)
 				int q = 6;

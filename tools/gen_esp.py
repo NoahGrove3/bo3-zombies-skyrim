@@ -382,6 +382,7 @@ for w in S['tablet']['rows']:
             b = bytes.fromhex(hx)
             if name == 'EDID': b = z('COA_Tablet_' + w['id'])
             elif name == 'FULL': b = z(w['label'])
+            elif name == 'MOD2': b = z(w['model'])   # (Dec 23: its card over the inventory showed Skyrim's own Blades shield)
             elif name in ('MO2T', 'BIDS', 'BAMT'): continue
             elif name == 'DESC': b = z(w['power'] + ' Wears with use; lost if you fall.')
             elif name == 'KSIZ': b = struct.pack('<I', 1)
