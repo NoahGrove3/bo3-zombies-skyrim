@@ -108,7 +108,7 @@ def bake(person='risen', look='none', bald=False, out_=None):
     VH, VB = views(R / f'{person}_head.jpg', HEAD, occ), views(R / f'{person}_sheet.jpg', BODY, occ); T = weave(); out = []
     E_ = dict(V=np.vstack([e[0] for e in eyes]), F=np.vstack([eyes[0][1], eyes[1][1] + len(eyes[0][0])])); E_['Q'] = np.zeros((len(E_['V']), V.shape[0] and len(m['names']))); E_['Q'][:, hd] = 1
     n0 = len(V); hm = dict(V=V, F=F[head & ~hidden], Q=m['Q']); hm = sub(dict(V=V, F=F, Q=m['Q']), head & ~hidden)
-    for name, o, VW, n, cloth in (('head', hm, VH, 4096, 0), ('limbs', sub(m, ~head & ~hidden), VB, 2048, 0), ('eyes', E_, VH, 1024, 0), ('tunic', t, VB, 4096, 1), ('trousers', sub(p, p['V'][p['F']].mean(1)[:, 2] < 69.), VB, 4096, .8)):
+    for name, o, VW, n, cloth in (('head', hm, VH, 4096, 0), ('limbs', sub(m, ~head & ~hidden), VB, 2048, 0), ('eyes', E_, VH, 1024, 0), ('tunic', t, VB, 4096, 1), ('trousers', sub(p, p['V'][p['F']].mean(1)[:, 2] < 69.), VB, 2048 if person == 'woman' else 4096, .8)):
         a = unwrap(o, n); P, N, ok = sheet(a['V'], a['N'], a['UV'], a['F'], n); col, seen = paint(P, N, ok, VW)
         if name == 'limbs':      # the wrists and ankles are near enough the head's paint in light already
             pass
@@ -139,6 +139,7 @@ def bake(person='risen', look='none', bald=False, out_=None):
         al = np.where(k_ < .5, 0, np.where(al > 0, 255 - (g_ * 110).astype(np.uint8), 0)).astype(np.uint8); al = spread(al, ok)
         import gc, ctypes; gc.collect(); ctypes.CDLL('libc.so.6').malloc_trim(0)
         out.append(dict(name=name, V=a['V'], F=a['F'], UV=a['UV'], Q=a['Q'], tex=enc(np.dstack([full, al])), nrm=enc(nrm, '.jpg'), glow=None if glow is None else enc((np.clip(spread(glow, ok), 0, 1) * 255).astype(np.uint8), '.jpg'))); print(name, 'done', flush=True)
+        P = N = ok = col = seen = full = nrm = al = conf = good = need = g_ = k_ = add = idx = thr = glow = c_ = h_ = d = sm = q3 = d3 = i3 = w3 = fl = j_ = gg = kk = None; gc.collect(); ctypes.CDLL('libc.so.6').malloc_trim(0)
     if not bald: out.append(__import__('enemywoman').locks(skull, m) if person == 'woman' else hair(skull, hd, len(m['names'])))
     mv = mouth(m); q = np.zeros((len(mv[0]), len(m['names']))); low = mv[0][:, 2] < 0; q[:, hd] = 1; out.append(dict(name='mouth', V=mv[0], F=mv[1], UV=mv[2], Q=q, tex=None, nrm=None)); 
     for a in out:
