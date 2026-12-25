@@ -121,9 +121,9 @@ class Hero:
             else: q['buf'].write(a.tobytes())
             o.append((q['va'], q['tex'], tint, np.eye(4), q['rough'], *([q['nrm']] if q['nrm'] else [])))
         if s.first:          # (from inside the bracer, round the elbow and off below the view)
-            T = s.tube; n, m_ = T['n'], T['m']; b = s.A.rig.b; u = np.linspace(0, 1, n); th = np.linspace(0, 2 * np.pi, m_ + 1)
+            import castmove as CM; V_ = CM.looked(s.act.name, f / FPS - s.lead) if s.keyed else np.eye(3); T = s.tube; n, m_ = T['n'], T['m']; b = s.A.rig.b; u = np.linspace(0, 1, n); th = np.linspace(0, 2 * np.pi, m_ + 1)
             for S, sg in (('L', -1), ('R', 1)):
-                E_, H_ = s.W[f, b[S + 'fa'], :3, 3], s.W[f, b[S + 'hd'], :3, 3]; A_ = E_ + (H_ - E_) * .62; Z_ = s.eyes[f] + [sg * 21, -34, -44]; B_ = Z_ + (E_ - Z_) * .30 + [0, 0, -4]; P0, P1, P2, P3 = A_, E_ + (E_ - A_) * 1.5, B_, Z_; C_ = ((1 - u) ** 3)[:, None] * P0 + (3 * u * (1 - u) ** 2)[:, None] * P1 + (3 * u * u * (1 - u))[:, None] * P2 + (u ** 3)[:, None] * P3; D_ = E.nz(np.gradient(C_, axis=0)); e1 = E.nz(np.cross(D_, [1., 0, .2])); e2 = np.cross(D_, e1); rr = np.interp(u, [0, .15, .27, .5, 1], [1.2, 2.0, 4.5, 5.5, 6.2] if s.keyed else [2.9, 3.55, 4.1, 4.7, 6.2]) + .16 * np.sin(u * 60) * np.exp(-((u - .42) / .16) ** 2)
+                E_, H_ = s.W[f, b[S + 'fa'], :3, 3], s.W[f, b[S + 'hd'], :3, 3]; A_ = E_ + (H_ - E_) * .62; Z_ = s.eyes[f] + V_ @ [sg * 21, -34, -44]; B_ = Z_ + (E_ - Z_) * .30 + [0, 0, -4]; P0, P1, P2, P3 = A_, E_ + (E_ - A_) * 1.5, B_, Z_; C_ = ((1 - u) ** 3)[:, None] * P0 + (3 * u * (1 - u) ** 2)[:, None] * P1 + (3 * u * u * (1 - u))[:, None] * P2 + (u ** 3)[:, None] * P3; D_ = E.nz(np.gradient(C_, axis=0)); e1 = E.nz(np.cross(D_, [1., 0, .2])); e2 = np.cross(D_, e1); rr = np.interp(u, [0, .15, .27, .5, 1], [1.2, 2.0, 4.5, 5.5, 6.2] if s.keyed else [2.9, 3.55, 4.1, 4.7, 6.2]) + .16 * np.sin(u * 60) * np.exp(-((u - .42) / .16) ** 2)
                 N_ = e1[:, None] * np.cos(th)[None, :, None] + e2[:, None] * np.sin(th)[None, :, None]; X = C_[:, None] + N_ * rr[:, None, None]; uv = np.stack(np.broadcast_arrays(th[None] / np.pi, u[:, None] * 4), -1); a = np.concatenate([X, uv, np.ones((*X.shape[:2], 4)), N_], -1).reshape(-1, 12).astype('f4')
                 if S not in T['buf']: bf = C.buffer(a.tobytes()); T['buf'][S] = (bf, C.vertex_array(s.GL.LIT, [(bf, '3f 2f 4f 3f', 'p', 'uv', 'c', 'n')], C.buffer(T['F'].astype('i4').tobytes())))
                 else: T['buf'][S][0].write(a.tobytes())
@@ -174,7 +174,7 @@ class Stage:
     def cam(s, t, aim, fov_lock=None):
         """the eyes: they ride with the head, but look where he aims"""
         H = s.H
-        if H.keyed: q = H.kick[s.fr(t)]; e = H.act.c + q * [.8, .8, .6]; s.R.sc.look(e, aim + np.array([q[0] * -9, 0, q[2] * 16 + q[1] * 3])); return
+        if H.keyed: import castmove as CM; q = H.kick[s.fr(t)]; c = H.act.c; V = CM.looked(H.act.name, s.fr(t) / FPS - H.lead); s.R.sc.look(c + V @ (q * [.8, .8, .6]), c + V @ (aim + np.array([q[0] * -9, 0, q[2] * 16 + q[1] * 3]) - c)); return
         k = [s.fr(t + d) for d in (-.10, -.05, 0, .05, .10)]; e = np.mean([H.eyes[i] for i in k], 0); e0 = H.eyes[s.fr(.4)]; e = e0 + (e - e0) * [.4, .9, .6]; s.R.sc.look(e + [0, 1.5, 0], aim)
 def go(name, set_, move, first, title, cap, build, speed=1., t0=.42, t1=None, eye=None, at=None, fov=46):
     S = Stage(name, set_, move, first); G, R, H = S.G, S.R, S.H; sc = G.Scene(eye or (0, 0, 120), at or (0, 200, 90), 62 if first else fov); R.start(sc, t0, 5); step, draw = build(S)
@@ -279,24 +279,29 @@ def coat(S):
         if u > 0: q = M[:3, :3] @ blade[int(899 * u)] + M[:3, 3]; li.append((q, col * (1.3 * np.exp(-max(0, t - T - .45) * 3) + .25))); mid = M[:3, :3] @ blade[int(450 * u)] + M[:3, 3]; li.append((mid, col * .35 * u))
     return step, draw
 def wand(S):
-    G, R, H = S.G, S.R, S.H; w, V = weapon(G, 'catalystwand'); liq = [tinted(G.Model('hand_sun'), c) for c in (SIX[2], SIX[4], SIX[5])]; br = G.Model('cast_braid'); Z = [G.zombie(35, 1)]; st = np.array([0, 330., 0]); T0, T1 = S.B - .05, S.B + 1.35; tip = V[V[:, 1].argmax()] * [0, 1, 0]
+    """the braided beam out of the wand's own tip, along it, wherever the hand points it - at what it meets, or on into the dark"""
+    import castmove as CM; G, R, H = S.G, S.R, S.H; w, V = weapon(G, 'catalystwand'); liq = [tinted(G.Model('hand_sun'), c) for c in (SIX[2], SIX[4], SIX[5])]; br = G.Model('cast_braid'); m_ = CM.MOVES['wand']; T0, T1 = S.B - .05, H.lead + m_['end'] - .06; tip = V[V[:, 1].argmax()] * [0, 1, 0]
+    c0 = H.act.c if S.first else np.array([0, -5.2, 106.5]); at0 = np.array([0, 330., 0]); Z = [G.zombie(a, i + 1) for i, a in enumerate((35, 20, 50))]; st = [(c0 + CM.looked('wand', x) @ (at0 - c0)) * [1, 1, 0] for x in (0, 1.8, 3.0)]
     from voidlook import sysd; r = np.random.default_rng(5); ps = [sysd(f'PSYS_m{k}', 'mote', np.c_[r.normal(0, 1.6, 80), r.uniform(0, 400, 80), r.normal(0, 1.6, 80)], 14, (.6, .2), (.06, .02), (10, 5), 0, tuple(np.array(c) / max(c)), 1.0, 1.8, fade=(.2, .5), scale=(1, .4)) for k, c in enumerate(SIX)]
-    def pose(t):
-        f = S.fr(t); M = wmat(H, f).copy(); aim = st + [0, -14, 80] - M[:3, 3]; aim = aim / np.linalg.norm(aim); aim = E.nz(aim + ([-.10, 0, .30] if S.first else [0, 0, .06])) if H.keyed else aim; k = sm((t - T0 + .30) / .30) * (1 - sm((t - T1 - .1) / .35)); y = M[:3, 1] / np.linalg.norm(M[:3, 1]); M[:3, :3] = E.qslerp(np.eye(3), E.arc(y, aim), k) @ M[:3, :3]; return M
     def beam(t):
         a, b = np.clip((t - T0) / .16, 0, 1), np.clip((t - T1) / .16, 0, 1)
         if a <= 0 or b >= 1: return None
-        M = pose(t); p = M[:3, :3] @ tip + M[:3, 3]; q = st + [0, -14, 80]; d = q - p; L = np.linalg.norm(d); return p, d / L, L, a, b
+        M = wmat(H, S.fr(t)); p = M[:3, :3] @ tip + M[:3, 3]; d = E.nz(M[:3, 1]); L, who = 1100., None
+        if S.first: q = c0 + CM.looked('wand', S.fr(t) / FPS - H.lead) @ (np.array(m_['point'][2]) - c0); d = E.nz(q - p)
+        for i, q in enumerate(st):
+            v = q - p; u = (v[:2] @ d[:2]) / (d[:2] @ d[:2]); g = p + d * u
+            if u > 0 and np.linalg.norm(g[:2] - q[:2]) < 17 and g[2] < 122 and u - 13 < L: L, who = u - 13, i
+        return p, d, L, a, b, who
     def step(t, dt):
         z = beam(t)
-        if z: p, d, L, a, b = z; R.P.emit(ps, G.trs(p, G.facing(d)) @ np.diag([1, L * a / 400, 1, 1.]), 0, dt)
+        if z: p, d, L, a, b, _ = z; R.P.emit(ps, G.trs(p, G.facing(d)) @ np.diag([1, L * a / 400, 1, 1.]), 0, dt)
         if R.at('b', T0): R.reel.snd('beam_start_1', .8); R.reel.snd('beam_loop_1', .6, .12, T1 - T0 - .05); R.ev.append((t, .006, 9))
         if R.at('e', T1): R.reel.snd('beam_end_1', .7)
     def draw(t, f, so, fx_, li, sh):
-        M = pose(t); so += held(w, M); z = beam(t); bc = M[:3, :3] @ np.array([0, 14.9, 0]) + M[:3, 3]; hot = 1.1 if z else .55; [fx_.append((m, G.trs(bc, M[:3, :3] @ G.rotz(t * (1.1 + 1.6 * bool(z)) * (1, -1.3, .7)[i] + i * 2.1), (.66, .58, .50)[i]), t * (2.2 if z else 1) + i, hot * .8, {'Orb': np.eye(4)})) for i, m in enumerate(liq)]; li.append((bc, np.array([1., .5, .45]) * hot * .8))
+        M = wmat(H, f); so += held(w, M); z = beam(t); bc = M[:3, :3] @ np.array([0, 14.9, 0]) + M[:3, 3]; hot = 1.1 if z else .55; [fx_.append((m, G.trs(bc, M[:3, :3] @ G.rotz(t * (1.1 + 1.6 * bool(z)) * (1, -1.3, .7)[i] + i * 2.1), (.66, .58, .50)[i]), t * (2.2 if z else 1) + i, hot * .8, {'Orb': np.eye(4)})) for i, m in enumerate(liq)]; li.append((bc, np.array([1., .5, .45]) * hot * .8)); who = z[5] if z and z[3] >= 1 else None
         if z:
-            p, d, L, a, b = z; s0 = L * b; fx_.append((br, G.trs(p + d * s0, G.facing(d)) @ np.diag([1, max(.01, (L * a - s0) / 400), 1, 1.]), t, 1., None)); c = np.array([1., .74, .62]) * (.9 + .1 * np.sin(t * 31)); li.append((p, c * .9)); li.append((p + d * L * .5, np.array([.9, .75, .6]) * .6)); (li.append((p + d * (L - 12), c * 1.6)) if a >= 1 else None)
-        hp, n = H.palm(f, 'L'); y, ln = R.wander(0, t); R.zed(so, sh, Z[0], st + [y + (1.2 * np.sin(t * 47) if z and z[3] >= 1 else 0), 0, 0], np.pi, None, None, 0, 0, ln - (.10 if z and z[3] >= 1 else 0), t)
+            p, d, L, a, b, _ = z; s0 = L * b; fx_.append((br, G.trs(p + d * s0, G.facing(d)) @ np.diag([1, max(.01, (L * a - s0) / 400), 1, 1.]), t, 1., None)); c = np.array([1., .74, .62]) * (.9 + .1 * np.sin(t * 31)); li.append((p, c * .9)); li.append((p + d * min(L, 330) * .5, np.array([.9, .75, .6]) * .6)); (li.append((p + d * (L - 12), c * 1.6)) if who is not None else None)
+        for i, (zb, q) in enumerate(zip(Z, st)): y, ln = R.wander(i, t); h = who == i; v = q - c0; R.zed(so, sh, zb, q + [y + (1.2 * np.sin(t * 47) if h else 0), 0, 0], np.pi + np.arctan2(-v[0], v[1]), None, None, 0, 0, ln - (.10 if h else 0), t)
     return step, draw
 SHOTS = dict(
     cast_palm3=lambda: go('cast_palm3', 'mage', 'palm', False, 'Battle-mage: one hand', 'Fireball - a step and a straight palm', fireball, eye=(-178, 78, 112), at=(0, 74, 84), fov=54),

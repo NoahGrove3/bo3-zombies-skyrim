@@ -1,5 +1,5 @@
 """what each of the Battle-mage's casts throws, in tools/castmove.py's hands (the approved spells' own models and sounds, tools/magespells.py and glpreview.py): lance, dart, chain, sun, rift.
-PYTHONPATH=tools:tools/hkx FULL=1 python3 tools/castscenes.py <move> <1|3>   -> build/blendlook/cm_<move><view>_reel.mp4      (STILL=t1,t2,.. frames only)"""
+PYTHONPATH=tools:tools/hkx FULL=1 python3 tools/castscenes.py <move> <1|3|2 close to>   -> build/blendlook/cm_<move><view>_reel.mp4      (STILL=t1,t2,.. frames only)"""
 import sys, os, numpy as np, casting as K, castmove as CM, enemymocap as E
 from casting import FIRE, FROST, VL
 SHOCK, SUNL, ARC = np.array([.36, .56, 1.]), np.array([1., .66, .26]), np.array([.26, .42, 1.])
@@ -155,10 +155,11 @@ SH = dict(   # title, set, what it throws, first person looks at, the side view
     dart=('Arcane Missiles', 'three flicks of the fingers, a missile off each', 'mage', dart, (0, 500, 92), dict(eye=(-175, 118, 116), at=(0, 74, 84), fov=56)), chain=('Chain Lightning', 'a clawed hand, held against the pull of it', 'mage', chain, (0, 470, 92), dict(eye=(-172, 92, 114), at=(0, 96, 82), fov=56)),
     sun=('Sunbeam', 'lifted to the light, turned over, leant on', 'mage', sun, (0, 470, 94), dict(eye=(-172, 92, 114), at=(0, 96, 88), fov=56)), rift=('Void Rift', 'the air taken hold of, wrung, and torn back', 'mage', rift, (0, 470, 96), dict(eye=(-172, 92, 114), at=(0, 104, 82), fov=58)),
     over=('Overcharge', "both hands' magic crushed together, wound back, driven out", 'mage', 'overcharge', (0, 680, 92), dict(eye=(-168, 92, 114), at=(0, 80, 84), fov=56)), raise_=('Summon', 'a grip taken in the earth, the dead hauled up out of it', 'necro', 'grave', (0, 260, 84), dict(eye=(-205, 88, 104), at=(0, 104, 74), fov=60)),
-    smear=('A poison on the blade', 'two fingers drawn along it, and flicked off', 'alch', smear, (0, 500, 92), dict(eye=(-96, 132, 116), at=(2, 14, 92), fov=48)), wand=('The wand', 'the point snapped on to them, and held', 'alch', 'wand', (0, 400, 90), dict(eye=(-160, 96, 112), at=(0, 80, 86), fov=56)))
+    smear=('A poison on the blade', 'two fingers drawn along it, and flicked off', 'alch', smear, (0, 500, 92), dict(eye=(-96, 132, 116), at=(2, 14, 92), fov=48)), wand=('The wand', 'the point snapped on to them, and held', 'alch', 'wand', (0, 400, 90), dict(eye=(-186, -22, 120), at=(4, 120, 82), fov=60)))
 WHO = dict(mage='Battle-mage', necro='Necromancer', alch='Alchemist')
-def go(name, first):
-    t, cap, set_, b, at, side = SH[name]; b = getattr(K, b) if isinstance(b, str) else b
+NEAR = dict(wand=dict(eye=(-62, 88, 104), at=(2, 66, 82), fov=38))      # (the grip, close to)
+def go(name, first, near=False):
+    t, cap, set_, b, at, side = SH[name]; side, cap = (NEAR[name], 'the grip, close to') if near else (side, cap); b = getattr(K, b) if isinstance(b, str) else b
     def build(S):
         S.move = name; step, draw = b(S)
         if not first: return step, draw
@@ -170,6 +171,6 @@ def go(name, first):
         def dr(t, f, so, fx, li, sh):
             q = []; draw(t, f, so, fx, q, sh); li += [(p, np.asarray(c) * (.42 if np.linalg.norm(p - e0) < 75 else 1.)) for p, c in q]
         return step, dr
-    m = CM.MOVES[name]; kw = {} if first else side; K.go(f'cm_{name}{1 if first else 3}', set_, name, first, f'{WHO[set_]}: {t}', cap if not first else 'through your own eyes', build, t0=.30, t1=.55 + m['len'] + (.42 if name in ('rift',) else .22), at=at if first else kw.pop('at'), **kw)
+    m = CM.MOVES[name]; kw = {} if first else side; K.go(f'cm_{name}{1 if first else 2 if near else 3}', set_, name, first, f'{WHO[set_]}: {t}', cap if not first else 'through your own eyes', build, t0=.30, t1=.55 + m['len'] + (.42 if name in ('rift',) else .22), at=at if first else kw.pop('at'), **kw)
 if __name__ == '__main__':
-    for v in sys.argv[2]: go(sys.argv[1], v == '1')
+    for v in sys.argv[2]: go(sys.argv[1], v == '1', v == '2')
