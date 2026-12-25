@@ -119,7 +119,15 @@ namespace coa::Sever
 				if (sum < 0.5f || sum > 1.5f) return false;
 				m.at[v] = o * (1 / sum), mid = mid + m.at[v] * (1.0f / m.n);
 			}
-			return std::isfinite(mid.x + mid.y + mid.z) && mid.GetDistance(a_near) < 600.0f;   // (read wrongly, it would lie anywhere)
+			if (!std::isfinite(mid.x + mid.y + mid.z) || mid.GetDistance(a_near) > 600.0f) return false;
+			// (read wrongly, it would lie anywhere: nearly all of it must lie where Skyrim itself says the mesh is)
+			const auto& wb = a_g->worldBound;
+			if (wb.radius > 1.0f) {
+				std::uint32_t out = 0;
+				for (const auto& q : m.at) out += q.GetDistance(wb.center) > wb.radius * 1.35f + 25.0f;
+				if (out * 12 > m.n) { if (static int told = 0; told++ < 8) logger::info("sever: {} reads wrong ({} of {} vertices out of its bounds)", a_g->name.c_str(), out, m.n); return false; }
+			}
+			return true;
 		}
 		Aff Blend(const Mesh& m, std::uint32_t v)
 		{

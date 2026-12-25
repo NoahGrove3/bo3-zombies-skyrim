@@ -1933,3 +1933,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   (tools/casting.py, heromocap.py), our own cloth on the four sets (src/ClothSim.h; in the plugin as src/ClothWear.cpp + ClothSets.h from tools/clothsets.py, asleep while FSMP is installed, not seen in game), and the eleven old Tablet and Dragon
   Priest heavies with the Bone Burst remade (tools/heavies.py, heaviesreel.py: same idea, damage and reach). The art nothing uses any more taken out (tools/unused.py, notes/unused_assets.txt): 1.8 GB from the mod's files, 1.46 GB of it moved
   on his PC to Data\_to_delete\unused_dec25.
+  (Dec 25, 09:48) "I love the killing effect and dismembering effects I do think we should keep the current mod for our enemies just so we don't have to do as much work because new enemies with animations would take a long time. So use the
+  enemies from the couple mods we have them setup with and add the dismembering and death effects to all the enemies in my mod. For the casting animations these need a lot of work so they're smooth and the hands movement make sense with
+  the cast." and "Make the spell casting like a AAA game highly polished and satisfying" - our own enemies **stopped** (the Risen, the Ironbound, the Bloated One, the woman and the rest of the roster; their files kept, nothing of them in the
+  game), so the creature mods stay required; the cutting and the crush / frost / lightning / acid deaths go on every enemy we raise (src/Sever.cpp: any skinned mesh shared out at the blow, 50%, 80% with heavy weapons; Gameplay setting
+  "Dismemberment"); the casts remade from nothing (tools/castmove.py: each spell its own gesture, keyed by hand and sprung; tools/castscenes.py) - previews **waiting on his Keep**.
