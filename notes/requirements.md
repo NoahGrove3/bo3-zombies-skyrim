@@ -44,3 +44,12 @@ override (his game has loose texture packs and USSEP over 83 of those paths, but
 - Experience: **required** (his pick, Dec 19).
 - Skyrim Immersive Creatures and Diverse Dragons: **required** for the full night roster (his pick, Dec 19).
 - Mihail's zombie pack and High Fantasy pack: where players get them (Nexus or Mihail's Patreon) - needed for the links.
+
+## Audit, Dec 24 evening (plugin header, code and his Data folder)
+- Masters: the three DLCs, Update, mihailzombies.esp.
+- Goetia's Magic Spell Casting and Dynamic Random Spell Idle hold **third-person** files only. The **first-person** casts he sees come from a set not on this list: `_1stperson\...\OpenAnimationReplacer\Sigma - Magic`
+  (author Sigerious; one set per spell school) - players without it see Skyrim's own. The same author's sets (Sigma, SigmaBoy, SigmaBoy_Axe, SigmaDaggers, GA, GreatSword, Greathammer, Mace) and BFCO change his weapon swings
+  too. No Nexus page confirmed. Our beam and hand timings run off Skyrim's own cast events, which every set carries.
+- Optional and missing above: FSMP (cape and robe physics), Rogues 'n Raiders (extra enemies).
+- Leftovers to clean out: references to Apocalypse, Mysticism, Spellsword.esp, Fulcimentum, Thunderchild, Elemental Mastery, mihailoldgod.esp; old bow, robe and staff records.
+- Rights to settle before Nexus: other people's models only on his PC (the custom enemies and bosses, the old elemental bows, Elemental Mastery effects, the Black Mage robe copies, Epidemic Sound files).
