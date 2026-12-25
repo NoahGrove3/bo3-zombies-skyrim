@@ -243,3 +243,32 @@ def toll():
         if q > 0: fx.append((ck, sq(G.trs(C0), out(q / .15), out(q / .15), 1), t, 1., None))
         Z.draw(t, so, sh, th, held={i: (th[i] + .25, END + .4) for i in range(5)}, frm=C0[:2] - [0, 1])
     views(R, 3.6, step, draw, 'Gravebell Mace - every 5th hit', eye=((0, -110, 150), (0, 330, 104), 52), side=((-520, 10, 210), (0, 310, 100), 50))
+class Blast:
+    """the yell's front of air (tools/shoutcastview.py Yell, approved Dec 24 and picked for Voice of the Mountain Dec 25, 13:34: "The yell blast is good"), as wide and as long as what it hurts"""
+    def __init__(s, reach, half, life, mouth):
+        from shoutcastview import Yell
+        class Y(Yell):
+            LIFE = life
+            def R(q, a): return 10 + (reach - 10) * (1 - (1 - min(1, a / life)) ** 1.55)
+        y = s.y = Y('cast'); r = np.random.default_rng(3); n = 70000; ch = np.cos(np.radians(half)); c = 1 - (1 - ch) * r.random(n) ** .9; ph = r.random(n) * TAU; q = np.sqrt(1 - c * c); y.d = np.c_[c, q * np.cos(ph), q * np.sin(ph)]; y.deep = np.where(r.random(n) < .55, r.normal(0, .010, n), -r.exponential(.20, n)); y.edge = np.clip((c - ch) / (1 - np.cos(np.radians(half * .65))), 0, 1); s.reach, s.life, s.half, s.m = reach, life, half, np.array(mouth, float)
+    def when(s, d): return s.life * (1 - max(0, 1 - (d - 10) / (s.reach - 10)) ** (1 / 1.55))      # (when it has come that far)
+def fus():
+    B = {}
+    def one(name, title, reach, half, life, at, eye, side, far, up, snd, big):
+        import json; R, G = begin(name); Z = Dead(R, at); m = np.array([0, 40., 92]); b = Blast(reach, half, life, m); th = {i: T0 + b.when(np.linalg.norm(p[:2] - m[:2])) for i, p in enumerate(Z.at)}; ds = json.loads((G.W / 'yell_dust_psys.json').read_text()); fr = np.arange(75, reach * .98, 78.); r = np.random.default_rng(4); cam = {}
+        # (fine dust jumping off the ground just as the front runs over it, scattered, thinner the farther it has come)
+        spots = [(T0 + b.when(np.hypot(g, 92)), np.array([np.sin(a), np.cos(a), 0]) * g + m * [1, 1, 0], a, .55 + g / 900, 1 - .45 * g / reach) for g, a in ((np.sqrt(r.uniform(.012, .95)) * reach, np.radians(half) * r.uniform(-.92, .92)) for _ in range(60 if big else 20))]
+        def step(t, dt):
+            if R.at('w', T0 - .03): R.reel.snd(snd, 1.)
+            if R.at('h', T0): R.ev.append((t, .030 if big else .016, 5)); cam['a'] = 0
+            for i, (w, p, a, k, l) in enumerate(spots):
+                if R.at(('d', i), w): R.P.emit([dict(q, once=None, rate=q['rate'] * .8 * q['once'] / .02, tint=[.20, .18, .155], alpha=.22 * l, P=[[float(x), float(y), 2.] for x, y in r.normal(0, 1, (50, 2)) * [75, 48]]) for q in ds], G.trs(p, G.rotz(-a), k), 0, .02)
+        def draw(t, so, fx, li, sh): Z.draw(t, so, sh, th, thrown=th, far=far, up=up)
+        shot = R.shot
+        def bent(draw_, tk):
+            I = shot(draw_, tk); a = R.t - T0
+            if a < 0: return I
+            b.y.w = [m, np.array([0, 1., .03]) / np.linalg.norm([0, 1, .03]), a, R.cam == 0]; return b.y.bend(np.ascontiguousarray(I), R.sc.VP, None)
+        R.shot = bent; views(R, 2.6 if big else 2.1, step, draw, title, eye=eye, side=side)
+    one('fus', 'Voice of the Mountain - heavy, FUS (5 m)', 500., 53., .50, [(-20, 230, 0), (120, 330, 0), (-170, 340, 0), (40, 450, 0)], ((0, -60, 140), (0, 420, 70), 58), ((-620, 40, 210), (0, 260, 60), 50), 210, 260, 'voiceofmountain_fus_1', False)
+    one('fusrodah', 'Voice of the Mountain - charged, FUS RO DAH (12 m)', 1200., 60., .62, [(-20, 260, 0), (140, 420, 0), (-210, 480, 0), (40, 640, 0), (-330, 760, 0), (260, 830, 0), (-60, 980, 0), (120, 1130, 0)], ((0, -60, 140), (0, 420, 70), 58), ((-1180, -160, 420), (0, 560, 40), 52), 620, 430, 'voiceofmountain_fusrodah_1', True)

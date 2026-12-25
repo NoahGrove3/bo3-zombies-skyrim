@@ -14,7 +14,11 @@ Written Dec 25, 2026, brought up to date about 1:45 PM Eastern. **All work conti
 - **Release target:** about January 6, 2027.
 
 ## 2. Noah's latest answers (Dec 25, 1:34 PM): build these first
-Nothing waits on him right now. His next look is the wand clip (A).
+**Where these stand (Dec 25, 3:10 PM):**
+- **A:** redone and sent to him (`build/clips/wand_dec25.mp4`). **Waits for his Keep.** Its movement is already baked as `kWand` in `src/CastAnims.h`; nothing in the game plays it yet, and the swivel in `src/WonderProps.inl` is still there until he says Keep.
+- **B:** written (`tools/castbake.py` makes `src/CastAnims.h`; `src/CastPlay.inl` plays it; each spell leaves the hand on its clip's beat). Building, not installed, not seen in the game. The old casting mods are still in his game: tell him before taking them out.
+- **C:** done in the code, and FSMP is moved to `Data\_to_delete\fsmp_dec25`. Only our own meshes used it. Building, not seen in the game.
+- **D:** the two sizes are being previewed (`python3 tools/heavies.py reel fus`). **Goes in only after his Keep.**
 
 | # | What | His words | Do |
 |---|---|---|---|
@@ -56,8 +60,8 @@ Its heavy (`src/Tablet.cpp`, `fushammer`) uses the old `shoutarea` blast. The ap
 | Every ability's hurt area matched to what is drawn (`notes/areas_dec24.md`) | done, installed |
 | Ten Tablet and Dragon Priest heavies and the Bone Burst remade (`src/HeavyFx.inl`) | approved, installed |
 | **Killing blows cut enemies apart**, or crush, shatter, burst or melt them, by weapon. 50% chance, 80% with heavy weapons. Every night enemy. Setting: Gameplay, "Dismemberment" (`src/Sever.cpp`) | look approved, installed |
-| Our own cloth for capes and robes (`src/ClothWear.cpp`) | **approved Dec 25**; in the plugin, still asleep while FSMP is installed (2C) |
-| Our own casting animations, first and third person (`tools/castmove.py`) | nine **approved Dec 25**, the wand to redo; previews only, none in the game yet (2A, 2B) |
+| Our own cloth for capes and robes (`src/ClothWear.cpp`) | **approved Dec 25**; the only one now, FSMP is out of the game (2C) |
+| Our own casting animations, first and third person (`tools/castmove.py`) | nine **approved Dec 25** and written into the plugin, not seen in the game; the wand redone, waits for his Keep (2A, 2B) |
 | **Our own enemies: STOPPED** (Dec 25, 9:48 AM: "keep the current mod for our enemies"). The Risen, Ironbound, Bloated One, the woman and `notes/enemy_roster.md` are kept but not in the game. Don't continue them unless he asks | stopped |
 
 Windcutter's heavy now hits only the width of its wind blades (it was a very wide cone), and the Keyhammer chains the six nearest. He has been told both.
