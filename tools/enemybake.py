@@ -35,8 +35,9 @@ def paint(P, N, ok, VW, pw=5.):
     """each texel from the views that see it, the squarest first"""
     p, n = P[ok], N[ok]; tot = np.zeros((len(p), 3)); W_ = np.zeros(len(p)); h = np.c_[p + n * .12, np.ones(len(p))]
     for im, d, VP, yaw in VW:
+        d_ = cv2.erode(d, np.ones((25, 25))) if abs(yaw) == 90 and pw == 5. else d
         y = np.radians(yaw); f = np.clip(n @ [np.sin(y), np.cos(y), 0], 0, 1); q = h @ VP.T; m = d.shape[0]; u, v = (q[:, 0] * .5 + .5), (q[:, 1] * .5 + .5); z = q[:, 2] * .5 + .5; inn = (u > 0) & (u < 1) & (v > 0) & (v < 1)
-        see = inn * (d[np.clip((v * m).astype(int), 0, m - 1), np.clip((u * m).astype(int), 0, m - 1)] > z - .0009); w = f ** pw * (see + 1e-5 * inn) + 1e-9 * inn * (f + .01)
+        see = inn * (d[np.clip((v * m).astype(int), 0, m - 1), np.clip((u * m).astype(int), 0, m - 1)] > z - .0009); see &= (d_[np.clip((v * m).astype(int), 0, m - 1), np.clip((u * m).astype(int), 0, m - 1)] > z - .0022) | (np.abs(n[:, 0]) < .3); w = f ** pw * (see + 1e-5 * inn) + 1e-9 * inn * (f + .01)
         H, Wd = im.shape[:2]; c = cv2.remap(im, (u * Wd - .5).astype('f4').reshape(-1, 1)[:, :1].reshape(1, -1) if 0 else rs(u * Wd - .5), rs((1 - v) * H - .5), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).reshape(-1, 3)[:len(u)]
         tot += w[:, None] * c; W_ += w
     o = np.zeros((*ok.shape, 3), 'f4'); o[ok] = tot / np.maximum(W_, 1e-12)[:, None]; s = np.zeros(ok.shape, 'f4'); s[ok] = W_; return o, s
@@ -112,7 +113,7 @@ if __name__ == '__main__':
         good = ok & (seen > .012); conf = np.where(ok, np.clip((np.log10(np.maximum(seen, 1e-9)) + 3.) / 1.6, 0, 1), 1).astype('f4'); conf = np.clip(mblur(conf[..., None].repeat(3, 2), ok, 5)[..., 0], 0, 1); conf = conf * conf * (3 - 2 * conf); full = spread(col, good if good.any() else ok).astype('f4'); need = ok & (conf < .995); print(name, len(a['F']), 'filled', round(float(need.sum() / ok.sum()), 3))
         if need.any():
             from scipy.spatial import cKDTree
-            sm = blur(full, 1.2)[good][::41]; q3 = np.c_[P[good][::41], 2.5 * N[good][::41]]; d3, i3 = cKDTree(q3).query(np.c_[P[need], 2.5 * N[need]], 10, workers=2); w3 = 1 / (d3 ** 2 + .15); fl = (sm[i3] * w3[..., None]).sum(1) / w3.sum(1)[:, None]; r_ = np.random.default_rng(2); nz_ = sum(blur(r_.normal(0, 1, ok.shape).astype('f4'), s_) * s_ * 1.6 for s_ in (1.5, 5, 14)); fl *= (1 + .055 * nz_[need])[:, None]; k3 = conf[need][:, None]; full[need] = col[need] * k3 + fl * (1 - k3)
+            sm = blur(full, 1.2)[good][::41]; up = np.array([1, 1, 4.5 if name == 'tunic' else 1]); q3 = np.c_[P[good][::41] * up, 2.5 * N[good][::41]]; d3, i3 = cKDTree(q3).query(np.c_[P[need] * up, 2.5 * N[need]], 10, workers=2); w3 = 1 / (d3 ** 2 + .15); fl = (sm[i3] * w3[..., None]).sum(1) / w3.sum(1)[:, None]; r_ = np.random.default_rng(2); nz_ = sum(blur(r_.normal(0, 1, ok.shape).astype('f4'), s_) * s_ * 1.6 for s_ in (1.5, 5, 14)); fl *= (1 + .055 * nz_[need])[:, None]; k3 = conf[need][:, None]; full[need] = col[need] * k3 + fl * (1 - k3)
         thr = None
         if cloth: d = threads(P, N, ok, T) * cloth; full = full * (1 + .9 * np.clip(d, -.6, .6))[..., None]; thr = d * .55
         full = np.clip(full, 0, 255).astype(np.uint8); nrm = relief(full, ok, {'head': 9., 'limbs': 6., 'eyes': 1., 'tunic': 5., 'trousers': 4.5}[name], extra=thr); al = np.full(ok.shape, 255, np.uint8)
