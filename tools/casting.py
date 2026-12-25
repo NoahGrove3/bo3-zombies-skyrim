@@ -82,9 +82,12 @@ class Hero:
         def top(q): b = np.argsort(-q, 1)[:, :4]; w = np.take_along_axis(q, b, 1); return w / w.sum(1, keepdims=True), b
         TT = {pc: (load(DA.W / f'{pc}_d.png'), load(DA.W / f'{pc}_n.png')) for pc in DA.SHEETS}
         if first:
-            geo = [dict(g) for g in geo if g['piece'] == 'gauntlets' or g['name'].startswith(('finger', 'handplate'))]
+            up = []   # (the sleeve above the bracer as the game's own first-person cuirass has it: doomarmour's 1p, cut at the shoulder)
+            for g in geo:
+                if g['name'] in ('sleeve', 'sleeve_r'): k = g['V'][:, 2] < 101; f = np.asarray(g['F']).reshape(-1, 3); f = f[k[f].all(1)]; u = np.unique(f); r = np.zeros(len(k), int); r[u] = np.arange(len(u)); up.append(dict(g, V=g['V'][u], UV=g['UV'][u], N=g['N'][u], F=r[f], still=True))
+            geo = [dict(g) for g in geo if g['piece'] == 'gauntlets' or g['name'].startswith(('finger', 'handplate'))] + up
         under = first
-        for g in geo: w, b = top(rig.weigh(g, g['V'])); cw = K.cloth(g['name'], g['V']); put(g['V'], g['F'], g['UV'], g['N'], *TT[g['piece']], w, b, (cw[1], cw[2], cw[0]) if cw else None, .35)
+        for g in geo: w, b = top(rig.weigh(g, g['V'])); cw = None if g.get('still') else K.cloth(g['name'], g['V']); put(g['V'], g['F'], g['UV'], g['N'], *TT[g['piece']], w, b, (cw[1], cw[2], cw[0]) if cw else None, .35)
         hv, hf, hu, hn, hi = DA.hands('m'); Wt, nm = DA.hand_weights('m', 1); q_ = np.zeros((len(hv), len(rig.names)))
         for k, n in enumerate(nm): q_[:, rig.ix[n]] += Wt[hi, k]
         w, b = top(q_); put(hv, hf, hu, hn, *TT['gauntlets'], w, b, None, .35)
