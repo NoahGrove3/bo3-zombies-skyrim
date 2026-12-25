@@ -137,9 +137,23 @@ void ArcaneMissiles(int a_t, float a_mult, float a_reach)
 			if (a_t >= 3 && a->IsDead())   // (Legendary, his pick: each kill gives a little magicka back)
 				if (auto* pp = RE::PlayerCharacter::GetSingleton()) pp->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kMagicka, 5.0f);
 		};
-		Tasks::Later(0.035f * static_cast<float>(i), [sl]() { Gun::Slash(sl); });
+		// (Dec 25, the approved cast: "three flicks of the fingers, a missile off each") each off its own flick, from where the hand is then; Legendary's two
+		// more go with the second and the third
+		static constexpr float kFlick[3] = { 0.0f, 0.11f, 0.22f };
+		const int   fl = n == 3 ? i : (i + 1) / 2;
+		const float when = kFlick[fl] + (n > 3 && i > 0 && i % 2 == 0 ? 0.035f : 0.0f);
+		auto loose = [sl, hand = g_castHand, off = at - from, lead = n == 3 || i == 0 || i % 2]() mutable {
+			const int was = g_castHand;
+			g_castHand = hand;
+			const RE::NiPoint3 now = AlchFrom();
+			g_castHand = was;
+			sl.from = now + off;
+			if (lead) Gun::SerpentCast(now, sl.dir);
+			Gun::Slash(sl);
+		};
+		if (when <= 0) loose();
+		else Tasks::Later(when, loose);
 	}
-	Gun::SerpentCast(from, dir);
 }
 void VoidTear(const RE::NiPoint3& a_at, int a_t, float a_mult, float a_reach);
 void VoidRift(int a_t, float a_mult, float a_reach)
@@ -149,7 +163,8 @@ void VoidRift(int a_t, float a_mult, float a_reach)
 	Gun::SlashSpec sl;
 	sl.model = "CurseOfAlduin\\fx\\rift_shard.nif", sl.spin = 9.0f, sl.keepRoll = true, sl.shatter = 0.0f;   // (Dec 21: a sliver of the void, its edges burning)
 	sl.from = AlchFrom(), sl.dir = AlchDir(2000.0f), sl.keepFrom = true;
-	sl.speed = 1000.0f, sl.range = 2000.0f, sl.radius = 45.0f, sl.scale = 1.0f;   // (Dec 11: slower, to be seen)
+	// (Dec 11: slower, to be seen; Dec 25, the approved cast: it opens as the hand wrenches it, a third of a second after the reach - so what is farther flies faster)
+	sl.speed = std::clamp(Gun::CrosshairPoint(2000.0f).GetDistance(sl.from) / 0.32f, 1000.0f, 3200.0f), sl.range = 2000.0f, sl.radius = 45.0f, sl.scale = 1.0f;
 	sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;
 	sl.onBurst = [a_t, a_mult, a_reach](const RE::NiPoint3& a_at) { VoidTear(a_at, a_t, a_mult, a_reach); };
 	Gun::Slash(sl);
@@ -183,6 +198,7 @@ void VoidTear(const RE::NiPoint3& a_at, int a_t, float a_mult, float a_reach)
 	Gun::ElemCyclone(std::move(cs));
 }
 
+float g_orbGone[2] = { 9.0f, 9.0f };   // (left, right) seconds since the spell left that hand (DestHands)
 // ---- Overcharge: the two spells drawn together before you, thrown as one, and bursting as both (src/MageSpells.inl): each half again as strong, a
 // quarter wider
 constexpr int kOverEl[kDestKinds] = { 0, 1, -1, 2, -1, 3 };   // (Fireball fire, Ice Lance frost, Arcane Missiles, Void Rift)
@@ -193,10 +209,15 @@ void DestOvercharge(int a_a, int a_b)
 	auto* l = p->GetEquippedObject(true);
 	const int left = l ? DestKindOf(l->GetFormID()) : a_a, right = left == a_a ? a_b : a_a;
 	auto palm = [](bool a_left) { const int was = g_castHand; g_castHand = a_left ? 0 : 1; const RE::NiPoint3 at = AlchFrom(); g_castHand = was; return at; };
-	constexpr float kGather = 0.50f;
-	Gun::MageOverGather(kOverEl[left], kOverEl[right], kGather, palm);
-	Tasks::Later(kGather, [left, right, palm] {
-		const RE::NiPoint3 from = (palm(true) + palm(false)) * 0.5f + Gun::SwingDir() * 34.0f;
+	// (Dec 25, the approved cast: "both hands' magic crushed together, wound back, driven out") the two are wound into one between the palms until both
+	// hands are driven out, 0.98 s into the clip
+	constexpr float kLoose = 0.98f;
+	const float     had = std::min(Gun::CastAt(0), Gun::CastAt(1)), gather = std::clamp(kLoose - had, 0.1f, 0.85f);
+	Tasks::Later(std::max(0.0f, kLoose - had - gather), [left, right, gather, palm] { Gun::MageOverGather(kOverEl[left], kOverEl[right], gather, palm); });
+	Gun::CastGo(0, kCastOver, kLoose, {});
+	Gun::CastGo(1, kCastOver, kLoose, [left, right, palm] {
+		g_orbGone[0] = g_orbGone[1] = 0;
+		const RE::NiPoint3 from = (palm(true) + palm(false)) * 0.5f + Gun::SwingDir() * 6.0f;
 		RE::NiPoint3 dir = Gun::CrosshairPoint(3000.0f) - from;
 		if (dir.Length() < 60.0f) dir = Gun::SwingDir();
 		dir.Unitize();
@@ -245,6 +266,7 @@ void DestOvercharge(int a_a, int a_b)
 }
 struct DestPending { int kind = -1; float wait = 0; int casts = 0; int other = -1; };
 DestPending g_destPending;
+int  g_pendingHand = 1;   // (the hand it waits in)
 bool g_overcharge = false;   // (the Battle-mage's Overcharge: this loose is one of two fused)
 // the hand a spell is in (true: the left)
 bool h_left(RE::FormID a_spell, RE::PlayerCharacter* a_p) { auto* l = a_p ? a_p->GetEquippedObject(true) : nullptr; return l && l->GetFormID() == a_spell; }
@@ -264,10 +286,10 @@ void DestLoose(int a_k, bool a_dual, bool a_twin = false)
 	const int   t = DestTier(a_k);
 	const float mult = a_dual ? kDualMult : (g_overcharge ? 1.5f : 1.0f), reach = a_dual ? kDualReach : (g_overcharge ? 1.25f : 1.0f);
 	switch (a_k) {   // (Dec 15) each cast its own sound
-	case kFireball: Gun::Sfx(gen::Sound::sx_mg_fire_cast, nullptr, 0.9f); Gun::Sfx(gen::Sound::sx_mg_fire_fly, nullptr, 0.6f); break;
-	case kIceLance: Gun::Sfx(gen::Sound::sx_mg_ice_cast, nullptr, 0.9f); break;
+	case kFireball: if (a_twin) Gun::Sfx(gen::Sound::sx_mg_fire_cast, nullptr, 0.9f); Gun::Sfx(gen::Sound::sx_mg_fire_fly, nullptr, 0.6f); break;
+	case kIceLance: if (a_twin) Gun::Sfx(gen::Sound::sx_mg_ice_cast, nullptr, 0.9f); break;
 	case kArcaneMissiles: break;   // (its own: Gun::SerpentCast)
-	case kVoidRift: Gun::Sfx(gen::Sound::sx_rift_cast, nullptr, 0.9f); break;
+	case kVoidRift: if (a_twin) Gun::Sfx(gen::Sound::sx_rift_cast, nullptr, 0.9f); break;
 	default: break;
 	}
 	switch (a_k) {
@@ -279,7 +301,27 @@ void DestLoose(int a_k, bool a_dual, bool a_twin = false)
 	}
 	logger::info("destruction: {} (tier {}{})", kDestName[a_k], t, a_dual ? ", both hands" : "");
 }
-float g_orbGone[2] = { 9.0f, 9.0f };   // (left, right) seconds since the spell left that hand (DestHands)
+// a spell let go: its hand's cast runs on (src/CastPlay.inl), and it leaves the hand on that cast's own beat - as the approved clips (tools/castmove.py)
+void DestRelease(int a_k, bool a_dual)
+{
+	static constexpr float kLeaves[kDestKinds] = { 0.36f, 0.42f, 0.0f, 0.26f, 0.0f, 0.30f };   // (the rift's bolt goes with the reach, and opens at the wrench)
+	switch (a_k) {   // (Dec 15) each cast its own sound - a breath before it leaves
+	case kFireball: Gun::Sfx(gen::Sound::sx_mg_fire_cast, nullptr, 0.9f); break;
+	case kIceLance: Gun::Sfx(gen::Sound::sx_mg_ice_cast, nullptr, 0.9f); break;
+	case kVoidRift: Gun::Sfx(gen::Sound::sx_rift_cast, nullptr, 0.9f); break;
+	default: break;   // (the missiles': Gun::SerpentCast)
+	}
+	const int hand = a_dual ? 1 : g_castHand;
+	if (a_dual) Gun::CastGo(0, a_k, kLeaves[a_k], {});
+	Gun::CastGo(hand, a_k, kLeaves[a_k], [a_k, a_dual, hand] {
+		const int was = g_castHand;
+		g_castHand = hand;
+		if (a_dual) g_orbGone[0] = g_orbGone[1] = 0;
+		else g_orbGone[hand] = 0;   // (the orb leaves with it: DestHands)
+		DestLoose(a_k, a_dual);
+		g_castHand = was;
+	});
+}
 bool DestCast(RE::FormID a_spell)
 {
 	const int k = DestKindOf(a_spell);
@@ -289,18 +331,18 @@ bool DestCast(RE::FormID a_spell)
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	auto* sp = DestSpell(k);
 	const bool both = p && sp && p->GetEquippedObject(true) == sp && p->GetEquippedObject(false) == sp;
-	if (both) g_orbGone[0] = g_orbGone[1] = 0;
-	else g_orbGone[h_left(a_spell, p) ? 0 : 1] = 0;   // (the orb leaves with it: DestHands)
 	// (Noah, Dec 12: the Battle-mage's signature, his pick "Overcharge" - built Dec 15) two different tap spells, one in each hand, cast
 	// together: they fuse - both loose at once, each half again as strong and a quarter wider, in one flare of both
 	auto* oh = p ? p->GetEquippedObject(h_left(a_spell, p) ? false : true) : nullptr;
 	const int ok2 = oh ? DestKindOf(oh->GetFormID()) : -1;
 	if (!both && ok2 >= 0 && ok2 != k && !kDestHeld[ok2]) {
 		if (g_destPending.kind == ok2 && g_destPending.wait > 0 && g_destPending.other < 0) { g_destPending.other = k; g_destPending.wait = 0.0f; return true; }
+		Gun::CastKeep(g_castHand, 0.42f), g_pendingHand = g_castHand;
 		g_destPending = { k, 0.35f, 1, -1 };   // (Dec 22, his game: a fifth of a second was too tight to let both go together)
 		return true;
 	}
-	if (!both) { DestLoose(k, false); return true; }
+	if (!both) { DestRelease(k, false); return true; }
+	Gun::CastKeep(g_castHand, 0.22f), g_pendingHand = g_castHand;
 	if (g_destPending.kind == k && g_destPending.wait > 0) { ++g_destPending.casts; return true; }
 	g_destPending = { k, 0.15f, 1 };
 	return true;
@@ -344,7 +386,7 @@ void DestHeld(float a_delta)
 		auto* c = p->GetMagicCaster(h == 0 ? RE::MagicSystem::CastingSource::kLeftHand : RE::MagicSystem::CastingSource::kRightHand);
 		if (!c || !c->currentSpell || c->state.get() != RE::MagicCaster::State::kCasting) continue;
 		const int k = DestKindOf(c->currentSpell->GetFormID());
-		if (k >= 0 && kDestHeld[k]) pouring[h] = k;
+		if (k >= 0 && kDestHeld[k] && Gun::CastPours(h, k)) pouring[h] = k;   // (from the clip's own beat: the claw shut on it, the palm come down)
 	}
 	auto hands = [&](int k) { return (pouring[0] == k ? 1 : 0) + (pouring[1] == k ? 1 : 0); };
 	{   // (Overflow) a held spell counts once each time it is let go of and held again; a free one gives back what it pours
@@ -500,8 +542,25 @@ void DestHands(float a_delta)
 	}
 }
 
+// the lance growing out long through the hand as it is drawn back, its point on what you aim at, until it is thrown (Dec 25, the approved cast)
+void DestLance()
+{
+	for (int h = 0; h < 2; ++h) {
+		float t = 0;
+		bool  loose = false;
+		const bool on = Gun::CastWind(h, kCastLance, t, loose) && t > 0.12f && t < 0.42f;
+		if (!on) { Gun::MageLanceOff(h); continue; }
+		const int was = g_castHand;
+		g_castHand = h;
+		const float x = std::clamp((t - 0.12f) / 0.24f, 0.0f, 1.0f);
+		Gun::MageLanceDrawn(h, AlchFrom(), AlchDir(2400.0f), x * x * (3 - 2 * x), t);
+		g_castHand = was;
+	}
+}
+
 void TickDestSpells(float a_delta)
 {
+	DestLance();
 	DestPatch();
 	DestRetire(a_delta);
 	DestHands(a_delta);
@@ -513,7 +572,7 @@ void TickDestSpells(float a_delta)
 			DestOvercharge(k, o);
 			Hud::Banner("OVERCHARGE", 1.0f);
 			logger::info("destruction: Overcharge - {} and {} fused", kDestName[k], kDestName[o]);
-		} else DestLoose(k, dual);
+		} else g_castHand = g_pendingHand, DestRelease(k, dual);
 	}
 	DestHeld(a_delta);
 }

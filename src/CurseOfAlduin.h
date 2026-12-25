@@ -486,6 +486,7 @@ namespace coa
 		bool GrimmvarOpen();      // after Alduin's Bane: the Undying Wyrm can be hunted
 	}
 
+	enum CastMove : int { kCastFire, kCastLance, kCastChain, kCastDart, kCastSun, kCastRift, kCastOver, kCastRaise, kCastSmear, kCastWand };   // (tools/castbake.py ORDER)
 	namespace Classes
 	{
 		void ClothCloak();                                           // (Dec 22) the Doomcaller's cloak on cloth physics, where FSMP is there
@@ -521,6 +522,8 @@ namespace coa
 		void             NoteHit(RE::Actor* a_target, RE::FormID a_source, bool a_power);
 		bool             LastBlow(RE::FormID a_foe, RE::FormID& a_src, bool& a_power, float a_within);   // (Dec 19) your last blow on it, if within the seconds  // your blow (what killed it; the wonders' on-hit)
 		bool             OnCast(RE::FormID a_spell);   // the Tome of the Six Fires
+		int              CastMoveOf(RE::FormID a_spell);      // the casting animation a spell has (CastMove), or -1
+		bool             CastFuses(int a_a, int a_b);         // two spells' casts that make one Overcharge
 		void             NoteCast(RE::FormID a_spell); // a summon spell: called up here if Skyrim's own didn't come
 		bool             IsOwnSummon(RE::Actor* a_actor);
 		int              SummonFamily(RE::Actor* a_actor);  // the Summoner spell (kSpells index) that called it up (-1)
@@ -1097,6 +1100,8 @@ namespace coa
 		void                  AltarShowReset();
 		void                  MageSunSear(RE::Actor* a_f);
 		void                  MageSunScorch(const RE::NiPoint3& a_at, float a_size);
+		void                  MageLanceDrawn(int a_hand, const RE::NiPoint3& a_palm, const RE::NiPoint3& a_dir, float a_u, float a_t);   // the Ice Lance grown out through the hand
+		void                  MageLanceOff(int a_hand);
 		void                  MageOverGather(int a_left, int a_right, float a_secs, std::function<RE::NiPoint3(bool)> a_palm);
 		void                  MageOverFly(int a_a, int a_b, const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir, float a_speed, std::shared_ptr<bool> a_over);
 		void                  MageOverBlast(const RE::NiPoint3& a_at, const RE::NiPoint3& a_dir, int a_a, int a_b, float a_radius);
@@ -1266,6 +1271,12 @@ namespace coa
 		void                  LobReachLast(float a_units, std::function<void(const RE::NiPoint3&)> a_far);  // (Dec 14, K2) past this far from where it left: its far call, not a landing
 		void                  StartThrow(bool a_left, std::function<void()> a_release);  // the underhand throw on that arm; a_release at the top of the swing
 		bool                  Throwing();  // the Light Orb over your head, lit or put away
+		// the casting animations (src/CastPlay.inl; hands: 0 left, 1 right)
+		void                  CastGo(int a_hand, int a_move, float a_at, std::function<void()> a_fn);   // the cast let go: the clip runs on, a_fn at that second of it
+		void                  CastKeep(int a_hand, float a_secs);                                       // held at the wind-up that long yet (the other hand's may join it)
+		float                 CastAt(int a_hand);                                                       // how far into its clip that hand is
+		bool                  CastPours(int a_hand, int a_move);                                        // a held spell's hand has come to where it pours
+		bool                  CastWind(int a_hand, int a_move, float& a_t, bool& a_loose);              // that cast is winding up (or just let go) in that hand
 		void                  DevFlaskCurl(float a_k, float a_along, float a_pad, float a_side);   // dev: flaskcurl <k> <along> <pad> <side> - the held flask's grip and seat
 		void                  DevJavFlip(bool a_on);
 		void                  DevJavAxis(int a_k);   // dev: javaxis <0-5>

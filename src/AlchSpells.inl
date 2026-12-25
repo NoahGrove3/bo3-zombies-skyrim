@@ -311,7 +311,8 @@ bool AlchCast(RE::FormID a_spell)
 	const int k = AlchKindOf(a_spell);
 	if (k < 0) return false;
 	AlchHandFor(a_spell);
-	CoatSickle(k);   // (Dec 18: the six are blade poisons now)
+	// (Dec 18: the six are blade poisons now; Dec 25, the approved cast) two fingers drawn along the blade: the coat runs up it under them
+	Gun::CastGo(g_castHand, kCastSmear, 0.44f, [k] { if (auto* pl = RE::PlayerCharacter::GetSingleton(); pl && pl->Is3DLoaded()) CoatSickle(k); });
 	return true;
 	if (kAlchHeld[k]) return true;   // (the streams: TickAlchSpells, while they're held)
 	auto* p = RE::PlayerCharacter::GetSingleton();

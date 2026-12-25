@@ -260,6 +260,26 @@ void MageSunScorch(const RE::NiPoint3& a_at, float a_size)
 	});
 }
 
+// the Ice Lance in the hand while it is drawn back (Dec 25, the approved cast; tools/castscenes.py lance)
+namespace { std::vector<Piece> g_mlance[2]; }
+void MageLanceDrawn(int a_hand, const RE::NiPoint3& a_palm, const RE::NiPoint3& a_dir, float a_u, float a_t)
+{
+	auto& l = g_mlance[a_hand ? 1 : 0];
+	if (l.empty()) l.emplace_back("ice_lance", false);
+	const bool    fp = FirstPerson();
+	const float   w = (fp ? 0.24f : 0.42f) * a_u, y = fp ? 0.10f + 0.42f * a_u : 0.12f + 0.55f * a_u;
+	RE::NiMatrix3 m = Spellcraft::Facing(a_dir) * RotY(a_t * 3);
+	for (int r = 0; r < 3; ++r) m.entry[r][0] *= w, m.entry[r][1] *= y, m.entry[r][2] *= w;
+	l[0].Light(a_u);
+	l[0].Place(a_palm + a_dir * 4.0f, m, 1.0f);
+}
+void MageLanceOff(int a_hand)
+{
+	auto& l = g_mlance[a_hand ? 1 : 0];
+	for (auto& p : l) p.Gone();
+	l.clear();
+}
+
 // ---- Overcharge: two different spells, one in each hand, drawn together before you and thrown as one ----
 namespace
 {
@@ -276,17 +296,18 @@ void MageOverGather(int a_left, int a_right, float a_secs, std::function<RE::NiP
 		[=](Show& s, float) {
 			const float t = s.t, u = std::min(1.0f, t / a_secs);
 			if (t >= a_secs + 0.02f) return false;
-			const RE::NiPoint3 L = a_palm(true), R = a_palm(false), f = SwingDir(), k = (L + R) * 0.5f + f * 34.0f + RE::NiPoint3{ 0, 0, 5.0f };
-			const float q = std::min(1.0f, (t + 0.02f) / 0.2f);
+			// (Dec 25, the approved cast) between the palms now, that the hands themselves bring together
+			const RE::NiPoint3 L = a_palm(true), R = a_palm(false), f = SwingDir(), k = (L + R) * 0.5f + RE::NiPoint3{ 0, 0, 1.5f };
+			const float q = std::min(1.0f, (t + 0.05f) / 0.25f), z = FirstPerson() ? 0.24f : 1.0f;
 			for (int i = 0; i < 2; ++i) {
 				const RE::NiPoint3 h = i ? R : L;
 				s.p[i].Light(q * 0.8f);
-				s.p[i].Place(h, Along(h, k, t * 5 * (i ? -1.0f : 1.0f), 0.55f, 100.0f), 1.0f);
-				const float rr = (14 * std::pow(1 - u, 0.7f) + 5), an = t * (7 + 12 * u) + i * kPi;
-				s.p[2 + i].Place(k + Spellcraft::Facing(f) * RE::NiPoint3{ std::cos(an) * rr, 0, std::sin(an) * rr }, Spellcraft::Facing(f), 0.10f + 0.20f * u);
+				s.p[i].Place(h, Along(h, k, t * 7 * (i ? -1.0f : 1.0f), z, 100.0f), 1.0f);
+				const float rr = (14 * std::pow(1 - u, 0.7f) + 7) * z, an = t * (9 + 16 * u) + i * kPi;
+				s.p[2 + i].Place(k + Spellcraft::Facing(f) * RE::NiPoint3{ std::cos(an) * rr, 0, std::sin(an) * rr }, Spellcraft::Facing(f), (0.16f + 0.30f * u) * z);
 			}
-			s.p[4].Light(q * (0.3f + 0.6f * u));
-			s.p[4].Place(k, Yaw(t * 5), 0.12f + 0.45f * u * u);
+			s.p[4].Light(q * (0.4f + 0.6f * u));
+			s.p[4].Place(k, Yaw(t * 5), (0.2f + 0.7f * u * u) * z);
 			return true;
 		});
 }

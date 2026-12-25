@@ -3110,7 +3110,23 @@ namespace coa::Classes
 			logger::info("classes: {} spare Carian Wand(s) taken away - one wand at a time", n - 1);
 		}
 	}
-	namespace { bool AlchCast(RE::FormID a_spell); bool DestCast(RE::FormID a_spell); bool ShoutCast(RE::FormID a_spell); bool NecroCast(RE::FormID a_spell); }   // (src/AlchSpells.inl, src/DestSpells.inl)
+	namespace { bool AlchCast(RE::FormID a_spell); bool DestCast(RE::FormID a_spell); bool ShoutCast(RE::FormID a_spell); bool NecroCast(RE::FormID a_spell); int CastMoveFor(RE::FormID a_spell); }   // (src/AlchSpells.inl, src/DestSpells.inl)
+	// (Dec 25) each spell's own casting animation (src/CastPlay.inl), asked every frame: remembered
+	int CastMoveOf(RE::FormID a_spell)
+	{
+		if (!a_spell) return -1;
+		static RE::FormID last[4]{};
+		static int        move[4]{}, at = 0;
+		for (int i = 0; i < 4; ++i) if (last[i] == a_spell) return move[i];
+		const int m = CastMoveFor(a_spell);
+		last[at] = a_spell, move[at] = m, at = (at + 1) % 4;
+		return m;
+	}
+	bool CastFuses(int a_a, int a_b)
+	{
+		auto tap = [](int m) { return m == kCastFire || m == kCastLance || m == kCastDart || m == kCastRift; };
+		return a_a != a_b && tap(a_a) && tap(a_b);
+	}
 	bool OnCast(RE::FormID a_spell)
 	{
 		if (g_wandEchoArmed && a_spell == g_wandEcho && std::chrono::steady_clock::now() - g_wandEchoAt < std::chrono::milliseconds(150)) {

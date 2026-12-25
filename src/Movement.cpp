@@ -2941,7 +2941,7 @@ namespace coa
 			bool         g_sweepSickleLeft = false;
 			RE::NiPoint3 g_sweepAt[2]{};     // (the blade point under the hand: third person, first person)
 			bool         g_sweepHave[2]{};
-			constexpr float kSweepIn = 0.0f, kSweepRun = 0.4f, kSweepOut = 0.05f;
+			constexpr float kSweepIn = 0.0f, kSweepRun = 0.54f, kSweepOut = 0.05f;
 			// along the sickle's blade in its own model (tools/outlineweapon.py 'sickle': grip at the origin, the blade up +y, its arc
 			// bending toward -x): guard, the arc's middle, the point
 			RE::NiPoint3 SweepLocal(float a_s)

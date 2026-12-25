@@ -1,5 +1,6 @@
 #include "CurseOfAlduin.h"
 #include "ThrowAnims.h"
+#include "CastAnims.h"
 #include "WorkshopPicks.h"
 #include "CofferSpells.h"
 #include "BakedFx.h"
@@ -2131,6 +2132,7 @@ namespace coa
 				if (auto* node = rt ? rt->GetObjectByName(g_throw.left ? "SHIELD" : "WEAPON") : nullptr) node->SetAppCulled(g_throw.released && g_throw.t < (g_throw.over ? kJavLen : kThrowLen));
 			}
 		}
+#include "CastPlay.inl"   // (Dec 25: the nine casts, as his approved clips)
 		// (Noah: "my players hands should be holding the flask from the circle bowl part of the flask not the snout/cork area. the
 		// players palm should be facing up") a flask drawn sits upright in an open hand turned palm up: the forearm rolled over
 		// (most of the turn in the forearm, the rest in the wrist and the twist bone between, so the skin turns with it), the
@@ -2434,6 +2436,7 @@ namespace coa
 					// by its neck again (tools/flasks.py: the neck drawn out to fill the hand) - the palm-up hold is set aside
 					if constexpr (kPalmHold) PoseFlaskHand(a_this, a_delta);
 					PoseThrow(a_this);
+					PoseCast(a_this, a_delta);
 					PoseSprintArm(a_this);
 					Gun::PoseCrush(a_this, a_delta);
 					PoseMagicNodes(a_this);
@@ -2444,6 +2447,7 @@ namespace coa
 					Classes::PoseWand(a_this);
 					Movement::PoseMoves(a_this);
 					Movement::TickCoatSweep(a_this, a_delta);
+					CastFire(a_this, a_delta);
 					ClothWear::Tick(a_this, a_delta);   // (last: the cloth hangs from where the body really is)
 				} catch (...) {
 				}
@@ -3998,6 +4002,11 @@ namespace coa
 		void  JavelinDraw(bool a_left) { JavelinDrawImpl(a_left); }
 		void  JavelinLoose(std::function<void()> a_release) { JavelinLooseImpl(std::move(a_release)); }
 		bool  Throwing() { return ThrowingImpl(); }
+		void  CastGo(int a_hand, int a_move, float a_at, std::function<void()> a_fn) { CastGoImpl(a_hand, a_move, a_at, std::move(a_fn)); }
+		void  CastKeep(int a_hand, float a_secs) { CastKeepImpl(a_hand, a_secs); }
+		float CastAt(int a_hand) { return CastAtImpl(a_hand); }
+		bool  CastPours(int a_hand, int a_move) { return CastPoursImpl(a_hand, a_move); }
+		bool  CastWind(int a_hand, int a_move, float& a_t, bool& a_loose) { return CastWindImpl(a_hand, a_move, a_t, a_loose); }
 		void  DevFlaskCurl(float a_k, float a_along, float a_pad, float a_side) { FlaskCurlImpl(a_k, a_along, a_pad, a_side); }
 		// (Noah: the Alchemist's flasks "explode right in front of my face - there's no travel, it doesn't arc") a thrown
 		// flask is flown here: its model hung in the scene, carried along its arc under gravity, tumbling; it comes down on

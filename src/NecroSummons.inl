@@ -68,6 +68,7 @@ RE::Actor* NecroRaise(RE::PlayerCharacter* p, int a_k, int a_t, const RE::NiPoin
 	g_necro.push_back({ a->GetHandle(), a_k });
 	return a;
 }
+void NecroCall(int k, int t);
 bool NecroCast(RE::FormID a_spell)
 {
 	const int k = NecroKindOf(a_spell);
@@ -81,8 +82,16 @@ bool NecroCast(RE::FormID a_spell)
 	lastK = k, lastAt = g_necroClock2;
 	AlchHandFor(a_spell);
 	const int t = NecroTier(k);
+	if (k == kBonelord && g_bonelordUntil > g_necroClock2) { Hud::Banner("THE BONELORD STILL STANDS", 2.0f); return true; }
+	// (Dec 25, the approved cast: "a grip taken in the earth, the dead hauled up out of it") the ground breaks as the hand closes on it
+	Gun::CastGo(g_castHand, kCastRaise, k == kBonelord ? 0.48f : 0.26f, [k, t] { NecroCall(k, t); });
+	return true;
+}
+void NecroCall(int k, int t)
+{
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p || !p->Is3DLoaded()) return;
 	if (k == kBonelord) {   // (one at a time - the Greatblade's own rise)
-		if (g_bonelordUntil > g_necroClock2) { Hud::Banner("THE BONELORD STILL STANDS", 2.0f); return true; }
 		// (Dec 20, the full test: 5 out - the spell's Bonelord was never counted in the 4) it takes one of your places: the oldest goes
 		std::erase_if(g_necro, [](const NecroUp& u) { auto a = u.who.get(); return !a || a->IsDead() || a->IsDisabled(); });
 		while (!g_necro.empty() && static_cast<int>(g_necro.size()) + 1 > NecroSlots()) {
@@ -92,7 +101,7 @@ bool NecroCast(RE::FormID a_spell)
 		CallCat(p, true);   // (Dec 16: one of the spell's beside the greatblade's own)
 		g_bonelordUntil = g_necroClock2 + 90.0f;   // (Noah, Dec 15: 90 s)
 		logger::info("necromancer: the Bonelord called (tier {})", t);
-		return true;
+		return;
 	}
 	const int want = std::min(t >= 3 ? 2 : 1, NecroSlots());   // (never two with one slot)
 	RE::NiPoint3 at = Gun::CrosshairPoint(1500.0f);
@@ -126,7 +135,13 @@ bool NecroCast(RE::FormID a_spell)
 		});
 	}
 	logger::info("necromancer: {} (tier {}) - {} up", kNecroName[k], t, g_necro.size());
-	return true;
+}
+int CastMoveFor(RE::FormID a_spell)
+{
+	if (const int k = DestKindOf(a_spell); k >= 0) return k;   // (the six in the same order: kCastFire..kCastRift)
+	if (NecroKindOf(a_spell) >= 0) return kCastRaise;
+	if (AlchKindOf(a_spell) >= 0) return kCastSmear;
+	return -1;
 }
 
 // Bound Pact: each kind out lends you its gift
