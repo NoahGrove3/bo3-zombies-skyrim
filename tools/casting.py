@@ -38,11 +38,11 @@ SPEC = dict(      # clip, its span, where the blow is, new timing [(new, old)], 
     coat=('12_04.bvh', 44.6, 49.6, 2.6, [(0, 0), (.28, .9), (.60, 2.0), (1.0, 3.2), (1.45, 4.7)], (.45, .6, .9, .35, .6), .5, .28, .5, .8),
     wand=('12_04.bvh', 36.4, 42.4, 4.2, [(0, 0), (.30, 1.3), (.58, 2.8), (.90, 4.0), (2.3, 5.2), (2.6, 5.9)], (.45, .6, .9, .35, .6), .4, .28, .5, .74))
 # the hands: where the fingers point and the palm looks, for the right one (the left mirrored): x right, y ahead, z up. [(seconds from the cast's start, pose)]
-HP = dict(cup=((-.30, .80, .30), (-.15, -.10, 1.)), push=((-.08, .42, .90), (0, 1., -.25)), pushr=((-.35, .40, .85), (0, 1., -.25)), back=((-.10, -.25, 1.), (-.1, 1., .2)), low=((-.10, .75, -.62), (-.25, .35, .85)), claw=((-.18, .35, .92), (-.45, -.55, .35)), over=((-.72, .62, -.10), (.05, -.35, -.95)), swept=((.35, .92, .10), (-.10, .10, -1.)))
+HP = dict(cup=((-.30, .80, .30), (-.15, -.10, 1.)), push=((-.08, .42, .90), (0, 1., -.25)), pushr=((-.35, .40, .85), (0, 1., -.25)), back=((-.10, -.25, 1.), (-.1, 1., .2)), low=((-.10, .75, -.62), (-.25, .35, .85)), claw=((-.18, .35, .92), (-.45, -.55, .35)), over=((-.72, .62, -.10), (.05, -.35, -.95)), swept=((.35, .92, .10), (-.10, .10, -1.)), hold=((-.05, .87, -.50), (-1., 0, .10)), show=((.04, .97, -.25), (-1., 0, -.15)))
 HANDS = dict(palm=dict(R=[(0, 'cup'), (.24, 'cup'), (.40, 'push'), (.78, 'push'), (1.1, 'cup')], L=[(0, 'cup')]), both=dict(R=[(0, 'cup'), (.12, 'cup'), (.55, 'back'), (.88, 'back'), (1.0, 'pushr'), (1.55, 'pushr'), (1.95, 'cup')]), raise_=dict(R=[(0, 'cup'), (.12, 'cup'), (.62, 'low'), (.90, 'low'), (1.40, 'claw'), (1.95, 'claw'), (2.5, 'cup')]),
-    coat=dict(L=[(0, 'cup'), (.1, 'cup'), (.42, 'over'), (.70, 'over'), (1.05, 'swept'), (1.3, 'swept'), (1.7, 'cup')], R=[]), wand=dict(L=[(0, 'cup')], R=[]))
+    coat=dict(L=[(0, 'cup'), (.1, 'cup'), (.42, 'over'), (.70, 'over'), (1.05, 'swept'), (1.3, 'swept'), (1.7, 'cup')], R=[(0, 'hold'), (.1, 'hold'), (.45, 'show'), (1.15, 'show'), (1.55, 'hold')]), wand=dict(L=[(0, 'cup')], R=[(0, 'hold')]))
 HANDS['both']['L'] = HANDS['both']['R']; HANDS['raise_']['L'] = HANDS['raise_']['R']
-CURL = dict(cup=24, push=-20, pushr=-20, back=4, low=38, claw=42, over=-12, swept=-16)
+CURL = dict(cup=24, push=-20, pushr=-20, back=4, low=38, claw=42, over=-12, swept=-16, hold=66, show=66)
 def hands(a, q, name, t0):
     """the wrists turned to the palm poses, eased from one to the next; -> curls"""
     a.rig.pose({}); o = q.copy(); T = q.T; t = np.arange(T) / HZ - t0; cu = np.full((T, 2), 66.)
@@ -54,9 +54,14 @@ def hands(a, q, name, t0):
         for i in range(1, len(ks)): w = sm((t - ks[i - 1][0]) / (ks[i][0] - ks[i - 1][0])); Q = E.qmix(Q[:, None], np.tile(R[i], (T, 1, 1)), w[:, None])[:, 0]; cv = cv * (1 - w) + CURL[ks[i][1]] * w
         f = o.Q[:, E.IX[S + 'fa']]; o.Q[:, E.IX[S + 'hd']] = E.qmix(f[:, None], Q[:, None], np.full((T, 1), .86))[:, 0]; cu[:, h] = cv
     return o, cu
+def aside(q, deg):
+    """the right arm carried out to his own side"""
+    o = q.copy(); r = E.Ro.from_euler('z', -deg, degrees=True)
+    for k in ('ua', 'fa', 'hd'): o.Q[:, E.IX['R' + k]] = (r * E.Ro.from_quat(o.Q[:, E.IX['R' + k]])).as_quat()
+    return o
 def mk(a, name):
     """-> (Seq, when it leaves the hand)"""
-    G = E.facing(guard(a, 7.)); f, t0, t1, tb, kn, tm, hd, fi, fo, bt = SPEC[name]; s = square(a.seq(f, t0, t1), tb); s = warp(s, kn); s = level(tame(s, G, *tm), hd); s = s if name != 'x' else s; s = layer(s, Seq(np.repeat(G.Q[60:61], s.T, 0), np.repeat(G.root[60:61], s.T, 0)), ARMS('L'), .78) if name == 'palm' else s; q, cu = hands(a, lay(G, s, .8, fi, fo, 1.7), name, .8 - fi); return q, .8 - fi + bt, cu
+    G = E.facing(guard(a, 7.)); f, t0, t1, tb, kn, tm, hd, fi, fo, bt = SPEC[name]; s = square(a.seq(f, t0, t1), tb); s = warp(s, kn); s = level(tame(s, G, *tm), hd); s = s if name != 'x' else s; s = layer(s, Seq(np.repeat(G.Q[60:61], s.T, 0), np.repeat(G.root[60:61], s.T, 0)), ARMS('L'), .78) if name in ('palm', 'wand') else s; s = aside(s, 17.) if name == 'wand' else s; q, cu = hands(a, lay(G, s, .8, fi, fo, 1.7), name, .8 - fi); return q, .8 - fi + bt, cu
 class Hero:
     """one class in its armour, as glpreview's scenes draw it"""
     def __init__(s, set_, name, first=False, warm=60):
@@ -81,8 +86,8 @@ class Hero:
         for k, n in enumerate(nm): q_[:, rig.ix[n]] += Wt[hi, k]
         w, b = top(q_); put(hv, hf, hu, hn, *TT['gauntlets'], w, b, None, .35)
         if under:            # (the plain dark arm under the bracer, so its end is never seen open)
-            import cv2 as _c; r_ = np.random.default_rng(4); nz_ = _c.GaussianBlur(r_.normal(0, 1, (512, 512)).astype(np.float32), (0, 0), 1.2); wv = (np.sin(np.arange(512) * np.pi / 4)[None] * np.sin(np.arange(512) * np.pi / 4)[:, None]); im = np.clip(np.array([9, 12, 22]) * (1 + .12 * nz_[..., None] / nz_.std() + .16 * wv[..., None]), 0, 255).astype(np.uint8); Image.fromarray(im).save('/tmp/undercloth.png')
-            n_, m_ = 40, 26; gi = np.arange(n_ * (m_ + 1)).reshape(n_, m_ + 1); s.tube = dict(n=n_, m=m_, F=np.stack([gi[:-1, :-1], gi[1:, :-1], gi[1:, 1:], gi[:-1, :-1], gi[1:, 1:], gi[:-1, 1:]], -1).reshape(-1), tex=load('/tmp/undercloth.png'), buf={})
+            import cv2 as _c; r_ = np.random.default_rng(4); nz_ = _c.GaussianBlur(r_.normal(0, 1, (512, 512)).astype(np.float32), (0, 0), 1.2); wv = (np.sin(np.arange(512) * np.pi / 4)[None] * np.sin(np.arange(512) * np.pi / 4)[:, None]); im = np.clip(np.array(dict(mage=(9, 12, 22), necro=(13, 10, 15), alch=(14, 15, 11), doom=(9, 9, 10))[set_]) * (1 + .12 * nz_[..., None] / nz_.std() + .16 * wv[..., None]), 0, 255).astype(np.uint8); Image.fromarray(im).save(f'/tmp/undercloth_{set_}.png')
+            n_, m_ = 40, 26; gi = np.arange(n_ * (m_ + 1)).reshape(n_, m_ + 1); s.tube = dict(n=n_, m=m_, F=np.stack([gi[:-1, :-1], gi[1:, :-1], gi[1:, 1:], gi[:-1, :-1], gi[1:, 1:], gi[:-1, 1:]], -1).reshape(-1), tex=load(f'/tmp/undercloth_{set_}.png'), buf={})
         if not first:
             for V, F, UV in DA.skin_shapes(DA.ROOT / 'build/vanilla/meshes/actors/character/character assets/malehead.nif').values(): q_ = np.zeros((len(V), len(rig.names))); q_[:, rig.ix['NPC Head [Head]']] = 1; w, b = top(q_); put(V, F, UV, A.normals(V, F), load(DA.ROOT / 'build/ngt/g/MaleHead.dds'), None, w, b, None, .15)
         s.first = first; s.kk = [g['name'] for g in geo]
@@ -138,7 +143,7 @@ def weapon(GL, key):
         elif w[0] == 'f': cur.append([[int(z) if z else 1 for z in x.split('/')[:2]] for x in w[1:4]])
     V, T = np.array(V, float), np.array(T, float); o = []; tx = ROOT / 'assets/fx/Textures'
     for k, f in G.items():
-        if not f or not k.lower().endswith('_d') and '_d' not in k.lower(): continue
+        if not f or '_d' not in k.lower() or 'glass' in k.lower(): continue
         c = [x for x in tx.rglob('*') if x.name.lower() == k.lower().split('\\')[-1] or x.name.lower() == k.lower().split('/')[-1] + '.dds' or x.stem.lower() == k.lower().split('\\')[-1].replace('.dds', '')]
         if not c: print('no texture for', k); continue
         im = lambda q: (lambda a: a[:: max(1, a.shape[0] // 2048), :: max(1, a.shape[1] // 2048)])(np.array(Image.open(q).convert('RGB'))); f = np.array(f) - 1; P = V[f[..., 0]]; n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); N = np.zeros_like(V); [np.add.at(N, f[:, j, 0], n) for j in range(3)]; N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9; I = f.reshape(-1, 2)
@@ -146,7 +151,7 @@ def weapon(GL, key):
         if nn.exists(): tn = f'/tmp/{key}_{len(o)}n.png'; Image.fromarray(im(nn)).save(tn)
         o.append((va, GL.tex(t), GL.tex(tn) if tn else None))
     return o, V
-def held(w, M, tint=(1.5, 1.5, 1.5)): return [(va, t, tint, M, (.5, .15), *([n] if n else [])) for va, t, n in w]
+def held(w, M, tint=(.72, .72, .74)): return [(va, t, tint, M, (.5, .10), *([n] if n else [])) for va, t, n in w]
 class Stage:
     """a shot: the caster, and what he casts, filmed from beside him or through his own eyes"""
     def __init__(s, name, set_, move, first, curl=None):
@@ -259,7 +264,7 @@ def coat(S):
         if u > 0: q = M[:3, :3] @ blade[int(899 * u)] + M[:3, 3]; li.append((q, col * (1.3 * np.exp(-max(0, t - T - .45) * 3) + .25))); mid = M[:3, :3] @ blade[int(450 * u)] + M[:3, 3]; li.append((mid, col * .35 * u))
     return step, draw
 def wand(S):
-    G, R, H = S.G, S.R, S.H; w, V = weapon(G, 'catalystwand'); orb = tinted(G.Model('hand_sun'), (.45, .95, .20)); br = G.Model('cast_braid'); Z = [G.zombie(35, 1)]; st = np.array([0, 330., 0]); T0, T1 = S.B - .05, S.B + 1.35; tip = V[V[:, 1].argmax()] * [0, 1, 0]
+    G, R, H = S.G, S.R, S.H; w, V = weapon(G, 'catalystwand'); liq = [tinted(G.Model('hand_sun'), c) for c in (SIX[2], SIX[4], SIX[5])]; br = G.Model('cast_braid'); Z = [G.zombie(35, 1)]; st = np.array([0, 330., 0]); T0, T1 = S.B - .05, S.B + 1.35; tip = V[V[:, 1].argmax()] * [0, 1, 0]
     from voidlook import sysd; r = np.random.default_rng(5); ps = [sysd(f'PSYS_m{k}', 'mote', np.c_[r.normal(0, 1.6, 80), r.uniform(0, 400, 80), r.normal(0, 1.6, 80)], 14, (.6, .2), (.06, .02), (10, 5), 0, tuple(np.array(c) / max(c)), 1.0, 1.8, fade=(.2, .5), scale=(1, .4)) for k, c in enumerate(SIX)]
     def pose(t):
         f = S.fr(t); M = wmat(H, f).copy(); aim = st + [0, -14, 80] - M[:3, 3]; aim = aim / np.linalg.norm(aim); k = sm((t - T0 + .30) / .30) * (1 - sm((t - T1 - .1) / .35)); y = M[:3, 1] / np.linalg.norm(M[:3, 1]); M[:3, :3] = E.qslerp(np.eye(3), E.arc(y, aim), k) @ M[:3, :3]; return M
@@ -272,7 +277,7 @@ def wand(S):
         if z: p, d, L, a, b = z; R.P.emit(ps, G.trs(p, G.facing(d)) @ np.diag([1, L * a / 400, 1, 1.]), 0, dt)
         if R.at('b', T0): R.reel.snd('chain_loop', .0) if 0 else None
     def draw(t, f, so, fx_, li, sh):
-        M = pose(t); so += held(w, M); z = beam(t)
+        M = pose(t); so += held(w, M); z = beam(t); bc = M[:3, :3] @ np.array([0, 14.9, 0]) + M[:3, 3]; hot = 1.1 if z else .55; [fx_.append((m, G.trs(bc, M[:3, :3] @ G.rotz(t * (1.1 + 1.6 * bool(z)) * (1, -1.3, .7)[i] + i * 2.1), (.66, .58, .50)[i]), t * (2.2 if z else 1) + i, hot * .8, {'Orb': np.eye(4)})) for i, m in enumerate(liq)]; li.append((bc, np.array([1., .5, .45]) * hot * .8))
         if z:
             p, d, L, a, b = z; s0 = L * b; fx_.append((br, G.trs(p + d * s0, G.facing(d)) @ np.diag([1, max(.01, (L * a - s0) / 400), 1, 1.]), t, 1., None)); c = np.array([1., .74, .62]) * (.9 + .1 * np.sin(t * 31)); li.append((p, c * .9)); li.append((p + d * L * .5, np.array([.9, .75, .6]) * .6)); (li.append((p + d * (L - 12), c * 1.6)) if a >= 1 else None)
         hp, n = H.palm(f, 'L'); y, ln = R.wander(0, t); R.zed(so, sh, Z[0], st + [y + (1.2 * np.sin(t * 47) if z and z[3] >= 1 else 0), 0, 0], np.pi, None, None, 0, 0, ln - (.10 if z and z[3] >= 1 else 0), t)

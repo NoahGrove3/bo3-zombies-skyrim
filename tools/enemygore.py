@@ -14,6 +14,7 @@ LOOKS = dict(
     gutted=[W((5.2, 8, 108.5), (8.5, 6.5, 101.5), 4.6, 1.5, 'ribs', 1.22, 16, (1, .8)), W((-4.4, 5.4, 133.6), (-4.3, 5.2, 131.6), 1.35, .3, 'cheek', 0, 6, (1, .8)), W((-27.0, 1.2, 90.8), (-31, 7.6, 82.6), 2.2, 1.1, 'bone', 0, 2, (1, .7)), W((6.0, 1.0, 121.5), (9.5, -.5, 118.8), 1.9, .9, 'flesh', 1.25, 12, (1, .6)), W((2.6, 2.6, 144.6), (4.6, -1.5, 143.4), 1.9, .12, 'skull', 0, 7, (1, .7)), *claws((-8.5, 6, 86), (3, 9, 75), (1.2, 0, 2.6), r=.9, d=.5, run=8), W((10.5, 5, 57), (8.5, 6.5, 48), 1.5, .8, 'flesh', 1.25, 12)],
     mauled=[W((-7.0, 7.5, 106), (-3.5, 9, 97), 3.2, 1.1, 'ribs', 1.2, 14, (1, .6)), W((-3.2, 7.4, 139.8), (-4.9, 5.2, 135.2), 1.0, .4, 'flesh', 0, 6), W((27, 1.2, 90.8), (31, 7.6, 82.6), 1.8, .9, 'bone', 0, 2, (1, .6)), *claws((9, 7, 90), (-4, 9.5, 82), (.8, 0, -2.4), r=.8, d=.5, run=8), W((3.2, 7, 131.8), (4.8, 4.6, 129.6), 1.05, .4, 'flesh', 0, 5)])
 LOOKS['ember'] = []; LOOKS['bloat'] = []
+LOOKS['woman'] = [W((5.4, 3.2, 121.6), (3.2, 5.4, 116.4), 1.7, .75, 'tendon', 0, 9, (1, .6)), *claws((-9.5, 6.5, 109), (1.5, 9.4, 100), (1.6, 0, 2.0), r=.85, d=.5, run=12), W((26.8, 1.0, 88.8), (30.6, 7.2, 81.6), 1.7, .8, 'bone', 0, 2, (1, .6)), W((-4.2, 5.7, 134.0), (-4.5, 4.6, 131.2), 1.0, .3, 'cheek', 0, 5, (1, .7)), W((-24.6, -1., 93.), (-28.5, 3.2, 86.), .9, .45, 'flesh', 0, 4)]
 def field(P, w, f=.55):
     """-> how far into the wound (1 at its heart, 0 at its lip, below 0 outside), along it"""
     ab = w['b'] - w['a']; t = np.clip((P - w['a']) @ ab / (ab @ ab), 0, 1); d = np.linalg.norm(P - (w['a'] + t[:, None] * ab), axis=1); r = w['r'] * (w['t'][0] * np.sin(np.pi * np.clip(t * .8 + .1, 0, 1)) ** .5 * (1 - t) + w['t'][1] * t + .25 * np.sin(np.pi * t)) + 1e-3
@@ -36,15 +37,18 @@ def blood(P, look, cloth):
     for w in LOOKS[look]:
         s, t = field(P, w, .4); o = np.maximum(o, np.clip(1.15 + s * (.75 if cloth else 1.25) / 1. + .5 * n, 0, 1) ** 2 * (.95 if cloth else .8)); c = w['a'] + t[:, None] * (w['b'] - w['a']); dz = c[:, 2] - P[:, 2]; side = np.linalg.norm((P - c)[:, :2], axis=1); ln = w['run'] * (.35 + 1.1 * np.clip(noise(np.c_[u, u * 0, u * 0], .75, 9) + .4, 0, 1))
         o = np.maximum(o, np.clip(1.5 - side / (w['r'] * 1.1 + .4), 0, 1) * np.clip(dz * 2, 0, 1) * np.clip((ln - dz) / 1.6, 0, 1) * np.clip((.42 - th) * 5, 0, 1) * .95)
-    if look in ('torn', 'gutted', 'mauled'):      # round the mouth, down the chin, over the hands
-        m = np.clip(1.25 - np.linalg.norm((P - [0, 8.3, 131.2]) / [3.0, 4.5, 2.6], axis=1) + .55 * n, 0, 1) * (P[:, 2] > 122); o = np.maximum(o, m * .85); hz = np.clip((84 - P[:, 2]) / 9 + .5 * n, 0, 1) * (np.abs(P[:, 0]) > 24); o = np.maximum(o, hz * (.75 if look != 'torn' else .5)); o = np.maximum(o, np.clip(1.2 - np.linalg.norm((P - [0, 9, 117]) / [6, 9, 7], axis=1) + .6 * n, 0, 1) * .7)
+    if look in ('torn', 'gutted', 'mauled', 'woman'):      # round the mouth, down the chin, over the hands
+        m = np.clip(1.25 - np.linalg.norm((P - [0, 8.3, 131.2]) / [3.0, 4.5, 2.6], axis=1) + .55 * n, 0, 1) * (P[:, 2] > 122); o = np.maximum(o, m * .85); hz = np.clip((84 - P[:, 2]) / 9 + .5 * n, 0, 1) * (np.abs(P[:, 0]) > 24); o = np.maximum(o, hz * (.75 if look not in ('torn', 'woman') else .5)); o = np.maximum(o, np.clip(1.2 - np.linalg.norm((P - [0, 9, 117]) / [6, 9, 7], axis=1) + .6 * n, 0, 1) * .7)
     return o
 def dress(P, N, col, look, part):
     """on the paint of one part (points, their colour BGR): -> colour, height, gloss 0..1, kept 0..1"""
     n_ = len(P); h, gl, keep = np.zeros(n_, 'f4'), np.zeros(n_, 'f4'), np.ones(n_, 'f4'); cloth = part in ('tunic', 'trousers')
-    if look == 'none' or part in ('eyes', 'hair', 'mouth') and look != 'bloat': return col, h, gl, keep
+    if look == 'none' or part in ('eyes', 'hair', 'mouth') and look not in ('bloat', 'woman'): return col, h, gl, keep
     if look == 'ember': return burn(P, N, col, part)
     if look == 'bloat': import enemyspecial as Z; return Z.paint(P, N, col, part)
+    if look == 'woman':
+        import enemywoman as Y; col, h, gl, keep = Y.paint(P, N, col, part)
+        if part == 'eyes': return col, h, gl, keep
     b = blood(P, look, cloth); fine = fbm(P, 2.2, 20)
     lum = col.mean(1, keepdims=True) / 255; bc = DRY * (.8 + 1.5 * lum) * (1 + .25 * fine[:, None]); edge = np.clip(1 - np.abs(b - .35) / .16, 0, 1); col = mix(col, bc, np.clip(b * 1.5 - .25, 0, .93)); col = col * (1 - .22 * edge * (b > .05))[:, None]; gl = np.maximum(gl, .35 * np.clip(b * 1.4 - .6, 0, 1) * (0 if cloth else 1)); h += .10 * b * (1 - cloth)
     for w in LOOKS[look]:

@@ -100,7 +100,7 @@ def mouth(m):
 def bake(person='risen', look='none', bald=False, out_=None):
     import enemygore as X
     enc = lambda x, e='.png': None if x is None else cv2.imencode(e, x, [cv2.IMWRITE_PNG_COMPRESSION, 1] if e == '.png' else [cv2.IMWRITE_JPEG_QUALITY, 96])[1]
-    m, t, p = pickle.load(open(W / 'base.pkl', 'rb')); whole = m['V'].copy(); m['V'] = X.dig(m['V'], U.calm(U.normals(m['V'], m['F']), m['F'], 6), look); ix = {n: i for i, n in enumerate(m['names'])}; hd, jw = [next(i for n, i in ix.items() if k in n) for k in ('NPC Head [Head]', 'Jaw')]
+    m, t, p = pickle.load(open(W / ('base_woman.pkl' if person == 'woman' else 'base.pkl'), 'rb')); whole = m['V'].copy(); m['V'] = X.dig(m['V'], U.calm(U.normals(m['V'], m['F']), m['F'], 6), look); ix = {n: i for i, n in enumerate(m['names'])}; hd, jw = [next(i for n, i in ix.items() if k in n) for k in ('NPC Head [Head]', 'Jaw')]
     w = jaw(m); m['Q'] = m['Q'] * (1 - w[:, None]); m['Q'][:, jw] += w; print('jaw', (w > .5).sum())
     V, F = m['V'], m['F']; c = V[F].mean(1); r = np.hypot(c[:, 0], c[:, 1]); ax = np.abs(c[:, 0]); head = c[:, 2] > 116.5
     hidden = ~X.near(c, look) & (look != 'ember') & (((c[:, 2] > 20.5) & (c[:, 2] < 112.5) & (ax < 14.5)) | ((ax >= 14.2) & (c[:, 2] > 100))); hidden |= np.zeros(len(c), bool); occ = [(o['V'], o['F']) for o in (m, t, p)]
@@ -120,7 +120,7 @@ def bake(person='risen', look='none', bald=False, out_=None):
                 pn = P[need]; hi = np.clip((pn[:, 2] - (112 if name == 'tunic' else 140)) / 4, 0, 1) * np.clip(N[need][:, 2] * 3 - .3, 0, 1); im, d_, VP, yaw = VW[0 if name == 'tunic' else 1]; y0 = -5.2 if name == 'tunic' else -3.; hs = np.c_[pn[:, 0], pn[:, 1], pn[:, 2] - 2.2 - 1.05 * np.abs(pn[:, 1] - y0) * (1 if name == 'tunic' else .8), np.ones(len(pn))] @ VP.T; g_im = im.astype('f4'); lowp = blur(g_im, 14); hh, ww = im.shape[:2]; sm_ = lambda q_: cv2.remap(q_, rs((hs[:, 0] * .5 + .5) * ww - .5), rs((.5 - hs[:, 1] * .5) * hh - .5), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).reshape(-1, 3)[:len(pn)]; src = sm_(g_im); fl = fl * (1 - hi[:, None]) + hi[:, None] * src * np.clip(fl.mean(1) / np.maximum(sm_(lowp).mean(1), 8), .6, 1.5)[:, None]
             k3 = conf[need][:, None]; full[need] = col[need] * k3 + fl * (1 - k3)
         thr = None
-        if cloth and person == 'risen': d = threads(P, N, ok, T) * cloth; full = full * (1 + .9 * np.clip(d, -.6, .6))[..., None]; thr = d * .55
+        if cloth and person in ('risen', 'woman'): d = threads(P, N, ok, T) * cloth; full = full * (1 + .9 * np.clip(d, -.6, .6))[..., None]; thr = d * .55
         g_, k_ = np.zeros(ok.shape, 'f4'), np.ones(ok.shape, 'f4'); glow = None; add = np.zeros(ok.shape, 'f4'); idx = np.where(ok.ravel())[0]
         for a0 in range(0, len(idx), 1500000):
             j_ = idx[a0:a0 + 1500000]; c_, h_, gg, kk = X.dress(P.reshape(-1, 3)[j_].astype('f4'), N.reshape(-1, 3)[j_], full.reshape(-1, 3)[j_].astype('f4').copy(), look, name); full.reshape(-1, 3)[j_] = c_; add.ravel()[j_] = h_; g_.ravel()[j_] = gg; k_.ravel()[j_] = kk
@@ -134,12 +134,12 @@ def bake(person='risen', look='none', bald=False, out_=None):
         if look == 'ember' and name == 'eyes': glow = np.repeat(np.array([[[.10, .45, 1.]]], 'f4'), ok.shape[0], 0).repeat(ok.shape[1], 1) * .9; full = full * .25
         if look != 'none': thr = spread(add, ok) * .5 + (0 if thr is None else thr * (.35 if look == 'ember' else 1))
         full = spread(np.clip(full, 0, 255).astype(np.uint8), cv2.erode(ok.astype(np.uint8), np.ones((3, 3))) > 0); nrm = relief(full, ok, {'head': 9., 'limbs': 6., 'eyes': 1., 'tunic': 5., 'trousers': 4.5}[name], extra=thr); al = np.full(ok.shape, 255, np.uint8)
-        if cloth: al = spread(np.where(ok, fray(P, name), 0).astype(np.uint8), ok)
+        if cloth: al = spread(np.where(ok, __import__('enemywoman').hem(P, name) if person == 'woman' else fray(P, name), 0).astype(np.uint8), ok)
         if name == 'head': skull = a
         al = np.where(k_ < .5, 0, np.where(al > 0, 255 - (g_ * 110).astype(np.uint8), 0)).astype(np.uint8); al = spread(al, ok)
         import gc, ctypes; gc.collect(); ctypes.CDLL('libc.so.6').malloc_trim(0)
         out.append(dict(name=name, V=a['V'], F=a['F'], UV=a['UV'], Q=a['Q'], tex=enc(np.dstack([full, al])), nrm=enc(nrm, '.jpg'), glow=None if glow is None else enc((np.clip(spread(glow, ok), 0, 1) * 255).astype(np.uint8), '.jpg'))); print(name, 'done', flush=True)
-    if not bald: out.append(hair(skull, hd, len(m['names'])))
+    if not bald: out.append(__import__('enemywoman').locks(skull, m) if person == 'woman' else hair(skull, hd, len(m['names'])))
     mv = mouth(m); q = np.zeros((len(mv[0]), len(m['names']))); low = mv[0][:, 2] < 0; q[:, hd] = 1; out.append(dict(name='mouth', V=mv[0], F=mv[1], UV=mv[2], Q=q, tex=None, nrm=None)); 
     for a in out:
         for k in ('tex', 'nrm', 'glow'): a[k] = a.get(k) if a.get(k) is None or a[k].ndim == 1 or a[k].shape[1] == 1 else enc(a[k])

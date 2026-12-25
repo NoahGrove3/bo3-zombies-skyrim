@@ -55,3 +55,15 @@ def swell(V):
     o = np.zeros_like(V)
     for c0, r, ripe, n in boils(): d = np.linalg.norm(V - c0, axis=1) / (r * 1.15); k = d < 1; o[k] = np.maximum(np.linalg.norm(o[k], axis=1), (.50 * r + .15) * np.sqrt(1 - d[k] ** 2))[:, None] * n
     return o
+def tuck(V):
+    """the belly's skin goes in under the torn shirt's edge, all round"""
+    k = np.clip((.22 - opening(V)) / .34, 0, 1) * (V[:, 1] > 0) * (np.abs(V[:, 0]) < 13) * (V[:, 2] > 60) * (V[:, 2] < 114); k = k * k * (3 - 2 * k); q = warp(V) - np.array([0, -.5, 88.5]); return -nz(q) * (k * 5.5)[:, None]
+def patch(a):
+    """the body has no skin where the belt sat (z 80-88): the belly's own carried on down over it"""
+    V, F = a['V'], a['F']; low = (np.abs(V[:, 0]) < 11) & (V[:, 1] > 0) & (V[:, 2] > 60) & (V[:, 2] < 86.5); F = F[~low[F].any(1)]; b = (np.abs(V[:, 0]) < 9.6) & (V[:, 1] > -.5) & (V[:, 2] > 87.6) & (V[:, 2] < 103); f = F[b[F].all(1)]; ix = np.unique(f); m = np.full(len(V), -1); m[ix] = len(V) + np.arange(len(ix)); zc = V[ix][:, 2].min(); V[ix[V[ix][:, 2] < zc + .7], 2] = zc; W_ = V[ix].copy(); W_[:, 2] = 2 * zc - W_[:, 2]
+    for k in ('UV', 'Q', 'N'):
+        if a.get(k) is not None: a[k] = np.vstack([a[k], a[k][ix]])
+    a['V'] = np.vstack([V, W_]); a['F'] = np.vstack([F, m[f][:, ::-1]])
+def belt(V):
+    """the trousers' waist caught under the belly, not stretched over it"""
+    k = st(V[:, 2], 64, 71); W_ = warp(V); q = (W_ - np.array([0, -.5, 0])) * [1, 1, 0]; return -nz(q) * (k * (3.2 + 2.2 * st(V[:, 1], 0, 6)))[:, None]

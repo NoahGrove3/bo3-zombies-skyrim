@@ -19,12 +19,12 @@ def bones():
     names, par, G = rest(); d = json.loads((W / 'draugrmale.json').read_text())['nodes']
     return names, par, np.array([m4(d[n]['g']) if n in d else g for n, g in zip(names, G)])
 ALIAS = {'NPC L RearThigh [LrThigh]': 'NPC L Thigh [LThg]', 'NPC R RearThigh [RrThigh]': 'NPC R Thigh [RThg]'}
-def fit():
+def fit(sex='male'):
     H = {n: m4(v['g']) for n, v in dump(HC + 'skeleton.nif')['nodes'].items()}
     names, par, G = bones(); ix = {n: i for i, n in enumerate(names)}; out = []; miss = set()
-    for k, (f, keep) in enumerate(((HC + 'malebody_0.nif', 'Body'), (HC + 'malehands_0.nif', 'Hand'), ('build/enemy/h/meshes/actors/character/character assets/malefeet_0.nif', ''), (HC + 'malehead.nif', 'Head'))):
+    for k, (f, keep) in enumerate(((HC + f'{sex}body_0.nif', 'Body'), (HC + f'{sex}hands_0.nif', 'Hand'), ('build/enemy/h/meshes/actors/character/character assets/malefeet_0.nif', ''), (HC + f'{sex}head.nif', 'Head'))):
         for s in dump(f)['shapes']:
-            if keep not in s['name'] or 'Underwear_' in s['name']: continue
+            if keep not in s['name'] and not (sex == 'female' and k == 0) or 'Underwear_' in s['name']: continue
             V = np.c_[np.array(s['v'], float), np.ones(len(s['v']))]; P = np.zeros((len(V), 3)); Q = np.zeros((len(V), len(names))); B = np.zeros((len(V), 3))
             for b in s['bones']:
                 if not b['w']: continue
@@ -46,7 +46,7 @@ def fit():
         m = part == p; a = m & seam
         if a.any(): d, i = cKDTree(B[a]).query(B[m]); V[m] += D[a][i] * (np.clip(1 - d / (13. if p == 3 else 7.), 0, 1) ** 2)[:, None] * ~seam[m][:, None]
     V = np.stack([np.bincount(c, V[:, a] + D[:, a] * seam, k) for a in range(3)], 1) / cnt; q = np.zeros((k, Q.shape[1])); np.add.at(q, c, Q); q /= q.sum(1, keepdims=True); F = c[F]; F = F[(F[:, 0] != F[:, 1]) & (F[:, 1] != F[:, 2]) & (F[:, 0] != F[:, 2])]; F = F[np.unique(np.sort(F, 1), axis=0, return_index=True)[1]]
-    pt = np.full(k, 9); np.minimum.at(pt, c, part); pt[(lo != hi)] = 0; h = np.zeros((k, 3)); np.add.at(h, c, B); return dict(V=V, F=F, Q=q, part=np.where(lo == hi, lo, 0), H=h / cnt, names=names, par=par, G=G)
+    pt = np.full(k, 9); np.minimum.at(pt, c, part); pt[(lo != hi)] = 0; h = np.zeros((k, 3)); np.add.at(h, c, B); fit.src = (c, out, o); return dict(V=V, F=F, Q=q, part=np.where(lo == hi, lo, 0), H=h / cnt, names=names, par=par, G=G)
 def smooth(m, n=1, keep=None):
     """each triangle cut in four and eased (Loop's rule), weights and all"""
     import scipy.sparse as sp

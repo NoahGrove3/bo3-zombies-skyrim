@@ -227,9 +227,9 @@ class Acid:
     def eat(s, u, sh):
         """u 0..1: the skin goes in patches, wet and green at the edge, raw under it, and then that goes too"""
         def f(im, q, z):
-            o = im.astype('f4'); e = u * 2.0 - q * .95; L = o[..., :3].mean(2, keepdims=True) / 255; raw = np.clip((e - .10) / .14, 0, 1)[..., None]; g = np.clip(1 - np.abs(e - .05) / .09, 0, 1)[..., None]; deep = np.clip((e - .45) / .4, 0, 1)[..., None]
-            zf = np.clip((z - .5) * 2.6 + .5, 0, 1)[..., None]; vein = np.clip(1 - np.abs(((z * 9) % 1) - .5) * 5, 0, 1)[..., None]; c = np.array([104, 34, 26.]) * (.25 + 1.0 * L) * (.45 + 1.0 * zf) * (1 - .45 * vein) + np.array([40, 34, 20.]) * vein * .5; c = c * (1 - deep) + np.array([66, 74, 24.]) * (.4 + .9 * z[..., None]) * deep; c = o[..., :3] * (1 - raw) + c * raw; c = c * (1 - g * .6) + np.array([84, 124, 26.]) * (.15 + 1.2 * zf) * g * .8; wet = np.clip((e + .10) * 4, 0, 1)
-            return np.dstack([c, np.where(im[..., 3] < 128, 0, np.where(e > .66 + .55 * z, 0, 255 - 105 * wet))])
+            o = im.astype('f4'); e = u * 1.85 - q * .95; L = o[..., :3].mean(2, keepdims=True) / 255; raw = np.clip((e - .10) / .14, 0, 1)[..., None]; g = np.clip(1 - np.abs(e - .05) / .09, 0, 1)[..., None]; deep = np.clip((e - .24) / .34, 0, 1)[..., None]
+            zf = np.clip((z - .5) * 2.6 + .5, 0, 1)[..., None]; vein = np.clip(1 - np.abs(((z * 9) % 1) - .5) * 5, 0, 1)[..., None]; fib = np.clip(1 - np.abs(((z * 31) % 1) - .5) * 3.2, 0, 1)[..., None]; fat = np.clip((z - .62) * 7, 0, 1)[..., None]; c = np.array([92, 24, 20.]) * (.18 + 1.0 * L) * (.35 + 1.0 * zf) * (1 - .6 * fib) * (1 - .5 * vein) + np.array([26, 30, 12.]) * vein * .6; c = c * (1 - .75 * fat) + np.array([128, 118, 62.]) * (.3 + L) * fat * .75; c = c * (1 - deep) + np.array([66, 74, 24.]) * (.4 + .9 * z[..., None]) * deep; c = o[..., :3] * (1 - raw) + c * raw; c = c * (1 - g * .6) + np.array([84, 124, 26.]) * (.15 + 1.2 * zf) * g * .8; wet = np.clip((e + .10) * 4, 0, 1)
+            return np.dstack([c, np.where(im[..., 3] < 128, 0, np.where(e > .44 + .62 * z, 0, 255 - 105 * wet))])
         s.sp_.put(u, f, 70)
     def after(s, tau, dt, c, S, i):
         u = np.clip((tau - .05) / 2.5, 0, 1); s.eat(u, S); X = c.X[min(i, len(c.X) - 1)].astype('f4'); m = sm((tau - .55) / 2.0); r = s.r; P = []

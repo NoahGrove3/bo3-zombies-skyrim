@@ -6,7 +6,7 @@ VS = '''#version 330
 uniform mat4 VP; in vec3 p, n; in vec2 uv; out vec3 w, m; out vec2 t; void main(){ w=p; m=n; t=uv; gl_Position=VP*vec4(p,1); }'''
 FS = '''#version 330
 uniform sampler2D tex, nt, gt; uniform sampler2DShadow sm; uniform mat4 LP; uniform int un, ug; uniform vec3 eye, tint, gcol; uniform float rough, expo; uniform vec4 fog; uniform int nl; uniform vec3 lp[6], lc[6]; in vec3 w, m; in vec2 t; out vec4 o;
-float shade(){ vec4 q=LP*vec4(w+normalize(m)*.35,1); vec3 s=q.xyz/q.w*.5+.5; float a=0.; for(int i=-2;i<=2;i++) for(int j=-2;j<=2;j++) a+=texture(sm,vec3(s.xy+vec2(i,j)*.0007,s.z-.0012)); return a/25.; }
+float shade(){ vec4 q=LP*vec4(w+normalize(m)*.35,1); vec3 s=q.xyz/q.w*.5+.5; if(s.x<0.||s.y<0.||s.x>1.||s.y>1.) return 1.; float a=0.; for(int i=-2;i<=2;i++) for(int j=-2;j<=2;j++) a+=texture(sm,vec3(s.xy+vec2(i,j)*.0007,s.z-.0012)); return a/25.; }
 void main(){ vec4 c=texture(tex,t); if(c.a<.5) discard; vec3 n=normalize(m), v=normalize(eye-w); if(!gl_FrontFacing) n=-n;
  if(un==1){ vec3 q=texture(nt,t).rgb*2.-1.; vec3 a=dFdx(w), b=dFdy(w); vec2 d=dFdx(t), e=dFdy(t); vec3 T=a*e.y-b*d.y; if(dot(T,T)>1e-14){ T=normalize(T-n*dot(n,T)); if(d.x*e.y-d.y*e.x<0.) T=-T; vec3 B=cross(n,T); n=normalize(T*q.x-B*q.y+n*max(q.z,.2)); } }
  vec3 d=pow(c.rgb,vec3(2.2))*tint; float sh=shade(); vec3 r=d*(.34+.22*n.z);

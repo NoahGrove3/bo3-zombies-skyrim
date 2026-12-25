@@ -23,7 +23,8 @@ def load(who='farmer'):
         import enemyspecial as Z
         for a in o:
             if a['name'] == 'mouth': continue
-            V0 = a['V']; a['V'] = Z.warp(V0) + (Z.swell(V0) if a['name'] in ('head', 'limbs') else 0); u, r = np.unique(V0.round(4), axis=0, return_inverse=True); a['N'] = A.normals(a['V'], r.ravel()[a['F']]) if 0 else None; n = A.normals(a['V'], a['F']); s_ = np.zeros((len(u), 3)); np.add.at(s_, r.ravel(), n); s_ = s_[r.ravel()]; a['N'] = s_ / (np.linalg.norm(s_, axis=1, keepdims=True) + 1e-9)
+            if a['name'] == 'limbs': Z.patch(a)
+            V0 = a['V']; a['V'] = Z.warp(V0) + (Z.swell(V0) if a['name'] in ('head', 'limbs') else 0) + (Z.tuck(V0) if a['name'] == 'limbs' else Z.belt(V0) if a['name'] == 'trousers' else 0); u, r = np.unique(V0.round(4), axis=0, return_inverse=True); a['N'] = A.normals(a['V'], r.ravel()[a['F']]) if 0 else None; n = A.normals(a['V'], a['F']); s_ = np.zeros((len(u), 3)); np.add.at(s_, r.ravel(), n); s_ = s_[r.ravel()]; a['N'] = s_ / (np.linalg.norm(s_, axis=1, keepdims=True) + 1e-9)
         q['body'] = (Z.warp(q['body'][0]), *q['body'][1:])
     rig = M.Rig(names, par, G); S = []
     from PIL import Image
