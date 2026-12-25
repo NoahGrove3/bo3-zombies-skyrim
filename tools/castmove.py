@@ -58,7 +58,7 @@ MOVES = dict(
     L=[ready(0), (.36, (18, 23, -14), (18, 12, -20), *CUP, 'claw'), (.60, (17, 24, -14.5), (17, 14, -22), *CUP, 'claw'), (1.10, (18, 24, -10), (20, 14, -10), (-.3, .6, .74), (-.3, -.4, .86), 'claw'), (1.46, (16, 27, -13), (14, 20, -18), *CUP, 'cup'), ready(2.05)],
     twist=[(0, 0), (.14, -10), (.40, 17), (.58, 15), (1.10, -14), (1.4, -4), (2.05, 0)], lean=[(0, 0), (.14, -4), (.40, 25), (.56, 27), (1.08, -10), (1.3, -6), (1.6, 1), (2.05, 0)], hip=[(0, (0, 0, 0)), (.14, (0, -1, 1)), (.42, (0, 3, -12)), (.58, (0, 2, -12.5)), (1.08, (0, -3, .6)), (1.6, (0, 0, -.6)), (2.05, (0, 0, 0))],
     cam=[(0, (0, 0, 0)), (.14, (0, -.6, .8)), (.42, (0, 1., -3.0)), (.58, (0, .8, -3.2)), (1.10, (0, -1.2, 1.4)), (1.5, (0, 0, 0)), (2.1, (0, 0, 0))], shake=(.55, 1.05, .16, .7)),
- smear=dict(len=1.75, beat=.44, end=.98, own='R', R=[(0, (17, 26, -14), (17, 16, -22), (-.12, .95, -.25), (-1, -.1, 0), 'hold'), (.26, (13, 30, -13.5), (13, 22, -14), (.27, .95, .15), (-.45, .26, -.80), 'hold'), (.44, (12.5, 30, -13), (12, 22.5, -13), (.27, .95, .15), (-.45, .26, -.80), 'hold'), (.98, (14.5, 29, -13), (14, 21, -13), (.25, .95, .15), (-.47, .26, -.79), 'hold'), (1.12, (17, 28, -11), (18, 19, -11), (.10, .97, .1), (-.9, .1, -.35), 'hold'), (1.45, (17, 26, -14), (17, 16, -22), (-.12, .95, -.25), (-1, -.1, 0), 'hold'), (1.7, (17, 26, -14), (17, 16, -22), (-.12, .95, -.25), (-1, -.1, 0), 'hold')],
+ smear=dict(len=1.75, beat=.44, end=.98, own='R', R=[(0, (17, 26, -14), (17, 16, -22), (-.12, .95, -.25), (-1, -.1, 0), 'hold'), (.26, (13, 30, -13.5), (15, 26.5, -10), (.27, .95, .15), (-.45, .26, -.80), 'hold'), (.44, (12.5, 30, -13), (15, 27, -9), (.27, .95, .15), (-.45, .26, -.80), 'hold'), (.98, (14.5, 29, -13), (16, 26, -9), (.25, .95, .15), (-.47, .26, -.79), 'hold'), (1.12, (17, 28, -11), (18, 19, -11), (.10, .97, .1), (-.9, .1, -.35), 'hold'), (1.45, (17, 26, -14), (17, 16, -22), (-.12, .95, -.25), (-1, -.1, 0), 'hold'), (1.7, (17, 26, -14), (17, 16, -22), (-.12, .95, -.25), (-1, -.1, 0), 'hold')],
     L=[ready(0), (.24, (3, 26, -12), (6, 18, -12), (.30, .60, .74), (-.35, .75, -.5), 'two'), (.44, None, None, None, None, 'two'), (.98, None, None, None, None, 'two'), (1.10, (19, 27, -1), (24, 17, 6), (-.45, .60, .66), (.35, .5, -.75), 'f3'), (1.28, (19, 26, -11), (18, 18, -12), (-.05, .9, .3), (-.3, -.2, .9), 'limp'), ready(1.7)],
     twist=[(0, 0), (.24, 6), (.40, 7), (.92, -9), (1.05, -15), (1.7, 0)], lean=[(0, 0), (.30, 7), (.92, 6), (1.1, -2), (1.7, 0)], hip=[(0, (0, 0, 0)), (.3, (0, 0, -2.2)), (.92, (0, 0, -2)), (1.5, (0, 0, 0))], cam=[(0, (0, 0, 0)), (.4, (0, .5, -.3)), (.92, (0, .3, -.3)), (1.04, (-.5, -.6, .3)), (1.4, (0, 0, 0)), (1.8, (0, 0, 0))]),
  wand=dict(len=2.6, beat=.34, end=1.75, own='R', R=[(0, (16, 26, -14), (16, 17, -20), (-.12, .92, -.36), (-1, -.1, 0), 'hold'), (.10, (18, 25, -11), (21, 13, -12), (.05, .95, .10), (-1, .05, 0), 'hold'), (.21, (17, 24, -7), (19, 8, 3), (.05, .85, .52), (-.95, .10, 0), 'hold'), (.27, (13, 28, -5), (13, 16, 7), (0, .92, .20), (-.98, 0, -.1), 'hold'), (.35, (9.5, 38, -8), (9, 32, 0), (-.10, .60, -.79), (-.99, -.10, .05), 'hold'), (.44, (10, 36, -7), (10, 30, 1.5), (-.08, .72, -.66), (-.99, -.08, .05), 'hold'), (.58, (9.5, 37, -8), (9.5, 31, 0), (-.10, .60, -.79), (-.99, -.10, .05), 'hold'),
@@ -96,11 +96,25 @@ def tracks(name, first, lead=.55, tail=.45):
         fg[:, 5:] = spring(fg[:, 5:], 8., .7, 1.); o[S] = dict(p=ps, al=ax[:, :3], pn=ax[:, 3:], f=fg)
     return o
 frame = lambda al, pa: (lambda x: (lambda z: np.stack([x, z, np.cross(x, z)], 1))(nz(pa - x * (pa @ x))))(nz(np.asarray(al, float)))
+# (Noah, Dec 25, 11:11: "make sure the players wrists and hands aren't being bent in strange or broken ways the players arms wrist and hand movements should be smooth") a hand is never laid in the air as it is
+# drawn: every key is first read as what a wrist can do - the forearm rolled (palm up to palm down), the wrist bent (toward the palm, or back), leaned aside - each held inside a real wrist's reach, and it is
+# those three that run smooth from key to key. So it can't flip over, wind past its own end, or fold.
+BEND, LEAN, ROLL = (-58., 52.), (-22., 24.), 88.
+def soft(x, lo, hi, k=.72):
+    """held inside its reach, easing into the end of it"""
+    m, h = (lo + hi) / 2, (hi - lo) / 2; y = (x - m) / h; a = np.abs(y); return m + h * np.where(a <= k, y, np.sign(y) * (k + (1 - k) * np.tanh((a - k) / (1 - k))))
+def wrist(f, q, al, pn, right):
+    """a drawn hand on this forearm (its line, its elbow's hinge) -> roll, bend, lean in degrees, inside a wrist's reach"""
+    al, pn = nz(al), nz(pn - nz(al) * (pn @ nz(al))); a = np.arcsin(np.clip(-pn @ f, -1, 1)); p0 = nz(pn + np.sin(a) * f + 1e-9); t = np.degrees(np.arctan2(np.cross(q, p0) @ f, q @ p0)); s0 = np.cross(f, p0); d = np.degrees(np.arctan2(al @ s0, al @ (np.cos(a) * f + np.sin(a) * p0))); d = d if abs(d) < 120 else np.sign(d) * 120
+    c = 180. if right else 0.; b = -40. if right else 40.; t = (t - c - b + 180) % 360 - 180 + b;      # (past its end it stops at the end it came to: palm down goes further round than palm up)
+    return np.array([soft(t, -ROLL, ROLL), soft(np.degrees(a), *BEND), soft(d, *LEAN)])
+def unwrist(f, q, w, right):
+    t, a, d = np.radians(w[0] + (180. if right else 0.)), *np.radians(w[1:]); p0 = q * np.cos(t) + np.cross(f, q) * np.sin(t); s0 = np.cross(f, p0); return np.cos(d) * (np.cos(a) * f + np.sin(a) * p0) + np.sin(d) * s0, -np.sin(a) * f + np.cos(a) * p0
 class Actor:
     """the move on Skyrim's own skeleton"""
     def __init__(s, act, name, first, blade=None, span=(.55, .45)):
         s.a, s.rig, s.first, s.m = act, act.rig, first, MOVES[name]; rig = s.rig; b = rig.b; rig.pose({}); s.G = np.array(rig.G); s.par = rig.par; N = len(s.par); s.under = {}
-        s.kids = lambda r: s.under.setdefault(r, np.array([i for i in range(N) if s.isin(i, r)])); s.tr = tracks(name, first, *span); s.name = name; s.blade = blade
+        s.kids = lambda r: s.under.setdefault(r, np.array([i for i in range(N) if s.isin(i, r)])); s.tr = tracks(name, first, *span); s.name = name; s.blade = blade; s.w = None; s.rec = dict(L=[], R=[])
         s.order = {S: [i for i in range(N) if s.isin(i, b[S + 'hd'])] for S in 'LR'}; s.fing = {S: {k: (j, l) for j, fb in enumerate(b[S + 'f']) for l, k in enumerate(fb)} for S in 'LR'}
         s.tw = {S: [(next(i for i, x in enumerate(rig.names) if f'NPC {S} ForearmTwist{k}' in x), w) for k, w in ((1, .62), (2, .30))] for S in 'LR'}; s.L1, s.L2 = [np.linalg.norm(s.G[b['L' + x], :3, 3] - s.G[b['L' + y], :3, 3]) for x, y in (('fa', 'ua'), ('hd', 'fa'))]
     def isin(s, i, r):
@@ -131,7 +145,7 @@ class Actor:
         if L > m:
             if s.first: s.turn(W, cl, np.eye(3), shift=nz(v) * (L - m)); o = W[ua, :3, 3].copy(); e0 = W[fa, :3, 3].copy(); h0 = W[h, :3, 3].copy(); v = P - o; L = np.linalg.norm(v)
             else: so = m * .94; L_ = so + (m - so) * (1 - np.exp(-(L - so) / (m - so))); P = o + v / L * L_; v = P - o; L = L_
-        d = v / L; pp = np.asarray(pole, float) * [sg, 1, 1]; pp = nz(pp - d * (pp @ d)); ca = np.clip((L1 * L1 + L * L - L2 * L2) / (2 * L1 * L), -1, 1); e1 = o + d * L1 * ca + pp * L1 * np.sqrt(max(0, 1 - ca * ca)); s.turn(W, ua, E.arc(e0 - o, e1 - o)); s.turn(W, fa, E.arc(W[h, :3, 3] - W[fa, :3, 3], P - W[fa, :3, 3]))
+        d = v / L; pp = np.asarray(pole, float) * [sg, 1, 1]; pp = nz(pp - d * (pp @ d)); ca = np.clip((L1 * L1 + L * L - L2 * L2) / (2 * L1 * L), -1, 1); e1 = o + d * L1 * ca + pp * L1 * np.sqrt(max(0, 1 - ca * ca)); s.turn(W, ua, E.arc(e0 - o, e1 - o)); s.turn(W, fa, E.arc(W[h, :3, 3] - W[fa, :3, 3], P - W[fa, :3, 3])); f = nz(W[h, :3, 3] - W[fa, :3, 3]); return f, nz(np.cross(nz(W[fa, :3, 3] - W[ua, :3, 3]), f))
     def legs(s, W, W0):
         b = s.rig.b
         for S in 'LR':
@@ -147,21 +161,33 @@ class Actor:
             for k, w in ((b['neck'], .4), (b['head'], .52)): s.turn(W, k, E.Ro.from_euler('XZ', [le * w * .9, -tw * w], degrees=True).as_matrix())
             ey = (W[b['Lua'], :3, 3] + W[b['Rua'], :3, 3]) / 2; ey = ey * .55 + ((W0[b['Lua'], :3, 3] + W0[b['Rua'], :3, 3]) / 2 + T['hip'][i]) * .45
         for S in 'RL':
-            q = T[S]; sg = -1 if S == 'L' else 1; m = np.array([sg, 1, 1.]); P, al, pn = ey + q['p'][i] * m, q['al'][i] * m, q['pn'][i] * m
-            if S == 'L' and s.blade is not None and s.name == 'smear': P, al, pn = s.stroke(W, i, P, al, pn)
-            s.arm(W, S, P, (.85, -.55, -.9) if not s.first else (.7, -.4, -1.)); s.hand(W, S, al, pn, q['f'][i])
+            q = T[S]; sg = -1 if S == 'L' else 1; m = np.array([sg, 1, 1.]); P = ey + q['p'][i] * m; pole = (.85, -.55, -.9) if not s.first else (.7, -.4, -1.); st = None
+            if S == 'L' and s.blade is not None and s.name == 'smear': st = s.stroke(W, i); P = P * (1 - st[0]) + (st[1] - st[2] * 9.5) * st[0]
+            fq = s.arm(W, S, P, pole)
+            if s.w is None: s.rec[S].append(fq); continue
+            w = s.w[S][i]
+            if st and st[0] > 0:          # (the wrist lies easy, palm to the steel, and the arm carries it: the hand set where its fingertips meet the blade)
+                w = w * (1 - st[0]) + np.array([64., 12 - 26 * st[4], -8 + 18 * st[4]]) * st[0]
+                for _ in range(3): al, pn = unwrist(*fq, w, False); fq = s.arm(W, S, (ey + q['p'][i] * m) * (1 - st[0]) + (st[1] - al * 9.5) * st[0], pole)
+            s.hand(W, S, *unwrist(*fq, w, S == 'R'), q['f'][i])
         return W
-    def stroke(s, W, i, P, al, pn):
-        """two fingers along the blade: the place on it, a finger's breadth off its flat, eased in and out"""
-        t = s.tr['t'][i]; m = s.m; u = np.clip((t - m['beat']) / (m['end'] - m['beat']), 0, 1); u = u * u * (3 - 2 * u); w = float(E.sm((t - m['beat'] + .20) / .20) * (1 - E.sm((t - m['end'] - .01) / .12)))
-        if w <= 0: return P, al, pn
-        M = W[s.rig.names.index('WEAPON')]; c = s.blade[int(u * (len(s.blade) - 1))]; g = M[:3, :3] @ c + M[:3, 3]; d = nz(M[:3, :3] @ nz(s.blade[min(int(u * (len(s.blade) - 1)) + 6, len(s.blade) - 1)] - s.blade[max(0, int(u * (len(s.blade) - 1)) - 6)])); up = nz(np.array([-.1, -.85, -.25])); nrm = nz(up - d * (up @ d)); a2 = nz(np.array([.50, .42, .74]) + d * .05); a2 = nz(a2 - nrm * (a2 @ nrm) * .75); P2 = g + nrm * 1.6 - a2 * 9.5
-        return P * (1 - w) + P2 * w, nz(al * (1 - w) + a2 * w), nz(pn * (1 - w) - nrm * w)
+    def joints(s, lead):
+        """the drawn hands turned into what the wrists do, key by key, then run smooth"""
+        T, t, n = s.tr, s.tr['t'], s.tr['n']; s.w = {}
+        for h, S in enumerate('LR'):
+            rows = [r for r in s.m[S] if r[1] is not None]; sg = np.array([-1 if S == 'L' else 1, 1, 1.]); K_ = []
+            for r in rows: f, q = s.rec[S][int(np.clip((r[0] + lead) * FPS, 0, len(s.rec[S]) - 1))]; K_.append((r[0], wrist(f, q, np.array(r[3], float) * sg, np.array(r[4], float) * sg, S == 'R')))
+            x = curve(K_, t + .055); g = np.random.default_rng(31 + h); x = np.c_[spring(x[:, :1], 4.6, .80, 1.25), spring(x[:, 1:], 5.4, .68, 1.2)]; x = x + wander(n, 41 + h, .45) * [2.2, 1.7, 1.0] + E.gf(g.normal(0, 1, (n, 3)), 3.2, axis=0) * 3. * T['shake'][:, None] * s.m.get('shake', (0, 0, 0, 0))[3] * [3., 2.2, 1.2]; s.w[S] = np.c_[soft(x[:, 0], -ROLL - 4, ROLL + 4), soft(x[:, 1], BEND[0] - 6, BEND[1] + 6), soft(x[:, 2], LEAN[0] - 3, LEAN[1] + 3)]
+    def stroke(s, W, i):
+        """two fingers along the blade -> how much of the hand it has, the place on the steel, which way the fingers lie, and its face"""
+        t = s.tr['t'][i]; m = s.m; u = np.clip((t - m['beat']) / (m['end'] - m['beat']), 0, 1); u = u * u * (3 - 2 * u); w = float(E.sm((t - m['beat'] + .34) / .34) * (1 - E.sm((t - m['end'] - .01) / .16)))
+        M = W[s.rig.names.index('WEAPON')]; k = int(u * (len(s.blade) - 1)); g = M[:3, :3] @ s.blade[k] + M[:3, 3]; d = nz(M[:3, :3] @ nz(s.blade[min(k + 6, len(s.blade) - 1)] - s.blade[max(0, k - 6)])); up = nz(np.array([-.1, -.85, -.25])); nrm = nz(up - d * (up @ d)); a2 = nz(np.array([.50, .42, .74]) + d * .05); return w, g + nrm * 1.6, nz(a2 - nrm * (a2 @ nrm) * .75), nrm, u
 def act(a, name, first, blade=None, lead=.55, tail=.45):
     """-> (matrices a frame, seconds till the cast's own beat, seconds before it starts, the eye's own kick)"""
     s = Actor(a, name, first, blade, (lead, tail)); n = int((lead + s.m['len'] + tail) * FPS); o = []; cam = []
     if first: base = np.repeat(np.array(s.G)[None], n, 0)
     else: q = E.facing(a.seq('Neutral_ID.npz', 2., 2. + n / FPS + .2)); p = E.Play(a, q, curl=26, flex=(4, 4), v0=40); base = p.W[::E.HZ // FPS][:n]; base = np.concatenate([base, np.repeat(base[-1:], n - len(base), 0)]) if len(base) < n else base; c0 = base[0, a.rig.b['com'], :3, 3] * [1, 1, 0]; base = base.copy(); base[:, :, :3, 3] -= c0
+    [s.at(f, base[f]) for f in range(n)]; s.joints(lead)
     for f in range(n): o.append(s.at(f, base[f])); cam.append(s.tr['cam'][min(int(f * HZ / FPS), s.tr['n'] - 1)])
     return np.array(o), lead + s.m['beat'], lead, np.array(cam), s
 def beats(name, lead=.55): m = MOVES[name]; return [lead + x for x in m.get('beats', (m['beat'],))], lead + m.get('end', m['beat'])
