@@ -130,7 +130,7 @@ Is it open? Try opening `CurseOfAlduin.dll` for writing: if that is refused, the
 | `2_helper_programs` | the small Linux programs the art tools call, upscaler models | **yes, for art** |
 | `3_working_files_01` to `14` | `build/`: pictures, sculpts, depth maps, movement data | to remake or change a model |
 | `4_clips` | every clip sent to Noah | to match the approved looks |
-| `5_outside_the_repo` | files the tools read from other places | for some tools |
+| `5_outside_the_repo` | files the tools read from other places (some go in `/tmp`; if Linux clears it, delete `~/.coa_done_5_outside_the_repo` and run `SETUP.sh` again) | for some tools |
 
 `SETUP.sh` in that folder does it all in WSL (Ubuntu 24.04): checks every piece, clones the repo to `D:\CurseOfAlduin\bo3-zombies-skyrim`, unpacks, links the old paths, and installs Python 3.13 and its packages. The art tools need Linux; the code, building and installing work from Windows.
 
