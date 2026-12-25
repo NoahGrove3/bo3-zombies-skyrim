@@ -1,6 +1,6 @@
 # The Curse of Alduin: everything in the mod
 
-Written by `tools/bible.py` from the mod's own data at commit 00695255 Dec 25 2026. **Don't edit this file by hand:** change the sheet, then run the script again. For what is waiting, unfinished or unseen, read `HANDOFF.md`.
+Written by `tools/bible.py` from the mod's own data at commit bb2dea26 Dec 25 2026. **Don't edit this file by hand:** change the sheet, then run the script again. For what is waiting, unfinished or unseen, read `HANDOFF.md`.
 
 ## 1. The story
 

@@ -1,6 +1,6 @@
 # The Curse of Alduin: where everything stands
 
-Written Dec 25, 2026, about 1:30 PM Eastern. Owner: Noah (GitHub `NoahGrove3`, **public** repo). Checked today against the code, the data and the files in his game, not from memory. Keep this file true: change it whenever something changes.
+Written Dec 25, 2026, brought up to date about 1:45 PM Eastern. **All work continues in Claude Code from here** (Noah, 1:35 PM); nothing below was started in the old chat. Owner: Noah (GitHub `NoahGrove3`, **public** repo). Checked today against the code, the data and the files in his game, not from memory. Keep this file true: change it whenever something changes.
 
 **Claude, start here:** read this whole file, then `CLAUDE.md`. Look things up in `docs/MOD_BIBLE.md` (what the mod holds) and search `notes/decisions.md` (why it is that way). Then tell Noah where it stands and what waits on him, and **change nothing until he says go**.
 
@@ -13,14 +13,36 @@ Written Dec 25, 2026, about 1:30 PM Eastern. Owner: Noah (GitHub `NoahGrove3`, *
 - **Not seen in the game yet:** nearly everything since Dec 23. That is his rule: one complete test at the end (section 5).
 - **Release target:** about January 6, 2027.
 
-## 2. Waiting on Noah (asked Dec 25, 12:50 PM)
-| # | Question | He needs to watch |
-|---|---|---|
-| 1 | **Casting animations:** Keep or change, for each of the ten: Fireball, Ice Lance, Chain Lightning, Arcane Missiles, Sunbeam, Void Rift, Overcharge, the summon, the poison on the blade, the wand | `casting_battlemage.mp4`, `casting_necromancer_alchemist.mp4` |
-| 2 | **Our own cloth** on the four sets: Keep? Then the FSMP physics mod can go | `cloth_on_the_sets.mp4` |
-| 3 | **Voice of the Mountain:** its heavy still has the old shout look. Use the yell blast he called perfect, or something new? It was wrongly counted among the approved heavies; the reel had ten heavies and the Bone Burst | |
+## 2. Noah's latest answers (Dec 25, 1:34 PM): build these first
+Nothing waits on him right now. His next look is the wand clip (A).
 
-All his approved clips are in the backup, `4_clips` (section 8). **They are the target: the game must match them.**
+| # | What | His words | Do |
+|---|---|---|---|
+| A | **The wand's cast** | "Casting looks good but the wand movement needs some refinement it looks like the wand doesn't move with the players hand when looking around or holding the cast" | **Redo, new clip, his Keep, then into the game** |
+| B | **The other nine casts:** Fireball, Ice Lance, Chain Lightning, Arcane Missiles, Sunbeam, Void Rift, Overcharge, the summon, the poison on the blade | "Casting looks good" | **Approved.** Put them in the game exactly as the clips |
+| C | **Our own cloth**, all four sets | "Yes the cloth physics are perfect" | **Approved.** Wake it, retire FSMP |
+| D | **Voice of the Mountain's heavy** | "The yell blast is good" | Use the approved yell blast |
+
+### A. The wand: the cause is found, the fix isn't started
+The hand and the wand are turned separately, so the wand swivels inside the fist. It's the same mistake in two places:
+- **The clip:** `pose()` inside `wand()` in `tools/casting.py` turns the wand toward the target by itself. The hand's own pose is far off: while the cast is held, the wand in the hand would point about **95 degrees** away from the target in first person and about **123 degrees** in third. The swivel hid that.
+- **The game:** `src/WonderProps.inl`, about lines 143 to 185 (the Catalyst Wand's aim), does the same, eased 9 a second. That is the lag he sees when he looks around. Check the Carian Wand and the Wandering Star for it too.
+
+What to build:
+1. **The wand fixed in the hand.** One constant grip for the whole cast, never turned on its own. Take out both swivels.
+2. **The hand and forearm do the pointing.** New hold keys for `wand` in `MOVES` (`tools/castmove.py`), so the wand lies toward the target with the wrist inside `BEND`, `LEAN` and `ROLL`. A pointing grip, not a fist held upright.
+3. **Looking around:** hand, sleeve and wand turn with the view as one piece. If there is any lag, all of it lags together. The beam leaves the tip along the wand.
+4. **The new clip must show it:** hold the beam about 3 seconds while the view turns left, right and up, first person, then the side view. The last clip never turned the camera, so it couldn't show this. In the preview, turn `H.W`, `H.M` and `H.G` about the eye together with the camera.
+5. Look at the grip up close from both sides before sending: fingers round the handle, nothing through it.
+
+### B. The nine approved casts into the game
+Bake them from `castmove.py` the way `tools/throwcast.py bake` writes `src/ThrowAnims.h`, and play them with `PoseClip` (`src/Gun.cpp`, about line 2023). Both hands, both views, and two-handed for Overcharge and the summon. The clip's gather plays while the spell charges and holds; the release lands on Skyrim's own spell-fire event (`MRh_SpellFire_Event`, `MLh_SpellFire_Event`). `PoseClip` knows only an "open" hand for fingers: the casts need each finger's own turn. Then Goetia, Dynamic Random Spell Idle and the Sigma first-person sets stop being needed: tell Noah before taking them out.
+
+### C. The cloth
+`src/ClothWear.cpp` sleeps while `hdtsmp64.dll` is loaded, and `Classes::ClothCloak` (`src/Classes.cpp`, about line 6365) hangs the FSMP meshes when it is. Make ours the only one, move FSMP out of his game (move, never delete), drop it from `notes/requirements.md`. First check whether any other mod of his uses FSMP.
+
+### D. Voice of the Mountain
+Its heavy (`src/Tablet.cpp`, `fushammer`) uses the old `shoutarea` blast. The approved one is `DoomYell` (`src/DoomFx.inl`, about line 227). FUS is a 5 m cone, the charged FUS RO DAH 12 m: the blast must be the size of what it hurts, so the charged one needs a bigger blast. **Preview that size before it goes in.**
 
 ## 3. What happened Dec 24 and 25
 | Thing | State |
@@ -34,17 +56,14 @@ All his approved clips are in the backup, `4_clips` (section 8). **They are the 
 | Every ability's hurt area matched to what is drawn (`notes/areas_dec24.md`) | done, installed |
 | Ten Tablet and Dragon Priest heavies and the Bone Burst remade (`src/HeavyFx.inl`) | approved, installed |
 | **Killing blows cut enemies apart**, or crush, shatter, burst or melt them, by weapon. 50% chance, 80% with heavy weapons. Every night enemy. Setting: Gameplay, "Dismemberment" (`src/Sever.cpp`) | look approved, installed |
-| Our own cloth for capes and robes (`src/ClothWear.cpp`) | in the plugin, **asleep while FSMP is installed**, waits on question 2 |
-| Our own casting animations, first and third person (`tools/castmove.py`) | previews only, waits on question 1 |
+| Our own cloth for capes and robes (`src/ClothWear.cpp`) | **approved Dec 25**; in the plugin, still asleep while FSMP is installed (2C) |
+| Our own casting animations, first and third person (`tools/castmove.py`) | nine **approved Dec 25**, the wand to redo; previews only, none in the game yet (2A, 2B) |
 | **Our own enemies: STOPPED** (Dec 25, 9:48 AM: "keep the current mod for our enemies"). The Risen, Ironbound, Bloated One, the woman and `notes/enemy_roster.md` are kept but not in the game. Don't continue them unless he asks | stopped |
 
 Windcutter's heavy now hits only the width of its wind blades (it was a very wide cone), and the Keyhammer chains the six nearest. He has been told both.
 
 ## 4. What to do next, in order
-1. **His answers to section 2.** Then:
-   - Casting: bake the approved moves into the game with `PoseClip` (`src/Gun.cpp`, the player the throws use; baked by `tools/throwcast.py` into `src/ThrowAnims.h`). Both hands, both views. Play the gather while the spell is held; the release must land on Skyrim's own spell-fire event. Then Goetia, Dynamic Random Spell Idle and the Sigma sets stop being needed.
-   - Cloth: take FSMP out of his load order and check ours wakes.
-   - Voice of the Mountain's heavy.
+1. **Section 2: A, B, C and D.**
 2. **Item texts that no longer match the game** (found today, checked in the code):
    - Mace of the Bound's card says a slam brands everything within 6 m. It opens a gate 4 m ahead that pulls the dead in for 2 s, then snaps shut and brands within 5 m.
    - Eclipse Edge's card says ice then sun shockwaves. Its heavy is a beam, frost then sun, down a line.
