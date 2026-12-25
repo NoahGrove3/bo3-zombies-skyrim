@@ -1918,3 +1918,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   before" - **one style per class**, their feel "a mix of A,B,C, & D so there's diversity" (fast and punchy, heavy and powerful, smooth and flowing, different by class). The 11 old Tablet and Dragon Priest heavies and Bone Burst **remade**:
   "Yes everything needs to meet the new standard for all assets in my mod."
 
+  (Dec 24, 23:40, his picks from the Risen's first clip) "The risen dead should look and feel just like bo3 zombies with similar movement and attacks as well as different variations of the normal enemies. Make sure the fingers are not
+  bend backwards and the animations of the models need to be much more refined and realistic." Wounds **B & C, diversified** (some torn skin and old blood, some heavy gore). The common dead **about 6 different Risen** (farmer, guard, woman,
+  miner, noble, old Nord warrior) plus **special ones like BO3's**: a fire zombie "that walks slow and explodes on death". **Cutting the dead apart:** "model dismembering like in the Witcher 3 Remastered where on a killing blow the sword cuts
+  through the enemy model in the direction the blade took ... add it for every weapon in my mod including spells so weapons feel like they do damage to the physical enemy" (this brings dismembering back, done properly; Dec 8's removal was of the
+  old effect). **Our own cloth movement** for capes, robes and any hanging cloth (FSMP goes once ours exists). **SkyUI stays** a requirement (seven in all). Next: a new run of the Risen with these changes.
