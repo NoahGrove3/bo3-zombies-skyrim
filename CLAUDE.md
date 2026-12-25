@@ -1909,3 +1909,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   staged un_tmp copies and the old blendlook frames: done, but the 18 with no exact match on his PC were kept.
   (Dec 24, 20:46) "The 3 throws look good" - the Spectral Javelin's, Azura's Fallen Star's and the Hagraven's Fetish's throws **Keep** (the game must match the reel). "you can do spells and ability and I'd like to go over spell casting
   animations too": every spell's and ability's hurt area measured against its models and brought to the size drawn (notes/areas_dec24.md); the casting animations - his picks to come.
+- **Six requirements only; a complete overhaul (Dec 24, 21:36, his words and picks):** "I want to try to cut it down to only SKSE64, Address Library For SKSE plugins, Experience, Inventory Interface Information Injector, Open Animation
+  Replacer, and Skyrim SE. EVERYTHING else we should make ourselves even better than the mods we are currently using and have even more features. I want my mod to be the best Zombies mod for Skyrim of all time a complete overhaul experience.
+  I'd say we're about 50% done currently for single player release." The enemies: "can you send me previews of enemy models and movement/attack animations? I think if your results are high enough quality we could make even better enemies than we
+  currently have for all the night enemies, bosses, and elites" - previews first. "Definitely fix all of the old visuals in my mod including our own movement." "remove all the mods from my pc that aren't being used currently into a delete
+  folder in my downloads so my game only has the required mods. Since we're going to change the current required mods remove and delete the mod as we replace it." "Remove the old weapon models and outdated assets like the bows and flasks from
+  a long time ago. We can make a new archer class last once everything else is done so pin this for later" (**pinned: the archer class, last of all**). Casting animations: **our own, first and third person**, "even smoother and dynamic than
+  before" - **one style per class**, their feel "a mix of A,B,C, & D so there's diversity" (fast and punchy, heavy and powerful, smooth and flowing, different by class). The 11 old Tablet and Dragon Priest heavies and Bone Burst **remade**:
+  "Yes everything needs to meet the new standard for all assets in my mod."
+
