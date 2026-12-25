@@ -873,7 +873,7 @@ namespace coa
 			if ((Party::PartyWonders() >> a_c) & 1) {
 				// (the story audit: after the curse breaks there are no nights to win it in - the Brazier brings them back)
 				Hud::Banner(name + " was won by your party. Win its secret yourself to carry it." +
-				                (Broken() && !Flag(kFlagEndless) ? std::string(" Light the Brazier of the Endless Night in the Hall to bring the nights back.") : std::string()),
+				                (Broken() && !Flag(kFlagEndless) ? std::string(" Wake the Endless Night at the Pillar of Time to bring the nights back.") : std::string()),
 					6.0f);
 				return;
 			}
@@ -1092,7 +1092,7 @@ namespace coa
 				SetFlag(kFlagHallOpen, true);
 				Hud::Whisper("THE CURSE OF ALDUIN IS BROKEN",   // (Dec 20: shown - the ending)
 					std::string(W.silenced) + "  Beneath High Hrothgar the Reliquary wakes as the Hall of the Awakened: Alduin's Bane, the First Dragonborn's Regalia, "
-					"the Bone-Wyrm's Skull for your dragon, the Brazier of the Endless Night - and the Seat of the Awakened, for when you would face it all again.",
+					"Alduin's Bones for your dragon and the Endless Night, all at the Pillar of Time - and there you may Begin Again, when you would face it all once more.",
 					22.0f);
 				Hud::Banner("THE CURSE OF ALDUIN IS BROKEN", 8.0f);
 				if (!Coop::Client()) Director::SkipToDawn("THE ECHO OF ALDUIN FALLS - THE CURSE IS BROKEN");

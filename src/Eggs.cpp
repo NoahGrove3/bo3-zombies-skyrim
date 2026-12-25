@@ -1414,7 +1414,7 @@ namespace coa::Eggs
 					} else {
 						SetRaw(e, st * 1000);
 						Audio::Mine(gen::Sound::wrong_fizzle, g_live.marks[hit].at, 1.0f);   // (Dec 19: in rite_fail's place)
-						Hud::QuestBanner(!elOk ? (mech == "prism" ? std::string("Wrong element - start again") : std::string("Wrong poison - watch the braziers again")) :
+						Hud::QuestBanner(!elOk ? (mech == "prism" ? std::string("Wrong element - start again") : std::string("Wrong poison - watch the cauldrons again")) :
 						                    mech == "sound" ? std::string("Wrong - listen to the stones again") : "Wrong - watch the " + std::string(s.name) + "s again", 3.0f);
 						g_live.showT = 0;
 					}
@@ -1534,9 +1534,13 @@ namespace coa::Eggs
 						}
 						if (mech == "chains") {   // (The Ghost Pride) untouchable while a soul-chain stands
 							const int left = static_cast<int>(std::count_if(g_live.marks.begin(), g_live.marks.end(), [](const Mark& m) { return !m.taken; }));
-							if (left > 0 && !g_live.ghosted) Con(b.get(), "SetGhost 1"), g_live.ghosted = true, Hud::QuestBanner("Three soul-chains hold him. Break them.", 3.5f);
+							if (left > 0 && !g_live.ghosted) Con(b.get(), "SetGhost 1"), g_live.ghosted = true, Hud::QuestBanner("Three bone-chains hold him. Strike them.", 3.5f);
 							for (auto& m : g_live.marks) {
-								if (m.taken || pp.GetDistance(m.at) > 170.0f) continue;
+								if (m.taken || pp.GetDistance(m.at) > 240.0f) continue;
+								if (!Swinging(a_p)) {   // (Dec 25, his 15A) a blow breaks it, not walking up to it
+									if (Throttle(5.0f)) Hud::QuestBanner("Strike the chain with your weapon.", 2.5f);
+									continue;
+								}
 								m.taken = true;
 								ELoopStop(static_cast<int>(&m - g_live.marks.data()), 100);
 								Remove(m.obj), Remove(m.light);
@@ -1551,7 +1555,7 @@ namespace coa::Eggs
 								g_live.mechT = 6.0f;
 								g_live.worn = g_live.worn % 3 + 1;
 								Gun::ElemBurst(kElFx[g_live.worn], b->GetPosition() + RE::NiPoint3{ 0, 0, 90.0f }, 1.4f, 0.0f, 1.0f);
-								Hud::QuestBanner(fmt::format("The Anomaly wears {}", kEl[g_live.worn]), 2.0f);
+								Hud::QuestBanner(fmt::format("The Spear's Ghost wears {}", kEl[g_live.worn]), 2.0f);
 							}
 						}
 						break;  // (OnBossSlain moves it on)
@@ -1563,7 +1567,7 @@ namespace coa::Eggs
 						g_live.foes.clear();
 						g_live.started = false, g_live.struck = false, g_live.hurt = false;
 						Forms::Play(gen::Sound::rite_fail);
-						Hud::QuestBanner(mech == "summonsonly" ? "You struck a blow - only your summons may kill. The den starts again." : "You were hurt - the brew is shaken. Hold the altar again.", 4.0f);
+						Hud::QuestBanner(mech == "summonsonly" ? "You struck a blow - only your undead may kill. The vigil starts again." : "You were hurt - the brew is shaken. Hold the altar again.", 4.0f);
 						break;
 					}
 					if (!g_live.started && (g_live.mechT -= a_dt) > 0) break;   // (none could rise: tried again in a few seconds)
