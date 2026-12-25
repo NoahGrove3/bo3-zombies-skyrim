@@ -104,7 +104,8 @@ namespace coa
 		void OnSummonDied(RE::Actor* a_summon)
 		{
 			if (!a_summon || !Live(gen::kPerk_boneburst)) return;
-			Gun::AreaHurt(a_summon->GetPosition() + RE::NiPoint3{ 0, 0, 50.0f }, 320.0f, gen::kPerks[gen::kPerk_boneburst].value, "dark");
+			Gun::AreaHurt(a_summon->GetPosition() + RE::NiPoint3{ 0, 0, 50.0f }, 320.0f, gen::kPerks[gen::kPerk_boneburst].value, "");
+			Gun::HvBones(a_summon->GetPosition());   // (Dec 25: its own bones thrown out through them)
 		}
 		// a kill: what your class's brews make of it (how: 0 your summon, 1 a Destruction spell, 3 melee)
 		void OnClassKill(int a_how, RE::Actor* a_dying)

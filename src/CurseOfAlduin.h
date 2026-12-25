@@ -1190,6 +1190,21 @@ namespace coa
 		void                  AcidWave(const RE::NiPoint3& a_at, float a_k = 1.0f);
 		float                 AcidWaveReach(float a_far);   // seconds until the wave reaches one that far off
 		// (Dec 24, src/CoatFx.inl) the sickle's twelve poison abilities; the ..At functions: seconds until it reaches one that far off
+		// (Dec 25, src/HeavyFx.inl) the Tablet and Dragon Priest heavies and the Bone Burst
+		void                  HvEach(const std::vector<RE::Actor*>& a_foes, const std::function<float(RE::Actor*)>& a_when, std::function<void(RE::Actor*)> a_do);
+		void                  HvChains(RE::Actor* a_struck, const std::vector<RE::Actor*>& a_held, float a_secs);
+		void                  HvGate(const RE::NiPoint3& a_at, const RE::NiPoint3& a_fwd);
+		void                  HvBrand(RE::Actor* a_f, float a_secs);
+		void                  HvBrandBurst(const RE::NiPoint3& a_at);
+		void                  HvStomp(const RE::NiPoint3& a_at);
+		void                  HvSplit(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir);
+		void                  HvBones(const RE::NiPoint3& a_at);
+		void                  HvStar(const RE::NiPoint3& a_at);
+		void                  HvWail(const RE::NiPoint3& a_at, const RE::NiPoint3& a_fwd);
+		void                  HvGust(const RE::NiPoint3& a_at, const RE::NiPoint3& a_fwd);
+		void                  HvFog(const RE::NiPoint3& a_at, float a_secs);
+		void                  HvVenom(RE::Actor* a_f, float a_in);
+		void                  HvToll(const RE::NiPoint3& a_at);
 		float                 ClearAhead(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir, float a_len);   // how far before a wall
 		RE::NiPoint3          SickleTip();   // the sickle in your hand, where it shows
 		float                 CoatCrescentAt(float a_far);

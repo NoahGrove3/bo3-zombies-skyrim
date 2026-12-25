@@ -1938,3 +1938,6 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the cast." and "Make the spell casting like a AAA game highly polished and satisfying" - our own enemies **stopped** (the Risen, the Ironbound, the Bloated One, the woman and the rest of the roster; their files kept, nothing of them in the
   game), so the creature mods stay required; the cutting and the crush / frost / lightning / acid deaths go on every enemy we raise (src/Sever.cpp: any skinned mesh shared out at the blow, 50%, 80% with heavy weapons; Gameplay setting
   "Dismemberment"); the casts remade from nothing (tools/castmove.py: each spell its own gesture, keyed by hand and sprung; tools/castscenes.py) - previews **waiting on his Keep**.
+  (Dec 25, 11:11) "make sure the players wrists and hands aren't being bent in strange or broken ways the players arms wrist and hand movements should be smooth" - every cast's wrist held inside a real one's reach (castmove.py BEND, LEAN,
+  ROLL). (11:34) "The heavy attacks remade are perfect and approved" - the ten Tablet and Dragon Priest heavies in the reel and the Bone Burst **approved** (Voice of the Mountain was not in it); the game must match the reel (heavy_attacks_remade.mp4, tools/heaviesreel.py). The Mace of
+  the Bound keeps his Nov 29 gate.

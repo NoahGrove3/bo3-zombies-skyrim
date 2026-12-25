@@ -1110,6 +1110,22 @@ namespace coa::Tablet
 			return { std::sin(z), std::cos(z), 0.0f };
 		}
 		// drawn toward a point for a while (the Mace of the Bound's gate), stopping just short of it
+		// (the Mace of the Bound) branded 8 s: violet fire up its body (one fire on each, renewed when it has gone out)
+		void Brand(RE::Actor* a_a)
+		{
+			if (!a_a) return;
+			const bool lit = Marked(g_brand, a_a);
+			Mark(g_brand, a_a, 8.0f);
+			if (!lit) Gun::HvBrand(a_a, 8.0f);
+		}
+		// (the Gravebell) the bell hangs over them and tolls: each of the dead within 5 m stunned as its toll reaches it (Dec 25)
+		void Toll(const RE::NiPoint3& a_at)
+		{
+			Gun::HvToll(a_at);
+			Tasks::Later(0.42f, [a_at] {
+				Gun::HvEach(Gun::FoesNear(a_at, 360.0f), [a_at](RE::Actor* o) { return o->GetPosition().GetDistance(a_at) / 900.0f; }, [](RE::Actor* o) { Gun::Knock(o, 1.5f); Gun::Freeze(o, 1.5f); });
+			});
+		}
 		void Pull(RE::Actor* a_a, RE::NiPoint3 a_to, float a_secs)
 		{
 			if (!a_a) return;
@@ -1201,7 +1217,7 @@ namespace coa::Tablet
 		g_struckAt = g_pclock;   // (a light swing that lands: its power goes off here, not as a miss)
 		Gun::FxScope fxs("tab_" + std::string(id) + (a_power ? "_heavy" : "_hit"));   // (Noah, 2026-11-25: each weapon's effects its own)
 		// (his Sounds tab) the powers that go off with every blow: their own sound on it
-		if (id == "fushammer" || id == "giantclub" || id == "bound" || id == "apocrypha" || id == "chaurus") Picks::Owner("tab_" + std::string(id) + (a_power ? "_heavy" : "_hit"), "impact", tp);
+		if (id == "fushammer" || id == "giantclub" || id == "bound" || id == "apocrypha" || id == "chaurus") if (!a_power || (id != "giantclub" && id != "bound")) Picks::Owner("tab_" + std::string(id) + (a_power ? "_heavy" : "_hit"), "impact", tp);
 		if (g_countFor != held) g_countFor = held, g_count = 0;   // (a new weapon counts afresh)
 		++g_count;
 		if (id == "stormtalons") {   // every 3rd hit jumps lightning to 2 more; a heavy hit stuns the one struck
@@ -1312,10 +1328,7 @@ namespace coa::Tablet
 			// heavy slam rings it at once
 			if (g_count % 5 == 0 || (a_power && g_slamCool <= 0)) {
 				if (a_power) g_slamCool = 1.5f;
-				Gun::Ring("gold", tp, 30.0f, 360.0f, 0.7f);
-				Gun::FxBlast("turnundead", tp + RE::NiPoint3{ 0, 0, 40.0f });
-				if (p) Forms::PlayAt(gen::Sound::shout_toll, p);
-				for (auto* o : Gun::FoesNear(tp, 360.0f)) { Gun::Knock(o, 1.5f); Gun::Freeze(o, 1.5f); }
+				Toll(tp);
 			}
 		} else if (id == "saltrice") {   // the struck take 30% more from everything for 4 s
 			g_salt[a_target->GetFormID()] = g_pclock + 4.0f;
@@ -1356,10 +1369,14 @@ namespace coa::Tablet
 				const RE::NiPoint3 from = p->GetPosition();
 				RE::NiPoint3 d = Gun::SwingDir(); d.z = 0;
 				if (d.Length() > 1e-3f) d = d * (1.0f / d.Length());
-				const RE::NiPoint3 to = from + d * 700.0f;
-				// (Dec 20, his pick: "fine water spray and mist along the split, dust" - our own, in the giant's slam's place)
-				for (int k = 1; k <= 6; ++k) Gun::QueueFx("CurseOfAlduin\\fx\\imp_riverstone_heavy.nif", from + (to - from) * (k / 6.0f) + RE::NiPoint3{ 0, 0, 2.0f }, 1.0f, 0.05f * k, 3.0f, false);
-				for (auto* o : Gun::LineHurt(from + RE::NiPoint3{ 0, 0, 40.0f }, to + RE::NiPoint3{ 0, 0, 40.0f }, 110.0f, S * 1.5f)) Gun::Knock(o, 1.5f);
+				Gun::HvSplit(from, d);   // (Dec 25: the ground split, the river standing up out of it)
+				std::vector<RE::Actor*> on;
+				for (auto* o : Gun::FoesNear(from + d * 350.0f, 500.0f)) {
+					const RE::NiPoint3 q = o->GetPosition() - from;
+					const float a = q.x * d.x + q.y * d.y;
+					if (a > -40.0f && a < 740.0f && std::abs(q.x * d.y - q.y * d.x) < 140.0f) on.push_back(o);
+				}
+				Gun::HvEach(on, [from](RE::Actor* o) { return o->GetPosition().GetDistance(from) / 1500.0f; }, [S](RE::Actor* o) { Gun::HitShare(o, S * 1.5f); Gun::Knock(o, 1.5f); });
 			}
 		} else if (id == "rattlebone") {   // every arrow bounces to a second of the dead
 			for (auto* o : Others(a_target, tp, 650.0f, 1)) { Gun::LightningArc(Mid(a_target), Mid(o), 0.05f); Gun::FxBlast("priestsmall", Mid(o), 0.1f); Gun::HitShare(o, S); }
@@ -1446,9 +1463,8 @@ namespace coa::Tablet
 				Gun::Puddle(3, tp, 0.15f, 1.0f);
 			}
 		} else if (id == "bound") {   // (Mace of the Bound) hits brand the dead with a violet mark
-			Mark(g_brand, a_target, 8.0f);
+			Brand(a_target);
 			Classes::LayShadow(a_target, 1);   // (Dec 20, his pick: the Shadowflame 4 s)
-			if (auto* sh = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kSoulPurple, gen::kPlugin)   /* (Dec 3: no bound object - Forms::Ours never found it) */) a_target->ApplyEffectShader(sh, 8.0f);
 			Gun::ElemBurst(6, Mid(a_target), 0.35f, 0.0f, 0.5f);
 		} else if (id == "giantclub") {   // (Giant's Toe Club) every hit sends the one struck flying into the sky
 			if (p) {
@@ -1549,10 +1565,7 @@ namespace coa::Tablet
 		} else if (id == "gravebell") {
 			if (g_countFor != a_w) g_countFor = a_w, g_count = 0;
 			if (++g_count % 5 == 0) {
-				Gun::Ring("gold", at, 30.0f, 360.0f, 0.7f);
-				Gun::FxBlast("turnundead", at + RE::NiPoint3{ 0, 0, 40.0f });
-				Forms::PlayAt(gen::Sound::shout_toll, p);
-				for (auto* o : Gun::FoesNear(at, 360.0f)) { Gun::Knock(o, 1.5f); Gun::Freeze(o, 1.5f); }
+				Toll(at);
 			}
 		} else if (id == "riverstone") {
 			Gun::FxBlast("giantslam", at);
@@ -1579,7 +1592,7 @@ namespace coa::Tablet
 		const float S = Share();
 		const RE::NiPoint3 me = p->GetPosition(), fwd = Fwd(p);
 		Gun::FxScope fxs("tab_" + std::string(id) + "_heavy");
-		Picks::Owner("tab_" + std::string(id) + "_heavy", "impact", me);   // (his Sounds tab: its heavy's own sound, where it has one)
+		if (id != "giantclub" && id != "bound") Picks::Owner("tab_" + std::string(id) + "_heavy", "impact", me);   // (his Sounds tab: its heavy's own sound, where it has one)
 		if (id == "fushammer") {
 			g_heavyCool = 0.6f;
 			if (g_fusArmed) {   // FUS RO DAH: every one of the dead 12 m ahead hurled off their feet (always more than a heavy)
@@ -1636,23 +1649,16 @@ namespace coa::Tablet
 		} else if (id == "bound") {   // (Noah's pick, Nov 29: Oblivion Gate) the slam tears a small gate open ahead that pulls the dead
 			// in for 2 s, then snaps shut in fire (branding what it burns)
 			g_heavyCool = 2.5f;
-			Gun::FxBlast("giantslam", me);
+			// (Dec 25: his gate remade - src/HeavyFx.inl HvGate; the wall of shadowfire rolls out 5 m as it snaps shut)
 			const RE::NiPoint3 gate = me + fwd * 400.0f;
-			Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", gate + RE::NiPoint3{ 0, 0, 90.0f }, 1.4f, 0.0f, 2.2f, true);
-			Gun::PurpleFire(gate, 0.7f, 0.0f, 2.0f);
-			Gun::Ring("purple", gate, 600.0f, 60.0f, 2.0f);
+			Gun::HvGate(gate, fwd);
 			for (auto* o : Gun::FoesNear(gate, 600.0f)) Pull(o, gate, 2.0f);
 			Tasks::Later(2.0f, [gate, S] {
-				Gun::FxScope fxs2("tab_bound_heavy");
-				Gun::ElemBurst(0, gate + RE::NiPoint3{ 0, 0, 60.0f }, 1.3f, 0.0f, 0.8f);
-				Gun::PurpleFire(gate, 1.1f, 0.0f, 0.8f);
-				Gun::AreaHurt(gate + RE::NiPoint3{ 0, 0, 40.0f }, 350.0f, S * 1.4f, "");
-				auto* sh = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kSoulPurple, gen::kPlugin)   /* (Dec 3: no bound object - Forms::Ours never found it) */;
-				for (auto* o : Gun::FoesNear(gate, 350.0f)) {
-					Mark(g_brand, o, 8.0f);
-					if (sh) o->ApplyEffectShader(sh, 8.0f);
+				Gun::HvEach(Gun::FoesNear(gate, 350.0f), [gate](RE::Actor* o) { return 0.36f * std::min(1.0f, o->GetPosition().GetDistance(gate) / 350.0f); }, [S](RE::Actor* o) {
+					Brand(o);
+					Gun::HitShare(o, S * 1.4f);
 					Gun::Knock(o, 1.0f);
-				}
+				});
 			});
 		} else if (id == "pistonlance") {   // (Dec 15) the piston fires a spike through a 12 m line: every one of the dead it passes pinned 4 s
 			g_heavyCool = 1.2f;
@@ -1683,10 +1689,8 @@ namespace coa::Tablet
 			}
 		} else if (id == "giantclub") {   // a ground stomp that knocks down every one of the dead within 8 m
 			g_heavyCool = 0.8f;
-			Gun::FxBlast("giantslam", me);
-			Gun::Ring("white", me, 40.0f, 560.0f, 0.7f);
-			Gun::AreaHurt(me, 560.0f, S * 0.9f, "");   // (8 m, as its card says)
-			for (auto* o : Gun::FoesNear(me, 560.0f)) Gun::Knock(o, 1.0f);
+			Gun::HvStomp(me);   // (Dec 25: the ground jumps, ring after ring, out to 8 m, as its card says)
+			Gun::HvEach(Gun::FoesNear(me, 560.0f), [me](RE::Actor* o) { return o->GetPosition().GetDistance(me) / 1150.0f; }, [S](RE::Actor* o) { Gun::HitShare(o, S * 0.9f); Gun::Knock(o, 1.0f); });
 		} else if (id == "spriggan") {   // (Noah's pick, Nov 29: Spriggan's Grove) a ring of glowing growth spreads round you for 6 s:
 			// you heal in it (3% a second) and the dead in it slow
 			g_heavyCool = 6.0f;
@@ -1722,9 +1726,7 @@ namespace coa::Tablet
 		}
 		if (Marked(g_brand, a_dying)) {   // (the Mace of the Bound) a branded one that dies bursts into violet shadowfire
 			g_brand.erase(a_dying->GetFormID());
-			Audio::Mine(gen::Sound::sx_maceofbound_burst, a_dying->GetPosition(), 0.8f);   // (his Sounds tab)
-			Gun::FxScope fxs("tab_bound_hit");
-			Gun::PurpleFire(at, 0.9f, 0.0f, 1.2f);
+			Gun::HvBrandBurst(at);
 			Gun::AreaHurt(at + RE::NiPoint3{ 0, 0, 40.0f }, 280.0f, S * 0.6f, "");
 		}
 		if (Marked(g_webbed, a_dying)) {   // (Noah's pick, Nov 29: Cocoon) the dead that die in the web are wrapped up, and burst into
@@ -1914,14 +1916,10 @@ namespace coa::Tablet
 		void FallenStar(const RE::NiPoint3& a_at, float S)
 		{
 			const RE::NiPoint3 c = a_at + RE::NiPoint3{ 0, 0, 60.0f };
-			Gun::ElemBurst(4, c, 0.6f, 0.0f, 0.6f);
-			Gun::Ring("purple", a_at, 560.0f, 60.0f, 2.0f);
-			Gun::Motes(6, a_at, 0.6f, 2.0f);
+			Gun::HvStar(a_at);   // (Dec 25)
 			for (auto* o : Gun::FoesNear(a_at, 560.0f)) Pull(o, a_at, 2.0f);
 			Tasks::Later(2.0f, [a_at, c, S] {
 				Gun::FxScope fxs("tab_fallenstar_hit");
-				Gun::ElemBurst(4, c, 1.3f, 0.0f, 0.8f);
-				Gun::Ring("sun", a_at, 40.0f, 300.0f, 0.6f);
 				const auto around = Gun::FoesNear(a_at, 300.0f);
 				std::vector<RE::ActorHandle> hs;
 				for (auto* o : around) hs.push_back(o->GetHandle());

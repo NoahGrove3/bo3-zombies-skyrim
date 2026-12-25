@@ -4470,6 +4470,7 @@ namespace coa
 #include "NecroFx.inl"
 #include "AcidFx.inl"
 #include "CoatFx.inl"   // (Dec 24: the sickle's twelve poison abilities)
+#include "HeavyFx.inl"   // (Dec 25: the Tablet and Dragon Priest heavies remade)
 		// (Dec 25: what src/Sever.cpp asks of here)
 		RE::NiPoint3 SweepDir(const RE::NiPoint3& a_dir)
 		{
@@ -5535,7 +5536,10 @@ namespace coa
 			if (bow && ++g_arrows[w] >= 6) g_arrows[w] = 0, heavy = true;
 			// (Noah, 2026-11-25) each relic's effects its own (fxmap w\priest_<who>_hit|heavy_*)
 			static constexpr const char* kOwner[10] = { "vahlok", "nahkriin", "volsung", "zahkriisos", "otar", "rahgot", "krosis", "hevnoraak", "vokun", "morokei" };
-			FxScope fxs(std::string("priest_") + kOwner[w] + (heavy ? "_heavy" : "_hit"));
+			// (Dec 25, 11:34: "The heavy attacks remade are perfect and approved") the Keyhammer, Mistblade, Windcutter, Sacrifice Knife and Grief
+			// Blade: their heavies are src/HeavyFx.inl's, none of the old looks or sounds over them
+			const bool own = heavy && (w == 0 || w == 1 || w == 2 || w == 5 || w == 6);
+			FxScope fxs(std::string("priest_") + kOwner[w] + (heavy && !own ? "_heavy" : "_hit"));
 			const auto tp = a_t->GetPosition(), pp = p->GetPosition();
 			RE::NiPoint3 fwd{ std::sin(p->GetAngleZ()), std::cos(p->GetAngleZ()), 0.0f };
 			// (Noah: "all 10 of the dragon priest weapons still act as normal weapons") every hit shows its power plainly: its
@@ -5557,16 +5561,17 @@ namespace coa
 			static constexpr const char* kOwnBig[10] = { nullptr, nullptr, nullptr, "CurseOfAlduin\\fx\\imp_glacier_heavy.nif",
 				"CurseOfAlduin\\fx\\imp_storm_heavy.nif", nullptr, nullptr, "CurseOfAlduin\\fx\\imp_seal_heavy.nif",
 				"CurseOfAlduin\\fx\\imp_nightcaller_heavy.nif", "CurseOfAlduin\\fx\\imp_maul_heavy.nif" };
-			if (kOwnHit[w]) QueueFx(kOwnHit[w], Chest(a_t), heavy ? 1.3f : 1.0f, 0.0f, 2.0f, false);
+			if (own) {}
+			else if (kOwnHit[w]) QueueFx(kOwnHit[w], Chest(a_t), heavy ? 1.3f : 1.0f, 0.0f, 2.0f, false);
 			else if (kImp[w]) BakedAt(kImp[w], tp + RE::NiPoint3{ 0, 0, -10.0f }, kBakedScale * (heavy ? 1.1f : 0.75f));
 			else ElemBurst(kLook[w].elem, Chest(a_t), kLook[w].scale * (heavy ? 1.6f : 1.0f), 0.0f, 0.6f);
-			if (heavy) {
+			if (heavy && !own) {
 				const RE::NiPoint3 at = (w == 0 || w == 1) ? tp : w == 2 ? pp + fwd * 400.0f : w == 8 ? pp + fwd * 200.0f : pp;
 				if (kOwnBig[w]) QueueFx(kOwnBig[w], at + RE::NiPoint3{ 0, 0, 2.0f }, 1.0f, 0.05f, 4.0f, false);
 				else BakedAt(kBig[w], at, kBakedScale * (w == 2 ? 1.3f : 1.0f), 0.05f);
 			}
-			BlastSound(kLook[w].sound, tp, heavy ? 0.9f : 0.45f);
-			if (w == 0 || w == 6) LightningArc(pp + RE::NiPoint3{ 0, 0, 80.0f }, Chest(a_t), 0.0f);   // (the Jailor's chain; the Grief Blade drinking your foe)
+			if (!own) BlastSound(kLook[w].sound, tp, heavy ? 0.9f : 0.45f);
+			if (!own && (w == 0 || w == 6)) LightningArc(pp + RE::NiPoint3{ 0, 0, 80.0f }, Chest(a_t), 0.0f);   // (the Jailor's chain; the Grief Blade drinking your foe)
 			if (static int told = 0; told++ < 40) logger::info("priest weapon: {} struck {}{}", gen::kCityBosses[w].weaponName, a_t->GetName(), heavy ? " (heavy)" : "");
 			switch (w) {
 			case 0:   // (Noah) Vahlok's Jailor's Keyhammer: shackled in place 2 s; a power attack - chains yank the dead within 6 m together
@@ -5574,16 +5579,22 @@ namespace coa
 				// pacing of the dead) held as a web holds them, which the night respects
 				Director::Web(a_t->GetPosition(), 45.0f, 2.0f, 97.0f, false);
 				MarkDebuff(a_t, kDebuffParalysis, 2.0f);   // (Dec 18: its emblem over the bar - shackled)
-				LightningArc(pp + RE::NiPoint3{ 0, 0, 80.0f }, Chest(a_t), 0.0f);
-				ElemBurst(6, Chest(a_t), 0.4f, 0.0f, 0.5f);
-				if (heavy) {
+				if (!heavy) {
+					LightningArc(pp + RE::NiPoint3{ 0, 0, 80.0f }, Chest(a_t), 0.0f);
+					ElemBurst(6, Chest(a_t), 0.4f, 0.0f, 0.5f);
+				} else {
+					std::vector<RE::Actor*> held;   // (the six nearest: a chain each)
 					for (auto* f : Foes(tp, 420.0f)) {
-						if (f == a_t) continue;
-						VahlokChain(f, a_t);   // (the chain thrown round it; Drag pulls it in)
-						Drag(f, tp);
-						Tasks::Later(0.6f, [h = f->GetHandle()] { if (auto x = h.get(); x && !x->IsDead()) Director::Web(x->GetPosition(), 45.0f, 2.0f, 97.0f, false); });
+						if (f == a_t || !f || f->IsDead()) continue;
+						held.push_back(f);
 					}
-					BlastSound("lightmassive", tp, 0.8f);
+					std::ranges::sort(held, {}, [&](RE::Actor* f) { return f->GetPosition().GetDistance(tp); });
+					if (held.size() > 6) held.resize(6);
+					HvChains(a_t, held, 2.0f);
+					for (auto* f : held) {
+						Tasks::Later(0.27f, [h = f->GetHandle(), tp] { if (auto x = h.get()) Drag(x.get(), tp); });   // (the chain drawn tight first)
+						Tasks::Later(1.0f, [h = f->GetHandle()] { if (auto x = h.get(); x && !x->IsDead()) Director::Web(x->GetPosition(), 45.0f, 2.0f, 97.0f, false); });
+					}
 				}
 				break;
 			case 1:   // Nahkriin's Mistblade: blinded (slowed, their blows weak); heavy - a fog where they wander lost
@@ -5592,16 +5603,15 @@ namespace coa
 				MarkDebuff(a_t, kDebuffFrost, heavy ? 6.0f : 3.0f);   // (Dec 18: blinded - slowed, its blows weak)
 				// (Noah: you couldn't see it work) the blinded wrapped in pale mist while it lasts
 				if (auto* fx = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kHallGhostShader, gen::kPlugin)) a_t->ApplyEffectShader(fx, heavy ? 6.0f : 3.0f);
-				Motes(3, tp, 0.5f, 2.0f);
-				if (heavy) {
+				if (!heavy) Motes(3, tp, 0.5f, 2.0f);
+				else {
+					HvFog(tp, 6.0f);
 					for (auto* f : Foes(tp, 600.0f)) {
 						Director::Web(f->GetPosition(), 45.0f, 6.0f, 60.0f, false);
 						ForAWhile(f, RE::ActorValue::kAttackDamageMult, -0.6f, 6.0f);
 						if (auto* fx = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kHallGhostShader, gen::kPlugin)) f->ApplyEffectShader(fx, 6.0f);
 						EndCombat(f);
 					}
-					Motes(3, tp, 2.2f, 6.0f);
-					ElemBurst(3, tp, 1.4f, 0.0f, 1.0f);
 				}
 				break;
 			case 2: {   // (Noah) Volsung's Windcutter: "send gust blasts on light attack that stagger enemies and heavy attack is a larger
@@ -5613,16 +5623,18 @@ namespace coa
 					ElemBurst(3, from + fwd * 260.0f, 0.45f, 0.04f, 0.4f);
 					BlastSound("light", pp + fwd * 300.0f, 0.4f);
 				} else {
-					for (auto* f : Foes(pp, 840.0f)) {
+					// (his rule, Dec 22: what is hurt is the size of what is seen - the three blades run 12 m down one line, widening from 1.5 to 4 m each side)
+					HvGust(pp, fwd);
+					std::vector<RE::Actor*> cut;
+					for (auto* f : Foes(pp, 880.0f)) {
 						RE::NiPoint3 off = f->GetPosition() - pp; off.z = 0;
-						const float len = off.Length();
-						if (len < 1.0f || (off.x * fwd.x + off.y * fwd.y) / len < 0.5f) continue;   // (a cone about 120 degrees wide ahead of you)
-						AreaHurt(f->GetPosition(), 40.0f, 0.6f, "");
-						Spellcraft::Fling(f, pp, 3.0f);
+						const float on = off.x * fwd.x + off.y * fwd.y, side = std::abs(off.x * fwd.y - off.y * fwd.x);
+						if (on > -40.0f && on < 860.0f && side < 105.0f + 0.21f * std::max(0.0f, on)) cut.push_back(f);
 					}
-					// (lighter: three gusts down the middle of the cone, not fifteen)
-					for (int k = 1; k <= 3; ++k) ElemBurst(3, from + fwd * (240.0f * k), 0.6f + 0.15f * k, 0.07f * k, 0.5f);
-					BlastSound("lightmassive", pp + fwd * 400.0f, 0.8f);
+					HvEach(cut, [pp](RE::Actor* f) { return 0.06f + f->GetPosition().GetDistance(pp) / 1500.0f; }, [pp](RE::Actor* f) {
+						HitShare(f, 0.6f);
+						Spellcraft::Fling(f, pp, 3.0f);
+					});
 				}
 				break;
 			}
@@ -5676,13 +5688,16 @@ namespace coa
 					}
 				});
 				if (heavy) {
-					for (auto* f : Foes(pp, 700.0f)) {
-						if (!Marked(g_poisoned, f) && f != a_t) continue;
-						AreaHurt(f->GetPosition(), 180.0f, 1.2f, "");
-						ElemBurst(5, Chest(f), 0.8f, 0.0f, 0.6f);
+					int n = 0;
+					Sfx(gen::Sound::sx_sacrifice_heavy, &tp, 1.0f, 0.05f);
+					std::vector<RE::Actor*> sick{ a_t };
+					for (auto* f : Foes(pp, 700.0f)) if (f != a_t && Marked(g_poisoned, f)) sick.push_back(f);
+					for (auto* f : sick) {   // (it swells in each, then bursts out of one after another)
+						const float in = 0.45f + 0.14f * static_cast<float>(std::min(n++, 9));
+						HvVenom(f, in);
 						g_poisoned.erase(f->GetFormID());
+						Tasks::Later(in, [st = Struck(f)]() mutable { AreaHurt(st.Foot(), 180.0f, 1.2f, ""); });
 					}
-					BlastSound("poisongas", pp, 0.8f);
 				}
 				break;
 			case 6: {   // Krosis' Grief Blade: each hit heals you; heavy - a wail that weakens all near
@@ -5690,15 +5705,14 @@ namespace coa
 				// (Noah: "The grief blade heals too much. It's way too strong" - 1% a hit, from 3%)
 				av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.01f);
 				if (heavy) {
-					for (auto* f : Foes(pp, 700.0f)) {
+					HvWail(pp, fwd);
+					HvEach(Foes(pp, 700.0f), [pp](RE::Actor* f) { return 0.04f + f->GetPosition().GetDistance(pp) / 880.0f; }, [](RE::Actor* f) {   // (as the mourners pass through it)
 						ForAWhile(f, RE::ActorValue::kAttackDamageMult, -0.4f, 8.0f);
 						Director::Web(f->GetPosition(), 45.0f, 8.0f, 30.0f, false);
 						ForAWhile(f, RE::ActorValue::kDamageResist, -150.0f, 8.0f);
-						MarkDebuff(f, kDebuffWeak, 8.0f);   // (Dec 18: weakened by the wail)
-						MarkDebuff(f, kDebuffFrost, 8.0f);   // (Dec 20, the audit: and slowed - its card said so, its pip never showed)
-					}
-					ElemBurst(4, pp + RE::NiPoint3{ 0, 0, 60.0f }, 1.6f, 0.0f, 0.8f);
-					BlastSound("light", pp, 0.9f);
+						MarkDebuff(f, kDebuffWeak, 8.0f);
+						MarkDebuff(f, kDebuffFrost, 8.0f);
+					});
 				}
 				break;
 			}
