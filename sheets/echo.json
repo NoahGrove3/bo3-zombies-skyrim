@@ -13,21 +13,21 @@
    "id": "frostbinder",
    "label": "Spectral Javelin",
    "color": "9FD8FF",
-   "text": "The Spectral Javelin, carved from a dragon's spine. Light attack jabs; hold attack to charge it, let go to throw: it bursts in the element of the spell in your other hand, bigger the longer you held. A kill sends it on to the next of the dead before it flies back to your hand.",
+   "text": "The Spectral Javelin, carved from a dragon's spine. Light attack jabs; hold attack to charge it, let go to throw: it bursts in a spectral blast that slows the dead for 5 s, bigger the longer you held. It leaps on to others nearby (up to 3 at full charge), then flies back to your hand, cutting all in its way.",
    "cls": "Destruction"
   },
   {
    "id": "wolfcrown",
    "label": "Catalyst Wand",
    "color": "7CFF6A",
-   "text": "The Alchemist's wonder, a wand of dark wood and brass with a glass ball at its tip. Hold attack: one beam of all six of the Alchemist's brews braided together - the dead it holds burn, slow, sicken, take arcs of lightning, are weakened, and give you their life. Costs a little magicka a second.",
+   "text": "The Alchemist's wonder, a wand of dark wood and brass with a glass ball at its tip. Hold attack: pour a beam of all six blade poisons braided together into up to 3 of the dead: each bleeds, burns, is weakened, drained, paralysed and frenzied. Costs a little magicka a second.",
    "cls": "Alchemist"
   },
   {
    "id": "barrowhorn",
    "label": "Dragon Slayer",
    "color": "FF7A3C",
-   "text": "The Akaviri dragon slayer. Every hit carries the spell in your other hand. Once the three dragons fall, a power attack sends that spell down the line.",
+   "text": "The Doomcaller's wonder, a two-handed dragonbone sword. Every hit lays Golden Fire, twice a fire's burn for 5 s. Light swings loose a golden fireball; a heavy calls golden fireballs down on the dead within 20 m for 5 s. Double damage to dragons.",
    "cls": "Doomcaller"
   }
  ],

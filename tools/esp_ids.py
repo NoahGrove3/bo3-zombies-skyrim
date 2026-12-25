@@ -21,9 +21,9 @@ PRIEST_WEAPONS = {
     # (Noah: "I want to remove bows ... out of the loot pool" - "New melee weapons") Vahlok's Keyhammer: the Stendarr warhammer
     # (Noah, after the Royal Guard's was unseen in the hands: "H3"; armor_replacer, read from the install); Vokun's Nightcaller's Scythe: Battle Scythe's Daedric scythe
     # (Noah, Dec 7: "I want to make this weapon a one handed hammer") a one-handed hammer now: its model shrunk to a hand's size
-    'Riverwood': ('vahlok', "Jailor's Keyhammer", 'vahlok_keyhammer', 'mace', 30, "Vahlok's one-handed hammer. Hits shackle the dead in place. Heavy: chains yank the nearby dead together."),
+    'Riverwood': ('vahlok', "Jailor's Keyhammer", 'vahlok_keyhammer', 'mace', 30, "Vahlok's one-handed hammer. Hits shackle the dead in place. Heavy: chains drag up to 6 more of the dead within 6 m to the one you struck."),
     'Whiterun': ('nahkriin', 'Mistblade', 'nahkriin_mistblade', 'sword', 26, "Nahkriin's sword. Hits blind the dead: they slow and hit weaker. Heavy: a fog where they wander lost."),
-    'Solitude': ('volsung', 'Windcutter', 'volsung_windcutter', 'sword', 26, "Volsung's sword. Light: a gust that staggers the dead 8 m ahead. Heavy: a 12 m cone that knocks them down."),
+    'Solitude': ('volsung', 'Windcutter', 'volsung_windcutter', 'sword', 26, "Volsung's sword. Light: a gust that staggers the dead 8 m ahead. Heavy: three blades of wind down a 12 m line that knock the dead down."),
     'Windhelm': ('zahkriisos', 'Glacier Greatsword', 'zahkriisos_greatsword', 'greatsword', 38, "Zahkriisos's greatsword. Hits freeze the dead until they die. Heavy: shatters every frozen one around you."),
     'Markarth': ('otar', 'Storm Blade', 'otar_stormblade', 'sword', 26, "Otar's sword. Hits chain lightning to 2 more of the dead. Heavy: lightning arcs to all around you."),
     'Riften': ('rahgot', 'Sacrifice Knife', 'rahgot_dagger', 'dagger', 20, "Rahgot's dagger. Hits poison, spreading to the next of the dead. Heavy: every poisoned one bursts."),

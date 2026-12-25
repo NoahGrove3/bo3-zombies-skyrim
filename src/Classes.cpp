@@ -4513,7 +4513,7 @@ namespace coa::Classes
 				  "Tier II - Black Tide: a heavy sends a low wave of black smoke 8 m ahead; everything in its way is knocked down and loses half a zombie's health (every 5 s).",
 				  "Legendary - Doom: every 15 kills the sword wakes. Your next shout costs no cooldown and strikes twice as hard." } },
 			// (Noah, 2026-11-21: the descriptions approved) Skyrim's own staff, its card in our words
-			{ "Spectral Javelin", "The Battle-mage's wonder, carried on your back like a staff. Hold attack to charge it overhand, let go to throw: it bursts in a spectral blast, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.", {} },
+			{ "Spectral Javelin", "The Battle-mage's wonder, carried on your back. Hold attack to charge, let go to throw: a spectral blast that slows the dead for 5 s, bigger the longer you held. It leaps on to others nearby (up to 3 at full charge), then flies back to your hand, cutting all in its way.", {} },
 			// (Noah, Dec 14, B7/B8: every item's card current, with what each debuff does and how long)
 			{ "Catalyst Wand", "The Alchemist's wonder. Hold attack to pour a beam of all six blade poisons braided together into up to 3 of the dead: each bleeds (5 s), is weakened (5 s), set burning (4 s), drained (2 s), paralysed (1.5 s) and frenzied (6 s). Costs a little magicka a second.", {} },
 			{ "Bonelord's Greatblade", "The Necromancer's wonder, a greatsword of fused bone. Heavy blows fling Shadow Cleave, a wave of shadow through a 10 m line (half a zombie's health to each). Every 20 kills a Bonelord rises to fight beside you for 20 s (one at a time).", {} },
@@ -4541,6 +4541,9 @@ namespace coa::Classes
 				"Each kill takes 2 s off your shout. Light: Grasping Dead - a hand comes up and holds the struck one 1.5 s.",
 				"Kills take 2 s off your shout. Light: a dead hand holds the struck 1.5 s. Heavy: Black Tide knocks down all 8 m ahead, half a zombie's health, every 5 s.",
 				"Light: a hand holds the struck 1.5 s. Heavy: Black Tide, 8 m, every 5 s. Every 15 kills Doom wakes: your next shout is free and strikes twice as hard." } },
+			{ "Spectral Javelin", { "Hold attack to charge, let go to throw: a blast that slows the dead for 5 s. It leaps on to up to 3 more, then flies home, cutting all in its way.", "Hold attack to charge, let go to throw: a blast that slows the dead for 5 s. It leaps on to up to 3 more, then flies home, cutting all in its way.", "Hold attack to charge, let go to throw: a blast that slows the dead for 5 s. It leaps on to up to 3 more, then flies home, cutting all in its way.", "Hold attack to charge, let go to throw: a blast that slows the dead for 5 s. It leaps on to up to 3 more, then flies home, cutting all in its way." } },
+			{ "Catalyst Wand", { "Hold attack: a beam of all six blade poisons into up to 3 of the dead - bled, burned, weakened, drained, paralysed and frenzied. Costs a little magicka a second.", "Hold attack: a beam of all six blade poisons into up to 3 of the dead - bled, burned, weakened, drained, paralysed and frenzied. Costs a little magicka a second.", "Hold attack: a beam of all six blade poisons into up to 3 of the dead - bled, burned, weakened, drained, paralysed and frenzied. Costs a little magicka a second.", "Hold attack: a beam of all six blade poisons into up to 3 of the dead - bled, burned, weakened, drained, paralysed and frenzied. Costs a little magicka a second." } },
+			{ "Bonelord's Greatblade", { "Heavy blows fling a wave of shadow through a 10 m line. Every 20 kills a Bonelord rises to fight beside you for 20 s.", "Heavy blows fling a wave of shadow through a 10 m line. Every 20 kills a Bonelord rises to fight beside you for 20 s.", "Heavy blows fling a wave of shadow through a 10 m line. Every 20 kills a Bonelord rises to fight beside you for 20 s.", "Heavy blows fling a wave of shadow through a 10 m line. Every 20 kills a Bonelord rises to fight beside you for 20 s." } },
 		};
 	}
 	// (Noah, Nov 26 doc: "only the Lore Cards to show players what the weapon theyre holding does") the card of the weapon in
@@ -4686,9 +4689,9 @@ namespace coa::Classes
 			"Legendary: a shattering's ice shatters the frozen beside it.", "Legendary: at the end the shards fly out, each through a line of the dead.",
 			"Legendary: the rift implodes with a heavy blow.", "Legendary: a second, stronger shout a moment later." };
 		static const Card kSets[] = {
-			{ "Necromancer Set", "The Necromancer's blackened iron, torn violet shroud, rib-bone collar and horned skull. Its tier sets how many summons you can have out: 1 at Base.", { "Tier I: 2 summons out at once.", "Tier II: 3 summons out at once.", "Tier III: 4 summons out at once." } },
+			{ "Necromancer Set", "The Necromancer's blackened iron, torn violet shroud and horned skull. Its tier sets how many summons you can have out.", { "Tier I: 2 summons out at once.", "Tier II: 3 summons out at once.", "Tier III: 4 summons out at once." } },
 			{ "Battle-mage Set", "The Battle-mage's midnight robe, engraved steel and star-carved plates.", { "Tier I: your spells cost 10% less magicka.", "Tier II: each spell kill gives back 4% of your magicka.", "Tier III: Overcharge hits 25% harder." } },
-			{ "Alchemist Set", "The Alchemist's leaf bronze and torn green hood, a serpent at the shoulder and corked vials across the chest. Every debuff you lay on the dead lasts longer: 2 s at Base.", { "Tier I: debuffs last 4 s longer.", "Tier II: debuffs last 7 s longer.", "Tier III: debuffs last 10 s longer." } },
+			{ "Alchemist Set", "The Alchemist's leaf bronze and torn green hood. Every debuff you lay on the dead lasts longer.", { "Tier I: debuffs last 4 s longer.", "Tier II: debuffs last 7 s longer.", "Tier III: debuffs last 10 s longer." } },
 			{ "Doomcaller Set", "The Doomcaller's black leather, hood and torn cloak.", { "Tier I: your shouts recharge 10% faster.", "Tier II: each kill of your sword takes 3 s off a shout instead of 2.", "Tier III: your shouts recharge 25% faster." } },
 		};
 		std::string want;
@@ -4705,16 +4708,17 @@ namespace coa::Classes
 			for (int i = 0; i < t && i < 3; ++i) if (c->tier[i]) want += std::string(" ") + c->tier[i];
 			for (const auto& k : kShort) if (std::string_view(k.name) == c->name) want = k.at[std::clamp(t, 0, 3)];
 		}
-		if (want.size() > 300) want.resize(300);   // (never enough to run off the card)
+		if (want.size() > 170) { want.resize(170); if (const auto sp = want.rfind(' '); sp != std::string::npos) want.resize(sp); }   // (never enough to run off the card: four lines)
 		for (int e = 0; !c && e < 6; ++e) if (nm == kFlasks[e].name) {
 			c = &kFlasks[e];
 			const int t = std::clamp(Kit::FlaskTier(e), 0, 3);
-			want = std::string(c->base) + (t >= 3 ? std::string(" ") + kFlaskLegend[e] : t >= 1 ? std::string(" ") + kFlaskTier[t - 1] : std::string{}) + " Never runs out.";
+			want = std::string(c->base) + (t >= 3 ? std::string(" ") + kFlaskLegend[e] : t >= 1 ? std::string(" ") + kFlaskTier[t - 1] : std::string{});
+			if (want.size() < 145) want += " Never runs out.";
 		}
 		for (int k = 0; !c && k < 4; ++k) if (nm.rfind(kSets[k].name, 0) == 0) {
 			c = &kSets[k];
 			const int t = std::clamp(Kit::ArmourTier(k), 0, 3);
-			want = std::string(c->base) + " " + std::to_string(5 + 5 * t) + "% less harm taken." + (t >= 1 ? std::string(" ") + c->tier[t - 1] : std::string{});
+			want = std::string(c->base) + " " + std::to_string(5 + 5 * t) + "% less harm taken." + (t >= 1 ? std::string(" ") + c->tier[t - 1] : std::string(k == 0 ? " Base: 1 summon out." : k == 2 ? " Base: 2 s longer." : ""));
 		}
 		if (!c) {
 			// (Noah, Dec 15: "PLEASE MAKE SURE EVERY WEAPON SPELL AND TIERS ON ALL MY MODS WEAPONS HAVE DESCRIPTIONS") any other card that

@@ -12,6 +12,8 @@ def sub(name, data):
     assert len(data) < 65536
     return name.encode() + struct.pack('<H', len(data)) + data
 def record(rtype, fid, subs, flags=0):
+    if rtype in ('WEAP', 'ARMO'):   # (the inventory's card holds four lines: a longer text runs off it, and one hung the game)
+        for x in subs: assert x[:4] != b'DESC' or len(x) - 7 <= 170, ('card text too long', len(x) - 7, x[6:-1])
     body = b''.join(subs)
     return rtype.encode() + struct.pack('<IIIIHH', len(body), flags, fid, 0, 44, 0) + body
 def group(label, recs):
@@ -189,7 +191,7 @@ FLASKS = [('fire', 'Dragonfire Flask', "A wave of dragon's-breath flame rolls ac
           ('poison', 'Aetherium Shard', 'Aetherium shards orbit where it lands for 3.5 s, cutting and slowing all who cross them.'),
           ('sun', 'Gravewell', 'A dark rift drags the dead in for 3.5 s and crushes them.'),
           ('blood', "Thu'um Flask", 'It shatters with Unrelenting Force, hurling every one of the dead back.'),
-          ('philosopher', "Catalyst Wand", "The Alchemist's wonder, a wand of dark wood and brass with a glass ball at its tip. Hold attack: one beam of all six of the Alchemist's brews braided together - the dead it holds burn, slow, sicken, take arcs of lightning, are weakened, and give you their life. Costs a little magicka a second. Held in either hand; the other stays free for a spell or another wand.")]
+          ('philosopher', "Catalyst Wand", "Hold attack: a beam of all six blade poisons into up to 3 of the dead - bled, burned, weakened, drained, paralysed and frenzied. Costs a little magicka a second.")]
 # (Dec 9: the new bottles - tools/flaskvessels.py) each slot's model name
 FLASK_MODEL = {'fire': 'dragonfire', 'frost': 'storm', 'shock': 'draugr', 'poison': 'aetherium', 'sun': 'gravewell', 'blood': 'thuum', 'philosopher': 'philosopher'}
 FLASK_TIERS = ' Tier I: the burst reaches 50% wider. Tier II: its kills burst too. Legendary: a greater burst of its own.'
@@ -370,7 +372,7 @@ for name, hx in T['weap_staff']['subs']:
     elif name == 'FULL': b = z("Bonelord's Greatblade")   # (Dec 13: the Necromancer's wonder, his picture's model; a greatsword in game - src/Classes.cpp)
     elif name in ('MODT', 'EAMT'): continue
     elif name == 'EITM': b = struct.pack('<I', fid('ENCH', 'soulcaller'))
-    elif name == 'DESC': b = z("The Necromancer's wonder: a huge two-handed blade of fused bone.")
+    elif name == 'DESC': b = z("Heavy blows fling a wave of shadow through a 10 m line. Every 20 kills a Bonelord rises to fight beside you for 20 s.")
     elif name == 'DATA': b = struct.pack('<IfH', 0, 18.0, 24)   # (a greatsword's weight and blow)
     _sc.append(sub(name, b))
     if name == 'MODL': _sc.append(sub('EAMT', struct.pack('<H', 0)))
@@ -384,7 +386,7 @@ for w in S['tablet']['rows']:
             elif name == 'FULL': b = z(w['label'])
             elif name == 'MOD2': b = z(w['model'])   # (Dec 23: its card over the inventory showed Skyrim's own Blades shield)
             elif name in ('MO2T', 'BIDS', 'BAMT'): continue
-            elif name == 'DESC': b = z(w['power'] + ' Wears with use; lost if you fall.')
+            elif name == 'DESC': b = z(w.get('card', w['power']) + ' Wears with use; lost if you fall.')
             elif name == 'KSIZ': b = struct.pack('<I', 1)
             elif name == 'KWDA': b = struct.pack('<I', 0x0965B2)   # (ArmorShield only: not for sale)
             subs.append(sub(name, b))
@@ -392,7 +394,7 @@ for w in S['tablet']['rows']:
 for w in S['tablet']['rows']:
     if w['type'] in ('book', 'shield'): continue
     tmpl, anim, spd, reach, wt, kws = TB_KIND[w['type']]
-    desc = w['power'] + ' Wears with use; lost if you fall.'   # (Noah, 2026-11-12: "short and to the point")
+    desc = w.get('card', w['power']) + ' Wears with use; lost if you fall.'   # (Noah, 2026-11-12: "short and to the point")
     subs = []
     for name, hx in T[tmpl]['subs']:
         b = bytearray(bytes.fromhex(hx))
@@ -429,7 +431,7 @@ for w in S['tablet']['rows']:
     recs['ARMO'].append(record('ARMO', fid('ARMO', 'tabglove_' + w['id']), [sub('EDID', z('COA_TabletGloves_' + w['id'])), sub('OBND', struct.pack('<6h', -6, -6, 0, 6, 6, 6)),
         sub('FULL', z(w['label'])), sub('MOD2', z(w['show'])), sub('BOD2', struct.pack('<II', 1 << 3, 2)), sub('RNAM', struct.pack('<I', 0x19)),
         sub('KSIZ', struct.pack('<I', 1)), sub('KWDA', struct.pack('<I', 0x08F95B)),   # (ArmorClothing)
-        sub('DESC', z(w['power'] + ' Wears with use; lost if you fall.')),   # (Noah, 2026-11-12: "short and to the point")
+        sub('DESC', z(w.get('card', w['power']) + ' Wears with use; lost if you fall.')),   # (Noah, 2026-11-12: "short and to the point")
         sub('MODL', struct.pack('<I', fid('ARMA', 'tabglove_' + w['id']))), sub('DATA', struct.pack('<If', 0, 0.5)), sub('DNAM', struct.pack('<I', 0))]))
 pd = bytearray(tsub('proj_arrow', 'DATA'))
 recs['PROJ'].append(record('PROJ', fid('PROJ', 'tab_arrow'), [
@@ -457,7 +459,7 @@ for w in S['tablet']['rows']:
     recs['SPEL'].append(record('SPEL', fid('SPEL', 'tab_' + w['id']), [
         sub('EDID', z('COA_Tablet_' + w['id'])), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('FULL', z(w['label'])),
         sub('MDOB', _mdob), sub('ETYP', tsub('spel_firebolt', 'ETYP')),
-        sub('DESC', z(w['power'] + ' Wears with use; lost if you fall.')),   # (Noah, 2026-11-12: "short and to the point")
+        sub('DESC', z(w.get('card', w['power']) + ' Wears with use; lost if you fall.')),   # (Noah, 2026-11-12: "short and to the point")
         sub('SPIT', bytes(sp)), sub('EFID', struct.pack('<I', fid('MGEF', 'tab_' + w['id']))), sub('EFIT', struct.pack('<fII', 0.0, 0, 0))]))
 # (Noah: the Summoner's new wonder, "Horn of the Violet Wyrm: an undead bone dragon that lands and fights beside you") a hand spell
 # at 100 magicka: src/Classes.cpp calls the dragon up itself (Skyrim's skeletal dragon) and keeps it on the ground
@@ -901,7 +903,7 @@ SWORD_DESC = {   # (Noah, 2026-11-12: "update all the weapons descriptions so th
     'carian': "The Battle-mage's wand, held in either hand. Hold attack to cast: a magic pebble, a fast crystal that strikes hard, twice a second.",
     'alch': "The Alchemist's sickle, its green-glass edge dripping acid. Swung in either hand; the other stays free for a spell.",
     'ss_none': "The Doomcaller's greatsword, black stone in a dark iron frame, the old words cut down its blade. Each kill with it takes 2 s off a cooling shout.",
-    'slayer': "The Doomcaller's wonder, a two-handed dragonbone sword. Light: a golden fireball, double damage to dragons. Heavy: 5 s of golden fireballs on the dead within 20 m. Swings 50% faster.",
+    'slayer': "Hits lay Golden Fire: twice a fire's burn for 5 s. Light: a golden fireball. Heavy: golden fireballs on the dead within 20 m for 5 s. Double damage to dragons.",
 }
 TIER_TEXT = {   # (the look's enchantment on the item card: what this tier adds)
     'radiant': ("Death Mark: light blows mark the dead for 10 s - marked, they take 25% more damage.", "Soul Rip: a heavy tears the soul from every marked one within 8 m; each heals you.", "Soul-fed Blade: ten souls ripped ignite the scythe for 8 s - every hit marks and rips."),   # (Dec 13: the Necromancer's scythe)
@@ -991,7 +993,7 @@ crystal_weapon('slayer', 'COA_DragonSlayer', 'Dragon Slayer', SLAYER_NIF, '1st_s
 # one-handed record held as a spear and carried on the back (tools/wyrmspine.py); its throw, charge, blast and ricochet are
 # src/Classes.cpp's (TickJavelin) - its attack is never swung
 crystal_weapon('javelin', 'COA_WyrmspineJavelin', 'Spectral Javelin', 'CurseOfAlduin\\wyrmspine\\wyrmspine.nif', '1st_javelin',
-    "Destruction's wonder, a javelin carved from a dragon's spine. Light attack: a quick jab. Hold attack to charge, let go to throw: it bursts in the element of the spell in your other hand, bigger the longer you held. A kill sends it on to the next enemy, then it flies back to your hand.",
+    "Hold attack to charge, let go to throw: a blast that slows the dead for 5 s. It leaps on to up to 3 more, then flies home, cutting all in its way.",
     (6000, 8.0, 30))
 
 # (Noah: "I want the armor kits for all classes to stay the same visually through all the upgrades ... the upgraded version
@@ -1848,7 +1850,7 @@ def guide_text():
              "Every wonder answers to every class: win them all and mix your own build."),
            "[pagebreak]", h("The Wonder Weapons"),
            p("<b>Bonelord's Greatblade</b> (Necromancer) - a greatsword of fused bone; its heavy blows fling a wave of shadow through a line of the dead, and every 20 kills a Bonelord rises to fight beside you."),
-           p("<b>Spectral Javelin</b> (Battle-mage) - charge it overhand and throw: it bursts in a spectral blast, leaps on to the next of the dead with each kill, then flies back to you."),
+           p("<b>Spectral Javelin</b> (Battle-mage) - charge it overhand and throw: it bursts in a spectral blast, leaps on to others nearby, then flies back to you through all in its way."),
            p("<b>Catalyst Wand</b> (Alchemist) - a beam of all six blade poisons braided together: every one it holds carries them all at once."),
            p("<b>Dragon Slayer</b> (Doomcaller) - a dragonbone greatsword; its blows loose golden fireballs, and its heavy calls a rain of them down."),
            p("When the three dragons fall, every wonder wakes to its <b>Legendary</b> form."),
@@ -2044,7 +2046,7 @@ for name, hx in T['weap_draugr_gs']['subs']:
     elif name == 'FULL': b = z("Alduin's Bane")
     elif name == 'MODL': b = z(BANE)   # (Dec 14: his Picture 1, our own model - tools/outlineweapon.py gamebane)
     elif name == 'MODT': continue
-    elif name == 'DESC': b = z("Taken from the Echo of Alduin. Light: every swing flings a slash of embers and flame 8 m ahead, cutting and burning all it passes. Heavy: Alduin's fire breath, an 8 m cone of dragonfire for a second. Every 20 kills: a meteor storm round you for 8 s. Kills heal you a little; your shouts return twice as fast.")
+    elif name == 'DESC': b = z("Light: a slash of embers 8 m ahead. Heavy: an 8 m cone of dragonfire. Every 20 kills, meteors for 8 s. Kills heal you a little; shouts return twice as fast.")
     elif name == 'DNAM': struct.pack_into('<f', b, 4, 0.75 * 1.5)   # (Noah: "make 2hand attacks faster by 50% only while holding those 2 weapons")
     elif name == 'WNAM': b = struct.pack('<I', fid('STAT', '1st_fang'))
     elif name == 'DATA': b = bytearray(struct.pack('<IfH', 5000, 16.0, 38))

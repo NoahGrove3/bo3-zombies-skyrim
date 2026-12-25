@@ -1,6 +1,6 @@
 # The Curse of Alduin: everything in the mod
 
-Written by `tools/bible.py` from the mod's own data at commit bb2dea26 Dec 25 2026. **Don't edit this file by hand:** change the sheet, then run the script again. For what is waiting, unfinished or unseen, read `HANDOFF.md`.
+Written by `tools/bible.py` from the mod's own data at commit bf98ff9b Dec 25 2026. **Don't edit this file by hand:** change the sheet, then run the script again. For what is waiting, unfinished or unseen, read `HANDOFF.md`.
 
 ## 1. The story
 
@@ -148,7 +148,7 @@ Each perk is a rune the altar sets in your hand: crush it and its soul is yours.
 
 #### Your Trial and Wonder
 
-**The Spectral Javelin** (your wonder): it can't be bought. Once six cities are freed, all four **secrets** wake - long hidden quests played from altar to altar, one at a time (your own class's first). Any class may win and wield any wonder. When it is won the Greybeards call: the wonder floats waiting in High Hrothgar's great hall. Hold attack to charge it overhand, let go to throw: it bursts in a spectral blast, bigger the longer you held. A kill sends it on to the next of the dead; then it flies back to your hand.
+**The Spectral Javelin** (your wonder): it can't be bought. Once six cities are freed, all four **secrets** wake - long hidden quests played from altar to altar, one at a time (your own class's first). Any class may win and wield any wonder. When it is won the Greybeards call: the wonder floats waiting in High Hrothgar's great hall. Hold attack to charge it overhand, let go to throw: it bursts in a spectral blast, bigger the longer you held. It slows the dead for 5 s and leaps on to others nearby (up to 3 at full charge); then it flies back to your hand, cutting all in its way.
 
 ### The Alchemist's Path
 
@@ -335,15 +335,15 @@ Limits: maxPerks 5, slotNights [1, 1, 1, 1, 1], note (Noah, 2026-11-11: "more sl
 
 | Weapon | Rarity | Kind | Uses | Power | Who left it |
 |---|---|---|---|---|---|
-| Gravebell Mace | rare | mace | 100 | A mace. Every 5th hit tolls the bell, stunning the dead within 5 m. | Taken from a ruined temple of Arkay. |
-| Riverstone Halberd | rare | battleaxe | 100 | A halberd. Hits knock the dead back. Heavy: splits the ground in a line ahead. | Dragged out of the White River. |
+| Gravebell Mace | rare | mace | 100 | A mace. Every 5th hit tolls the bell, stunning the dead within 5 m. A heavy blow tolls it at once. | Taken from a ruined temple of Arkay. |
+| Riverstone Halberd | rare | battleaxe | 100 | A halberd. Hits knock the dead back and slow them for 4 s. Heavy: splits the ground in a line 10 m ahead. | Dragged out of the White River. |
 | Rimewick Quarterstaff | epic | battleaxe | 60 | A quarterstaff. Light: freezes the dead for 3 s. Heavy: a 10 m blizzard for 6 s. | Carried by a lamplighter of Riften until the lamps went out. |
-| Eclipse Edge | epic | greatsword | 60 | A greatsword. Hits alternate frost and sun. Heavy: an ice shockwave, then a sun shockwave (10 m). | Its last bearer saw the sun go out over Sky Haven. |
+| Eclipse Edge | epic | greatsword | 60 | A greatsword. Hits alternate frost and sun. Heavy: a beam down the line ahead, first frost that freezes the dead, then sun that burns them. | Its last bearer saw the sun go out over Sky Haven. |
 | Bonereaper | rare | scythe | 30 | A scythe. 1 kill in 4 rises to fight for you for 20 s. | Dug out of a necromancer's grave outside Falkreath. |
 | Wyrmtooth Scythe | rare | scythe | 100 | A scythe. Hits make the dead bleed. Heavy: a shockwave that staggers the dead within 8 m. | Pulled from a dragon mound's bones. |
 | Voice of the Mountain | legendary | warhammer | 30 | A Nordic warhammer. Every hit staggers the dead. Heavy: FUS - a roaring cone that knocks down the dead before you. Every 20 kills it charges FUS RO DAH: the next heavy hurls every one of the dead 12 m ahead off their feet. | Carved with a Word Wall's dragon-script by a Greybeard who came down the mountain once. |
 | Soulrender | legendary | mace | 30 | A Daedric mace with a cracked soul gem for a head. Every kill traps a soul (10 fill it). Heavy with a full gem: 3 spectral warriors rise and fight beside you for 12 s. | Its gem was cracked by the last soul it could not hold. |
-| Mace of the Bound | epic | mace | 60 | Molag Bal's spiked mace. Hits brand the dead violet. Heavy: a slam that brands every one of the dead within 6 m. A branded one that dies bursts into shadowfire. | Molag Bal lends it to anyone who will chain the dead for him. |
+| Mace of the Bound | epic | mace | 60 | Molag Bal's spiked mace. Hits brand the dead violet. Heavy: a gate opens 6 m ahead and drags the dead in for 2 s, then snaps shut, branding all within 5 m. A branded one that dies bursts into shadowfire. | Molag Bal lends it to anyone who will chain the dead for him. |
 | Giant's Toe Club | rare | warhammer | 100 | A giant's club. Every hit sends one of the dead flying into the sky. Heavy: a ground stomp that knocks down every one of the dead within 8 m. | A giant left it by his mammoths and never came back for it. |
 | Dragonguard Ward-Shield | rare | shield | 100 | A Blades' shield with a ward in its face, worn in your left hand. Blocking: the dead can't hurt you from the front (each blow a use). Power bash: a shield charge that flings the dead in your path. | Carried by the last Dragonguard at Sky Haven Temple. |
 | Dwemer Piston Lance | epic | battleaxe | 100 | A Dwemer lance driven by a steam piston. Every thrust vents steam that staggers the dead. Heavy: the piston fires a spike through a 12 m line, pinning every one of the dead it passes for 4 s. | Pulled from a Dwemer ruin's guardian, its piston still warm. |
@@ -830,15 +830,15 @@ ARMO    000C5E COA_CS_spellsword_gauntlets            Doomcaller Set Gauntlets  
 ARMO    000C2A COA_CS_summoner_boots                  Necromancer Set Boots              x1  ours     CurseOfAlduin\armour\necromancer\boots_gnd.nif         0 
 ARMO    000C1C COA_CS_summoner_cuirass                Necromancer Set Cuirass            x1  ours     CurseOfAlduin\armour\necromancer\cuirass_gnd.nif       0 
 ARMO    000C29 COA_CS_summoner_gauntlets              Necromancer Set Gauntlets          x1  ours     CurseOfAlduin\armour\necromancer\gauntlets_gnd.nif     0 
-ARMO    000416 COA_Tablet_wardshield                  Dragonguard Ward-Shield            x1  ours     CurseOfAlduin\tablet\wardshield.nif                  230 A Blades' shield with a ward in its face, worn in your left hand. Bloc
+ARMO    000416 COA_Tablet_wardshield                  Dragonguard Ward-Shield            x1  ours     CurseOfAlduin\tablet\wardshield.nif                  163 Worn in your left hand. Blocking: the dead can't hurt you from the fro
 ARMO    000FAD COA_Underwear                          Underwear                          x0                                                                  0 
-BOOK    000CD5 COA_ClassGuide_destruction             The Battle-mage's Path             x16 vanilla? Clutter\Books\Book02LowPoly02.nif                    15060 <font face='$HandwrittenFont'>
+BOOK    000CD5 COA_ClassGuide_destruction             The Battle-mage's Path             x16 vanilla? Clutter\Books\Book02LowPoly02.nif                    15265 <font face='$HandwrittenFont'>
 <p align='center'><font size='28'>THE B
-BOOK    000CD6 COA_ClassGuide_ranger                  The Alchemist's Path               x16 vanilla? Clutter\Books\Book02LowPoly02.nif                    16620 <font face='$HandwrittenFont'>
+BOOK    000CD6 COA_ClassGuide_ranger                  The Alchemist's Path               x16 vanilla? Clutter\Books\Book02LowPoly02.nif                    16763 <font face='$HandwrittenFont'>
 <p align='center'><font size='28'>THE A
-BOOK    000CD7 COA_ClassGuide_spellsword              The Doomcaller's Path              x16 vanilla? Clutter\Books\Book02LowPoly02.nif                    15948 <font face='$HandwrittenFont'>
+BOOK    000CD7 COA_ClassGuide_spellsword              The Doomcaller's Path              x16 vanilla? Clutter\Books\Book02LowPoly02.nif                    16091 <font face='$HandwrittenFont'>
 <p align='center'><font size='28'>THE D
-BOOK    000CD4 COA_ClassGuide_summoner                The Necromancer's Path             x16 vanilla? Clutter\Books\Book02LowPoly02.nif                    15149 <font face='$HandwrittenFont'>
+BOOK    000CD4 COA_ClassGuide_summoner                The Necromancer's Path             x16 vanilla? Clutter\Books\Book02LowPoly02.nif                    15292 <font face='$HandwrittenFont'>
 <p align='center'><font size='28'>THE N
 BOOK    000C39 COA_EchoPage_Dawnstar                  The Broken Words: Dawnstar         x16 vanilla? Clutter\Books\Book02LowPoly02.nif                    948 <font face='$HandwrittenFont'>
 <p align='center'><font size='26'>THE B
@@ -884,7 +884,7 @@ BOOK    000769 COA_Lore_lore_11                       Echo Shard: The Hunger of 
 <p align='center'><img src='img://Textu
 BOOK    00076A COA_Lore_lore_12                       Echo Shard: The Last Tongue        x12 ours     CurseOfAlduin\trial\echoshard.nif                    484 <font face='$HandwrittenFont'>
 <p align='center'><img src='img://Textu
-BOOK    000C0A COA_SurvivorsGuide                     A Survivor's Guide to the Long Nig x16 vanilla? Clutter\Books\Book02LowPoly02.nif                    10619 <font face='$HandwrittenFont'>
+BOOK    000C0A COA_SurvivorsGuide                     A Survivor's Guide to the Long Nig x16 vanilla? Clutter\Books\Book02LowPoly02.nif                    10620 <font face='$HandwrittenFont'>
 <p align='center'><font size='28'>A SUR
 BOOK    0009DC COA_UndyingDirgeBook                   The Curse of Alduin                x16 vanilla? Clutter\Books\Book02LowPoly02.nif                    5829 <font face='$HandwrittenFont'>
 <p align='center'><img src='img://Textu
@@ -935,11 +935,11 @@ SPEL    000661 COA_Dest_icelance                      Ice Lance                 
 SPEL    00066A COA_Dest_sunbeam                       Sunbeam                            x1  ours     CurseOfAlduin\spellmenu\destruction_sunbeam_1.nif    104 Hold to pour a beam of sunlight through the dead ahead. Legendary: it 
 SPEL    00066D COA_Dest_voidrift                      Void Rift                          x1  ours     CurseOfAlduin\spellmenu\destruction_voidrift_1.nif   137 Open a rift of the void where you aim; it drags the dead within 4 m in
 SPEL    000D23 COA_LanternLight                       Belt Lantern                       x0                                                                  0 
-SPEL    000414 COA_Tablet_apocrypha                   Grasp of Apocrypha                 x1  ours     CurseOfAlduin\spellmenu\apocrypha.nif                194 A Black Book of Hermaeus Mora. Each cast lashes a tentacle up at the o
+SPEL    000414 COA_Tablet_apocrypha                   Grasp of Apocrypha                 x1  ours     CurseOfAlduin\spellmenu\apocrypha.nif                157 A Black Book. Each cast lashes a tentacle up at your target; every 5th
 SPEL    000D74 COA_Throw_blood                        Thu'um Flask                       x16          (form 0004E264)                                       71 It shatters with Unrelenting Force, hurling every one of the dead back
 SPEL    000D6F COA_Throw_fire                         Dragonfire Flask                   x16          (form 0004E264)                                       92 A wave of dragon's-breath flame rolls across the ground for 3.5 s; the
 SPEL    000D70 COA_Throw_frost                        Stormcaller Flask                  x16          (form 0004E264)                                      102 A storm cloud hangs over where it breaks for 3.5 s, striking the dead 
-SPEL    000D75 COA_Throw_philosopher                  Catalyst Wand                      x16          (form 0004E264)                                      365 The Alchemist's wonder, a wand of dark wood and brass with a glass bal
+SPEL    000D75 COA_Throw_philosopher                  Catalyst Wand                      x16          (form 0004E264)                                      161 Hold attack: a beam of all six blade poisons into up to 3 of the dead 
 SPEL    000D72 COA_Throw_poison                       Aetherium Shard                    x16          (form 0004E264)                                       88 Aetherium shards orbit where it lands for 3.5 s, cutting and slowing a
 SPEL    000D71 COA_Throw_shock                        Draugr's Breath                    x16          (form 0004E264)                                       79 Ancient tomb frost freezes the dead solid for 2 s. The next blow shatt
 SPEL    000D73 COA_Throw_sun                          Gravewell                          x16          (form 0004E264)                                       57 A dark rift drags the dead in for 3.5 s and crushes them.
@@ -988,13 +988,13 @@ SPEL11  000A14 COA_ShoutSpell_wail_0                  Raise the Fallen          
 SPEL11  000A16 COA_ShoutSpell_wail_1                  Raise the Fallen                   x0                                                                  0 
 SPEL11  000A18 COA_ShoutSpell_wail_2                  Raise the Fallen                   x0                                                                  0 
 WEAP    000D77 COA_AlchemistKnife                     Herbalist's Sickle                 x1  ours     CurseOfAlduin\hipblades\daedric.nif                  115 The Alchemist's sickle, its green-glass edge dripping acid. Swung in e
-WEAP    000C79 COA_AlduinsFang                        Alduin's Bane                      x1  ours     CurseOfAlduin\wonder\bane.nif                        308 Taken from the Echo of Alduin. Light: every swing flings a slash of em
+WEAP    000C79 COA_AlduinsFang                        Alduin's Bane                      x1  ours     CurseOfAlduin\wonder\bane.nif                        156 Light: a slash of embers 8 m ahead. Heavy: an 8 m cone of dragonfire. 
 WEAP    000DB9 COA_CarianBlade                        Carian Wand                        x1  ours     CurseOfAlduin\hipblades\stahlrim.nif                 131 The Battle-mage's wand, held in either hand. Hold attack to cast: a ma
-WEAP    000D4B COA_DragonSlayer                       Dragon Slayer                      x1  ours     CurseOfAlduin\slayer\dragonslayer.nif                182 The Doomcaller's wonder, a two-handed dragonbone sword. Light: a golde
+WEAP    000D4B COA_DragonSlayer                       Dragon Slayer                      x1  ours     CurseOfAlduin\slayer\dragonslayer.nif                159 Hits lay Golden Fire: twice a fire's burn for 5 s. Light: a golden fir
 WEAP    000D98 COA_Flask_blood                        Thu'um Flask                       x2  vanilla? CurseOfAlduin\alchemist\flask_thuum_held.nif          87 It shatters with Unrelenting Force, hurling every one of the dead back
 WEAP    000D93 COA_Flask_fire                         Dragonfire Flask                   x2  vanilla? CurseOfAlduin\alchemist\flask_dragonfire_held.nif    108 A wave of dragon's-breath flame rolls across the ground for 3.5 s; the
 WEAP    000D94 COA_Flask_frost                        Stormcaller Flask                  x2  vanilla? CurseOfAlduin\alchemist\flask_storm_held.nif         118 A storm cloud hangs over where it breaks for 3.5 s, striking the dead 
-WEAP    000D99 COA_Flask_philosopher                  Catalyst Wand                      x1  ours     CurseOfAlduin\alchemist\catalystwand.nif             365 The Alchemist's wonder, a wand of dark wood and brass with a glass bal
+WEAP    000D99 COA_Flask_philosopher                  Catalyst Wand                      x1  ours     CurseOfAlduin\alchemist\catalystwand.nif             161 Hold attack: a beam of all six blade poisons into up to 3 of the dead 
 WEAP    000D96 COA_Flask_poison                       Aetherium Shard                    x2  vanilla? CurseOfAlduin\alchemist\flask_aetherium_held.nif     104 Aetherium shards orbit where it lands for 3.5 s, cutting and slowing a
 WEAP    000D95 COA_Flask_shock                        Draugr's Breath                    x2  vanilla? CurseOfAlduin\alchemist\flask_draugr_held.nif         95 Ancient tomb frost freezes the dead solid for 2 s. The next blow shatt
 WEAP    000D97 COA_Flask_sun                          Gravewell                          x2  vanilla? CurseOfAlduin\alchemist\flask_gravewell_held.nif      73 A dark rift drags the dead in for 3.5 s and crushes them. Never runs o
@@ -1005,42 +1005,42 @@ WEAP    000E90 COA_Priest_morokei                     Arcane Maul               
 WEAP    000E88 COA_Priest_nahkriin                    Mistblade                          x1  ours     CurseOfAlduin\priests\nahkriin_mistblade.nif         101 Nahkriin's sword. Hits blind the dead: they slow and hit weaker. Heavy
 WEAP    000E8B COA_Priest_otar                        Storm Blade                        x1  ours     CurseOfAlduin\priests\otar_stormblade.nif             98 Otar's sword. Hits chain lightning to 2 more of the dead. Heavy: light
 WEAP    000E8C COA_Priest_rahgot                      Sacrifice Knife                    x1  ours     CurseOfAlduin\priests\rahgot_dagger.nif               98 Rahgot's dagger. Hits poison, spreading to the next of the dead. Heavy
-WEAP    000E87 COA_Priest_vahlok                      Jailor's Keyhammer                 x1  ours     CurseOfAlduin\priests\vahlok_keyhammer.nif           104 Vahlok's one-handed hammer. Hits shackle the dead in place. Heavy: cha
+WEAP    000E87 COA_Priest_vahlok                      Jailor's Keyhammer                 x1  ours     CurseOfAlduin\priests\vahlok_keyhammer.nif           137 Vahlok's one-handed hammer. Hits shackle the dead in place. Heavy: cha
 WEAP    000E8F COA_Priest_vokun                       Nightcaller's Scythe               x1  ours     CurseOfAlduin\reapers\daedric.nif                     83 Vokun's scythe. Hits put the dead to sleep. Heavy: a nightmare fog tha
-WEAP    000E89 COA_Priest_volsung                     Windcutter                         x1  ours     CurseOfAlduin\priests\volsung_windcutter.nif         106 Volsung's sword. Light: a gust that staggers the dead 8 m ahead. Heavy
+WEAP    000E89 COA_Priest_volsung                     Windcutter                         x1  ours     CurseOfAlduin\priests\volsung_windcutter.nif         135 Volsung's sword. Light: a gust that staggers the dead 8 m ahead. Heavy
 WEAP    000E8A COA_Priest_zahkriisos                  Glacier Greatsword                 x1  ours     CurseOfAlduin\priests\zahkriisos_greatsword.nif      106 Zahkriisos's greatsword. Hits freeze the dead until they die. Heavy: s
 WEAP    00096C COA_ReaperScythe                       Reaper Scythe                      x4  vanilla? CurseOfAlduin\reaper\scythe_hidden.nif                 0 
 WEAP    000D10 COA_Riftblade                          Necromancer's Scythe               x1  ours     CurseOfAlduin\hipblades\silver.nif                    64 The Necromancer's scythe of bone and shadow, swung in two hands.
 WEAP    0009DE COA_ShadowClaws                        Shadow Claws                       x4  vanilla? CurseOfAlduin\reaper\scythe_hidden.nif                 0 
-WEAP    000F12 COA_SoulcallerStaff                    Bonelord's Greatblade              x1  vanilla? Weapons\Wabbajack\Wabbajack.nif                       64 The Necromancer's wonder: a huge two-handed blade of fused bone.
+WEAP    000F12 COA_SoulcallerStaff                    Bonelord's Greatblade              x1  vanilla? Weapons\Wabbajack\Wabbajack.nif                      117 Heavy blows fling a wave of shadow through a 10 m line. Every 20 kills
 WEAP    000412 COA_Tablet_atronach                    Lil' Atronach                      x1  ours     CurseOfAlduin\tablet\atronach.nif                    146 Thrown: a knee-high Flame Atronach pops out and spins, blasting the de
 WEAP    000EF3 COA_Tablet_bloodmoon                   Bloodmoon Scythe                   x1  ours     CurseOfAlduin\reapers\vampire.nif                    110 A scythe. Hits drain blood to heal you. Heavy: drains everything it to
 WEAP    000EF1 COA_Tablet_bonereaper                  Bonereaper                         x1  ours     CurseOfAlduin\reapers\Skeleton.nif                    88 A scythe. 1 kill in 4 rises to fight for you for 20 s. Wears with use;
-WEAP    00040E COA_Tablet_bound                       Mace of the Bound                  x1  ours     CurseOfAlduin\tablet\bound.nif                       194 Molag Bal's spiked mace. Hits brand the dead violet. Heavy: a slam tha
-WEAP    00040D COA_Tablet_chaurus                     Chaurus Fang                       x1  ours     CurseOfAlduin\tablet\chaurus.nif                     205 A Falmer sword dripping chaurus venom. Hits poison the dead. Heavy: a 
+WEAP    00040E COA_Tablet_bound                       Mace of the Bound                  x1  ours     CurseOfAlduin\tablet\bound.nif                       166 A mace. Hits brand the dead; the branded burst when they die. Heavy: a
+WEAP    00040D COA_Tablet_chaurus                     Chaurus Fang                       x1  ours     CurseOfAlduin\tablet\chaurus.nif                     132 A sword. Hits poison the dead. Heavy: a cone of venom. The poisoned bu
 WEAP    000EE8 COA_Tablet_cinderclaws                 Cinderclaws                        x1  vanilla? weapons\NewArmoury\Fists\DaedricClaw.nif             105 Ember claws. Every swipe sets the dead burning. Heavy: a fan of embers
-WEAP    000EC4 COA_Tablet_eclipse                     Eclipse Edge                       x1  ours     CurseOfAlduin\tablet\eclipse.nif                     131 A greatsword. Hits alternate frost and sun. Heavy: an ice shockwave, t
+WEAP    000EC4 COA_Tablet_eclipse                     Eclipse Edge                       x1  ours     CurseOfAlduin\tablet\eclipse.nif                     151 A greatsword. Hits alternate frost and sun. Heavy: a beam ahead, first
 WEAP    000413 COA_Tablet_eggsac                      Frostbite Egg Sac                  x1  ours     CurseOfAlduin\tablet\eggsac.nif                      159 Thrown: it bursts into webs that hold the dead for 6 s while spiderlin
-WEAP    0006AB COA_Tablet_fallenstar                  Azura's Fallen Star                x1  ours     CurseOfAlduin\tablet\fallenstar.nif                  175 Thrown: it pulls the dead within 8 m into a spinning knot, then bursts
+WEAP    0006AB COA_Tablet_fallenstar                  Azura's Fallen Star                x1  ours     CurseOfAlduin\tablet\fallenstar.nif                  141 Thrown: it pulls the dead within 8 m together, then bursts. The souls 
 WEAP    0006AC COA_Tablet_fetish                      Hagraven's Fetish                  x1  ours     CurseOfAlduin\tablet\fetish.nif                      131 Thrown: 3 of the dead where it lands turn on their own kind and fight 
 WEAP    000EE9 COA_Tablet_frostmourn                  Frostmourn Rapier                  x1  ours     CurseOfAlduin\classweap\frostmourn.nif               112 A rapier. Thrusts slow the dead. Heavy: freezes a ring of the dead aro
-WEAP    00040B COA_Tablet_fushammer                   Voice of the Mountain              x1  ours     CurseOfAlduin\tablet\fushammer.nif                   256 A Nordic warhammer. Every hit staggers the dead. Heavy: FUS - a roarin
-WEAP    00040F COA_Tablet_giantclub                   Giant's Toe Club                   x1  ours     CurseOfAlduin\tablet\giantclub.nif                   175 A giant's club. Every hit sends one of the dead flying into the sky. H
-WEAP    000EBE COA_Tablet_gravebell                   Gravebell Mace                     x1  ours     CurseOfAlduin\tablet\gravebell.nif                   101 A mace. Every 5th hit tolls the bell, stunning the dead within 5 m. We
+WEAP    00040B COA_Tablet_fushammer                   Voice of the Mountain              x1  ours     CurseOfAlduin\tablet\fushammer.nif                   148 A warhammer. Hits stagger the dead. Heavy: FUS knocks down all before 
+WEAP    00040F COA_Tablet_giantclub                   Giant's Toe Club                   x1  ours     CurseOfAlduin\tablet\giantclub.nif                   149 A giant's club. Every hit sends one of the dead flying. Heavy: a stomp
+WEAP    000EBE COA_Tablet_gravebell                   Gravebell Mace                     x1  ours     CurseOfAlduin\tablet\gravebell.nif                   132 A mace. Every 5th hit tolls the bell, stunning the dead within 5 m. A 
 WEAP    000EC2 COA_Tablet_lanternwick                 Rimewick Quarterstaff              x1  ours     CurseOfAlduin\tablet\lanternwick.nif                 114 A quarterstaff. Light: freezes the dead for 3 s. Heavy: a 10 m blizzar
-WEAP    0006A9 COA_Tablet_pistonlance                 Dwemer Piston Lance                x1  ours     CurseOfAlduin\tablet\pistonlance.nif                 225 A Dwemer lance driven by a steam piston. Every thrust vents steam that
-WEAP    000EC0 COA_Tablet_riverstone                  Riverstone Halberd                 x1  ours     CurseOfAlduin\tablet\riverstone.nif                  112 A halberd. Hits knock the dead back. Heavy: splits the ground in a lin
+WEAP    0006A9 COA_Tablet_pistonlance                 Dwemer Piston Lance                x1  ours     CurseOfAlduin\tablet\pistonlance.nif                 148 A lance. Thrusts vent steam that staggers the dead. Heavy: a spike thr
+WEAP    000EC0 COA_Tablet_riverstone                  Riverstone Halberd                 x1  ours     CurseOfAlduin\tablet\riverstone.nif                  139 A halberd. Hits knock the dead back and slow them for 4 s. Heavy: spli
 WEAP    000EF0 COA_Tablet_silverscythe                Silver Reaping Scythe              x1  ours     CurseOfAlduin\reapers\silver.nif                     102 A scythe. Every 4th hit: a silver flash that briefly slows the dead. W
-WEAP    00040C COA_Tablet_soulrender                  Soulrender                         x1  ours     CurseOfAlduin\tablet\soulrender.nif                  201 A Daedric mace with a cracked soul gem for a head. Every kill traps a 
-WEAP    000410 COA_Tablet_spriggan                    Spriggan's Heartroot               x1  ours     CurseOfAlduin\tablet\spriggan.nif                    173 A mace of spriggan heartwood. Hits heal you a little. Heavy: roots bur
+WEAP    00040C COA_Tablet_soulrender                  Soulrender                         x1  ours     CurseOfAlduin\tablet\soulrender.nif                  137 A mace. Each kill traps a soul. At 10, a heavy raises 3 spectral warri
+WEAP    000410 COA_Tablet_spriggan                    Spriggan's Heartroot               x1  ours     CurseOfAlduin\tablet\spriggan.nif                    125 A mace. Hits heal you a little. Heavy: roots hold every one of the dea
 WEAP    000EE5 COA_Tablet_stormtalons                 Stormtalons                        x1  vanilla? weapons\NewArmoury\Fists\GlassClaw.nif               114 Glass claws. Every 3rd hit chains lightning to 2 more of the dead. Hea
 WEAP    000411 COA_Tablet_sweetroll                   Sweetroll of the Damned            x1  ours     CurseOfAlduin\tablet\sweetroll.nif                   161 Thrown: it sings a little Nord tune and every one of the dead nearby r
 WEAP    000EE6 COA_Tablet_talons                      Talons of Woe                      x1  vanilla? weapons\NewArmoury\Fists\DBClaw.nif                  115 Dragonbone claws. Their bleeding runs twice as deep, and kills heal yo
 WEAP    000EC5 COA_Tablet_wanderstar                  The Wandering Star                 x1  ours     CurseOfAlduin\tablet\wanderstar.nif                  146 A wand. Hold to cast a gold star every 0.5 s that bounces to up to 4 o
-WEAP    0006AA COA_Tablet_whisperedge                 Whisper Edge                       x1  ours     CurseOfAlduin\tablet\whisperedge.nif                 184 A blackened blade veined with violet shadow. A kill hides you for 2 s.
+WEAP    0006AA COA_Tablet_whisperedge                 Whisper Edge                       x1  ours     CurseOfAlduin\tablet\whisperedge.nif                 146 A dark blade. A kill hides you for 2 s. Heavy: a shadow step 8 m ahead
 WEAP    000EE7 COA_Tablet_wyrmspine                   Wyrmspine Pike                     x1  ours     CurseOfAlduin\classweap\wyrmspine.nif                140 A pike. Thrusts pierce 2 more of the dead in a line. Heavy: a shockwav
 WEAP    000EF2 COA_Tablet_wyrmtooth                   Wyrmtooth Scythe                   x1  ours     CurseOfAlduin\reapers\dragonTeeth.nif                123 A scythe. Hits make the dead bleed. Heavy: a shockwave that staggers t
 WEAP    0009DD COA_WyrmClaws                          Wyrm Claws                         x4  vanilla? CurseOfAlduin\reaper\scythe_hidden.nif                 0 
-WEAP    000FAF COA_WyrmspineJavelin                   Spectral Javelin                   x1  ours     CurseOfAlduin\wyrmspine\wyrmspine.nif                285 Destruction's wonder, a javelin carved from a dragon's spine. Light at
+WEAP    000FAF COA_WyrmspineJavelin                   Spectral Javelin                   x1  ours     CurseOfAlduin\wyrmspine\wyrmspine.nif                146 Hold attack to charge, let go to throw: a blast that slows the dead fo
 WEAP    0009DF COA_ZombieClaws                        Grave Hands                        x4  vanilla? CurseOfAlduin\reaper\scythe_hidden.nif                 0
 ```

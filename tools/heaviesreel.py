@@ -270,5 +270,6 @@ def fus():
             if a < 0: return I
             b.y.w = [m, np.array([0, 1., .03]) / np.linalg.norm([0, 1, .03]), a, R.cam == 0]; return b.y.bend(np.ascontiguousarray(I), R.sc.VP, None)
         R.shot = bent; views(R, 2.6 if big else 2.1, step, draw, title, eye=eye, side=side)
-    one('fus', 'Voice of the Mountain - heavy, FUS (5 m)', 500., 53., .50, [(-20, 230, 0), (120, 330, 0), (-170, 340, 0), (40, 450, 0)], ((0, -60, 140), (0, 420, 70), 58), ((-620, 40, 210), (0, 260, 60), 50), 210, 260, 'voiceofmountain_fus_1', False)
-    one('fusrodah', 'Voice of the Mountain - charged, FUS RO DAH (12 m)', 1200., 60., .62, [(-20, 260, 0), (140, 420, 0), (-210, 480, 0), (40, 640, 0), (-330, 760, 0), (260, 830, 0), (-60, 980, 0), (120, 1130, 0)], ((0, -60, 140), (0, 420, 70), 58), ((-1180, -160, 420), (0, 560, 40), 52), 620, 430, 'voiceofmountain_fusrodah_1', True)
+    # (70 units to the metre: 5 m = 350, 12 m = 840)
+    one('fus', 'Voice of the Mountain - heavy, FUS (5 m)', 350., 53., .46, [(-20, 170, 0), (105, 235, 0), (-130, 250, 0), (35, 330, 0)], ((0, -60, 140), (0, 420, 70), 58), ((-560, 20, 200), (0, 210, 60), 50), 210, 260, 'voiceofmountain_fus_1', False)
+    one('fusrodah', 'Voice of the Mountain - charged, FUS RO DAH (12 m)', 840., 60., .56, [(-20, 210, 0), (130, 320, 0), (-190, 370, 0), (40, 470, 0), (-270, 540, 0), (220, 600, 0), (-60, 690, 0), (110, 780, 0)], ((0, -60, 140), (0, 420, 70), 58), ((-900, -110, 330), (0, 410, 45), 52), 620, 430, 'voiceofmountain_fusrodah_1', True)
