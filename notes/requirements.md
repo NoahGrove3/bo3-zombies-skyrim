@@ -58,3 +58,7 @@ override (his game has loose texture packs and USSEP over 83 of those paths, but
 SKSE64, Address Library for SKSE Plugins, Experience, Inventory Interface Information Injector, Open Animation Replacer, Skyrim SE - and SkyUI (his pick, Dec 24, 23:40). Everything else is made by us, and each mod comes off his PC as ours replaces it.
 Still on his PC until then: the zombie/creature mods (mihailzombies, Bone Colossus, high fantasy pack, Skyrim Immersive Creatures, Diverse Dragons) - ours: tools/enemy*.py; the movement, combat and casting animation mods (they go together, once ours exist); weapon-moveset mods; Paragliding; FSMP (the capes' cloth, until our own cloth movement is built); RaceMenu; Skyrim Together (co-op, later); Engine Fixes, Crash Logger (tools, never required).
 Moved Dec 24 to D:\Skyrim mods to delete (Dec 24): 62 GB, 39,292 files, with "Put everything back.bat".
+
+## Credits that must ship
+- The Risen's movement is built on **100STYLE** by Ian Mason, Sebastian Starke and Taku Komura (CC BY 4.0, https://www.ianxmason.com/100style/ ; read from the SOMA conversion, huggingface.co/datasets/seu-zuxing/100STYLE-SOMA, npz/), changed by us.
+- And on the **CMU Graphics Lab Motion Capture Database**, mocap.cs.cmu.edu (free for any use; funded by NSF EIA-0196217; BVH by Bruce Hahne, github.com/una-dinosauria/cmu-mocap).

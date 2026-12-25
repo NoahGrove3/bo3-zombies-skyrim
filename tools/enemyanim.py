@@ -13,6 +13,7 @@ class Rig:
             for k, v in dict(th='Thigh', cf='Calf', ft='Foot', toe='Toe0', cl='Clavicle', ua='UpperArm', fa='Forearm [', hd='Hand ').items(): s.b[S + k] = next(i for i, n in enumerate(names) if n.startswith(f'NPC {S} {v}'))
             s.b[S + 'f'] = [[next(i for i, n in enumerate(names) if n.startswith(f'NPC {S} Finger{a}{c}')) for c in range(3)] for a in range(5)]
     def pose(s, c):
+        if isinstance(c, np.ndarray): return c.copy()
         G, b, par = s.G, s.b, s.par; W = [None] * len(par); D = {}; get = lambda k, d=(0, 0, 0): np.asarray(c.get(k, d), float)
         sp = c['spl'] if 'spl' in c else [get('sp')] * 3; D[b['s0']] = E3(np.asarray(sp[0]) * .3); D[b['s1']] = E3(np.asarray(sp[1]) * .33); D[b['s2']] = E3(np.asarray(sp[2]) * .37 + get('ch')); nk = get('nk'); D[b['neck']] = E3(nk); D[b['head']] = E3(get('hd')); D[b['jaw']] = R_('x', -float(c.get('jaw', 0))); D[b['com']] = E3(get('pr'))
         for S, q in (('L', -1), ('R', 1)):
