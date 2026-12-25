@@ -1071,6 +1071,7 @@ namespace coa
 		void                  FlashLight(std::uint32_t a_ligh, const RE::NiPoint3& a_at, float a_life, float a_peak, float a_hold);   // a real light flaring (held a_hold s first)
 		// (Dec 22, src/MageSpells.inl) the Battle-mage's spells, as approved from their clips
 		void                  MageFireBlast(const RE::NiPoint3& a_at, float a_size, bool a_patch);
+		void                  MageFirePatch(const RE::NiPoint3& a_at, float a_size);
 		void                  MageIceHit(RE::Actor* a_f, const RE::NiPoint3& a_dir);
 		void                  MageIceTomb(RE::Actor* a_f, float a_secs, std::function<bool()> a_frozen);
 		void                  MageChain(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, const std::vector<std::pair<RE::ActorHandle, int>>& a_on, float a_delta);

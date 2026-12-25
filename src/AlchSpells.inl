@@ -687,7 +687,7 @@ void PoisonTouch(RE::Actor* a_f, int k, int t)
 			patchNext[a_f->GetFormID()] = g_alchClock + 2.0f;
 			if (patchNext.size() > 200) patchNext.clear();
 			const RE::NiPoint3 at = a_f->GetPosition();
-			Gun::QueueFx(AlchFx(kFireSalts, "patch"), at, 0.8f, 0.0f, 3.0f, true);
+			Gun::MageFirePatch(at, 0.8f);   // (Dec 24: the approved burning ground, as wide as it burns)
 			g_alchPatches.push_back({ at, 0.0f, 3.0f, 0.0f, 150.0f, t, kFireSalts, 1.0f });
 		}
 		break;
@@ -744,12 +744,11 @@ void TickPoisons(float a_delta)
 			it = a_marks.erase(it);
 			if (t < 3) continue;
 			if (a_k == kBleed) {
-				Gun::QueueFx(PoisonFx(kBleed, "spray"), at + RE::NiPoint3{ 0, 0, 60.0f }, 1.0f, 0.0f, 0.8f, false);
-				for (auto* f : NearFoes(at, 300.0f, 6)) if (!f->IsDead()) Bleed(f, t);
+				Gun::CoatVeinBurst(a);   // (Dec 24: the old spray reached 40 units and bled the dead 300 off - the approved burst of blood, and its own reach)
+				for (auto* f : NearFoes(at, 200.0f, 6)) if (!f->IsDead()) Bleed(f, t);
 			} else {
-				Gun::QueueFx(PoisonFx(kFrenzy, "burst"), at + RE::NiPoint3{ 0, 0, 60.0f }, 1.0f, 0.0f, 0.8f, false);
-				Gun::BlastSound("poison", at, 0.7f);
-				AlchArea(at, 250.0f, 0.4f * AlchPow(t));
+				Gun::CoatRiotBurst(a);   // (Dec 24: the same - the maddened burst as the Riot's do, and as wide)
+				AlchArea(at, 180.0f, 0.4f * AlchPow(t));
 			}
 		}
 	};

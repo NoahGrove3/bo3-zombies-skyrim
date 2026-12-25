@@ -1907,3 +1907,5 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   round the shaft; the Star and the Fetish "spin faster to match the throw speed and make them rotate vertically so it's not spinning at an angle" - end over end, upright, a turn every 3 m. The yell's new wave **"New shout look is
   perfect!"** - built into the game on Skyrim's own refraction (tools/yellfx.py, src/DoomFx.inl DoomYell). Both installed (Dec 24, ~18:22; not seen in game, by his rule); the throws' second reel **waiting on his Keep**. He allowed deleting the
   staged un_tmp copies and the old blendlook frames: done, but the 18 with no exact match on his PC were kept.
+  (Dec 24, 20:46) "The 3 throws look good" - the Spectral Javelin's, Azura's Fallen Star's and the Hagraven's Fetish's throws **Keep** (the game must match the reel). "you can do spells and ability and I'd like to go over spell casting
+  animations too": every spell's and ability's hurt area measured against its models and brought to the size drawn (notes/areas_dec24.md); the casting animations - his picks to come.

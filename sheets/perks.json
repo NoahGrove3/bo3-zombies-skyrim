@@ -154,7 +154,7 @@
       "effect": "dest_echo",
       "value": 0.2,
       "potionModel": "Clutter\\Potions\\PotionHealthSmall.nif",
-      "description": "Enemies your spells kill explode: a fifth of a zombie's health to each enemy within 4.5 m.",
+      "description": "Enemies your spells kill explode: a fifth of a zombie's health to each enemy within 3 m.",
       "color": "FF5A20",
       "verify": []
     },

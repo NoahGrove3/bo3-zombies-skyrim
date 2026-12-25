@@ -177,7 +177,7 @@ void VoidTear(const RE::NiPoint3& a_at, int a_t, float a_mult, float a_reach)
 	cs.size = legend ? 1.4f : 1.0f, cs.fec = -1, cs.still = true, cs.pullR = 280.0f * size * a_reach;
 	cs.burst = [a_t, a_mult, size, a_reach](const RE::NiPoint3& a_b) {
 		for (auto* f : NearFoes(a_b, 220.0f * size * a_reach, 24)) { DestHurt(f, 0.6f * AlchPow(a_t) * a_mult); LayShadow(f, a_t); }   // (Dec 20, his pick: Void Rift lays the Shadowflame 4 s)
-		Gun::RiftBlast(a_b, size > 1.5f ? 1.4f : 1.0f, 240.0f * size * a_reach);   // (after the harm: only those still standing are thrown)
+		Gun::RiftBlast(a_b, (size > 1.5f ? 1.75f : 1.0f) * a_reach, 240.0f * size * a_reach);   // (after the harm: only those still standing are thrown)
 		logger::info("destruction: Void Rift implodes (tier {})", a_t);
 	};
 	Gun::ElemCyclone(std::move(cs));

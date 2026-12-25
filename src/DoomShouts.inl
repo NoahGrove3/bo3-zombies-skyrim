@@ -110,7 +110,7 @@ void ShoutWings(int a_t, float a_mult)
 		for (auto* f : NearFoes((a + b) * 0.5f, a.GetDistance(b) * 0.5f + 150.0f, 16)) {
 			const RE::NiPoint3 to = f->GetPosition() - b;
 			const float side = to.x * fwd.y - to.y * fwd.x;
-			if (std::abs(side) > 130.0f || !hit->insert(f->GetFormID()).second) continue;
+			if (std::abs(side) > 165.0f || !hit->insert(f->GetFormID()).second) continue;
 			Gun::DoomWingBite(f, side > 0 ? 1.0f : -1.0f);
 			ShoutHurt(f, share, kWings);
 			Hurl(f, b - RE::NiPoint3{ fwd.y, -fwd.x, 0 } * (side > 0 ? 80.0f : -80.0f), 9.0f);
@@ -227,7 +227,7 @@ void ShoutMaw(int a_t, float a_mult, const Facing2& a_w)
 		}
 	}, [=] {
 		int n = 0;
-		for (auto* f : NearFoes(at, lip * 1.5f + 120.0f, 12)) {
+		for (auto* f : NearFoes(at, lip + 120.0f, 12)) {
 			if (!Rooted(f)) continue;   // (one too great to swallow loses a tenth to a fifth of its life to the bite)
 			const float whole = std::max(1.0f, Director::RoundHealth() * gen::kRounds.hpScale);
 			ShoutHurt(f, f->AsActorValueOwner()->GetPermanentActorValue(RE::ActorValue::kHealth) * GrowT(0.10f, 0.20f, a_t) * a_mult / whole, kMaw), ++n;

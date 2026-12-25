@@ -1684,9 +1684,9 @@ namespace coa::Tablet
 		} else if (id == "giantclub") {   // a ground stomp that knocks down every one of the dead within 8 m
 			g_heavyCool = 0.8f;
 			Gun::FxBlast("giantslam", me);
-			Gun::Ring("white", me, 40.0f, 800.0f, 0.7f);
-			Gun::AreaHurt(me, 800.0f, S * 0.9f, "");
-			for (auto* o : Gun::FoesNear(me, 800.0f)) Gun::Knock(o, 1.0f);
+			Gun::Ring("white", me, 40.0f, 560.0f, 0.7f);
+			Gun::AreaHurt(me, 560.0f, S * 0.9f, "");   // (8 m, as its card says)
+			for (auto* o : Gun::FoesNear(me, 560.0f)) Gun::Knock(o, 1.0f);
 		} else if (id == "spriggan") {   // (Noah's pick, Nov 29: Spriggan's Grove) a ring of glowing growth spreads round you for 6 s:
 			// you heal in it (3% a second) and the dead in it slow
 			g_heavyCool = 6.0f;

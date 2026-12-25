@@ -41,8 +41,13 @@ void MageFireBlast(const RE::NiPoint3& a_at, float a_size, bool a_patch)
 	Shake(0.35f, a_at, 0.35f);
 	Sfx(gen::Sound::sx_mg_fire_blast, &a_at, 1.0f, 0.05f);
 	ThrowBack(a_at, 185.0f * a_size, 9.0f);
-	if (!a_patch || !ground) return;
-	// (Legendary) the ground goes on burning 3 s
+	if (a_patch && ground) MageFirePatch(g, a_size);
+}
+// (Legendary) the ground goes on burning 3 s
+void MageFirePatch(const RE::NiPoint3& a_at, float a_size)
+{
+	RE::NiPoint3 g = a_at;
+	if (!Ground(a_at + RE::NiPoint3{ 0, 0, 20.0f }, g)) return;
 	Begin(0.0f, Pieces(Piece("fire_patch", false)), [g, a_size](Show& s, float) {
 		const float t = s.t, b = std::min(1.0f, t / 0.3f) * std::clamp((3.6f - t) / 0.6f, 0.0f, 1.0f);
 		if (s.At(1, 0.15f)) Sfx(gen::Sound::sx_mg_fire_patch, &g, 0.6f), FlashLight(gen::kLightFire, g + RE::NiPoint3{ 0, 0, 40.0f }, 0.6f, 1.5f, 2.6f);

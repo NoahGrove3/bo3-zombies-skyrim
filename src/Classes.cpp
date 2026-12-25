@@ -4980,8 +4980,8 @@ namespace coa::Classes
 			// (the look Noah kept: Skyrim's fireball in gold, small, homing; a small burst where it lands)
 			Gun::MeteorAt(f, true, 0.8f, [share](const RE::NiPoint3& hit) {
 				Gun::FxBlastSized("fireball", hit, 0.45f);
-				Gun::ElemBurst(8, hit + RE::NiPoint3{ 0, 0, 30.0f }, 0.5f, 0.0f, 0.5f);
-				for (auto* g : NearFoes(hit, 240.0f, 12)) GoldBurn(g, share * 1.6f);
+				Gun::ElemBurst(8, hit + RE::NiPoint3{ 0, 0, 30.0f }, 0.8f, 0.0f, 0.5f);
+				for (auto* g : NearFoes(hit, 190.0f, 12)) GoldBurn(g, share * 1.6f);
 			});
 		}
 	}

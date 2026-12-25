@@ -113,8 +113,8 @@ namespace coa
 				// (the approved Fireball's own blast, small; no more than four of them a second)
 				static auto last = std::chrono::steady_clock::now() - 1s;
 				const RE::NiPoint3 at = a_dying->GetPosition() + RE::NiPoint3{ 0, 0, 50.0f };
-				if (const auto now = std::chrono::steady_clock::now(); now - last > 250ms) last = now, Gun::MageFireBlast(at, 0.8f, false);
-				Gun::AreaHurt(at, 320.0f, gen::kPerks[gen::kPerk_emberecho].value, "");
+				if (const auto now = std::chrono::steady_clock::now(); now - last > 250ms) last = now, Gun::MageFireBlast(at, 1.0f, false);
+				Gun::AreaHurt(at, 210.0f, gen::kPerks[gen::kPerk_emberecho].value, "");
 			}
 		}
 		// a melee blow you landed on one of the dead (the Spellsword's Bladesong)

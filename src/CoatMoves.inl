@@ -77,7 +77,7 @@ void CoatLight(int k, int a_ct, float pw, const RE::NiPoint3& me)
 	case kBleed: {
 		const float len = std::min(560.0f, Gun::ClearAhead(from, dir, 560.0f));
 		Gun::CoatCrescent(from, dir, len);
-		for (const auto& [away, f] : InLine(from, dir, len, 105.0f)) AfterOn(f, Gun::CoatCrescentAt(away), [pw, k, a_ct](RE::Actor* a) { Gun::CoatBloodHit(a), PoisonTouch(a, k, a_ct), Gun::Knock(a, 0.25f), Gun::HurtOne(a, 0.25f * pw); });
+		for (const auto& [away, f] : InLine(from, dir, len, 140.0f)) AfterOn(f, Gun::CoatCrescentAt(away), [pw, k, a_ct](RE::Actor* a) { Gun::CoatBloodHit(a), PoisonTouch(a, k, a_ct), Gun::Knock(a, 0.25f), Gun::HurtOne(a, 0.25f * pw); });
 		break;
 	}
 	case kWeakness: {
