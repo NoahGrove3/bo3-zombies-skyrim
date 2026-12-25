@@ -238,14 +238,23 @@ def cloak():
     dg = bpy.context.evaluated_depsgraph_get(); em_ = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear(); o.data = em_
     su = o.modifiers.new('s', 'SUBSURF'); su.levels = su.render_levels = 1; so = o.modifiers.new('t', 'SOLIDIFY'); so.thickness = .35; o.data.shade_smooth(); P = np.array([v.co[:] for v in em_.vertices]); print('hung', P.min(0), P.max(0), flush=True)
     # the clasp: our dragon in old bronze, on a disc at the throat, chained to both edges
-    br = metal('bronze', (.42, .26, .12), .9); n = 420; q = cv2.resize(cv2.copyMakeBorder(dm, 60, 60, max(60, 60 + (dm.shape[0] - dm.shape[1]) // 2), max(60, 60 + (dm.shape[0] - dm.shape[1]) // 2), cv2.BORDER_CONSTANT), (n, n)); yy, xx = np.mgrid[0:n, 0:n] / (n - 1.) * 2 - 1; r = np.hypot(xx, yy)
-    dd = cv2.distanceTransform((q > .5).astype(np.uint8), cv2.DIST_L2, 5); z = .55 * np.sqrt(np.clip(dd / 9, 0, 1)) + .6 * np.exp(-((r - .90) / .05) ** 2); y0 = float(P[i[3, 0]][1] + P[i[3, -1]][1]) / 2 - 1.2; zc = float(P[i[3, 0]][2]) - 3.4
-    i2 = np.arange(n * n).reshape(n, n); ok = (r < .985); Fk = np.stack([i2[:-1, :-1], i2[1:, :-1], i2[1:, 1:], i2[:-1, 1:]], -1).reshape(-1, 4); Fk = Fk[ok.ravel()[Fk].all(1)]; mesh('clasp', np.stack([xx * 4.2, y0 - 1.0 - z, zc - yy * 4.2], -1).reshape(-1, 3), Fk, None, br.m)
-    bpy.ops.mesh.primitive_cylinder_add(radius=4.15, depth=.9, vertices=96, location=(0, y0 - .5, zc), rotation=(math.pi / 2, 0, 0)); bpy.context.object.data.materials.append(br.m)
-    for sd, e in ((-1, P[i[4, 0]] if P[i[4, 0]][0] < 0 else P[i[4, -1]]), (1, P[i[4, 0]] if P[i[4, 0]][0] > 0 else P[i[4, -1]])):
-        a, b = np.array([sd * 3.9, y0 - .5, zc]), np.array(e) + [0, -.4, 0]; m = max(3, int(np.linalg.norm(b - a) / 1.05))
-        for j in range(m + 1):
-            t = j / m; pt = a + (b - a) * t - np.array([0, 0, 1.1 * math.sin(t * math.pi)]); bpy.ops.mesh.primitive_torus_add(major_radius=.72, minor_radius=.17, major_segments=20, minor_segments=8, location=pt, rotation=(math.pi / 2 if j % 2 else 0, 0, 0)); bpy.context.object.scale = (1.25, .85, 1); bpy.context.object.data.materials.append(br.m)
+    br = metal('bronze', (.42, .26, .12), .9); hi = metal('dragon', (.95, .66, .30), .5, .20); lo = metal('field', (.050, .036, .024), .9, .55); n = 900; pad = 80; ph = max(pad, pad + (dm.shape[0] - dm.shape[1]) // 2)
+    q = cv2.resize(cv2.copyMakeBorder(dm, pad, pad, ph, ph, cv2.BORDER_CONSTANT), (n, n)); q = cv2.GaussianBlur(q, (0, 0), 2.2); yy, xx = np.mgrid[0:n, 0:n] / (n - 1.) * 2 - 1; r = np.hypot(xx, yy); yy = yy * 1.12; xx = xx * 1.12; R_ = np.hypot(xx, yy)
+    dd = cv2.GaussianBlur(cv2.distanceTransform((q > .5).astype(np.uint8), cv2.DIST_L2, 5), (0, 0), 1.5); z = np.where(q > .5, .28 + .42 * np.sqrt(np.clip(dd / 26, 0, 1)), 0) + .55 * np.exp(-((R_ - 1.04) / .045) ** 2) + .16 * np.exp(-((R_ - .93) / .015) ** 2)
+    ed = [min((P[i[row, c]] for row in range(3, 40)), key=lambda v: abs(v[2] - (P[i[3, 0]][2] - 3.8))) for c in (0, -1)]; ed.sort(key=lambda v: v[0]); y0 = float(ed[0][1] + ed[1][1]) / 2 - 1.2; zc = float(ed[0][2] + ed[1][2]) / 2 - .3; S_ = 4.0
+    i2 = np.arange(n * n).reshape(n, n); ok = R_ < 1.10; Fk = np.stack([i2[:-1, :-1], i2[1:, :-1], i2[1:, 1:], i2[:-1, 1:]], -1).reshape(-1, 4); Fk = Fk[ok.ravel()[Fk].all(1)]; VV = np.stack([xx * S_, y0 - 1.0 - z, zc - yy * S_], -1).reshape(-1, 3)
+    isd = (q > .5).ravel()[Fk].any(1); rim = (R_ > .91).ravel()[Fk].any(1)
+    for nm, sel, mt in (('dragon', isd, hi), ('rim', rim & ~isd, br), ('field', ~isd & ~rim, lo)):
+        f = Fk[sel]; u, inv = np.unique(f, return_inverse=True); mesh(nm, VV[u], inv.reshape(-1, 4), None, mt.m)
+    bpy.ops.mesh.primitive_cylinder_add(radius=S_ * 1.09, depth=.9, vertices=128, location=(0, y0 - .47, zc), rotation=(math.pi / 2, 0, 0)); bpy.context.object.data.materials.append(br.m)
+    # the chain: every link through the next, from an eye on the disc's side to a ring sewn through each edge of the cloth
+    from mathutils import Matrix
+    def link(pt, dr, roll, L=1.3, r=.58, w=.15):
+        dr = Vector(dr).normalized(); u = dr.cross(Vector((0, 1, 0))).normalized(); v = dr.cross(u); M = Matrix((dr, u, v)).transposed().to_4x4()
+        bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=w, major_segments=32, minor_segments=12); o = bpy.context.object; o.matrix_world = Matrix.Translation(Vector(pt)) @ M @ Matrix.Rotation(roll, 4, 'X') @ Matrix.Diagonal((L, 1, 1, 1)); o.data.shade_smooth(); o.data.materials.append(br.m)
+    for sd, e in ((-1, ed[0]), (1, ed[1])):
+        a = np.array([sd * S_ * 1.12, y0 - .6, zc]); b = np.array(e) + [sd * .9, -.45, 0]; ln = float(np.linalg.norm(b - a)); m = max(2, math.ceil(ln / 1.12)); pt = lambda t: a + (b - a) * t - np.array([0, 0, .16 * ln * 4 * t * (1 - t)]); print('chain', sd, round(ln, 2), m, flush=True)
+        for j in range(m + 1): t = j / m; link(pt(t), pt(min(1, t + .02)) - pt(max(0, t - .02)), math.pi / 2 * (j % 2))
     # sparks coming off the burning edges
     sk = N('spark'); sk.set('Base Color', (0., 0., 0.)); sk.set('Emission Color', (1., .30, .05)); sk.set('Emission Strength', 6.); low = P[P[:, 2] < P[:, 2].min() + 26]
     for j in range(70):
@@ -254,5 +263,5 @@ def cloak():
     mid = (0, 0, float(P[:, 2].min() + P[:, 2].max()) / 2)
     for nme, a in (('front', -14), ('back', 158)):
         a = math.radians(a); D = float(P[:, 2].max() - P[:, 2].min()) * 2.75; camera((math.sin(a) * D, -math.cos(a) * D, mid[2] + 26), mid, 82); render(f'cloak_{nme}.png')
-    a = math.radians(-20); camera((math.sin(a) * 125, -math.cos(a) * 125, P[:, 2].min() + 20), (-14, -8, P[:, 2].min() + 14), 70); render('cloak_hem.png'); camera((-30, -140, zc + 18), (0, y0, zc), 95); render('cloak_clasp.png')
+    a = math.radians(-20); camera((math.sin(a) * 125, -math.cos(a) * 125, P[:, 2].min() + 20), (-14, -8, P[:, 2].min() + 14), 70); render('cloak_hem.png'); camera((-14, -100, zc + 12), (0, y0, zc), 130); render('cloak_clasp.png')
 globals()[sys.argv[1]]()
