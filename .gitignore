@@ -54,3 +54,6 @@ assets/fx/Meshes/CurseOfAlduin/armour/necromancer/gauntlets_*.nif
 
 # (Dec 22) the ripped soul is Skyrim's own draugr in light (tools/necrospells.py husk) - never committed
 assets/fx/Meshes/CurseOfAlduin/fx/soul_husk.nif
+
+# rendered from Skyrim's own textures (never in the public repo)
+references/enemies/woman_*.jpg
