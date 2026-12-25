@@ -6,9 +6,9 @@ from enemy import W as WK, ROOT
 FF.A.P['fog'] = (*[c / 255 for c in BG], 560.)
 sm = lambda u: (lambda u: u * u * (3 - 2 * u))(np.clip(u, 0, 1)); mix = lambda a, b, k: np.asarray(a, float) * (1 - k) + np.asarray(b, float) * k
 class Dead:
-    def __init__(s, who, fn, off=(0, 0, 0), t0=0.): s.rig, s.S, s.sk = FF.load(who); [setattr(x, 'tint', (.62, .60, .60)) for x in s.S if who == 'ember']; s.who, s.fn, s.off, s.t0 = who, fn(s.rig), np.array(off, float), t0; s.t = None
+    def __init__(s, who, fn, off=(0, 0, 0), t0=0., k=None): s.k = k or dict(ironbound=1.2, bloated=1.06).get(who, 1.); s.rig, s.S, s.sk = FF.load(who); [setattr(x, 'tint', (.62, .60, .60)) for x in s.S if who == 'ember']; s.who, s.fn, s.off, s.t0 = who, fn(s.rig), np.array(off, float), t0; s.t = None
     def at(s, t, dt=1 / 60.):
-        W = s.rig.pose(s.fn(t + s.t0)); s.sk.put(W, None if s.t is None or abs(t - s.t) > .2 else max(dt, 1e-3), s.off); s.t = t; W = W.copy(); W[:, :3, 3] += s.off; s.W = W; return s.S
+        W = s.rig.pose(s.fn(t + s.t0)); W[:, :3] *= s.k; s.sk.put(W, None if s.t is None or abs(t - s.t) > .2 else max(dt, 1e-3), s.off); s.t = t; W = W.copy(); W[:, :3, 3] += s.off; s.W = W; return s.S
     def bone(s, k): return s.W[next(i for i, n in enumerate(s.rig.names) if k in n)][:3, 3]
 WALK = lambda seed=0, up=0, T=3.1, v=54.: lambda r: M.Motion(r, lambda t: M.shamble(t, T, v, seed, up), T, v=v)
 SPRINT = lambda r: M.Motion(r, M.sprint, 1.16, hand=(4.2, .5), head=(4., .5), v=285.)

@@ -458,7 +458,7 @@ def gnd(set_='doomcaller'):
         j = W / 'gnd.job'; j.write_text('\n'.join(L) + '\n'); print(subprocess.run(['/home/claude/tools/fxwrite', str(j)], capture_output=True, text=True, check=True).stdout.strip())
 def cape():
     # (Dec 22: the cloak's physics, seen on the suit before it goes in the game - tools/doomcape.py)
-    import armview as A, subprocess, os; from PIL import Image; K = CLOTH
+    import armview as A, subprocess, os; from PIL import Image; K = CLOTH; OUTN = os.environ.get('CAPEOUT', 'cape')
     T = {pc: (cv2.cvtColor(cv2.imread(str(W / f'{pc}_d.png'), -1), cv2.COLOR_BGRA2RGBA), cv2.imread(str(W / f'{pc}_n.png'))[..., ::-1].copy()) for pc in SHEETS}
     rig = Rig('m'); geo = geometry('m', 1); Q = K.simulate(rig.nodes); ix = {n: i for i, n in enumerate(Q['names'])}; col = np.array([ix[n] for n in rig.names]); O = []
     def put(V, F, UV, N, tex, nrm, q, grid=None, **k): s = A.Shape(V, F, UV, tex, nrm, N=N, **k); b = np.argsort(-q, 1)[:, :4]; w = np.take_along_axis(q, b, 1); O.append((s, np.c_[V, np.ones(len(V))], N, UV, b, w / w.sum(1, keepdims=True), grid))
@@ -482,12 +482,12 @@ def cape():
         y = 180 - (28 + 30 * np.sin(t * .42)) if yaw is None else yaw; h = np.degrees(CAMH[f]); im = A.view([x[0] for x in O] + [floor], y - h, res, at=(0, 0, 66 + Q['up'][f] * .5), dist=400., fov=30., pitch=7., bg=(112, 117, 124), expo=1.75)
         im = im.copy(); k = next((n for a, b, n in K.MOVES if a <= t < b), ''); cv2.putText(im, k, (54, 84), cv2.FONT_HERSHEY_TRIPLEX, 1.4, (240, 242, 244), 2, cv2.LINE_AA); return im
     CAMH = cv2.GaussianBlur(Q['hd'].astype(np.float64)[:, None], (1, 181), 0, sigmaY=34, borderType=cv2.BORDER_REPLICATE)[:, 0]
-    if 'front' in sys.argv: cv2.imwrite(str(W / 'cape_front.png'), np.vstack([np.hstack([frame(int(x * 60), yaw=y_, res=(640, 720)) for x in (1.9, 2.05, 6.2, 6.35)]) for y_ in (25, 80)]))
-    elif 'shots' in sys.argv: cv2.imwrite(str(W / 'cape.png'), np.vstack([np.hstack([frame(int(x * 60), res=(640, 720)) for x in r_]) for r_ in ((1., 1.9, 2.6), (3.6, 6.2, 8.6), (10., 12., 14.1))]))
+    if 'front' in sys.argv: cv2.imwrite(str(W / (OUTN + '_front.png')), np.vstack([np.hstack([frame(int(x * 60), yaw=y_, res=(640, 720)) for x in (1.9, 2.05, 6.2, 6.35)]) for y_ in (25, 80)]))
+    elif 'shots' in sys.argv: cv2.imwrite(str(W / (OUTN + '.png')), np.vstack([np.hstack([frame(int(x * 60), res=(640, 720)) for x in r_]) for r_ in ((1., 1.9, 2.6), (3.6, 6.2, 8.6), (10., 12., 14.1))]))
     else:
-        pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '60', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(W / 'cape.t.mp4')], stdin=subprocess.PIPE)
+        pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '60', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(W / (OUTN + '.t.mp4'))], stdin=subprocess.PIPE)
         for f in range(len(Q['t'])): pr.stdin.write(frame(f).tobytes())
-        pr.stdin.close(); pr.wait(); os.replace(W / 'cape.t.mp4', W / 'cape.mp4')
+        pr.stdin.close(); pr.wait(); os.replace(W / (OUTN + '.t.mp4'), W / (OUTN + '.mp4'))
 if __name__ == '__main__':
     if 'gnd' in sys.argv: gnd()
     if 'textures' in sys.argv: textures()

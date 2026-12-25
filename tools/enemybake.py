@@ -127,6 +127,10 @@ def bake(person='risen', look='none', bald=False, out_=None):
             if look == 'ember' and name not in ('eyes',):
                 if glow is None: glow = np.zeros((*ok.shape, 3), 'f4')
                 glow.reshape(-1, 3)[j_] = X.heatcol(X.LAST_HEAT)
+            if look == 'bloat':
+                import enemyspecial as Z
+                if glow is None: glow = np.zeros((*ok.shape, 3), 'f4')
+                glow.reshape(-1, 3)[j_] = Z.GLOW
         if look == 'ember' and name == 'eyes': glow = np.repeat(np.array([[[.10, .45, 1.]]], 'f4'), ok.shape[0], 0).repeat(ok.shape[1], 1) * .9; full = full * .25
         if look != 'none': thr = spread(add, ok) * .5 + (0 if thr is None else thr * (.35 if look == 'ember' else 1))
         full = spread(np.clip(full, 0, 255).astype(np.uint8), cv2.erode(ok.astype(np.uint8), np.ones((3, 3))) > 0); nrm = relief(full, ok, {'head': 9., 'limbs': 6., 'eyes': 1., 'tunic': 5., 'trousers': 4.5}[name], extra=thr); al = np.full(ok.shape, 255, np.uint8)

@@ -65,7 +65,7 @@ class Floor:
     """the ground, near ground sharper; what bleeds, burns and lies on it stays"""
     def __init__(s, R=620, n=2048):
         import enemyfilm as FF
-        s.S = FF.floor(R, n); s.y = 0.; s.D = 170.; s.n = 1536; s.a = np.zeros((s.n, s.n), 'f4'); s.c = np.zeros((s.n, s.n), 'f4'); D = s.D; V = np.array([[-D, -D, .06], [D, -D, .06], [D, D, .06], [-D, D, .06]], float); s.V = V; s.tex = C.texture((s.n, s.n), 4, np.zeros((s.n, s.n, 4), np.uint8).tobytes()); s.dirty = False; s.r = np.random.default_rng(4); s.T = None
+        s.tone = (38, 6, 5); s.S = FF.floor(R, n); s.y = 0.; s.D = 170.; s.n = 1536; s.a = np.zeros((s.n, s.n), 'f4'); s.c = np.zeros((s.n, s.n), 'f4'); D = s.D; V = np.array([[-D, -D, .06], [D, -D, .06], [D, D, .06], [-D, D, .06]], float); s.V = V; s.tex = C.texture((s.n, s.n), 4, np.zeros((s.n, s.n, 4), np.uint8).tobytes()); s.dirty = False; s.r = np.random.default_rng(4); s.T = None
     def splat(s, x, y, r, v=(0, 0)):
         k = s.n / 2 / s.D; q = np.hypot(*v); a = np.degrees(np.arctan2(v[1], v[0])); e = 1 + min(q / 160, 1.6); c = (int((x + s.D) * k * 16), int((y + s.D) * k * 16)); cv2.ellipse(s.a, c, (int(r * k * e * 16), int(r * k * 16)), a, 0, 360, 1., -1, cv2.LINE_AA, 4); s.dirty = True
     def pool(s, x, y, r):
@@ -73,11 +73,14 @@ class Floor:
     def char(s, x, y, r): k = s.n / 2 / s.D; yy, xx = np.mgrid[0:s.n, 0:s.n]; d = np.hypot(xx / k - s.D - x, yy / k - s.D - y) / r; nz = cv2.resize(s.r.random((40, 40)).astype('f4'), (s.n, s.n), interpolation=2); s.c = np.maximum(s.c, np.clip(1.25 - d + .5 * (nz - .5), 0, 1).astype('f4')); s.dirty = True
     def shapes(s):
         if s.dirty:
-            a = np.clip(cv2.GaussianBlur(s.a, (0, 0), .8), 0, 1); rgb = np.empty((s.n, s.n, 4), np.uint8); base = s.base(); k = a[..., None]; c = np.clip(s.c, 0, 1)[..., None] * .86; o = base * (1 - c) + np.array([13, 12, 12]) * c; o = o * (1 - .90 * k) + np.array([38, 6, 5]) * (.90 * k); rgb[..., :3] = np.clip(o, 0, 255); rgb[..., 3] = np.where(a > .4, 150, np.where((a > .02) | (s.c > .02), 255, 0))
+            a = np.clip(cv2.GaussianBlur(s.a, (0, 0), .8), 0, 1); rgb = np.empty((s.n, s.n, 4), np.uint8); base = s.base(); k = a[..., None]; c = np.clip(s.c, 0, 1)[..., None] * .86; o = base * (1 - c) + np.array([13, 12, 12]) * c; o = o * (1 - .90 * k) + np.array(s.tone) * (.90 * k) * (1 if s.tone[0] > s.tone[1] else .55 + .9 * s.mur()[..., None]); rgb[..., :3] = np.clip(o, 0, 255); rgb[..., 3] = np.where(a > .4, 150, np.where((a > .02) | (s.c > .02), 255, 0))
             if s.T is None: s.T = A.Shape(s.V, np.array([[0, 1, 2], [0, 2, 3]]), np.array([[0, 0], [1, 0], [1, 1], [0, 1.]]), rgb.copy(), rough=.05)
             else: s.T.t.write(rgb.tobytes()); s.T.t.build_mipmaps()
             s.dirty = False
         return [s.S] + ([s.T] if s.T else [])
+    def mur(s):
+        if not hasattr(s, '_m'): r = np.random.default_rng(2); s._m = np.clip(sum(cv2.resize(r.random((k, k)).astype('f4'), (s.n, s.n), interpolation=2) * w for k, w in ((60, .5), (160, .3), (420, .2))) * 2 - .5, 0, 1)
+        return s._m
     def base(s):
         if not hasattr(s, '_b'): g = s.S.gtex; k = 620 / 130.; n = g.shape[0]; u = ((np.linspace(-s.D, s.D, s.n) / 620 * k) % 1 * n).astype('f4'); s._b = cv2.remap(g, *np.meshgrid(u, u), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP).astype('f4')
         return s._b

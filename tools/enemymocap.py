@@ -10,6 +10,7 @@ def arc(a, b):
     a, b = nz(np.asarray(a, float)), nz(np.asarray(b, float)); v = np.cross(a, b); c = a @ b; V = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]]); return np.eye(3) + V + V @ V / (1 + c)
 def qmix(a, b, w):
     b = np.where((a * b).sum(-1, keepdims=True) < 0, -b, b); d = np.clip((a * b).sum(-1, keepdims=True), -1, 1); th = np.arccos(d); s = np.sin(th); near = s < 1e-4; w = np.asarray(w)[..., None] if np.ndim(w) else w; q = np.where(near, a + (b - a) * w, (np.sin((1 - w) * th) * a + np.sin(w * th) * b) / np.where(near, 1, s)); return nz(q)
+def qslerp(A, B, k): return Slerp([0, 1], Ro.from_matrix(np.stack([A, B])))(float(k)).as_matrix()
 def cont(q):
     """no sign jumps from frame to frame"""
     s = np.sign((q[1:] * q[:-1]).sum(-1, keepdims=True)); s[s == 0] = 1; return np.concatenate([q[:1], q[1:] * np.cumprod(s, 0)])
@@ -137,7 +138,7 @@ class Play:
             for h, S in enumerate('LR'):
                 R[IX[S + 'hd']] = (Ro.from_quat(R[IX[S + 'hd']]) * Ro.from_matrix(rig.rot(rig.hax[S], flex[h]))).as_quat()
                 for j, fb in enumerate(b[S + 'f']):
-                    cu = max(cv[i, h] * (.18, .8, .95, 1.05, 1.2)[j] + 4 * np.sin(f0 * u[i] + ph[h, j]), -3); dr = nz(P0(fb[2]) - P0(fb[0])); to = rig.palm[S] if j else nz(rig.palm[S] * .5 + nz(P0(b[S + 'f'][2][1]) - P0(fb[1])) * .8); fa = nz(np.cross(dr, to))
+                    cu = max(cv[i, h] * (.18, .8, .95, 1.05, 1.2)[j] + 4 * np.sin(f0 * u[i] + ph[h, j]), -3 if cv[i, h] >= 0 else -40); dr = nz(P0(fb[2]) - P0(fb[0])); to = rig.palm[S] if j else nz(rig.palm[S] * .5 + nz(P0(b[S + 'f'][2][1]) - P0(fb[1])) * .8); fa = nz(np.cross(dr, to))
                     for l, k in enumerate(fb): fing[k] = rig.rot(fa, cu * ((.75, 1.1, .7)[l]))
                     if j == 0:       # the thumb lies in beside the palm, not flung out
                         x = P0(b[S + 'f'][1][0]) - P0(b[S + 'f'][4][0]); al = nz(P0(b[S + 'f'][2][0]) - P0(b[S + 'hd'])); sg = np.sign(np.cross(rig.palm[S], nz(P0(fb[2]) - P0(fb[0]))) @ al) or 1; ang = np.degrees(np.arccos(np.clip(nz(P0(fb[2]) - P0(fb[0])) @ al, -1, 1))); q_ = arc(P0(fb[2]) - P0(fb[0]), al * 1. + nz(P0(fb[2]) - P0(fb[0])) * THUMB + rig.palm[S] * .25); fing[fb[0]] = q_ @ fing[fb[0]]

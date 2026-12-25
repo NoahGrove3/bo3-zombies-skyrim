@@ -7,15 +7,32 @@ def dec(x):
     if x is None: return None
     h = int(os.environ.get('TEX', 0)); a = cv2.imdecode(x, cv2.IMREAD_UNCHANGED); return cv2.resize(a, (h, h), interpolation=cv2.INTER_AREA) if h and a.shape[0] > h else a
 def load(who='farmer'):
-    q = pickle.load(open(W / f'{who}.pkl', 'rb')); o, names, par, G = q['parts'], q['names'], q['par'], q['G']
+    IR = who == 'ironbound'; q = pickle.load(open(W / f"{'guard' if IR else who}.pkl", 'rb')); o, names, par, G = q['parts'], q['names'], q['par'], q['G']
     for a in o: a['tex'], a['nrm'], a['glow'] = dec(a['tex']), dec(a['nrm']), dec(a.get('glow'))
     for a in o:
         if who == 'guard' and a['name'] in ('head', 'limbs'): a['tex'][..., :3] = (a['tex'][..., :3] * np.array([.78, .78, .76])).astype(np.uint8)
+    if IR:
+        import enemyplate as PL
+        o[:] = [a for a in o if a['name'] != 'hair']; C_ = [a['V'] for a in o if a['name'] in ('limbs', 'tunic', 'trousers')] + [q['body'][0]]
+        for a in o:
+            if a['name'] in ('mouth', 'eyes'): continue
+            V0 = a['V']; a['V'] = PL.brute(V0); u, r = np.unique(V0.round(4), axis=0, return_inverse=True); n = A.normals(a['V'], a['F']); s_ = np.zeros((len(u), 3)); np.add.at(s_, r.ravel(), n); s_ = s_[r.ravel()]; a['N'] = s_ / (np.linalg.norm(s_, axis=1, keepdims=True) + 1e-9)
+            if a['name'] != 'eyes': a['tex'][..., :3] = (a['tex'][..., :3] * (.62 if a['name'] in ('tunic', 'trousers') else .55)).astype(np.uint8)
+        q['body'] = (PL.brute(q['body'][0]), *q['body'][1:]); tx, nm = PL.iron(int(os.environ.get('TEX', 2048)) if int(os.environ.get('TEX', 0) or 0) <= 2048 else 2048); PLT = PL.plates(PL.brute(np.vstack(C_)), None, None, names, G)
+    if who == 'bloated':
+        import enemyspecial as Z
+        for a in o:
+            if a['name'] == 'mouth': continue
+            V0 = a['V']; a['V'] = Z.warp(V0) + (Z.swell(V0) if a['name'] in ('head', 'limbs') else 0); u, r = np.unique(V0.round(4), axis=0, return_inverse=True); a['N'] = A.normals(a['V'], r.ravel()[a['F']]) if 0 else None; n = A.normals(a['V'], a['F']); s_ = np.zeros((len(u), 3)); np.add.at(s_, r.ravel(), n); s_ = s_[r.ravel()]; a['N'] = s_ / (np.linalg.norm(s_, axis=1, keepdims=True) + 1e-9)
+        q['body'] = (Z.warp(q['body'][0]), *q['body'][1:])
     rig = M.Rig(names, par, G); S = []
     from PIL import Image
     for a in o:
         if a['tex'] is None: t = np.array(Image.open(next((W / 'h').rglob('mouthhuman.dds'))).convert('RGB')).astype(float); a['tex'] = np.dstack([np.clip(t * [.62, .55, .42], 0, 255).astype(np.uint8)[..., ::-1], np.full(t.shape[:2], 255, np.uint8)])
-        S.append(A.Shape(a['V'], a['F'], a['UV'], a['tex'][..., [2, 1, 0, 3]], a['nrm'], None if a['glow'] is None else a['glow'][..., ::-1], rough={'eyes': 1.6, 'head': .45, 'limbs': .3, 'hair': 1., 'mouth': 1.2}.get(a['name'], .08)))
+        S.append(A.Shape(a['V'], a['F'], a['UV'], a['tex'][..., [2, 1, 0, 3]], a['nrm'], None if a['glow'] is None else a['glow'][..., ::-1], N=a.get('N'), rough={'eyes': 1.6, 'head': .45, 'limbs': .3, 'hair': 1., 'mouth': 1.2}.get(a['name'], .08)))
+    if IR:
+        IT = tx[..., [2, 1, 0, 3]].copy()
+        for a in PLT: s_ = A.Shape(a['V'], a['F'], a['UV'], IT, nm, N=a['N'], rough=.7); s_.tint = (1.25, 1.24, 1.24); s_.plate = a['name']; S.append(s_); o.append(a)
     # the lower teeth and tongue go with the jaw
     for a in o:
         if a['name'] == 'mouth': hd, jw = rig.b['head'], rig.b['jaw']; import scipy.sparse as sp; from scipy.sparse.csgraph import connected_components; V, F = a['V'], a['F']; _, r = np.unique(V.round(3), axis=0, return_inverse=True); r = r.ravel(); n = r.max() + 1; c = connected_components(sp.coo_matrix((np.ones(2 * len(F)), (r[np.r_[F[:, 0], F[:, 1]]], r[np.r_[F[:, 1], F[:, 2]]])), (n, n)), False)[1][r]; zc = np.array([V[c == k][:, 2].mean() for k in range(c.max() + 1)]); print('mouth pieces', zc.round(2)); low = np.clip((133.0 - V[:, 2]) / .5 + .5, 0, 1) if len(zc) < 2 else (zc[c] < 133.0).astype(float); a['Q'][:, hd] = 1 - low; a['Q'][:, jw] = low

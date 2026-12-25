@@ -13,7 +13,7 @@ LOOKS = dict(
     none=[], torn=[*claws((-7, 9, 113), (5, 9.5, 101), (1.9, 0, 1.9), r=.8, d=.5, run=9), W((1.2, 8, 141.6), (4.2, 6.2, 140), .55, .25, run=5, cloth=0), W((26, 0, 92), (30, 6, 85), .8, .5, 'tendon', 0, 3), W((-3.9, 6.4, 134.6), (-4.6, 5., 131.8), .6, .3, run=2, cloth=0), *claws((-9.5, 4, 58), (-7, 7, 47), (2., .6, .3), n=3, r=.55, d=.35, run=7)],
     gutted=[W((5.2, 8, 108.5), (8.5, 6.5, 101.5), 4.6, 1.5, 'ribs', 1.22, 16, (1, .8)), W((-4.4, 5.4, 133.6), (-4.3, 5.2, 131.6), 1.35, .3, 'cheek', 0, 6, (1, .8)), W((-27.0, 1.2, 90.8), (-31, 7.6, 82.6), 2.2, 1.1, 'bone', 0, 2, (1, .7)), W((6.0, 1.0, 121.5), (9.5, -.5, 118.8), 1.9, .9, 'flesh', 1.25, 12, (1, .6)), W((2.6, 2.6, 144.6), (4.6, -1.5, 143.4), 1.9, .12, 'skull', 0, 7, (1, .7)), *claws((-8.5, 6, 86), (3, 9, 75), (1.2, 0, 2.6), r=.9, d=.5, run=8), W((10.5, 5, 57), (8.5, 6.5, 48), 1.5, .8, 'flesh', 1.25, 12)],
     mauled=[W((-7.0, 7.5, 106), (-3.5, 9, 97), 3.2, 1.1, 'ribs', 1.2, 14, (1, .6)), W((-3.2, 7.4, 139.8), (-4.9, 5.2, 135.2), 1.0, .4, 'flesh', 0, 6), W((27, 1.2, 90.8), (31, 7.6, 82.6), 1.8, .9, 'bone', 0, 2, (1, .6)), *claws((9, 7, 90), (-4, 9.5, 82), (.8, 0, -2.4), r=.8, d=.5, run=8), W((3.2, 7, 131.8), (4.8, 4.6, 129.6), 1.05, .4, 'flesh', 0, 5)])
-LOOKS['ember'] = []
+LOOKS['ember'] = []; LOOKS['bloat'] = []
 def field(P, w, f=.55):
     """-> how far into the wound (1 at its heart, 0 at its lip, below 0 outside), along it"""
     ab = w['b'] - w['a']; t = np.clip((P - w['a']) @ ab / (ab @ ab), 0, 1); d = np.linalg.norm(P - (w['a'] + t[:, None] * ab), axis=1); r = w['r'] * (w['t'][0] * np.sin(np.pi * np.clip(t * .8 + .1, 0, 1)) ** .5 * (1 - t) + w['t'][1] * t + .25 * np.sin(np.pi * t)) + 1e-3
@@ -24,7 +24,9 @@ def dig(V, N, look):
     for w in LOOKS[look]:
         s, _ = field(V, w); k = np.clip(s * 1.6, 0, 1); V -= (w['d'] * k * k * (3 - 2 * k))[:, None] * N
     return V
-def near(P, look): return np.any([np.linalg.norm(P - (w['a'] + w['b']) / 2, axis=1) < np.linalg.norm(w['b'] - w['a']) / 2 + 2.6 * w['r'] for w in LOOKS[look]] or [np.zeros(len(P), bool)], axis=0)
+def near(P, look):
+    if look == 'bloat': import enemyspecial as Z; return Z.opening(P) > -.16
+    return np.any([np.linalg.norm(P - (w['a'] + w['b']) / 2, axis=1) < np.linalg.norm(w['b'] - w['a']) / 2 + 2.6 * w['r'] for w in LOOKS[look]] or [np.zeros(len(P), bool)], axis=0)
 def mix(a, b, k): return a + (b - a) * k[:, None]
 C_ = lambda *a: np.array(a, 'f4')      # (BGR)
 DRY, WET, DEEP, FIB, FAT, BONE = C_(15, 19, 46), C_(20, 22, 92), C_(9, 9, 34), C_(52, 56, 142), C_(92, 132, 158), C_(120, 156, 176)
@@ -40,8 +42,9 @@ def blood(P, look, cloth):
 def dress(P, N, col, look, part):
     """on the paint of one part (points, their colour BGR): -> colour, height, gloss 0..1, kept 0..1"""
     n_ = len(P); h, gl, keep = np.zeros(n_, 'f4'), np.zeros(n_, 'f4'), np.ones(n_, 'f4'); cloth = part in ('tunic', 'trousers')
-    if look == 'none' or part in ('eyes', 'hair', 'mouth'): return col, h, gl, keep
+    if look == 'none' or part in ('eyes', 'hair', 'mouth') and look != 'bloat': return col, h, gl, keep
     if look == 'ember': return burn(P, N, col, part)
+    if look == 'bloat': import enemyspecial as Z; return Z.paint(P, N, col, part)
     b = blood(P, look, cloth); fine = fbm(P, 2.2, 20)
     lum = col.mean(1, keepdims=True) / 255; bc = DRY * (.8 + 1.5 * lum) * (1 + .25 * fine[:, None]); edge = np.clip(1 - np.abs(b - .35) / .16, 0, 1); col = mix(col, bc, np.clip(b * 1.5 - .25, 0, .93)); col = col * (1 - .22 * edge * (b > .05))[:, None]; gl = np.maximum(gl, .35 * np.clip(b * 1.4 - .6, 0, 1) * (0 if cloth else 1)); h += .10 * b * (1 - cloth)
     for w in LOOKS[look]:

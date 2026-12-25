@@ -7,7 +7,7 @@ import json, os, pathlib, subprocess, sys, wave
 import numpy as np, cv2, moderngl
 from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent; W = ROOT / 'build/voidlook'; OUT = ROOT / 'build/blendlook'
-WD, HT, FPS = 1280, 720, 60
+WD, HT, FPS = *((1920, 1080) if __import__('os').environ.get('FULL') else (1280, 720)), 60
 C = moderngl.create_standalone_context(backend='egl'); C.enable(moderngl.DEPTH_TEST)
 VS = '''#version 330
 uniform mat4 M, VP; uniform vec2 off; in vec3 p; in vec2 uv; in vec4 c; in vec3 n; out vec2 t; out vec4 k; out vec3 w, m;
@@ -176,7 +176,7 @@ def body(z, M): return [(va, tex(PV / ('ar_d.jpg' if k == 0 else 'dg_d.jpg')) if
 
 
 def label(I, a, b):
-    I = np.ascontiguousarray(I); cv2.putText(I, a, (28, 46), cv2.FONT_HERSHEY_DUPLEX, .9, (232, 236, 245), 1, cv2.LINE_AA); cv2.putText(I, b, (28, 74), cv2.FONT_HERSHEY_SIMPLEX, .55, (165, 172, 190), 1, cv2.LINE_AA); return I
+    I = np.ascontiguousarray(I); k = WD / 1280; q = lambda x, y: (int(x * k), int(y * k)); w = 1 if k == 1 else 2; cv2.putText(I, a, q(28, 46), cv2.FONT_HERSHEY_DUPLEX, .9 * k, (232, 236, 245), w, cv2.LINE_AA); cv2.putText(I, b, q(28, 74), cv2.FONT_HERSHEY_SIMPLEX, .55 * k, (165, 172, 190), w if k == 1 else 1, cv2.LINE_AA); return I
 
 
 SND = {}
