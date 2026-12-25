@@ -192,7 +192,7 @@ def fireball(S):
     return step, draw
 def overcharge(S):
     import magespells as MS; G, R, H = S.G, S.R, S.H; N = ('over_draw_fire', 'over_draw_frost', 'over_helix_fire', 'over_helix_frost', 'over_wheel_fire', 'over_wheel_frost', 'over_knot', 'over_flash', 'fire_ball', 'ice_lance', 'fire_flash', 'fire_bloom', 'fire_ring', 'fire_ground', 'ice_flash', 'hand_fire', 'hand_frost'); m_ = {n: G.Model(n) for n in N}; Z = [G.zombie(a, i + 1) for i, a in enumerate((35, 20, 50))]; st = [np.array(p, float) for p in ([0, 680, 0], [-130, 740, 0], [130, 760, 0])]
-    TF = S.B; T0 = TF - .85; f1 = S.fr(TF + .03); K1 = np.array([2., 74, 106]) if S.first else np.array([0, 66., 98]); z_ = .62 if S.first else 1.; hit = st[0] + [0, -16, 74]; d = (hit - K1) / np.linalg.norm(hit - K1); TH = TF + np.linalg.norm(hit - K1) / 1500.; s = {}
+    TF = S.B; T0 = TF - .85; f1 = S.fr(TF + .03); K1 = np.array([2., 74, 106]) if S.first else np.array([0, 66., 98]); z_ = .24 if S.first else 1.; hit = st[0] + [0, -16, 74]; d = (hit - K1) / np.linalg.norm(hit - K1); TH = TF + np.linalg.norm(hit - K1) / 1500.; s = {}
     mid = lambda f: (H.palm(f, 'L')[0] + H.palm(f, 'R')[0]) / 2
     def step(t, dt):
         if R.at('c', T0): R.reel.snd('over_charge', 1.)

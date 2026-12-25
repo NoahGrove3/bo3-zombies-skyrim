@@ -17,7 +17,7 @@ VIO, ROS, WAT, GRF, WIN = np.array([.50, .16, 1.]), np.array([1., .35, .85]), np
 T0 = .45
 
 def keyhammer():
-    R, G = begin('keyhammer'); ch, hk, ck = (G.Model(n) for n in ('hv_chain', 'hv_hook', 'hv_crack_small')); C0 = np.array([0., 300, 0]); Z = Dead(R, [C0, (-250, 430, 0), (230, 400, 0), (-150, 620, 0), (150, 640, 0), (330, 200, 0)]); N = 38; LK = 13.; HIT = T0; OUT = .20; PULL = T0 + .42; IN = T0 + .95; END = T0 + 3.0
+    R, G = begin('keyhammer'); ch, hk, ck = (G.Model(n) for n in ('hv_chain', 'hv_hook', 'hv_crack_small')); C0 = np.array([0., 300, 0]); Z = Dead(R, [C0, (-250, 430, 0), (230, 400, 0), (-150, 620, 0), (150, 640, 0), (330, 200, 0)]); N = 26; LK = 21.; HIT = T0; OUT = .20; PULL = T0 + .42; IN = T0 + .95; END = T0 + 3.0
     TG = {i: C0 + 58 * np.array([np.cos(a), np.sin(a), 0]) for i, a in zip((1, 2, 3, 4, 5), (2.75, .45, 1.95, 1.15, -.35))}; st = {i: Z.at[i].copy() for i in TG}
     def where(i, t): u = np.clip((t - PULL - .03 * i) / (IN - PULL), 0, 1); u = u * u * (2.2 - 1.2 * u); return st[i] + (TG[i] - st[i]) * u
     def step(t, dt):
@@ -38,12 +38,12 @@ def keyhammer():
             p0 = C0 + [0, 0, 84]; p1 = Z.at[i] + [0, 0, 78]; d = p1 - p0; Ld = np.linalg.norm(d); taut = np.clip((t - PULL) / .10, 0, 1); u = np.linspace(0, 1, 40); sd = np.cross(d / (Ld + 1e-6), Z3); w = np.sin(np.pi * u); ln = p0 + d * u[:, None] * e + Z3 * (w * (46 * (1 - taut) * np.cos(a * 9 + i) - 16 * (1 - taut) - 5 * taut * (1 + np.sin(t * 40 + i) * .4 * (t < IN))))[:, None] + sd * (w * np.sin(u * 11 - a * 26) * 20 * np.exp(-a * 5) * (1 - taut))[:, None]
             s0 = np.linalg.norm(np.diff(ln, axis=0), axis=1).sum(); 
             if e >= 1:   # (it has them: the loops round the body)
-                b = np.linspace(0, TAU * 2.2, 60); ap = np.arctan2(*(p0 - p1)[:2][::-1]); tight = 21 - 3.5 * taut; ln = np.vstack([ln[:-2], p1 + np.c_[np.cos(ap + b) * tight * 1.08, np.sin(ap + b) * tight * .9, 12 * np.sin(b * .5) - 16 + 32 * np.linspace(0, 1, 60)]])
+                b = np.linspace(0, TAU * 1.7, 60); ap = np.arctan2(*(p0 - p1)[:2][::-1]); tight = 25 - 3 * taut; ln = np.vstack([ln[:-2], p1 + np.c_[np.cos(ap + b) * tight * 1.08, np.sin(ap + b) * tight * .9, 12 * np.sin(b * .5) - 16 + 32 * np.linspace(0, 1, 60)]])
             tot = np.linalg.norm(np.diff(ln, axis=0), axis=1).sum(); n = min(N, int(tot / LK) + 1); q = cat(ln, max(n, 3)); nd = {}
             for k_ in range(N):
                 if k_ < n - 1: v = q[k_ + 1] - q[k_]; nd[f'S{k_}'] = G.trs((q[k_] + q[k_ + 1]) / 2 - [0, 0, 60 * k * k], G.facing(v), max(.001, 1 - k) * np.clip(np.linalg.norm(v) / LK, .8, 1.15))
                 else: nd[f'S{k_}'] = G.trs([0, 0, -50], None, .001)
-            fx.append((ch, np.eye(4), t, 1., nd)); v = q[-1] - q[-2]
+            fx.append((ch, np.eye(4), t, 1., nd)); li.append((q[min(n, len(q) - 1) // 2] + [0, -20, 12], np.array([.16, 1., .36]) * .26 * (1 - k))); li.append((q[-1] + [0, -26, 6], np.array([.16, 1., .36]) * .16 * (1 - k))); v = q[-1] - q[-2]
             if k < .5: fx.append((hk, G.trs(q[-1], G.facing(v), 1.), t, 1., None))
         if 0 < a < .2: li.append((C0 + [0, -40, 90], np.array([1., .6, .3]) * 3 * (1 - a / .2)))
         Z.draw(t, so, sh, {0: HIT}, held={i: (HIT + OUT, END) for i in TG} | {0: (HIT + .3, END)})
@@ -51,25 +51,34 @@ def keyhammer():
 from heavies import Z3
 
 def bound():
-    R, G = begin('bound'); wl, br, sb, ck = (G.Model(n) for n in ('hv_bound_wall', 'hv_brand', 'hv_shadowburst', 'hv_bound_crack')); Z = Dead(R, [(-20, 200, 0), (150, 290, 0), (-190, 300, 0), (40, 390, 0), (-330, 140, 0), (230, 540, 0)]); RUN = .42; C0 = np.array([0., 70, 0]); th = {i: T0 + RUN * (1 - (1 - min(1, np.linalg.norm(Z.at[i] - C0) / 420)) ** (1 / 1.8)) for i in range(5)}; DIE = {0: T0 + 1.55, 1: T0 + 1.95, 2: T0 + 2.2}; END = T0 + 3.4
+    R, G = begin('bound'); gt, sh_, wl, br, sb, ck = (G.Model(n) for n in ('hv_gate', 'hv_gate_sheet', 'hv_bound_wall', 'hv_brand', 'hv_shadowburst', 'hv_gate_crack')); C0 = np.array([0., 400, 0]); Z = Dead(R, [C0 + p for p in ((-250, -190, 0), (210, -230, 0), (-330, 60, 0), (300, 70, 0), (-90, -330, 0), (430, 260, 0))]); st = [p.copy() for p in Z.at]; TG = [C0 + p for p in ((-62, -74, 0), (58, -86, 0), (-104, 26, 0), (106, 30, 0), (-8, -118, 0), (0, 0, 0))]; SN = T0 + 2.0; RUN = .36; IN = range(5); th = {i: SN + .05 for i in IN}; DIE = {0: SN + 1.0, 1: SN + 1.3, 3: SN + 1.55}; END = SN + 2.4
+    def where(i, t): u = np.clip((t - T0 - .25 - .05 * i) / 1.55, 0, 1); return st[i] + (TG[i] - st[i]) * u ** 1.7
     def step(t, dt):
         if R.at('w', T0 - .12): R.reel.snd('td_slam', .8)
-        if R.at('h', T0): R.ev.append((t, .034, 5.5)); R.reel.snd('maceofbound_brand_1', 1.); R.reel.snd('shadowfire_burst_1', .8); psy(R, 'hv_bound_dust', G.trs(C0)); R.S.append(G.Stones(C0, 260, 4))
-        if R.at('l', T0 + .5): R.reel.snd('shadowfire_linger_loop_1', .45, 0, 2.6)
-        for i, q in th.items():
-            if q + .05 < t < DIE.get(i, END) - .1: R.P.emit(br.ps, G.trs(Z.at[i]), 0, dt)
+        if R.at('h', T0): R.ev.append((t, .030, 5.5)); R.reel.snd('gr_burst', .7); R.reel.snd('shadowfire_cast_1', .8); R.S.append(G.Stones(C0 - [80, 0, 0], 230, 4)); R.S.append(G.Stones(C0 + [80, 0, 0], 230, 9)); psy(R, 'hv_bound_dust', G.trs(C0), .55)
+        if R.at('l', T0 + .3): R.reel.snd('shadowfire_charge_loop_1', .7, 0, 1.6)
+        if T0 + .15 < t < SN: R.P.emit(sh_.ps, G.trs(C0), 0, dt)
+        if R.at('s', SN): R.ev.append((t, .040, 5)); R.reel.snd('maceofbound_burst_2', 1.); R.reel.snd('shadowfire_burst_1', .9); psy(R, 'hv_shadowburst_p', G.trs(C0 + [0, 0, 100]), 1.3); psy(R, 'hv_bound_dust', G.trs(C0))
+        if R.at('b', SN + .3): R.reel.snd('shadowfire_linger_loop_1', .4, 0, 1.9)
+        for i in IN:
+            Z.at[i][:] = where(i, min(t, SN))
+            if th[i] + .05 < t < DIE.get(i, END) - .1: R.P.emit(br.ps, G.trs(Z.at[i]), 0, dt)
         for i, q in DIE.items():
-            if R.at(('d', i), q): psy(R, 'hv_shadowburst_p', G.trs(Z.at[i] + [0, 0, 70])); R.reel.snd('maceofbound_burst_1', .9); R.ev.append((t, .018, 7))
+            if R.at(('d', i), q): psy(R, 'hv_shadowburst_p', G.trs(Z.at[i] + [0, 0, 70])); R.reel.snd('maceofbound_burst_1', .9); R.ev.append((t, .016, 7))
     def draw(t, so, fx, li, sh):
-        a = (t - T0) / RUN
-        if a > 0: fx.append((ck, sq(G.trs(C0), .2 + .8 * out(a * 2), .2 + .8 * out(a * 2), 1), t, 1., None))
-        if 0 < a < 1.5: e = out(a, 1.8); k = np.clip((1.5 - a) / .5, 0, 1); fx.append((wl, sq(G.trs(C0), .10 + .90 * e, .10 + .90 * e, (.5 + .7 * np.sin(np.pi * min(1, a * .62))) * (.5 + .5 * k)), t, k ** 1.5, None)); li += [(C0 + [400 * e * np.sin(q), 400 * e * np.cos(q), 50.], VIO * 2.4 * k) for q in (0, .8, -.8, 1.7, -1.7)]
-        for i, q in th.items():
-            u = t - q; en = DIE.get(i, END)
-            if u > 0 and t < en + .3: s = over(u / .3) * np.clip((en + .25 - t) / .25, 0, 1); fx.append((br, sq(G.trs(Z.at[i]), 1, 1, s * (1 + .06 * np.sin(t * 9 + i))), t, min(1, s), None)); li.append((Z.at[i] + [0, -34, 80], VIO * 1.3 * s * (.85 + .15 * np.sin(t * 23 + i))))
-        for i, q in DIE.items(): boom(G, fx, sb, Z.at[i] + [0, 0, 70], t, q, .5, .35, 1.5); (li.append((Z.at[i] + [0, 0, 80], VIO * 7 * np.exp(-(t - q) * 7))) if t > q else None)
-        Z.draw(t, so, sh, th, thrown={i: DIE[i] for i in DIE}, far=120, up=260)
-    views(R, 3.9, step, draw, 'Mace of the Bound - heavy', eye=((0, -90, 156), (0, 330, 56), 62), side=((-640, -300, 330), (0, 210, 40), 52), end2=3.4)
+        import doomshouts as D; a = t - T0; b = t - SN
+        if a > 0: fx.append((ck, sq(G.trs(C0), .2 + .8 * out(a / .2), .2 + .8 * out(a / .2), 1), t, 1., None))
+        if a > 0 and b < .5:
+            u = over(a / .26); s = sm(b / .12); k = np.clip((b - .10) / .35, 0, 1); nd = {f'H{h}': G.trs(np.array([sx * (92 - 44 * s), 0, -240 * (1 - u) - 250 * k ** 1.5 + 1.5 * np.sin(t * 45 + h) * np.exp(-a * 5)]), D.spin(np.array([0, 1., 0]), -sx * (.16 * s + .10 * (1 - out(a / .4)))), 1.) for h, sx in enumerate((-1, 1))}; fx.append((gt, G.trs(C0), t, 1., nd))
+        if a > .12 and b < .12: s = out((a - .12) / .30) * (1 - np.clip(b / .12, 0, 1)); fx.append((sh_, sq(G.trs(C0), .15 + .85 * s, 1, .2 + .8 * s), t, .9 * s, None)); li += [(C0 + [0, -70, 100], VIO * 3.0 * s * (.85 + .15 * np.sin(t * 21))), (C0 + [0, 90, 90], VIO * 1.5 * s)]
+        c = b / RUN
+        if 0 < c < 1.5: e = out(c, 1.8); k = np.clip((1.5 - c) / .5, 0, 1); fx.append((wl, sq(G.trs(C0), (.10 + .90 * e) * .833, (.10 + .90 * e) * .833, (.5 + .7 * np.sin(np.pi * min(1, c * .62))) * (.5 + .5 * k)), t, k ** 1.5, None)); li += [(C0 + [330 * e * np.sin(q), 330 * e * np.cos(q), 50.], VIO * 2.2 * k) for q in (0, 1.4, -1.4, 2.6, -2.6)]
+        for i in IN:
+            u = t - th[i]; en = DIE.get(i, END)
+            if u > 0 and t < en + .3: s = over(u / .3) * np.clip((en + .25 - t) / .25, 0, 1); fx.append((br, sq(G.trs(Z.at[i]), 1, 1, s * (1 + .06 * np.sin(t * 9 + i))), t, min(1, s), None)); li.append((Z.at[i] + [0, -34, 80], VIO * 1.0 * s * (.85 + .15 * np.sin(t * 23 + i))))
+        for i, q in DIE.items(): boom(G, fx, sb, Z.at[i] + [0, 0, 70], t, q, .5, .35, 1.5); (li.append((Z.at[i] + [0, 0, 80], VIO * 6 * np.exp(-(t - q) * 7))) if t > q else None)
+        Z.draw(t, so, sh, th, thrown={i: DIE[i] for i in DIE}, held={i: (T0 + .3, SN) for i in IN}, far=130, up=250, frm=C0[:2])
+    views(R, 5.0, step, draw, 'Mace of the Bound - heavy', eye=((0, -110, 160), (0, 370, 84), 58), side=((-620, -120, 300), (0, 390, 76), 52), end2=4.2)
 def stomp():
     import heavies as H; R, G = begin('stomp'); sl, ck = G.Model('hv_slabs'), G.Model('hv_stomp_crack'); Z = Dead(R, [(-60, 220, 0), (120, 310, 0), (-230, 330, 0), (30, 450, 0), (290, 420, 0), (-330, 120, 0)]); C0 = np.array([0., 40, 0]); SPD = 1150.; r = np.random.default_rng(3); inf = {}
     for q, (Rr, n, w, h) in enumerate(H.RINGS):
@@ -130,11 +139,11 @@ def bones():
             nd = {f'N{k}': G.trs(*(lambda q: (q[0], D.spin(ax[k], q[1])))(fly(k, a)), max(.001, 1 - np.clip((a - 2.2 - .02 * k) / .4, 0, 1))) for k in range(N)}; fx.append((bn, np.eye(4), t, 1., nd)); li.append((C0 + [0, -20, 80], VIO * 6 * np.exp(-a * 6)))
         else: li.append((C0 + [0, -30, 80], VIO * 2.6 * np.clip((t - T0) / .35, 0, 1) * (.7 + .3 * np.sin(t * 50))))
         z, at = Z.z, Z.at; full = list(zip(Z.z, Z.at)); Z.z = z if a < 0 else [z[1]] + z[1:]; keep0 = Z.at[0].copy(); 
-        if a >= 0: Z.at[0][:] = [0, 0, -4000]
+        if a >= 0: Z.at[0][:] = [0, -9000, 0]
         Z.draw(t, so, sh, th, thrown={i: th[i] for i in (1, 2, 3)}, held={0: (T0, T1)}, far=110, up=230, frm=C0[:2]); Z.z = z; Z.at[0][:] = keep0
     views(R, 3.5, step, draw, 'Bone Burst - perk (a summon falls)', eye=((0, -40, 138), (0, 400, 66), 52), side=((-470, 40, 170), (10, 370, 62), 48))
 def star():
-    import doomshouts as D; R, G = begin('star'); cr, thr, fl = (G.Model(n) for n in ('hv_star_shards', 'hv_star_threads', 'hv_star_flash')); C0 = np.array([0., 400, 0]); CC = C0 + [0, 0, 92]; r = np.random.default_rng(14); N = 26; Z = Dead(R, [C0 + [300 * np.cos(a), 300 * np.sin(a) * .9, 0] for a in (-1.9, -.5, .7, 1.9, 3.0)] + [(420, 700, 0)]); LV = T0 + .15; PULL = T0 + .55; END = T0 + 2.6; ph = r.uniform(0, TAU, N); rad = r.uniform(34, 96, N); inc = r.normal(0, .5, (N, 2)); v = r.normal(0, 1, (N, 3)); v /= np.linalg.norm(v, axis=1, keepdims=True); a0 = [np.arctan2(*(p - C0)[:2][::-1]) for p in Z.at]
+    import doomshouts as D; R, G = begin('star'); cr, thr, fl = (G.Model(n) for n in ('hv_star_shards', 'hv_star_threads', 'hv_star_flash')); C0 = np.array([0., 400, 0]); CC = C0 + [0, 0, 92]; r = np.random.default_rng(14); N = 26; Z = Dead(R, [C0 + [300 * np.cos(a), 300 * np.sin(a) * .9, 0] for a in (-1.9, -.5, .7, 1.9, 3.0)] + [(420, 700, 0)]); LV = T0 + .15; PULL = T0 + .25; END = T0 + 2.0; ph = r.uniform(0, TAU, N); rad = r.uniform(34, 96, N); inc = r.normal(0, .5, (N, 2)); v = r.normal(0, 1, (N, 3)); v /= np.linalg.norm(v, axis=1, keepdims=True); a0 = [np.arctan2(*(p - C0)[:2][::-1]) for p in Z.at]
     spin = lambda t: 2.0 * (t - T0) + 2.3 * max(0, t - PULL) ** 2.0
     def lift(i, t): u = sm((t - PULL - .04 * i) / .75); a = a0[i] + .55 * spin(t) * u; d = 285 * (1 - u) + (74 + 9 * (i % 3)) * u; return C0 + np.array([np.cos(a) * d, np.sin(a) * d * (.9 + .1 * u), (26 + 24 * np.sin(t * 3 + i * 2) + 9 * i % 20) * u]), u, a
     def step(t, dt):
@@ -157,9 +166,9 @@ def star():
             p, u, an = lift(i, min(t, END)); st_ = p if t > PULL else Z.at[i]; 
             if b > 0: d = p - C0; R.zed(so, sh, z, p * [1, 1, 0] + [0, 0, p[2] * max(0, 1 - b * 4)], an + np.pi / 2, END, d, 190, 260, 0, t); continue
             M_ = G.trs(st_, D.spin(np.array([-np.sin(an), np.cos(an), 0]), -1.05 * u + .12 * np.sin(t * 5 + i) * u) @ G.rotz(np.pi - np.arctan2(*(Z.at[i])[:2]) * (1 - u) + an * u)); so += G.body(z, M_); sh.append((st_[0], st_[1], 40, .6 * (1 - .5 * u)))
-    views(R, 4.2, step, draw, "Azura's Fallen Star", eye=((0, -120, 150), (0, 400, 86), 50), side=((-560, 120, 260), (0, 400, 84), 48), end2=3.9)
+    views(R, 3.6, step, draw, "Azura's Fallen Star", eye=((0, -120, 150), (0, 400, 86), 50), side=((-560, 120, 260), (0, 400, 84), 48), end2=3.3)
 def wail():
-    R, G = begin('wail'); mn, ck = G.Model('hv_mourners'), G.Model('hv_wail_crack'); Z = Dead(R, [(-40, 260, 0), (150, 350, 0), (-210, 370, 0), (60, 500, 0), (-90, 610, 0), (300, 260, 0)]); N = 9; SP = 880.; C0 = np.array([0., 46, 0]); an = np.array([0, .34, -.34, .72, -.72, 1.2, -1.2, 2.0, -2.0]); dl = np.array([0, .05, .09, .12, .03, .10, .07, .02, .11]); ps = json.loads((G.W / 'hv_mourn_trail_psys.json').read_text()); LIFE = .86; th = {i: T0 + np.linalg.norm(Z.at[i] - C0) / SP + .04 for i in range(6)}
+    R, G = begin('wail'); mn, ck = G.Model('hv_mourners'), G.Model('hv_wail_crack'); Z = Dead(R, [(-40, 260, 0), (150, 350, 0), (-210, 370, 0), (60, 500, 0), (-90, 610, 0), (300, 260, 0)]); N = 9; SP = 880.; C0 = np.array([0., 46, 0]); an = np.array([0, .34, -.34, .72, -.72, 1.2, -1.2, 2.0, -2.0]); dl = np.array([0, .05, .09, .12, .03, .10, .07, .02, .11]); ps = json.loads((G.W / 'hv_mourn_trail_psys.json').read_text()); LIFE = .96; th = {i: T0 + np.linalg.norm(Z.at[i] - C0) / SP + .04 for i in range(6)}
     def at(k, t): u = t - T0 - dl[k]; s = SP * u * (1 - .18 * u); d = np.array([np.sin(an[k]), np.cos(an[k]), 0]); sd = np.array([d[1], -d[0], 0]); return u, C0 + d * s + sd * 16 * np.sin(u * 8 + k) + [0, 0, 7 + 6 * np.sin(u * 11 + k * 2)], np.arctan2(-d[0], d[1]) - .15 * np.cos(u * 8 + k)
     def step(t, dt):
         if R.at('w', T0 - .12): R.reel.snd('griefblade_heavy_1', 1.); R.reel.snd('yell_howl_1', .30) if 'yell_howl_1' in G.SND else None

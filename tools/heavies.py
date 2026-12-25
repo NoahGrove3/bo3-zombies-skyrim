@@ -2,7 +2,8 @@
 Bone Burst perk, remade to the approved standard. Each keeps what it does, its reach and its numbers; only its look and sound are new.
 
   keyhammer  Jailor's Keyhammer   chains of real iron lash out of the one you struck, wrap every one of the dead within 6 m and haul them in
-  bound      Mace of the Bound    a low wall of shadowfire rolls out 6 m; whoever it passes burns with the brand, and bursts when killed
+  bound      Mace of the Bound    his Oblivion Gate (Nov 29): two black horns break out of the ground ahead with shadowfire turning between them; it drags the dead in for 2 s,
+                                  snaps shut and a wall of shadowfire rolls out 5 m, branding them - a branded one bursts when killed
   stomp      Giant's Toe Club     the ground itself jumps: slabs heaved up in rings out to 8 m
   split      Riverstone Halberd   the earth splits in a line ahead and the river comes up through it
   bones      Bone Burst           a fallen summon comes apart: its bones are the shrapnel
@@ -82,13 +83,15 @@ def dustwall(name, R, k, sp, size, tint=DUST, al=.55, n=14, life=(1.4, .4)):
     r = np.random.default_rng(3); psys(name, [sysd(f'PSYS_roll{q}', 'smoke', np.array([np.cos(a), np.sin(a), 0]) * R + r.normal(0, 1, (50, 3)) * [9, 9, 3] + [0, 0, 10], k / n, life, (size, size * .3), sp, 12, tint, al, 1., (np.cos(a), np.sin(a), .12), (.32, .2), (.05, .8), (.45, 2.3), once=.08) for q in range(n) for a in (q * TAU / n + .1,)])
 
 # ------------------------------------------------------------------ the Jailor's chains
-LINK = 13.0; NL_ = 38
+LINK = 21.0; NL_ = 26; JADE = (.22, 1., .42)   # (heavy links, and his Keyhammer's own green light in the iron)
 def keyhammer():
     """one link of forged iron, on nodes laid along the chain (every other one turned a quarter); the hook at its end; the shackle that locks on"""
     def link(L, nm, o, s=1., tw=0.):
         t = np.linspace(0, TAU, 29); c, s_ = np.cos(t), np.sin(t); y = np.sign(s_) * np.clip(np.abs(s_) * 1.5, 0, 1) ** .8 * 0 + s_ * 4.2 + np.sign(s_) * np.minimum(1, np.abs(s_) * 2.2) * 4.4; x = c * 5.0; C = np.c_[x, y, x * 0] * s; g = np.roll(C, -1, 0) - np.roll(C, 1, 0); g[0] = g[-1] = C[1] - C[-2]; g /= np.linalg.norm(g, axis=1, keepdims=True); u = np.tile([0, 0, 1.], (29, 1)); w = np.cross(g, u); b = np.linspace(0, TAU, 11); R = 1.75 * s * (1 + .06 * np.sin(t * 3))
         P = C[:, None] + (w[:, None] * np.cos(b)[None, :, None] + u[:, None] * np.sin(b)[None, :, None]) * R[:, None, None]; Rt = np.array([[np.cos(tw), 0, np.sin(tw)], [0, 1, 0], [-np.sin(tw), 0, np.cos(tw)]]); solid(L, nm, P @ Rt.T, (np.linspace(0, .22, 11)[None] + tw, t[:, None] / TAU * .8), 1.25, flip=True, tex=T['iron'], opt=o)
-    L = []; [link(L, f'Link{k}', OP(2.0) + f' parent=S{k}', 1., (k % 2) * np.pi / 2 + .22 * np.sin(k * 2.1)) for k in range(NL_)]; fx('hv_chain', L, [(f'S{k}', 0, k * LINK, 0) for k in range(NL_)])
+    L = []; [link(L, f'Link{k}', OP(2.0) + f' parent=S{k}', 1.62, (k % 2) * np.pi / 2 + .22 * np.sin(k * 2.1)) for k in range(NL_)]
+    for k in range(NL_): t = np.linspace(0, TAU, 25); tw = (k % 2) * np.pi / 2 + .22 * np.sin(k * 2.1); y = np.sin(t) * 4.2 + np.sign(np.sin(t)) * np.minimum(1, np.abs(np.sin(t)) * 2.2) * 4.4; x = np.cos(t) * 5.; C = np.c_[x * np.cos(tw), y, -x * np.sin(tw)] * 1.62; L.append(f'shape Seam{k} tex={WISP} color={f2(JADE)},1 scale=1.5 blend=add falloff=1 vscroll=.8 parent=S{k}'); tube(L, C * .80, np.full(25, .95), np.ones(25), lambda q, u: (u * .5, q * .06), 7)
+    fx('hv_chain', L, [(f'S{k}', 0, k * LINK, 0) for k in range(NL_)])
     # (its hook: a barbed iron claw)
     L = []
     for k in range(3): a = k * TAU / 3; t = np.linspace(0, 1, 22); C = np.c_[np.cos(a) * 11 * np.sin(t * 2.7), 4 + 24 * t - 17 * t ** 2.6, np.sin(a) * 11 * np.sin(t * 2.7)]; rope(L, 'Hook', C, 2.3 * (1 - t ** 1.6) + .08, k, 9, 1.25, tex=T['iron'], opt=OP(2.0)); rope(L, 'Hook', C[13] + np.linspace(0, 1, 8)[:, None] * [-np.cos(a) * 1, 8, -np.sin(a) * 1], 1.1 * (1 - np.linspace(0, 1, 8)) + .05, k + 4, 7, 1.2, tex=T['iron'], opt=OP(2.0))
@@ -118,18 +121,31 @@ def bound():
     for m in range(3): L.append(f'shape Jet{m} tex={SOULF} color=1,1,1,1 scale=.34 blend=add falloff=1 vscroll={(.5, .66, .42)[m]}'); [M.tongue(L, d * (4 + ln * t)[:, None] + sd * (np.sin(t * 4 + k) * ln * .10 * t)[:, None] + Z3 * (ln * .18 * t ** 2)[:, None], ln * .13 * np.interp(t, [0, .15, .45, 1], [.4, 1, .8, .03]), np.interp(t, [0, .08, .5, 1], [.3, 1, .9, 0]), r.random(), .55, .55, k + 90 * m, 10, .2) for k in range(9) for d in [NL_unit(r.normal(0, 1, 3) * [1, 1, .7] + [0, 0, .25])] for sd in [NL_unit(np.cross(d, [.2, .3, .9]))] for ln in [r.uniform(60, 125)] for t in [np.linspace(0, 1, 14)]]
     fx('hv_shadowburst', L); psys('hv_shadowburst_p', [sysd('PSYS_sp', 'mote', r.normal(0, 7, (200, 3)), 1500, (1., .4), (.16, .06), (330, 160), -140, VIO, 1., 1.9, fade=(.02, .45), scale=(1, .3), once=.06), sysd('PSYS_sm', 'smoke', r.normal(0, 12, (120, 3)), 190, (1.3, .4), (22, 7), (150, 70), 16, (.085, .055, .125), .5, 1., fade=(.08, .75), scale=(.5, 2.2), once=.07)])
     cracks('hv_bound_crack', 210, 44, 9, 3.6); dustwall('hv_bound_dust', 40, 1400, (900, 260), 26, (.13, .095, .17), .5)
+def gate():
+    """the gate itself: two great horns of black iron and stone, barbed on their backs, leaning together over a turning sheet of shadowfire; what it stands in"""
+    r = np.random.default_rng(45); L = []; o = OP(1.15); nd = []
+    for h, sx in enumerate((-1, 1)):
+        nm = f'H{h}'; nd.append((nm, sx * 92, 0, 0)); po = o + f' parent={nm}'; t = np.linspace(0, 1, 44); C = np.c_[sx * (22 * np.sin(t * 2.4) - 78 * t ** 2.4), 6 * np.sin(t * 5 + h), -34 + 262 * t - 26 * t ** 3]; R = 21 * (1 - t) ** .62 * (1 + .09 * np.abs(np.sin(t * 34)) + .06 * np.sin(t * 13 + h)) + .15; rope(L, f'Horn{h}', C, R, h * 3, 15, 1.2, tex=T['iron'], opt=po)
+        for k in range(15): i = 4 + k * 2 + r.integers(0, 2); a = r.uniform(-.9, .9) + (np.pi if sx < 0 else 0); d = NL_unit([np.cos(a), np.sin(a) * .9, .55]); u = np.linspace(0, 1, 9); ln = r.uniform(16, 44) * (1 - i / 60); rope(L, f'Horn{h}', C[i] + d * (R[i] * .6 + ln * u)[:, None] + Z3 * (ln * .35 * u ** 2)[:, None], ln * .17 * (1 - u) + .05, k, 8, 1.15, tex=T['iron'], opt=po)
+        for k in range(7): a = k * .9 + h; u = np.linspace(0, 1, 9); ln = r.uniform(26, 60); q = NL_unit([np.cos(a), np.sin(a), 1.1]); rope(L, f'Horn{h}', np.array([np.cos(a) * 22, np.sin(a) * 18, -12]) + q * (ln * u)[:, None], ln * .20 * (1 - u) + .05, k + 20, 8, 1.1, tex=T['iron'], opt=po)
+        i = np.arange(3, 40); tube_ = f'shape Seam{h} tex={WISP} color={f2(VIO)},1 scale=1.1 blend=add falloff=1 vscroll=-.9 parent={nm}'; L.append(tube_); tube(L, C[i] + np.array([-sx, 0, 0]) * (R[i] * .82)[:, None], R[i] * .30 + .4, np.sin(np.pi * np.linspace(0, 1, len(i))) ** .5, lambda q, u: (u * .5, q * .09), 10)
+    fx('hv_gate', L, nd); L = []
+    q = np.linspace(0, 1, 22)[:, None]; a = np.linspace(0, TAU, 73)[None]
+    for k, (dp, sc, us, vs, tx, cl) in enumerate(((26, .55, 2.2, .8, SOULF, (1, 1, 1)), (15, .5, -1.7, -.55, SOULF, (1, 1, 1)), (34, .65, 3.1, .4, WISP, VIO))): P = np.dstack([np.cos(a) * q * 74 * (1 - .10 * np.sin(a)), dp * (1 - q ** 1.6) * (-1) ** k * np.ones_like(a), 98 + np.sin(a) * q * 104]); solid(L, f'Sheet{k}', P, (a / TAU * 2 + q * 1.3, q * 1.1), closed=False, alpha=(np.sin(np.pi * np.clip(q * .92 + .08, 0, 1)) ** .6) * np.ones_like(a), blend='add', opt=f'color={f2(cl)},1 scale={sc} uscroll={us} vscroll={vs}', tex=tx)
+    solid(L, 'Pit', np.dstack([np.cos(a) * q * 62 * (1 - .10 * np.sin(a)), 0 * q * a, 98 + np.sin(a) * q * 92]), (a * 0, q * 0), .02, closed=False, tex=WHITE, opt='color=.004,.002,.008,1 scale=1'); fx('hv_gate_sheet', L); B = np.c_[np.cos(a[0]) * 70, 0 * a[0], 98 + np.sin(a[0]) * 98]
+    graft('hv_gate_sheet', [sysd('PSYS_em', 'mote', B, 90, (.7, .3), (.15, .05), (70, 40), 40, VIO, 1., 1.8, None, None, (.04, .5), (1, .3)), sysd('PSYS_sm', 'smoke', B, 26, (.9, .3), (16, 5), (50, 24), 20, (.075, .050, .115), .42, 1., None, None, (.2, .6), (.5, 2.))]); cracks('hv_gate_crack', 170, 46, 9, 4.6)
 def NL_unit(v): v = np.asarray(v, float); return v / (np.linalg.norm(v) + 1e-9)
 # ------------------------------------------------------------------ the giant's stomp
 RINGS = ((95, 9, 34, 40), (210, 15, 42, 46), (335, 21, 46, 44), (460, 26, 44, 36))     # reach, slabs, their size, how high they jump
 def stomp():
     r = np.random.default_rng(51); L = []; nd = []
     for q, (R, n, w, _) in enumerate(RINGS):
-        for k in range(n): a = k * TAU / n + r.normal(0, .06) + q * .3; d = R * r.uniform(.92, 1.08); nm = f'G{q}_{k}'; nd.append((nm, d * np.cos(a), d * np.sin(a), 0)); slab(L, f'Slab{nm}', r, w * r.uniform(.75, 1.15), r.uniform(20, 32), nm, (.150, .118, .085), top_=(.105, .118, .068))
-    fx('hv_slabs', L, nd); cracks('hv_stomp_crack', 540, 52, 13, 4.2); dustwall('hv_stomp_dust', 60, 3000, (1150, 330), 40, DUST, .55, 18, (1.7, .5))
+        for k in range(n): a = k * TAU / n + r.normal(0, .06) + q * .3; d = R * r.uniform(.92, 1.08); nm = f'G{q}_{k}'; nd.append((nm, d * np.cos(a), d * np.sin(a), 0)); slab(L, f'Slab{nm}', r, w * r.uniform(.75, 1.15), r.uniform(20, 32), nm, (.150, .118, .085), top_=(.118, .100, .080), k=9)
+    fx('hv_slabs', L, nd); cracks('hv_stomp_crack', 540, 52, 10, 2.5); dustwall('hv_stomp_dust', 60, 3000, (1150, 330), 40, DUST, .55, 18, (1.7, .5))
     psys('hv_stomp_dirt', [sysd('PSYS_dirt', 'smoke', np.c_[r.normal(0, 26, (120, 2)), r.uniform(0, 12, 120)], 260, (1.0, .3), (17, 6), (330, 130), -330, (.20, .165, .13), .62, 1., (0, 0, 1), (.45, .2), (.04, .6), (.5, 1.9), once=.09)])
     psys('hv_slab_dust', [sysd('PSYS_d', 'smoke', np.c_[r.normal(0, 20, (80, 2)), r.uniform(0, 8, 80)], 26, (1.1, .3), (15, 5), (60, 30), 6, DUST, .42, 1., (0, 0, 1), (.7, .3), (.08, .7), (.5, 2.1), once=.08)])
 # ------------------------------------------------------------------ the river's split
-NS = 13; LNS = 640.
+NS = 14; LNS = 700.
 def split():
     r = np.random.default_rng(61); L = []; nd = []
     for k in range(NS):
@@ -243,8 +259,8 @@ def toll():
     solid(L, 'Ghost', P * [1.02, 1.02, 1], (a[None] / TAU * 4, q[:, None] / 60), alpha=.7, blend='add', opt='color=.45,.70,.62,1 scale=.7 rim=1 vscroll=1.3', tex=WISP); fx('hv_bell', L)
     B = np.c_[np.cos(np.linspace(0, TAU, 200)) * 46, np.sin(np.linspace(0, TAU, 200)) * 46, r.uniform(-4, 30, 200)]; graft('hv_bell', [sysd('PSYS_fa', 'smoke', B, 30, (1., .3), (12, 4), (26, 12), -20, (.11, .15, .14), .40, 1., None, None, (.2, .6), (.5, 1.8)), sysd('PSYS_mo', 'mote', B, 30, (1., .3), (.11, .04), (40, 20), -30, (.50, .85, .72), 1., 1.4, None, None, (.05, .5), (1, .4))])
     n = 20; psys('hv_toll_dust', [sysd(f'PSYS_h{q}', 'smoke', np.array([np.cos(b), np.sin(b), 0]) * 30 + r.normal(0, 1, (50, 3)) * [14, 14, 2] + [0, 0, 5], 70, (1.0, .3), (13, 4), (760, 60), 10, DUST, .55, 1., (np.cos(b), np.sin(b), .03), (.16, .1), (.04, .75), (.45, 2.0), once=.06) for q in range(n) for b in (q * TAU / n,)]); cracks('hv_toll_crack', 150, 132)
-NAMES = ('tiles', 'keyhammer', 'bound', 'stomp', 'split', 'bones', 'star', 'wail', 'gust', 'fog', 'venom', 'toll')
+NAMES = ('tiles', 'keyhammer', 'bound', 'gate', 'stomp', 'split', 'bones', 'star', 'wail', 'gust', 'fog', 'venom', 'toll')
 if __name__ == '__main__':
     if sys.argv[1] == 'reel': import heaviesreel; [getattr(heaviesreel, a)() for a in sys.argv[2:]]
     else:
-        for a in sys.argv[2:] or NAMES: DRY[0] = dict(keyhammer=.55, bones=.12, wail=.05, fog=.05, gust=.05, toll=.6, star=.5).get(a); globals()[a](); print('--', a, flush=True)
+        for a in sys.argv[2:] or NAMES: DRY[0] = dict(keyhammer=.55, gate=.35, bones=.12, wail=.05, fog=.05, gust=.05, toll=.6, star=.5).get(a); globals()[a](); print('--', a, flush=True)

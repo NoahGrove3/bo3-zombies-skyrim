@@ -85,8 +85,10 @@ def broken(st):
     run('sp_broken', int(SEG[-1][1] * 60), draw, st, 'Heavy blows knock his plates off', 'light ones glance; bare, he can be cut')
 # ---- the Bloated One bursts
 def burst(st):
-    import enemyspecial as Z
+    import enemyspecial as Z; from scipy.spatial import cKDTree as KT
     PRE = 3.0; d = Dead('bloated', mv('waddle')); fl = ST.Floor(); ST.lights([]); base = [P[1].copy() for P in d.sk.P]; q0 = __import__('pickle').load(open(R.WK / 'bloated.pkl', 'rb')); raw = {a['name']: a['V'] for a in q0['parts']}; del q0; dV = [None if P[0] == 'mouth' else (Z.warp(raw[P[0]], 1.42) - Z.warp(raw[P[0]], 1.)).astype('f4') for P in d.sk.P]
+    for i, (b, v) in enumerate(zip(base, dV)):   # (the skin's own added vertices - split seams, nails - swell with their nearest neighbour)
+        if v is not None and len(v) < len(b): n = len(v); dV[i] = np.vstack([v, v[KT(b[:n, :3]).query(b[n:, :3])[1]]])
     def swell(u, t):
         k = u * (1 + .16 * np.sin(t * 23) * u + .07 * np.sin(t * 51) * u)
         for P, b, v in zip(d.sk.P, base, dV):
