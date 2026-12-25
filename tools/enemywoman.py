@@ -84,7 +84,7 @@ def paint(P, N, col, part):
 def locks(o, m):
     """what's left of her long hair: matted hanks down past the shoulders, thin on the crown"""
     from scipy.spatial import cKDTree
-    names = m['names']; nb = len(names); ix = lambda k: next(i for i, n in enumerate(names) if k in n); hd, nk, s2 = ix('NPC Head [Head]'), ix('[Neck]'), ix('Spn2'); B = np.vstack([o['V'], m['V'][m['part'] < 2.5]]); BN = np.vstack([o['N'], U.normals(m['V'], m['F'])[m['part'] < 2.5]]); T = cKDTree(B); V, N = o['V'], o['N']; g = np.random.default_rng(8); up = (V[:, 2] > 139.4 + .55 * np.maximum(V[:, 1] - 2, 0)) & (V[:, 1] < 5.4) | ((V[:, 1] < 0) & (V[:, 2] > 133.5)); c = np.where(up & (np.abs(V[:, 0]) > .25))[0]; roots = V[g.choice(c, 210)]; Vs, Fs, Us, Qs = [], [], [], []
+    names = m['names']; nb = len(names); ix = lambda k: next(i for i, n in enumerate(names) if k in n); hd, nk, s2 = ix('NPC Head [Head]'), ix('[Neck]'), ix('Spn2'); B = np.vstack([o['V'], m['V'][m['part'] < 2.5]]); BN = np.vstack([o['N'], U.normals(m['V'], m['F'])[m['part'] < 2.5]]); T = cKDTree(B); V, N = o['V'], o['N']; g = np.random.default_rng(8); up = (V[:, 2] > 139.4 + .55 * np.maximum(V[:, 1] - 2, 0)) & (V[:, 1] < 5.4) | ((V[:, 1] < 0) & (V[:, 2] > 133.5)); c = np.where(up & (np.abs(V[:, 0]) > .25))[0]; cr = c[(np.abs(V[c, 0]) < 2.6) & (V[c, 2] > 140.5)]; roots = np.vstack([V[g.choice(c, 210)], V[g.choice(cr, 170)] + g.normal(0, .15, (170, 3)) * [1, 1, 0]]); Vs, Fs, Us, Qs = [], [], [], []
     for r in roots:
         p = r.copy(); L_ = g.uniform(17, 34) * (1.1 if r[1] < 0 else .85); s = .7; pts, ns = [], []; wd = g.uniform(.40, .95); v = np.zeros(3); ph = g.uniform(0, 6); part_ = np.sign(r[0] + .8); out = .28 + g.uniform(0, .5)
         for k in range(int(L_ / s)):
@@ -95,11 +95,22 @@ def locks(o, m):
             pts.append(p.copy()); ns.append(nn)
         pts, ns = np.array(pts), np.array(ns); 
         for _ in range(3): pts[1:-1] = pts[1:-1] * .5 + (pts[2:] + pts[:-2]) * .25; ns[1:-1] = ns[1:-1] * .5 + (ns[2:] + ns[:-2]) * .25
-        tg = np.gradient(pts, axis=0); sd = nz(np.cross(tg, ns)); k = np.linspace(0, 1, len(pts)); w = (wd * (1 - .55 * k) * np.clip(k / .16 + .2, 0, 1))[:, None]; tw = np.sin(k * g.uniform(2, 6) + ph)[:, None] * .5; sd = nz(sd + nz(ns) * tw); b = sum(len(a) for a in Vs); Vs.append(np.vstack([pts - sd * w, pts + sd * w])); cc = g.integers(4) / 4; Us.append(np.vstack([np.c_[np.full(len(k), cc + .01), k], np.c_[np.full(len(k), cc + .24), k]])); j = np.arange(len(k) - 1); m_ = len(k); Fs.append(np.vstack([np.c_[j, j + 1, j + m_], np.c_[j + 1, j + m_ + 1, j + m_]]) + b)
+        tg = np.gradient(pts, axis=0); sd = nz(np.cross(tg, ns)); k = np.linspace(0, 1, len(pts)); w = (wd * (1 - .55 * k) * np.clip(k / .10 + .45, 0, 1))[:, None]; tw = np.sin(k * g.uniform(2, 6) + ph)[:, None] * .5; sd = nz(sd + nz(ns) * tw); b = sum(len(a) for a in Vs); Vs.append(np.vstack([pts - sd * w, pts + sd * w])); cc = g.integers(4) / 4; Us.append(np.vstack([np.c_[np.full(len(k), cc + .01), k], np.c_[np.full(len(k), cc + .24), k]])); j = np.arange(len(k) - 1); m_ = len(k); Fs.append(np.vstack([np.c_[j, j + 1, j + m_], np.c_[j + 1, j + m_ + 1, j + m_]]) + b)
         a = st(-pts[:, 2], -130, -117); e = st(-pts[:, 2], -118, -104); q = np.zeros((m_, nb)); q[:, hd] = 1 - a; q[:, nk] = a * (1 - e); q[:, s2] = a * e; Qs += [q, q]
     import enemybake as Bk; t = Bk.hair(o, hd, nb, 2)['tex'].astype('f4'); t[..., :3] *= np.array([.95, .82, .74]) * .82; return dict(name='hair', V=np.vstack(Vs), F=np.vstack(Fs), UV=np.vstack(Us), Q=np.vstack(Qs), tex=np.clip(t, 0, 255).astype(np.uint8), nrm=None)
+def scalp(a):
+    """the skin under her hair: stubble and old dirt, its edge broken"""
+    im = a['tex']; n = im.shape[0]; V = a['V']; k = st(V[:, 2] + .55 * np.minimum(0, 5.2 - V[:, 1]) * 2, 139.2, 141.6) * st(-V[:, 1], -5.6, -4.4); k = np.maximum(k, st(V[:, 2], 134, 137) * st(-V[:, 1], .5, 2.)); T = (a['UV'][a['F']] * n * 16).astype(np.int32); M = np.zeros((n, n), np.uint8)
+    for t, w in zip(T, k[a['F']].mean(1)):
+        if w > .02: cv2.fillConvexPoly(M, t, int(255 * w), 8, 4)
+    r = cv2.resize(np.random.default_rng(3).random((n // 5, n // 5)).astype('f4'), (n, n)); M = cv2.GaussianBlur(M, (0, 0), n / 700).astype('f4') / 255 * (.80 + .35 * (r > .5)); M = np.clip(cv2.GaussianBlur(M, (0, 0), 1.2), 0, 1)[..., None] * .80
+    im[..., :3] = np.clip(im[..., :3] * (1 - M) + np.array([26, 27, 31], 'f4') * M, 0, 255).astype(np.uint8); return a
 if __name__ == '__main__':
     a = sys.argv[1]
+    if a == 'hair':          # (her hair alone laid again on the baked one)
+        import enemybake as Bk, enemyfilm as FF; q = pickle.load(open(W / 'woman.pkl', 'rb')); m = pickle.load(open(W / 'base_woman.pkl', 'rb'))[0]; P = q['parts']; h = next(x for x in P if x['name'] == 'head'); h0 = W / 'woman_head0.pkl'
+        if not h0.exists(): pickle.dump(h['tex'], open(h0, 'wb'))
+        h['tex'] = FF.dec(pickle.load(open(h0, 'rb'))).copy(); scalp(h); enc = lambda x: cv2.imencode('.png', x, [cv2.IMWRITE_PNG_COMPRESSION, 1])[1]; h['tex'] = enc(h['tex']); hr = locks(dict(h, N=A.normals(h['V'], h['F'])), m); hr['tex'] = enc(hr['tex']); q['parts'] = [hr if x['name'] == 'hair' else x for x in P]; pickle.dump(q, open(W / 'woman.pkl', 'wb')); print('hair', len(hr['F']))
     if a == 'base': base()
     if a == 'pictures': pictures()
     if a == 'look':
