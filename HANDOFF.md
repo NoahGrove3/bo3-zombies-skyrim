@@ -68,11 +68,8 @@ Windcutter's heavy now hits only the width of its wind blades (it was a very wid
 
 ## 4. What to do next, in order
 1. **Section 2: A, B, C and D.**
-2. **Item texts that no longer match the game** (found today, checked in the code):
-   - Mace of the Bound's card says a slam brands everything within 6 m. It opens a gate 4 m ahead that pulls the dead in for 2 s, then snaps shut and brands within 5 m.
-   - Eclipse Edge's card says ice then sun shockwaves. Its heavy is a beam, frost then sun, down a line.
-   - `sheets/echo.json`: the Catalyst Wand's text still says "arcs of lightning" and the old brews; the Dragon Slayer's still says it "carries the spell in your other hand". It lays Golden Fire and does double damage to dragons.
-3. **Every item:** its own model, centred and large enough over the card, a true description (`tools/itemaudit.py`, `cardaudit.py`). The Dragon Harness is too small.
+2. **Item texts: done Dec 25** (built, see section 7 for what is installed). Every card says what the code does, and none is longer than 170 letters: the card holds four lines, and a longer one once hung the game. `tools/gen_esp.py` stops if a card is too long; a Tablet weapon's short `card` text is beside its `power` in `sheets/tablet.json`.
+3. **Every item's own model:** measured with `tools/invsheet.py` (Skyrim fits a model by the sphere round all of it, then its inventory marker brings it nearer: ours are 1.5). The Catalyst Wand and the Echo Shards were small and are fixed. **Waiting on Noah's picks:** the Dragon Harness (A the dragon nearer, or B the harness itself: `build/inv/items_now_fixed.jpg`, `tools/modelconv/itemshape.cpp` lifts it off the dragon; its paint is only 512, redo it sharper), the Dragonborn Cloak (its card still shows the old orb of light), and the 16 books that all share one plain Skyrim book. The `hipblades` models are only what the records name: the game puts the class weapons' real models on them (`Classes.cpp` OurLook).
 4. **The four Easter eggs, the bosses, the High Hrothgar room, the Pillar of Time:** he wants each gone over again. Offer ideas, ask, preview.
 5. **The mods still to replace:** movement, combat and casting animations, weapon movesets, gliding. Targets and the full list: `notes/requirements.md`.
 6. **The whole-mod pass:** 4K, 60 fps, sound quality and levels, "no stone unturned".
