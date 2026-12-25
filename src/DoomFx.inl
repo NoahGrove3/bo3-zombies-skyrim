@@ -224,6 +224,23 @@ RE::NiPoint3 DoomFloor(const RE::NiPoint3& a_at) { return Floor(a_at); }
 // ---- the yell (Noah, Dec 24, 16:42: "make the sound rings more realistic instead of just shooting rings from the players mouth", 18:00 "New shout look is
 // perfect!"): a torn front of air out of the open mouth, clear, only bending what is behind it (Skyrim's own refraction shader), the air left boiling behind it, a
 // breath of cold white where it is squeezed, and fine dust jumping off the ground as it passes. The numbers are the clip's (tools/shoutcastview.py Yell).
+namespace
+{
+	void YellAir(Piece& a_front, float t, float f, float k)   // (how hard it bends what is behind it: the front, and the air left boiling after it)
+	{
+		const float front = k * std::pow(std::max(0.0f, 1.0f - f), 0.8f), boil = 0.75f * k * std::pow(std::max(0.0f, 1.0f - f / 1.35f), 1.2f);
+		if (auto* o = a_front.Root()) RE::BSVisit::TraverseScenegraphGeometries(o, [&](RE::BSGeometry* g) {
+			auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
+			auto* m = lp ? static_cast<RE::BSLightingShaderMaterialBase*>(lp->material) : nullptr;
+			if (!m) return RE::BSVisit::BSVisitControl::kContinue;
+			const bool lead = std::string_view(g->name.c_str()) == "Air0";
+			m->refractionPower = lead ? front : boil;
+			const float v = t * (lead ? 0.5f : 1.3f);   // (the air turning over in itself)
+			m->texCoordOffset[0].x = m->texCoordOffset[1].x = v * 0.6f, m->texCoordOffset[0].y = m->texCoordOffset[1].y = -v;
+			return RE::BSVisit::BSVisitControl::kContinue;
+		});
+	}
+}
 void DoomYell(bool a_howl, float a_in, RE::Actor* a_who)
 {
 	struct Air { RE::NiPoint3 m; RE::NiMatrix3 r; bool first = false; };
@@ -255,17 +272,7 @@ void DoomYell(bool a_howl, float a_in, RE::Actor* a_who)
 		s.p[0].Place(at->m, at->r, R / 100.0f);
 		s.p[1].Place(at->m, at->r, R / 100.0f);
 		s.p[1].Light(0.30f * std::pow(std::max(0.0f, 1.0f - f), 1.1f) * std::clamp(s.t / 0.02f, 0.0f, 1.0f));
-		const float k = (at->first ? 0.41f : 0.60f) * in, front = k * std::pow(std::max(0.0f, 1.0f - f), 0.8f), boil = 0.75f * k * std::pow(std::max(0.0f, 1.0f - f / 1.35f), 1.2f);
-		if (auto* o = s.p[0].Root()) RE::BSVisit::TraverseScenegraphGeometries(o, [&](RE::BSGeometry* g) {
-			auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
-			auto* m = lp ? static_cast<RE::BSLightingShaderMaterialBase*>(lp->material) : nullptr;
-			if (!m) return RE::BSVisit::BSVisitControl::kContinue;
-			const bool lead = std::string_view(g->name.c_str()) == "Air0";
-			m->refractionPower = lead ? front : boil;
-			const float v = s.t * (lead ? 0.5f : 1.3f);   // (the air turning over in itself)
-			m->texCoordOffset[0].x = m->texCoordOffset[1].x = v * 0.6f, m->texCoordOffset[0].y = m->texCoordOffset[1].y = -v;
-			return RE::BSVisit::BSVisitControl::kContinue;
-		});
+		YellAir(s.p[0], s.t, f, (at->first ? 0.41f : 0.60f) * in);
 		// (the dust: where the front has just met the ground - ahead of a roar, all round a howl)
 		const auto when = [&](float r) { return LIFE * (1.0f - std::pow(std::max(0.0f, 1.0f - (r - 10.0f) / 270.0f), 1.0f / 1.55f)); };
 		const RE::NiPoint3 fwd = at->r * RE::NiPoint3{ 0, 1, 0 };
@@ -278,6 +285,44 @@ void DoomYell(bool a_howl, float a_in, RE::Actor* a_who)
 			const RE::NiPoint3 d{ std::sin(a), std::cos(a), 0 };
 			Smoke("yell_dust", Floor(at->m + d * g), 0.8f, 1.0f, d);
 		}
+		return true;
+	});
+}
+
+// ---- the same front for Voice of the Mountain's heavy (his Keep, Dec 25, 18:24: the clip of tools/heaviesreel.py fus): from the chest, ahead of you, as wide and as far as what it hurts -
+// FUS 5 m, FUS RO DAH 12 m (70 units to the metre) - and dust off the ground all over where it runs
+namespace
+{
+	struct YellSize { float reach, life; int puffs; float puff; const char *front, *veil; };
+	constexpr YellSize kYellSize[2]{ { 350.0f, 0.46f, 18, 1.0f, "yell_front_fus", "yell_veil_fus" }, { 840.0f, 0.56f, 32, 1.3f, "yell_front_roar", "yell_veil_roar" } };
+}
+float YellReaches(bool a_big, float a_dist)
+{
+	const auto& z = kYellSize[a_big ? 1 : 0];
+	return z.life * (1.0f - std::pow(std::max(0.0f, 1.0f - std::max(0.0f, a_dist - 10.0f) / (z.reach - 10.0f)), 1.0f / 1.55f));
+}
+void YellBlast(bool a_big, const RE::NiPoint3& a_ground, const RE::NiPoint3& a_fwd)
+{
+	const YellSize* z = &kYellSize[a_big ? 1 : 0];
+	const RE::NiPoint3 m = a_ground + a_fwd * 40.0f + RE::NiPoint3{ 0, 0, 92.0f };
+	RE::NiPoint3 f = a_fwd + RE::NiPoint3{ 0, 0, 0.03f };
+	f.Unitize();
+	const RE::NiMatrix3 r = Spellcraft::Facing(f);
+	struct Puff { float when; RE::NiPoint3 at, dir; float scale; };
+	auto dust = std::make_shared<std::vector<Puff>>();
+	const float yaw = std::atan2(a_fwd.x, a_fwd.y), half = a_big ? 1.0472f : 0.9250f;
+	for (int i = 0; i < z->puffs; ++i) {
+		const float g = std::sqrt(0.012f + 0.938f * (static_cast<float>(i) + Rnd(0.0f, 1.0f)) / static_cast<float>(z->puffs)) * z->reach, a = yaw + half * Rnd(-0.92f, 0.92f);
+		const RE::NiPoint3 d{ std::sin(a), std::cos(a), 0 };
+		dust->push_back({ YellReaches(a_big, std::sqrt(g * g + 92.0f * 92.0f)), RE::NiPoint3{ m.x, m.y, a_ground.z } + d * g, d, (0.55f + g / 900.0f) * z->puff });
+	}
+	Begin(0.0f, Pieces(Piece(z->front, true), Piece(z->veil, false)), [z, m, r, dust](Show& s, float) {
+		const float f = std::max(0.0f, s.t) / z->life, R = 10.0f + (z->reach - 10.0f) * (1.0f - std::pow(1.0f - std::min(1.0f, f), 1.55f)), in = std::clamp(s.t / 0.015f, 0.0f, 1.0f);
+		if (f > 1.35f) return false;
+		for (auto& p : s.p) p.Place(m, r, R / 100.0f);
+		s.p[1].Light(0.30f * std::pow(std::max(0.0f, 1.0f - f), 1.1f) * std::clamp(s.t / 0.02f, 0.0f, 1.0f));
+		YellAir(s.p[0], s.t, f, (FirstPerson() ? 0.41f : 0.60f) * in);
+		for (auto& d : *dust) if (d.when >= 0.0f && s.t >= d.when) d.when = -1.0f, Smoke("yell_puff", Floor(d.at), d.scale, 1.2f, d.dir);
 		return true;
 	});
 }

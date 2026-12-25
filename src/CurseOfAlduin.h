@@ -1127,6 +1127,8 @@ namespace coa
 		RE::NiPoint3          DoomFloor(const RE::NiPoint3& a_at);   // the ground there, whatever body stands on it
 		void                  DoomReset();
 		void                  SetMist(const char* a_fx);   // a class set's mist off its cloak or robe (told every frame)
+		void                  YellBlast(bool a_big, const RE::NiPoint3& a_ground, const RE::NiPoint3& a_fwd);   // Voice of the Mountain's heavy: 5 m, or the charged 12 m
+		float                 YellReaches(bool a_big, float a_dist);   // when its front has come that far (seconds)
 		void                  DoomYell(bool a_howl, float a_in, RE::Actor* a_who);   // the yell's front of air, a_in seconds from now (no one: you)
 		void                  DoomTwinSwing(bool a_power, DoomHitFn a_hit);
 		void                  SerpentCast(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir);

@@ -94,6 +94,21 @@ bool CastPoursImpl(int a_h, int a_m)
 	return c.phase == kCastHeld && c.move == a_m && c.t >= CastClip(a_m).beat;
 }
 bool CastWindImpl(int a_h, int a_m, float& a_t, bool& a_loose) { const auto& c = g_cast[a_h ? 1 : 0]; a_t = c.t, a_loose = c.phase == kCastLoose; return g_castCan && c.move == a_m && (c.phase == kCastGather || c.phase == kCastLoose); }
+// the Catalyst Wand's hold in its hand (castbake.py kWandHeld), the left one its mirror
+bool Props::WandHold(bool a_left, RE::NiMatrix3& a_turn, RE::NiPoint3& a_place)
+{
+	const auto& g = castanim::kWandHeld;
+	a_turn = QuatM({ g[0], g[1], g[2], g[3] }), a_place = { g[4], g[5], g[6] };
+	if (!a_left) return true;
+	auto stand = [](int i) { const auto& s = castanim::kBones3[i].stand; return QuatM({ s[0], s[1], s[2], s[3] }); };
+	const RE::NiMatrix3 back = stand(16).Transpose();   // (kBones3: 10 the right hand, 16 the left)
+	RE::NiMatrix3 m = stand(10) * a_turn;
+	RE::NiPoint3  q = stand(10) * a_place;
+	m.entry[0][1] = -m.entry[0][1], m.entry[0][2] = -m.entry[0][2], m.entry[1][0] = -m.entry[1][0], m.entry[2][0] = -m.entry[2][0], q.x = -q.x;
+	a_turn = back * m, a_place = back * q;
+	return true;
+}
+RE::NiMatrix3 Props::TurnMix(const RE::NiMatrix3& a, const RE::NiMatrix3& b, float k) { return QuatM(Blend(MatQ(a), MatQ(b), k)); }
 void CastTick(RE::PlayerCharacter* a_player, float a_delta)
 {
 	const float dt = std::clamp(a_delta, 0.0f, 0.1f);
@@ -103,6 +118,8 @@ void CastTick(RE::PlayerCharacter* a_player, float a_delta)
 	for (int h = 0; h < 2; ++h) {
 		auto* c = a_player->GetMagicCaster(h == 0 ? RE::MagicSystem::CastingSource::kLeftHand : RE::MagicSystem::CastingSource::kRightHand);
 		if (c && c->currentSpell) state[h] = static_cast<int>(c->state.get()), mv[h] = Classes::CastMoveOf(c->currentSpell->GetFormID());
+		// (his Keep, Dec 25: the wand) the Catalyst Wand's beam held: its arm from the press to the letting go
+		if (Props::g_gs.phase >= 1 && Props::g_gs.left == (h == 0)) state[h] = static_cast<int>(RE::MagicCaster::State::kCasting), mv[h] = castanim::kWand;
 	}
 	for (int h = 0; h < 2; ++h) {
 		auto& c = g_cast[h];
@@ -198,6 +215,7 @@ void CastHips(RE::PlayerCharacter* a_player, RE::NiAVObject* a_root, const RE::N
 void PoseCast(RE::PlayerCharacter* a_player, float a_delta)
 {
 	CastTick(a_player, a_delta);
+	Props::g_wandGrip[0] = Props::g_wandGrip[1] = 0.0f;
 	// who moves what: each arm by its own hand's cast, or by the other's where it is free; the back and the hips by both
 	const bool over = g_cast[1].move == castanim::kOver && g_cast[1].w > 0;
 	const float w[2] = { over ? 0.0f : g_cast[0].w, g_cast[1].w };
@@ -265,7 +283,8 @@ void PoseCast(RE::PlayerCharacter* a_player, float a_delta)
 			}
 		} else for (int b = 0; b < 6; ++b) lay(castanim::kBones3[5 + s * 6 + b], p.q3[5 + s * 6 + b], &tilt, wa);
 		// the fingers, from their own hand (one closed on a weapon stays closed)
-		if (armed) continue;
+		const bool wand = armed && g_cast[own].move == castanim::kWand && mine > 0;   // (but for the wand's own hand: its fingers lie round the clip's slantwise hold)
+		if (armed && !wand) continue;
 		const auto& hs = castanim::kBones3[5 + s * 6 + 5].stand;
 		const RE::NiMatrix3 H = QuatM({ hs[0], hs[1], hs[2], hs[3] }).Transpose();
 		for (int b = 0; b < 15; ++b) {
@@ -276,6 +295,12 @@ void PoseCast(RE::PlayerCharacter* a_player, float a_delta)
 			const RE::NiMatrix3 W = hand->world.rotate * H * QuatM(p.qf[s * 15 + b]) * QuatM({ fb.stand[0], fb.stand[1], fb.stand[2], fb.stand[3] });
 			bone->local.rotate = QuatM(Blend(MatQ(bone->local.rotate), MatQ(bone->parent->world.rotate.Transpose() * W), wa));
 			bone->UpdateDownwardPass(ud, 0);
+		}
+		if (wand) {   // (and the wand with them, laid from the hand as it stands now)
+			const int b = first ? 1 : 0;
+			Props::g_wandGrip[b] = wa;
+			Props::LayWand(a_player, b);
+			if (auto* st = Props::g_staff[b]) st->UpdateDownwardPass(ud, 0);
 		}
 	}
 }

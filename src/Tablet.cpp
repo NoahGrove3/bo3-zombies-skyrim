@@ -1578,6 +1578,21 @@ namespace coa::Tablet
 		}
 		(void)S;
 	}
+	// Voice of the Mountain's yell: the dead inside its front (350 or 840 units: 5 and 12 m), each struck and thrown the moment it reaches them
+	void YellHits(bool a_big, const RE::NiPoint3& a_me, const RE::NiPoint3& a_fwd, float a_share, float a_throw)
+	{
+		const RE::NiPoint3 from = a_me + a_fwd * 40.0f;
+		for (auto* o : Cone(from, a_fwd, a_big ? 840.0f : 350.0f, a_big ? 0.5f : 0.6f)) {
+			RE::NiPoint3 d = o->GetPosition() - from;
+			d.z = 0;
+			Tasks::Later(Gun::YellReaches(a_big, d.Length()), [h = o->GetHandle(), a_me, a_share, a_throw] {
+				auto t = h.get();
+				if (!t || t->IsDead()) return;
+				Gun::HitShare(t.get(), a_share);
+				if (!t->IsDead()) Gun::Fling(t.get(), a_me, a_throw);
+			});
+		}
+	}
 	void OnSwing(bool a_power)
 	{
 		const int w = InHand();
@@ -1598,22 +1613,13 @@ namespace coa::Tablet
 			if (g_fusArmed) {   // FUS RO DAH: every one of the dead 12 m ahead hurled off their feet (always more than a heavy)
 				g_fusArmed = false, g_fusKills = 0;
 				Audio::Ui(gen::Sound::sx_voiceofmountain_fusrodah, 0.95f);   // (his Sounds tab)
-				for (int k = 0; k < 4; ++k) Gun::FxBlast("shoutarea", me + fwd * (150.0f + 260.0f * k) + RE::NiPoint3{ 0, 0, 60.0f }, 0.06f * k);
+				Gun::YellBlast(true, me, fwd);   // (his Keep, Dec 25: the yell's own front, a true 12 m, each of the dead struck as it comes to them)
 				Forms::PlayAt(gen::Sound::shout_roar, p);
-				for (auto* o : Cone(me, fwd, 1200.0f, 0.5f)) {
-					Gun::HitShare(o, S * 1.5f);
-					const RE::ActorHandle h = o->GetHandle();
-					const float d = o->GetPosition().GetDistance(me);
-					Tasks::Later(d / 2400.0f, [h, me] { if (auto t = h.get(); t && !t->IsDead()) Gun::Fling(t.get(), me, 40.0f); });
-				}
+				YellHits(true, me, fwd, S * 1.5f, 40.0f);
 				Hud::Banner("FUS RO DAH!", 1.5f);
 			} else {   // FUS: a short roaring cone (5 m) that knocks down the dead before you
-				Gun::FxBlast("shoutarea", me + fwd * 160.0f + RE::NiPoint3{ 0, 0, 60.0f });
-				for (auto* o : Cone(me, fwd, 500.0f, 0.6f)) {
-					Gun::HitShare(o, S * 0.8f);
-					const RE::ActorHandle h = o->GetHandle();
-					Tasks::Add([h, me] { if (auto t = h.get(); t && !t->IsDead()) Gun::Fling(t.get(), me, 12.0f); });
-				}
+				Gun::YellBlast(false, me, fwd);
+				YellHits(false, me, fwd, S * 0.8f, 12.0f);
 			}
 		} else if (id == "soulrender") {   // with a full gem: three of its souls rise as spectral warriors beside you for 12 s
 			if (static_cast<int>(g_souls.size()) < kSoulsFull) return;

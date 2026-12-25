@@ -116,6 +116,28 @@ namespace Props
 			}
 		}
 	}
+	bool          WandHold(bool a_left, RE::NiMatrix3& a_turn, RE::NiPoint3& a_place);   // (src/CastPlay.inl)
+	RE::NiMatrix3 TurnMix(const RE::NiMatrix3& a, const RE::NiMatrix3& b, float k);
+	float g_wandGrip[2]{};   // (how far the hand has closed on the wand's casting hold: third person, first person - PoseCast sets it)
+	// the Catalyst Wand in its hand: Skyrim's own hold at rest, eased with the fingers into the clip's slantwise one as it casts, and fixed there (castanim::kWandHeld)
+	void LayWand(RE::PlayerCharacter* a_p, int b)
+	{
+		auto* st = g_staff[b];
+		if (!st) return;
+		st->local.rotate.SetEulerAnglesXYZ(g_pistolPose[0] * 0.0174533f, g_pistolPose[1] * 0.0174533f, g_pistolPose[2] * 0.0174533f);
+		st->local.translate = { g_pistolPose[3], g_pistolPose[4], g_pistolPose[5] };
+		if (g_wandGrip[b] <= 0.002f || !st->parent) return;
+		auto* root = a_p->Get3D(b == 1);
+		auto* hand = root ? root->GetObjectByName(g_gs.left ? "NPC L Hand [LHnd]" : "NPC R Hand [RHnd]") : nullptr;
+		RE::NiMatrix3 turn;
+		RE::NiPoint3  place;
+		if (!hand || !WandHold(g_gs.left, turn, place)) return;
+		const auto& pw = st->parent->world;
+		const auto  back = pw.rotate.Transpose();
+		const float inv = 1.0f / std::max(1e-4f, pw.scale);
+		st->local.rotate = TurnMix(st->local.rotate, back * (hand->world.rotate * turn), g_wandGrip[b]);
+		st->local.translate = st->local.translate + ((back * (hand->world.translate + (hand->world.rotate * place) * hand->world.scale - pw.translate)) * inv - st->local.translate) * g_wandGrip[b];
+	}
 	void TickGauntlet(float a_delta)
 	{
 		TickBeamSounds(a_delta);
@@ -138,48 +160,8 @@ namespace Props
 				if (st) logger::info("flask lock pistol: found in the {} body ({})", b == 1 ? "first-person" : "third-person", st->name.c_str());
 			}
 			if (st) {
-				st->local.rotate.SetEulerAnglesXYZ(g_pistolPose[0] * 0.0174533f, g_pistolPose[1] * 0.0174533f, g_pistolPose[2] * 0.0174533f);
-				st->local.translate = { g_pistolPose[3], g_pistolPose[4], g_pistolPose[5] };
-				// (Noah, Dec 11: "the wand casting looks completely wrong it should be pointing the wand forward while it casts not the hand
-				// casting with the wand stuck to the hand") while it pours, the wand turns in the hand to point where you aim (its ball's
-				// axis, +Y, along the aim), eased in and out
-				static float aimBlend[2]{};
-				const float want = s.phase >= 1 ? 1.0f : 0.0f;
-				aimBlend[b] += std::clamp(want - aimBlend[b], -a_delta * 8.0f, a_delta * 8.0f);
-				if (aimBlend[b] > 0.001f && st->parent) {
-					// (Dec 12, a crash in the stability pass: UpdateWorldData(nullptr) reads the update data's flags - a null read the first
-					// frame the wand poured) the hand's world from this frame's animation is already laid; read it as it is
-					const auto& pw = st->parent->world;
-					const RE::NiPoint3 from = pw.translate;
-					RE::NiPoint3 y = Gun::CrosshairPoint(3000.0f) - from;
-					if (y.Length() > 1.0f) {
-						y.Unitize();
-						// (Dec 16, his: "the wand also jitters a little bit when im casting the beam") the way it points eased toward the aim
-						// rather than snapped to it every frame (the crosshair's point leaps as it crosses near and far things)
-						static RE::NiPoint3 ys[2]{};
-						if (ys[b].Length() < 0.5f || aimBlend[b] < 0.05f) ys[b] = y;
-						ys[b] += (y - ys[b]) * std::clamp(a_delta * 9.0f, 0.0f, 1.0f);
-						if (ys[b].Length() > 1e-3f) ys[b].Unitize();
-						y = ys[b];
-						if (b == 1) {   // (Dec 23) leaning out to the side, so its beam is seen running in to where you aim and not from straight behind
-							RE::NiPoint3 r = y.Cross(RE::NiPoint3{ 0, 0, 1 });
-							if (r.Length() > 1e-3f) r.Unitize(), y += r * 0.40f + RE::NiPoint3{ 0, 0, 0.08f }, y.Unitize();
-						}
-						RE::NiPoint3 x = y.Cross(RE::NiPoint3{ 0, 0, 1 });
-						if (x.Length() < 1e-3f) x = { 1, 0, 0 };
-						x.Unitize();
-						const RE::NiPoint3 z = x.Cross(y);
-						RE::NiMatrix3 want3;
-						want3.entry[0][0] = x.x, want3.entry[1][0] = x.y, want3.entry[2][0] = x.z;
-						want3.entry[0][1] = y.x, want3.entry[1][1] = y.y, want3.entry[2][1] = y.z;
-						want3.entry[0][2] = z.x, want3.entry[1][2] = z.y, want3.entry[2][2] = z.z;
-						const RE::NiMatrix3 aimLocal = pw.rotate.Transpose() * want3;
-						const float t = aimBlend[b] * aimBlend[b] * (3.0f - 2.0f * aimBlend[b]);
-						RE::NiMatrix3 m;
-						for (int r = 0; r < 3; ++r) for (int c = 0; c < 3; ++c) m.entry[r][c] = st->local.rotate.entry[r][c] * (1.0f - t) + aimLocal.entry[r][c] * t;
-						st->local.rotate = m;
-					}
-				}
+				// (Dec 25, his Keep: the wand is held one way and the hand does the pointing - src/CastPlay.inl) never turned by itself
+				LayWand(p, b);
 			}
 			auto* g = g_liquid[b] ? g_liquid[b]->AsGeometry() : nullptr;
 			auto* lp = g ? netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get()) : nullptr;

@@ -122,13 +122,15 @@
 		if (!ok) g_gb.held = false;
 		if (!g_gb.held) GbStop();
 		else if (g_gb.phase == 0) g_gb.phase = 1, g_gb.t = 0, g_gb.back = 0;
-		if (g_gb.phase == 1 && (g_gb.t += a_delta) >= kCatLift && WandCastReady(g_gb.t)) g_gb.phase = 2, g_gb.next = 0, g_gb.arc = 0, g_gb.len = 0;
+		if (g_gb.phase == 1 && (g_gb.t += a_delta) >= kCatLift && Gun::CastPours(g_gb.left ? 0 : 1, kCastWand))   // (Dec 25: on the clip's own beat, the wand out on the aim)
+			 g_gb.phase = 2, g_gb.next = 0, g_gb.arc = 0, g_gb.len = 0;
 		if (g_gb.phase == 2) {
 			auto* av = p->AsActorValueOwner();
 			RE::NiPoint3 from, to;
 			if (av->GetActorValue(RE::ActorValue::kMagicka) < kCatCostSec * a_delta + 0.5f) {
 				if (static float told = 0; g_catClock - told > 2.0f) told = g_catClock, Hud::Hint("Not enough magicka", 1.2f);
 				GbStop();
+				g_gb.held = false;   // (run dry: the arm comes down till you press again)
 			} else if (Gun::GauntletBeam(kCatGlobe[g_gb.el], -1.0f, from, to)) {   // (from the glass ball to where you aim: WonderProps PalmOrb)
 				av->DamageActorValue(RE::ActorValue::kMagicka, kCatCostSec * a_delta);
 				RE::NiPoint3 d = to - from;
