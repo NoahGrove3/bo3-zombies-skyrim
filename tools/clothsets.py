@@ -1,0 +1,8 @@
+"""src/ClothSets.h from the sets' own cloth numbers (doomcape, robecloth, shroudcloth, leafcloth), for our own cloth in the game (src/ClothWear.cpp).  PYTHONPATH=tools python3 tools/clothsets.py"""
+import subprocess, sys, pathlib
+ONE = '''import sys,importlib; sys.argv=['x']; import clothplay as C; importlib.import_module(C.SETS['%s']); import doomarmour as D; K=D.CLOTH; B,L,S,kb=C.desc(K); pad=getattr(K,'PAD',1.5)-.2; f=lambda v:('%%.3f'%%v).rstrip('0').rstrip('.')+('f' if '.' in ('%%.3f'%%v).rstrip('0').rstrip('.') else '')
+q=lambda s:'"'+s+'"'
+print('@@\\tinline const Set k%s{ "%%s", { %%s }, { %%s }, { %%s },\\n\\t\\t{ %%s },\\n\\t\\t{ %%s },\\n\\t\\t{ %%s } };' %% (D.SETNAME, ', '.join(q(g) for g in K.GROUPS), ', '.join(q(n) for n in K.NAMES), ', '.join(q(n) for n in kb), ', '.join('{ { %%s, %%s, %%s }, %%d, %%d }' %% (*map(f,p), g if not isinstance(g,str) else -1-kb.index(g), h) for p,g,h in B), ', '.join('{ %%d, %%d, %%s, %%s }' %% (a,b,f(lo),f(hi)) for a,b,lo,hi in L), ', '.join('{ %%d, { %%s, %%s, %%s }, %%s, %%d }' %% (kb.index(b),*map(f,p),f(r+(pad if g==1 else 0)),g) for b,p,r,g in S)))'''
+o = ['// (made by tools/clothsets.py from the sets\' own cloth numbers - do not edit)', '#pragma once', '#include "ClothSim.h"', '#include <string>', 'namespace Cloth', '{', '\tstruct Set { std::string dir; std::vector<std::string> groups, names, kin; std::vector<Bone> bone; std::vector<Link> link; std::vector<Ball> ball; };']
+for k in ('doom', 'mage', 'necro', 'alch'): t = subprocess.run([sys.executable, '-c', ONE % (k, k.capitalize())], capture_output=True, text=True); assert '@@' in t.stdout, t.stderr[-900:]; o.append(t.stdout.split('@@')[1].rstrip())
+pathlib.Path('src/ClothSets.h').write_text('\n'.join(o + ['}', '']))

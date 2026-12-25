@@ -2444,6 +2444,7 @@ namespace coa
 					Classes::PoseWand(a_this);
 					Movement::PoseMoves(a_this);
 					Movement::TickCoatSweep(a_this, a_delta);
+					ClothWear::Tick(a_this, a_delta);   // (last: the cloth hangs from where the body really is)
 				} catch (...) {
 				}
 			}

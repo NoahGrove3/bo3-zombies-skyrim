@@ -76,6 +76,8 @@ namespace Cloth
 				// o = f^T r : the rest frame's axes laid on the frame now
 				const V ax[3] = { { r.a.x, r.b.x, r.c.x }, { r.a.y, r.b.y, r.c.y }, { r.a.z, r.b.z, r.c.z } }; auto g = [&](V e) { return f.a * e.x + f.b * e.y + f.c * e.z; }; const V cx = g(ax[0]), cy = g(ax[1]), cz = g(ax[2]); o.a = { cx.x, cy.x, cz.x }, o.b = { cx.y, cy.y, cz.y }, o.c = { cx.z, cy.z, cz.z }; o.t = {}; const V q = o.at(bone[i].rest); o.t = x[i] - q; out[i] = o; }
 		}
+		void Reset() { fresh = true; }                    // (it hangs from the body again, at rest)
+		void Shift(V a_by) { for (auto& q : x) q = q + a_by; for (auto& m : kin0) m.t = m.t + a_by; floor += a_by.z; }    // (the numbers' own origin moved)
 	private:
 		struct Seg { int a, b; };
 		std::vector<V> x, v, p, nrm, acc; std::vector<int> child, left, right, depth, root; std::vector<float> L, rest; std::vector<M> kin0, kinS, R0; std::vector<Seg> seg; bool fresh = true; float time = 0;

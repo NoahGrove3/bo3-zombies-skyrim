@@ -1899,4 +1899,11 @@ namespace coa
 		std::string              Status();     // the last thing done, for the page's foot
 		std::string              Toggles();    // god mode, endless, calm: what's on
 	}
+
+	// (Noah, Dec 24: "Build our own cloth movement") the class sets' capes and robes moved by our own cloth, once FSMP is gone (src/ClothWear.cpp)
+	namespace ClothWear
+	{
+		void Tick(RE::Actor* a_actor, float a_dt);
+		void Clear();
+	}
 }
