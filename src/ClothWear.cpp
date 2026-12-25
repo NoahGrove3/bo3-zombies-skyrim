@@ -4,8 +4,8 @@
 
 // (Noah, Dec 24: "Build our own cloth movement like the capes robes and any hanging clothing parts" - FSMP goes) the class sets' capes, robes, shrouds and
 // cuffs moved by our own cloth (ClothSim.h). The set is worn as Skyrim wears any armour (its plain mesh); here the plain hanging parts are put out and the same
-// parts from the set's cloth mesh hung in their place, their body bones the wearer's own, their cloth bones ours, moved each frame after the animation. While
-// FSMP is still installed it stays asleep: that one moves the same meshes.
+// parts from the set's cloth mesh hung in their place, their body bones the wearer's own, their cloth bones ours, moved each frame after the animation. (Dec 25, 13:34,
+// his "Yes the cloth physics are perfect") the only cloth now: FSMP is out of the mod and out of his game.
 namespace coa::ClothWear
 {
 	namespace
@@ -27,12 +27,6 @@ namespace coa::ClothWear
 			bool                                       first = true;
 		};
 		Worn g_w;
-
-		bool Asleep()
-		{
-			static const bool fsmp = ::GetModuleHandleW(L"hdtsmp64.dll") != nullptr;
-			return fsmp;
-		}
 
 		void Drop()
 		{
@@ -144,7 +138,7 @@ namespace coa::ClothWear
 
 	void Tick(RE::Actor* a_a, float a_dt)
 	{
-		if (Asleep() || !a_a) return;
+		if (!a_a) return;
 		auto* root = a_a->Get3D(false);
 		auto& bip = a_a->GetBiped(false);
 		RE::BIPOBJECT* o = root && bip ? &bip->objects[RE::BIPED_OBJECTS::kBody] : nullptr;

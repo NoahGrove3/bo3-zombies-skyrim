@@ -1,6 +1,6 @@
 # The Curse of Alduin - requirements
 
-**Now (Dec 25):** the target is SKSE64, Address Library, Experience, Inventory Interface Information Injector, Open Animation Replacer and SkyUI, **plus the creature mods**, which he chose to keep on Dec 25 (Mihail's zombie pack, Bone Colossus, Skyrim Immersive Creatures, Diverse Dragons and the others the nights use). Ours replace the rest: throws done; cloth approved Dec 25 (FSMP goes once ours is awake); nine of the ten casts approved Dec 25, the wand being redone, none in the game yet; movement, combat animations, weapon movesets and gliding still to make. The tables below are the Dec 16 to 24 working lists: right about what each mod does, older about what stays.
+**Now (Dec 25):** the target is SKSE64, Address Library, Experience, Inventory Interface Information Injector, Open Animation Replacer and SkyUI, **plus the creature mods**, which he chose to keep on Dec 25 (Mihail's zombie pack, Bone Colossus, Skyrim Immersive Creatures, Diverse Dragons and the others the nights use). Ours replace the rest: throws done; cloth done (Dec 25: ours moves the capes and robes, FSMP is out); nine of the ten casts approved Dec 25, the wand being redone, none in the game yet; movement, combat animations, weapon movesets and gliding still to make. The tables below are the Dec 16 to 24 working lists: right about what each mod does, older about what stays.
 
 Checked against Noah's load order (Plugins.txt), his SKSE\Plugins, OAR folders and the archives in his Downloads (the Nexus ids
 come from their file names). His rule (CLAUDE.md 6): as few other mods required as possible - only the very hard to replace.
@@ -52,13 +52,13 @@ override (his game has loose texture packs and USSEP over 83 of those paths, but
 - Goetia's Magic Spell Casting and Dynamic Random Spell Idle hold **third-person** files only. The **first-person** casts he sees come from a set not on this list: `_1stperson\...\OpenAnimationReplacer\Sigma - Magic`
   (author Sigerious; one set per spell school) - players without it see Skyrim's own. The same author's sets (Sigma, SigmaBoy, SigmaBoy_Axe, SigmaDaggers, GA, GreatSword, Greathammer, Mace) and BFCO change his weapon swings
   too. No Nexus page confirmed. Our beam and hand timings run off Skyrim's own cast events, which every set carries.
-- Optional and missing above: FSMP (cape and robe physics), Rogues 'n Raiders (extra enemies).
+- Optional and missing above: Rogues 'n Raiders (extra enemies).
 - Leftovers to clean out: references to Apocalypse, Mysticism, Spellsword.esp, Fulcimentum, Thunderchild, Elemental Mastery, mihailoldgod.esp; old bow, robe and staff records.
 - Rights to settle before Nexus: other people's models only on his PC (the custom enemies and bosses, the old elemental bows, Elemental Mastery effects, the Black Mage robe copies, Epidemic Sound files).
 
 ## The target (Dec 24, 21:36, his words): only these
 SKSE64, Address Library for SKSE Plugins, Experience, Inventory Interface Information Injector, Open Animation Replacer, Skyrim SE - and SkyUI (his pick, Dec 24, 23:40). Everything else is made by us, and each mod comes off his PC as ours replaces it.
-Still on his PC until then: the zombie/creature mods (mihailzombies, Bone Colossus, high fantasy pack, Skyrim Immersive Creatures, Diverse Dragons) - ours: tools/enemy*.py; the movement, combat and casting animation mods (they go together, once ours exist); weapon-moveset mods; Paragliding; FSMP (the capes' cloth, until our own cloth movement is built); RaceMenu; Skyrim Together (co-op, later); Engine Fixes, Crash Logger (tools, never required).
+Still on his PC until then: the zombie/creature mods (mihailzombies, Bone Colossus, high fantasy pack, Skyrim Immersive Creatures, Diverse Dragons) - ours: tools/enemy*.py; the movement, combat and casting animation mods (they go together, once ours exist); weapon-moveset mods; Paragliding; RaceMenu; Skyrim Together (co-op, later); Engine Fixes, Crash Logger (tools, never required).
 Moved Dec 24 to D:\Skyrim mods to delete (Dec 24): 62 GB, 39,292 files, with "Put everything back.bat".
 
 ## Credits that must ship

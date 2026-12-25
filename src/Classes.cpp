@@ -6375,32 +6375,14 @@ namespace coa::Classes
 			logger::info("precision: its swings let in one thread at a time (table +{:X}, was +{:X})", static_cast<std::size_t>(slot + 8 - mod), reinterpret_cast<const std::uint8_t*>(g_was) - mod);
 		}
 	}
-	// (Noah, Dec 22: "make the cape on the doomcaller armor have real physics when the player is moving around") the Doomcaller's
-	// cuirass has a second set of meshes whose cloak hangs on cloth bones (tools/doomcape.py; SKSE/Plugins/hdtSkinnedMeshConfigs/CurseOfAlduin/
-	// DoomcallerCloak.xml): worn where FSMP is there to move them - without it the plain ones stay, so it is asked of no one
-	void ClothCloak()
+	// (once, as the game comes up) Precision's swings kept safe. The sets' capes and robes are src/ClothWear.cpp's (Dec 25: FSMP's meshes no longer worn)
+	void PrecisionSafe()
 	{
 		static bool done = false;
 		if (done) return;
 		done = true;
 		PrecisionGuard::Install();
 		PrecisionHits::Install();
-		if (!::GetModuleHandleW(L"hdtsmp64.dll")) { logger::info("classes: no FSMP - the sets' cloaks and robes hang on Skyrim's own bones"); return; }
-		auto* dh = RE::TESDataHandler::GetSingleton();
-		int n = 0;
-		// (and, his 18:08: "Make sure the cloths like robes or capes have physics on all the class armor sets" - the Battle-mage's robe and cuffs,
-		// tools/robecloth.py)
-		static constexpr std::pair<int, const char*> kCloth[] = { { 3, "doomcaller" }, { 1, "battlemage" }, { 0, "necromancer" }, { 2, "alchemist" } };
-		for (const auto& [set, dir] : kCloth) for (int t = 0; t < 4 && dh; ++t) {
-			auto* aa = dh->LookupForm<RE::TESObjectARMA>(gen::kClassSetLook[set][0][t], gen::kPlugin);
-			if (!aa) continue;
-			for (int s = 0; s < 2; ++s) {
-				const std::string path = fmt::format("CurseOfAlduin\\armour\\{}\\cloth\\cuirass_{}_t{}_1.nif", dir, s ? "f" : "m", t);
-				if (RE::BSResourceNiBinaryStream f("meshes\\" + path); !f.good()) continue;
-				aa->bipedModels[s].SetModel(path.c_str()), ++n;
-			}
-		}
-		logger::info("classes: the sets' cloaks and robes on cloth physics ({} of 32 meshes)", n);
 	}
 	// (Noah: "the appearance of the armor sets needs to change each upgraded tier" - "Worn to legendary", the hood too) each
 	// piece of the class's set wears its tier's look (Base worn, I its colour, II new trims, III glowing): its addon swapped
