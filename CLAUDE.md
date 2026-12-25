@@ -1928,3 +1928,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   body comes apart: "make it a 50% chance and 80% chance with heavy weapons" on a killing blow; **each weapon and spell its own way** (blades cut, maces crush, frost shatters, lightning bursts, acid melts). Next specials: **an exploding gas zombie**
   and **an armored brute**, "and come up with the rest of the whole roster of normal enemies special enemies, elites, bosses and so on" - drafted in notes/enemy_roster.md, waiting on his marks. The movement rebuilt on recorded human movement
   (tools/mocap.py, enemymocap.py, enemymoves.py; 100STYLE, CC BY 4.0 - its credit must ship with the mod - and Carnegie Mellon's free library), bent into the dead's posture, feet planted.
+  (Dec 25, 03:14) "I'm going to sleep but I'm leaving my pc on so try to get all of any remaining tasks finished and send me previews to review when I wake up." Made that night, **all waiting on his Keep, none of it in the game**: how each kind
+  of kill breaks a body (crush, frost, shock, acid), the Ironbound and the Bloated One (tools/enemyspecial*.py), the village woman (tools/enemywoman.py, enemywomanreel.py - his "D": the first new person), our casting animations
+  (tools/casting.py, heromocap.py), our own cloth on the four sets (src/ClothSim.h; in the plugin as src/ClothWear.cpp + ClothSets.h from tools/clothsets.py, asleep while FSMP is installed, not seen in game), and the eleven old Tablet and Dragon
+  Priest heavies with the Bone Burst remade (tools/heavies.py, heaviesreel.py: same idea, damage and reach). The art nothing uses any more taken out (tools/unused.py, notes/unused_assets.txt): 1.8 GB from the mod's files, 1.46 GB of it moved
+  on his PC to Data\_to_delete\unused_dec25.

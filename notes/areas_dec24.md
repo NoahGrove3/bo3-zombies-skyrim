@@ -14,5 +14,5 @@ Changed
 
 Already matching: Fireball, Overcharge, Ice Lance, Chain Lightning, Arcane Missiles, Sunbeam, Acid Ball, Acid Shockwave, the other sickle moves, Creeping Dark, Black Tide, Soul Rip, Shadow Cleave, the Javelin, the Carian Wand, Alduin's Bane.
 
-Still old looks (flat rings, baked bursts from before the Dec 21 standard) - to remake: the heavies of Gravebell, Riverstone, the Giant's Toe Club, Mace of the Bound, Voice of the Mountain, Azura's Fallen Star, the
+Remade Dec 25 as previews (tools/heavies.py), waiting on his Keep, not in the game yet: the heavies of Gravebell, Riverstone, the Giant's Toe Club, Mace of the Bound, Voice of the Mountain, Azura's Fallen Star, the
 Keyhammer, Mistblade, Windcutter, Sacrifice Knife and Grief Blade; the Bone Burst perk's blast.
