@@ -725,6 +725,7 @@ std::vector<std::vector<TOpt>>& SettingsTabs()
 		t.push_back(ours("The dead follow the difficulty", 0, L"Difficulty", L"bFollowSkyrim", 1.0f, 0, 1, 1, true));
 		t.push_back(ours("Melee swing speed", 2, L"General", L"iMeleeSpeedStep", 3.0f, 0, 10, 1, true, [](float v) { char b[16]; std::snprintf(b, sizeof(b), "%.1fx", 1.0f + 0.1f * v); return std::string(b); }));
 		t.push_back(ours("Bow draw speed", 2, L"General", L"iDrawSpeedStep", 0.0f, 0, 10, 1, true, [](float v) { char b[16]; std::snprintf(b, sizeof(b), "%.1fx", 1.0f + 0.1f * v); return std::string(b); }));
+		t.push_back(ours("Dismemberment", 0, L"General", L"bDismember", 1.0f, 0, 1, 1, true));
 		t.push_back(ours("Bodies stay", 2, L"General", L"fCorpseSeconds", 10.0f, 3, 60, 1, false, [](float v) { return std::to_string(static_cast<int>(v)) + " s"; }));
 		t.push_back(ours("Land into a slide", 0, L"Movement", L"bLandSlide", 1.0f, 0, 1, 1, true));
 		// (Dec 5: our weapon trails gone - Skyrim's, Precision's, in their place: its switch with them)

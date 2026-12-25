@@ -5,7 +5,7 @@
 // (the MCM page itself: Data/MCM/Config/CurseOfAlduin/config.json, built by tools/mcm.py). The main menu's own
 // Settings rows (field of view) write the same file, so both always agree. The file is read again whenever it changes
 // (the MCM writes it as you close the menu).
-//   [General]    fFovFirst, fFovThird (degrees), bShelter (townsfolk go indoors at night), fCorpseSeconds
+//   [General]    fFovFirst, fFovThird (degrees), bShelter (townsfolk go indoors at night), fCorpseSeconds, bDismember
 //   [Difficulty] bFollowSkyrim (Skyrim's difficulty slider applies to the night too), fUndeadHealth, fUndeadDamage
 //   [Keys]       iShrineRoll, iShrineReforge, iShrineBless, iShrineShout, iShrineLeave (DirectInput scancodes)
 namespace coa::Settings
@@ -13,7 +13,7 @@ namespace coa::Settings
 	namespace
 	{
 		float g_melee = 1.3f, g_draw = 1.0f, g_fovFirst = 120.0f, g_fovThird = 120.0f, g_corpse = 10.0f, g_hp = 1.0f, g_dmg = 1.0f, g_bright = 1.5f;  // (Noah's own: 120 (130 before the slider stopped at 120) / 120 / 1.5)
-		bool  g_shelter = true, g_follow = true, g_padPS = false, g_bankRev = false, g_diveInv = false;
+		bool  g_shelter = true, g_follow = true, g_padPS = false, g_bankRev = false, g_diveInv = false, g_dismember = true;
 		bool  g_landSlide = true, g_trails = true;
 		int   g_limbs = 2;   // (Noah, Dec 1: limbs off / kills only / full - his MCM pick)
 		bool  g_blood = true, g_shake = true, g_softFlash = false, g_scout = false, g_fx2k = false;
@@ -225,6 +225,7 @@ namespace coa::Settings
 			g_landSlide = Read(L"Movement", L"bLandSlide", 1.0f) != 0.0f;
 			g_trails = Read(L"Movement", L"bWeaponTrails", 1.0f) != 0.0f;
 			g_diveInv = Read(L"Dragon", L"bInvertDive", 0.0f) != 0.0f;
+			g_dismember = Read(L"General", L"bDismember", 1.0f) != 0.0f;
 			g_corpse = std::clamp(Read(L"General", L"fCorpseSeconds", 10.0f), 3.0f, 60.0f);
 			g_melee = 1.0f + 0.1f * std::clamp(std::round(Read(L"General", L"iMeleeSpeedStep", 3.0f)), 0.0f, 10.0f);  // (Noah: faster melee swings) 1.0x to 2.0x
 			g_draw = 1.0f + 0.1f * std::clamp(std::round(Read(L"General", L"iDrawSpeedStep", 0.0f)), 0.0f, 10.0f);  // (Noah: a bow and crossbow draw speed beside it) 1.0x to 2.0x
@@ -321,6 +322,7 @@ namespace coa::Settings
 	bool  LandSlide() { Ensure(); return g_landSlide; }
 	bool  WeaponTrails() { Ensure(); return g_trails; }
 	bool  DragonInvertDive() { Ensure(); return g_diveInv; }
+	bool  Dismember() { Ensure(); return g_dismember; }
 	float CorpseSeconds() { Ensure(); return g_corpse; }
 	float MeleeSpeed() { Ensure(); return g_melee; }
 	float DrawSpeed() { Ensure(); return g_draw; }

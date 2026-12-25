@@ -4470,6 +4470,17 @@ namespace coa
 #include "NecroFx.inl"
 #include "AcidFx.inl"
 #include "CoatFx.inl"   // (Dec 24: the sickle's twelve poison abilities)
+		// (Dec 25: what src/Sever.cpp asks of here)
+		RE::NiPoint3 SweepDir(const RE::NiPoint3& a_dir)
+		{
+			RE::NiPoint3 d = a_dir;
+			d.Unitize();
+			const auto f = Spellcraft::Facing(d);
+			const float r = -SwingRoll(d);
+			return RE::NiPoint3{ f.entry[0][0], f.entry[1][0], f.entry[2][0] } * std::cos(r) + RE::NiPoint3{ f.entry[0][2], f.entry[1][2], f.entry[2][2] } * std::sin(r);
+		}
+		bool FloorUnder(const RE::NiPoint3& a_at, float a_reach, RE::NiPoint3& a_out) { return GroundUnder(a_at, a_reach, a_out); }
+		void GorePool(const char* a_n, const RE::NiPoint3& a_at, float a_stay, float a_wide) { Puddle(a_n, a_at + RE::NiPoint3{ 0, 0, 10.0f }, a_stay, a_wide); }
 		void FireCyclone(const RE::NiPoint3& a_from, const RE::NiPoint3& a_fwd, float a_dist, float a_life, float a_share,
 			std::function<void(RE::Actor*)> a_touch, std::function<void(const RE::NiPoint3&)> a_burst)
 		{

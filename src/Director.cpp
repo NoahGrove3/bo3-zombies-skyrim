@@ -3640,6 +3640,7 @@ namespace coa
 					g_fading.push_back({ it->handle, Settings::CorpseSeconds() });  // the body lies there 10 s (MCM), then crumbles
 					g_settle.push_back(DeathThrow(a.get(), it->handle));
 					g_floaters.push_back({ it->handle });
+					Sever::OnDeath(a.get());
 					Curse::OnUndeadDeath(a.get());
 					it = g_alive.erase(it);
 				} else {
@@ -7357,6 +7358,7 @@ namespace coa
 			{ DTScope dt_("TickAsh"); TickAsh(); }
 			{ DTScope dt_("TickOfferings"); TickOfferings(player); }
 			{ DTScope dt_("Prune"); Prune(); }
+			{ DTScope dt_("Sever"); Sever::Tick(a_delta); }
 			{ DTScope dt_("MountChase"); MountChase(player); }
 			{
 				std::scoped_lock l(Hud::Lock());

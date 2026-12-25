@@ -743,6 +743,7 @@ namespace coa
 		bool        DragonBankReverse();          // the dragon leans out of its turns instead of into them (Noah's choice)
 		bool        DragonInvertDive();           // forward pulls up, back dives
 		float       CorpseSeconds();
+		bool        Dismember();                  // the dead cut and broken apart by a killing blow
 		float MeleeSpeed();     // melee weapons' swing speed (1.0 - 2.0)
 		float DrawSpeed();      // bows' draw and crossbows' reload speed (1.0 - 2.0)
 		int         Difficulty();                 // Skyrim's difficulty, 0 Novice .. 5 Legendary (the trials follow it)
@@ -1031,6 +1032,9 @@ namespace coa
 		RE::NiPoint3          FoeCentre(RE::Actor* a_a);   // the middle of one's body (a dragon's too, wherever it flies)
 		RE::NiPoint3          CrosshairPoint(float a_range);   // where the crosshair lands: the first wall, ground or body along your view
 		RE::NiPoint3          SwingDir();
+		RE::NiPoint3          SweepDir(const RE::NiPoint3& a_dir);   // the way the blade really swept, across that line
+		bool                  FloorUnder(const RE::NiPoint3& a_at, float a_reach, RE::NiPoint3& a_out);
+		void                  GorePool(const char* a_n, const RE::NiPoint3& a_at, float a_stay, float a_wide);   // blood or acid run out on the ground
 		RE::NiPoint3          SwingFrom();  // where a swing's slash starts: ahead of your eyes (first person), your chest (third)
 		float                 SwingRoll(const RE::NiPoint3& a_dir);
 		void                  Halo(int a_count, const std::string& a_model, float a_scale, float a_period, std::function<void(RE::Actor*)> a_strike);
@@ -1900,6 +1904,13 @@ namespace coa
 		std::string              Toggles();    // god mode, endless, calm: what's on
 	}
 
+	// (Noah, Dec 24-25) the dead cut apart by the killing blow, and broken their own way by frost, lightning, acid and fire (src/Sever.cpp)
+	namespace Sever
+	{
+		void OnDeath(RE::Actor* a_dead);
+		void Tick(float a_dt);
+		void Clear();
+	}
 	// (Noah, Dec 24: "Build our own cloth movement") the class sets' capes and robes moved by our own cloth, once FSMP is gone (src/ClothWear.cpp)
 	namespace ClothWear
 	{

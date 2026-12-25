@@ -552,7 +552,7 @@ namespace coa
 			const bool ok = m->RegisterListener([](SKSE::MessagingInterface::Message* a_msg) {
 				if (!a_msg) return;
 				if (a_msg->type == SKSE::MessagingInterface::kSaveGame) BeforeSave();
-				else if (a_msg->type == SKSE::MessagingInterface::kPostLoadGame) Tasks::Add([] { AfterLoad(); });
+				else if (a_msg->type == SKSE::MessagingInterface::kPostLoadGame) Tasks::Add([] { Sever::Clear(); AfterLoad(); });
 			});
 			logger::info("save: the save guard {}", ok ? "listening" : "NOT listening");
 		}

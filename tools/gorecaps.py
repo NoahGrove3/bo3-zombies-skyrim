@@ -1,0 +1,11 @@
+"""what a cut shows, for the game: the approved insides (tools/enemycut.py inside()) painted on four plates - chest, belly, neck, limb - each a unit oval (10 to its rim on both axes,
+z out of the cut) that src/Sever.cpp stretches to the wound it closes.   PYTHONPATH=tools:tools/hkx python3 tools/gorecaps.py   -> fx/gore_<kind>.nif"""
+import numpy as np, cv2, enemycut as K, doomexport as X, armview as A
+from shapely.geometry import Polygon
+from scipy.spatial import Delaunay
+from scipy.ndimage import gaussian_filter1d as gf
+from shapely import contains_xy
+for n, kind, a, b, pts, seed in (('chest', 'torso', 11.5, 7.2, [((0, -4.4), 2.0)], 4), ('belly', 'belly', 9.8, 6.8, [((0, -4.2), 2.0)], 7), ('neck', 'limb', 4.0, 4.2, [((0, -1.5), 1.5)], 11), ('limb', 'limb', 3.4, 3.2, [((.1, .1), 1.25)], 16)):
+    r = np.random.default_rng(seed); t = np.linspace(0, 2 * np.pi, 120, endpoint=False); w = 1 + .05 * gf(r.normal(0, 1, 120), 4, mode='wrap') * 3; poly = Polygon(np.c_[a * np.cos(t) * w, b * np.sin(t) * w]); tex, nrm, H, (c0, sz) = K.inside(poly, kind, pts, (np.zeros(3), np.eye(3)), seed); st = sz / 26; B = np.array([poly.exterior.interpolate(x).coords[0] for x in np.linspace(0, poly.exterior.length, 60, endpoint=False)])
+    g = np.stack(np.meshgrid(np.arange(c0[0], c0[0] + sz, st), np.arange(c0[1], c0[1] + sz, st)), -1).reshape(-1, 2); ip = poly.buffer(-st * .45); g = g[contains_xy(ip, g[:, 0], g[:, 1])]; xy = np.vstack([B, g]); T = Delaunay(xy).simplices; cc = xy[T].mean(1); T = T[contains_xy(poly.buffer(.02), cc[:, 0], cc[:, 1])]; uv = (xy - c0) / sz; S = tex.shape[0]; ii = np.clip((uv * S).astype(int), 0, S - 1); hz = cv2.GaussianBlur(H.astype('f4'), (0, 0), 2)[ii[:, 1], ii[:, 0]] * .8; hz[:60] = 0
+    V = np.c_[xy, hz]; nn = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); T[nn[:, 2] < 0] = T[nn[:, 2] < 0][:, ::-1]; N = A.normals(V, T); ex = np.abs(xy).max(0); V = V * [10 / ex[0], 10 / ex[1], 10 / ex.mean()]; im = np.asarray(tex)[..., :3].astype(np.uint8); nm = np.asarray(nrm)[..., :3].astype(np.uint8); cv2.imwrite(str(X.W / f'gore_{n}_d.png'), im); cv2.imwrite(str(X.W / f'gore_{n}_n.png'), nm[..., ::-1]); X.dds(f'gore_{n}', (1024, 1024)); L = []; X.lit(L, 'Gore', f'gore_{n}', (1., 1., 1.), V, N, uv, T, spec=1.4, gloss=90, k=1.); X.write(f'gore_{n}', L)
