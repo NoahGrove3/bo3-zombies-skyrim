@@ -128,7 +128,7 @@ def rig():
     a = np.array(Image.open(D.WORK / 'smoke_sheet.png').convert('RGBA')); G.SMT = G.C.texture(a.shape[1::-1], 4, np.ascontiguousarray(a).tobytes()); G.SMT.build_mipmaps(); G.SMT.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
     import wave
     def wav(n):
-        if n not in G.SND: w = wave.open(str(G.ROOT / f'assets/sound/v2/28_Dec22/{n}.wav')); G.SND[n] = np.frombuffer(w.readframes(10 ** 9), '<i2') / 32768.
+        if n not in G.SND: w = wave.open(str(next(p for p in (G.ROOT / f'assets/sound/v2/28_Dec22/{n}.wav', G.ROOT / f'assets/sound/v2/27_Dec21/{n}.wav') if p.exists()) if any((G.ROOT / f'assets/sound/v2/{d}/{n}.wav').exists() for d in ('28_Dec22', '27_Dec21')) else next((G.ROOT / 'assets/sound/v2').rglob(f'{n}.wav')))); G.SND[n] = np.frombuffer(w.readframes(10 ** 9), '<i2') / 32768.
         return G.SND[n]
     G.wav = wav; return G
 

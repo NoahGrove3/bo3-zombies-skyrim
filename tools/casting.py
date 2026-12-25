@@ -67,9 +67,12 @@ class Hero:
     def __init__(s, set_, name, first=False, warm=60):
         import doomshouts as D
         importlib.import_module(SETS[set_]); import doomarmour as DA; from pathlib import Path
-        s.A = HM.HERO(); q, s.beat, cu = mk(s.A, name); s.play = E.Play(s.A, q, curl=cu, flex=(4, 4), v0=40); W = s.play.W[::HZ // FPS]; s.names = s.A.rig.names; s.W = W; (s.stroke() if name == 'coat' else None); s.M = np.einsum('fnij,njk->fnik', W, s.A.rig.inv); s.T = len(W) / FPS
+        import castmove as CM; s.A = HM.HERO(); s.keyed = name in CM.MOVES; s.lead = 0
+        if s.keyed: W, s.beat, s.lead, s.kick, s.act = CM.act(s.A, name, first, blade_line() if name == 'smear' else None)
+        else: q, s.beat, cu = mk(s.A, name); s.play = E.Play(s.A, q, curl=cu, flex=(4, 4), v0=40); W = s.play.W[::HZ // FPS]
+        s.names = s.A.rig.names; s.W = W; (s.stroke() if name == 'coat' else None); s.M = np.einsum('fnij,njk->fnik', W, s.A.rig.inv); s.T = len(W) / FPS
         K = DA.CLOTH; s.G = CP.run(K, s.names, s.M, tag='cast'); ix = {n: i for i, n in enumerate(s.names)}; s.ix = ix
-        s.first = first; s.off = np.array([0, 16., 15.]) if first else np.zeros(3)      # (the first-person arms ride higher and further out than a man's own do, as Skyrim's do)
+        s.first = first; s.off = np.array([0, 16., 15.]) if first and not s.keyed else np.zeros(3)      # (the first-person arms ride higher and further out than a man's own do, as Skyrim's do)
         s.eyes = np.array([s.eye(i) for i in range(len(W))])
         for m in (s.M, s.W, s.G): m[..., :3, 3] += s.off
         rig = DA.Rig('m'); geo = DA.geometry('m', 1); s.col = np.array([ix[n] for n in rig.names]); s.O = []
@@ -117,11 +120,11 @@ class Hero:
         if s.first:          # (from inside the bracer, round the elbow and off below the view)
             T = s.tube; n, m_ = T['n'], T['m']; b = s.A.rig.b; u = np.linspace(0, 1, n); th = np.linspace(0, 2 * np.pi, m_ + 1)
             for S, sg in (('L', -1), ('R', 1)):
-                E_, H_ = s.W[f, b[S + 'fa'], :3, 3], s.W[f, b[S + 'hd'], :3, 3]; A_ = E_ + (H_ - E_) * .62; Z_ = s.eyes[f] + [sg * 21, -34, -44]; B_ = Z_ + (E_ - Z_) * .30 + [0, 0, -4]; P0, P1, P2, P3 = A_, E_ + (E_ - A_) * 1.5, B_, Z_; C_ = ((1 - u) ** 3)[:, None] * P0 + (3 * u * (1 - u) ** 2)[:, None] * P1 + (3 * u * u * (1 - u))[:, None] * P2 + (u ** 3)[:, None] * P3; D_ = E.nz(np.gradient(C_, axis=0)); e1 = E.nz(np.cross(D_, [1., 0, .2])); e2 = np.cross(D_, e1); rr = np.interp(u, [0, .3, .5, 1], [2.9, 4.2, 4.7, 6.2]) + .16 * np.sin(u * 60) * np.exp(-((u - .42) / .16) ** 2)
+                E_, H_ = s.W[f, b[S + 'fa'], :3, 3], s.W[f, b[S + 'hd'], :3, 3]; A_ = E_ + (H_ - E_) * .62; Z_ = s.eyes[f] + [sg * 21, -34, -44]; B_ = Z_ + (E_ - Z_) * .30 + [0, 0, -4]; P0, P1, P2, P3 = A_, E_ + (E_ - A_) * 1.5, B_, Z_; C_ = ((1 - u) ** 3)[:, None] * P0 + (3 * u * (1 - u) ** 2)[:, None] * P1 + (3 * u * u * (1 - u))[:, None] * P2 + (u ** 3)[:, None] * P3; D_ = E.nz(np.gradient(C_, axis=0)); e1 = E.nz(np.cross(D_, [1., 0, .2])); e2 = np.cross(D_, e1); rr = np.interp(u, [0, .15, .27, .5, 1], [2.5, 3.0, 5.0, 5.5, 6.2] if s.keyed else [2.9, 3.55, 4.1, 4.7, 6.2]) + .16 * np.sin(u * 60) * np.exp(-((u - .42) / .16) ** 2)
                 N_ = e1[:, None] * np.cos(th)[None, :, None] + e2[:, None] * np.sin(th)[None, :, None]; X = C_[:, None] + N_ * rr[:, None, None]; uv = np.stack(np.broadcast_arrays(th[None] / np.pi, u[:, None] * 4), -1); a = np.concatenate([X, uv, np.ones((*X.shape[:2], 4)), N_], -1).reshape(-1, 12).astype('f4')
                 if S not in T['buf']: bf = C.buffer(a.tobytes()); T['buf'][S] = (bf, C.vertex_array(s.GL.LIT, [(bf, '3f 2f 4f 3f', 'p', 'uv', 'c', 'n')], C.buffer(T['F'].astype('i4').tobytes())))
                 else: T['buf'][S][0].write(a.tobytes())
-                o.append((T['buf'][S][1], T['tex'], tint, np.eye(4), .05))
+                o.append((T['buf'][S][1], T['tex'], tuple(x * (.42 if s.keyed else 1) for x in tint), np.eye(4), .05))
         return o
     def bone(s, f, n): return s.W[f][next(i for i, x in enumerate(s.names) if n in x)]
     def palm(s, f, S):
@@ -151,6 +154,13 @@ def weapon(GL, key):
         if nn.exists(): tn = f'/tmp/{key}_{len(o)}n.png'; Image.fromarray(im(nn)).save(tn)
         o.append((va, GL.tex(t), GL.tex(tn) if tn else None))
     return o, V
+def arc_of(V, y0=16.):
+    """the middle line of a crescent: binned round the circle it lies on"""
+    B = V[V[:, 1] > y0]; A = np.c_[2 * B[:, :2], np.ones(len(B))]; c = np.linalg.lstsq(A, (B[:, :2] ** 2).sum(1), rcond=None)[0][:2]; a = np.arctan2(B[:, 1] - c[1], B[:, 0] - c[0]); g = np.sort(a); k = np.argmax(np.diff(np.r_[g, g[0] + 2 * np.pi])); cut = g[k] + 1e-6; a = (a - cut) % (2 * np.pi); e = np.linspace(a.min(), a.max(), 41); P = np.array([B[(a >= e[i]) & (a <= e[i + 1])].mean(0) for i in range(40) if ((a >= e[i]) & (a <= e[i + 1])).sum() > 3]); P = P if P[0, 1] < P[-1, 1] and True else P[::-1]
+    u = np.linspace(0, len(P) - 1, 200); return np.stack([np.interp(u, np.arange(len(P)), E.gf(P[:, d], 1.5, mode='nearest')) for d in range(3)], 1)
+def blade_line():
+    """the sickle's own back edge, guard to point, in the hand's weapon space"""
+    import subprocess; ob = '/tmp/sk_line.obj'; subprocess.run(['/home/claude/tools/nifobj', str(HM.ROOT / 'build/remake/sickle/game.nif'), ob], capture_output=True); V = np.array([l.split()[1:4] for l in open(ob) if l.startswith('v ')], float); return arc_of(V)
 def held(w, M, tint=(.72, .72, .74)): return [(va, t, tint, M, (.5, .10), *([n] if n else [])) for va, t, n in w]
 class Stage:
     """a shot: the caster, and what he casts, filmed from beside him or through his own eyes"""
@@ -160,7 +170,9 @@ class Stage:
     def fr(s, t): return int(np.clip(t * FPS, 0, len(s.H.W) - 1))
     def cam(s, t, aim, fov_lock=None):
         """the eyes: they ride with the head, but look where he aims"""
-        H = s.H; k = [s.fr(t + d) for d in (-.10, -.05, 0, .05, .10)]; e = np.mean([H.eyes[i] for i in k], 0); e0 = H.eyes[s.fr(.4)]; e = e0 + (e - e0) * [.4, .9, .6]; s.R.sc.look(e + [0, 1.5, 0], aim)
+        H = s.H
+        if H.keyed: q = H.kick[s.fr(t)]; e = H.act.c + q * [.8, .8, .6]; s.R.sc.look(e, aim + np.array([q[0] * -9, 0, q[2] * 16 + q[1] * 3])); return
+        k = [s.fr(t + d) for d in (-.10, -.05, 0, .05, .10)]; e = np.mean([H.eyes[i] for i in k], 0); e0 = H.eyes[s.fr(.4)]; e = e0 + (e - e0) * [.4, .9, .6]; s.R.sc.look(e + [0, 1.5, 0], aim)
 def go(name, set_, move, first, title, cap, build, speed=1., t0=.42, t1=None, eye=None, at=None, fov=46):
     S = Stage(name, set_, move, first); G, R, H = S.G, S.R, S.H; sc = G.Scene(eye or (0, 0, 120), at or (0, 200, 90), 62 if first else fov); R.start(sc, t0, 5); step, draw = build(S)
     def dr(t, so, fx_, li, sh):
@@ -192,18 +204,18 @@ def fireball(S):
     return step, draw
 def overcharge(S):
     import magespells as MS; G, R, H = S.G, S.R, S.H; N = ('over_draw_fire', 'over_draw_frost', 'over_helix_fire', 'over_helix_frost', 'over_wheel_fire', 'over_wheel_frost', 'over_knot', 'over_flash', 'fire_ball', 'ice_lance', 'fire_flash', 'fire_bloom', 'fire_ring', 'fire_ground', 'ice_flash', 'hand_fire', 'hand_frost'); m_ = {n: G.Model(n) for n in N}; Z = [G.zombie(a, i + 1) for i, a in enumerate((35, 20, 50))]; st = [np.array(p, float) for p in ([0, 680, 0], [-130, 740, 0], [130, 760, 0])]
-    TF = S.B; T0 = TF - .85; f1 = S.fr(TF + .03); K1 = np.array([2., 74, 106]) if S.first else np.array([0, 66., 98]); z_ = .24 if S.first else 1.; hit = st[0] + [0, -16, 74]; d = (hit - K1) / np.linalg.norm(hit - K1); TH = TF + np.linalg.norm(hit - K1) / 1500.; s = {}
+    TF = S.B; T0 = TF - .85; f1 = S.fr(TF + .03); K1 = np.array([2., 74, 106]) if S.first else np.array([0, 66., 98]); KY = H.keyed; mid = lambda f: (H.palm(f, 'L')[0] + H.palm(f, 'R')[0]) / 2; K1 = mid(S.fr(TF + .02)) + [0, 6, 1] if KY else K1; z_ = .24 if S.first else 1.; hit = st[0] + [0, -16, 74]; d = (hit - K1) / np.linalg.norm(hit - K1); TH = TF + np.linalg.norm(hit - K1) / 1500.; s = {}
     mid = lambda f: (H.palm(f, 'L')[0] + H.palm(f, 'R')[0]) / 2
     def step(t, dt):
         if R.at('c', T0): R.reel.snd('over_charge', 1.)
         if R.at('f', TF): R.reel.snd('over_loose', 1.); R.ev.append((t, .018, 7))
         for h, n in (('L', 'hand_fire'), ('R', 'hand_frost')): R.P.emit(m_[n].ps, G.trs(H.palm(S.fr(t), h)[0], None, .8), 0, dt * (.6 if t < TF or t > TF + .8 else 0))
         if TF <= t < TH:
-            p = K1 + d * 1500 * (t - TF); s['M'] = G.trs(p, G.facing(d)); a = t * 15
+            p = K1 + d * 1500 * (t - TF); s['M'] = G.trs(p, G.facing(d), 1. if not (KY and S.first) else .26 + .74 * min(1, (t - TF) / .22)); a = t * 15
             for n, w in (('fire_ball', 0.), ('ice_lance', np.pi)): o = G.facing(d) @ np.array([np.cos(a + w) * 13, 0, np.sin(a + w) * 13]); R.P.emit(m_[n].ps, G.trs(p + o, G.facing(d), 1.), 0, dt * .8)
         if R.at('h', TH): g0 = hit * [1, 1, 0]; R.P.b = [b for b in R.P.b if b[6]['name'] not in ('PSYS_burn', 'PSYS_soot', 'PSYS_spark', 'PSYS_trail')]; MS.once(R, 'fire_burst', G.trs(g0, None, 1.15), .8); MS.once(R, 'ice_shatter', G.trs(g0, None, 1.3), .8); MS.once(R, 'over_steam', G.trs(g0)); R.S += [G.Stones(g0, 360, 5), G.Stones(g0, 460, 6)]; R.ev += [(t, .045, 4)]; R.reel.snd('over_blast', 1.)
     def draw(t, f, so, fx_, li, sh):
-        u = np.clip((t - T0) / (TF - T0), 0, 1); a = t - TH; P = {h: H.palm(f, h)[0] for h in 'LR'}; k = K1 - [0, 9 * np.sin(u * np.pi), 0]
+        u = np.clip((t - T0) / (TF - T0), 0, 1); a = t - TH; P = {h: H.palm(f, h)[0] for h in 'LR'}; k = K1 - [0, 9 * np.sin(u * np.pi), 0] if not KY else mid(f) + [0, 1.5, 0]
         for h, n, c in (('L', 'hand_fire', FIRE), ('R', 'hand_frost', FROST)):
             z = 1. if t < TF else max(0, min(1, (t - TF - .8) / .5)); (fx_.append((m_[n], G.trs(P[h], G.rotz(t * .6), .85 * z), t, z, {'Orb': np.eye(4)})) if z > .02 else None); li.append((P[h], c * 1.8 * z))
         if T0 - .05 < t < TF:
@@ -267,7 +279,7 @@ def wand(S):
     G, R, H = S.G, S.R, S.H; w, V = weapon(G, 'catalystwand'); liq = [tinted(G.Model('hand_sun'), c) for c in (SIX[2], SIX[4], SIX[5])]; br = G.Model('cast_braid'); Z = [G.zombie(35, 1)]; st = np.array([0, 330., 0]); T0, T1 = S.B - .05, S.B + 1.35; tip = V[V[:, 1].argmax()] * [0, 1, 0]
     from voidlook import sysd; r = np.random.default_rng(5); ps = [sysd(f'PSYS_m{k}', 'mote', np.c_[r.normal(0, 1.6, 80), r.uniform(0, 400, 80), r.normal(0, 1.6, 80)], 14, (.6, .2), (.06, .02), (10, 5), 0, tuple(np.array(c) / max(c)), 1.0, 1.8, fade=(.2, .5), scale=(1, .4)) for k, c in enumerate(SIX)]
     def pose(t):
-        f = S.fr(t); M = wmat(H, f).copy(); aim = st + [0, -14, 80] - M[:3, 3]; aim = aim / np.linalg.norm(aim); k = sm((t - T0 + .30) / .30) * (1 - sm((t - T1 - .1) / .35)); y = M[:3, 1] / np.linalg.norm(M[:3, 1]); M[:3, :3] = E.qslerp(np.eye(3), E.arc(y, aim), k) @ M[:3, :3]; return M
+        f = S.fr(t); M = wmat(H, f).copy(); aim = st + [0, -14, 80] - M[:3, 3]; aim = aim / np.linalg.norm(aim); aim = E.nz(aim + ([-.10, 0, .30] if S.first else [0, 0, .06])) if H.keyed else aim; k = sm((t - T0 + .30) / .30) * (1 - sm((t - T1 - .1) / .35)); y = M[:3, 1] / np.linalg.norm(M[:3, 1]); M[:3, :3] = E.qslerp(np.eye(3), E.arc(y, aim), k) @ M[:3, :3]; return M
     def beam(t):
         a, b = np.clip((t - T0) / .16, 0, 1), np.clip((t - T1) / .16, 0, 1)
         if a <= 0 or b >= 1: return None
@@ -275,7 +287,8 @@ def wand(S):
     def step(t, dt):
         z = beam(t)
         if z: p, d, L, a, b = z; R.P.emit(ps, G.trs(p, G.facing(d)) @ np.diag([1, L * a / 400, 1, 1.]), 0, dt)
-        if R.at('b', T0): R.reel.snd('chain_loop', .0) if 0 else None
+        if R.at('b', T0): R.reel.snd('beam_start_1', .8); R.reel.snd('beam_loop_1', .6, .12, T1 - T0 - .05); R.ev.append((t, .006, 9))
+        if R.at('e', T1): R.reel.snd('beam_end_1', .7)
     def draw(t, f, so, fx_, li, sh):
         M = pose(t); so += held(w, M); z = beam(t); bc = M[:3, :3] @ np.array([0, 14.9, 0]) + M[:3, 3]; hot = 1.1 if z else .55; [fx_.append((m, G.trs(bc, M[:3, :3] @ G.rotz(t * (1.1 + 1.6 * bool(z)) * (1, -1.3, .7)[i] + i * 2.1), (.66, .58, .50)[i]), t * (2.2 if z else 1) + i, hot * .8, {'Orb': np.eye(4)})) for i, m in enumerate(liq)]; li.append((bc, np.array([1., .5, .45]) * hot * .8))
         if z:
