@@ -8,20 +8,21 @@ nz = lambda a: a / max(np.linalg.norm(a), 1e-9)
 class Rig:
     def __init__(s, names, par, G):
         s.names, s.par, s.G = names, par, G; s.ix = {n: i for i, n in enumerate(names)}; s.L = np.array([G[i] if p < 0 else np.linalg.inv(G[p]) @ G[i] for i, p in enumerate(par)]); s.inv = np.linalg.inv(G)
-        b = lambda k: next(i for i, n in enumerate(names) if k in n); s.b = {k: b(v) for k, v in dict(com='COM', pel='Pelvis [Pelv]', s0='Spn0', s1='Spn1', s2='Spn2', neck='[Neck]', head='Head [Head]', jaw='[Jaw]').items()}
+        b = lambda k: next(i for i, n in enumerate(names) if k in n); s.palm, s.hax, s.last = {}, {}, {}; s.b = {k: b(v) for k, v in dict(com='COM', pel='Pelvis [Pelv]', s0='Spn0', s1='Spn1', s2='Spn2', neck='[Neck]', head='Head [Head]', jaw='[Jaw]').items()}
         for S in 'LR':
             for k, v in dict(th='Thigh', cf='Calf', ft='Foot', toe='Toe0', cl='Clavicle', ua='UpperArm', fa='Forearm [', hd='Hand ').items(): s.b[S + k] = next(i for i, n in enumerate(names) if n.startswith(f'NPC {S} {v}'))
             s.b[S + 'f'] = [[next(i for i, n in enumerate(names) if n.startswith(f'NPC {S} Finger{a}{c}')) for c in range(3)] for a in range(5)]
     def pose(s, c):
         G, b, par = s.G, s.b, s.par; W = [None] * len(par); D = {}; get = lambda k, d=(0, 0, 0): np.asarray(c.get(k, d), float)
-        sp = get('sp'); D[b['s0']] = E3(sp * .3); D[b['s1']] = E3(sp * .33); D[b['s2']] = E3(sp * .37 + get('ch')); nk = get('nk'); D[b['neck']] = E3(nk); D[b['head']] = E3(get('hd')); D[b['jaw']] = R_('x', -float(c.get('jaw', 0))); D[b['com']] = E3(get('pr'))
+        sp = c['spl'] if 'spl' in c else [get('sp')] * 3; D[b['s0']] = E3(np.asarray(sp[0]) * .3); D[b['s1']] = E3(np.asarray(sp[1]) * .33); D[b['s2']] = E3(np.asarray(sp[2]) * .37 + get('ch')); nk = get('nk'); D[b['neck']] = E3(nk); D[b['head']] = E3(get('hd')); D[b['jaw']] = R_('x', -float(c.get('jaw', 0))); D[b['com']] = E3(get('pr'))
         for S, q in (('L', -1), ('R', 1)):
             cl = get(S + 'cl'); D[b[S + 'cl']] = R_('y', -q * cl[0]) @ R_('z', q * cl[1]); cu = np.atleast_1d(c.get(S + 'c', 15.)); sprd = float(c.get(S + 'sp', 0))
-            hd = G[b[S + 'hd']][:3, 3]; mid = G[b[S + 'f'][2][0]][:3, 3]; along = nz(mid - hd); side = nz(G[b[S + 'f'][1][0]][:3, 3] - G[b[S + 'f'][4][0]][:3, 3]); palm = nz(np.cross(along, side)) * q; ax = side * q
-            rot = lambda a, d: (lambda K, r: np.eye(3) + np.sin(r) * K + (1 - np.cos(r)) * K @ K)(np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]]), np.radians(d))
+            # the hand closes only toward its palm: the side the thumb stands on, found on the skeleton itself, the same way for both hands
+            P0 = lambda n: G[n][:3, 3]; hd = P0(b[S + 'hd']); mid = P0(b[S + 'f'][2][0]); along = nz(mid - hd); across = P0(b[S + 'f'][1][0]) - P0(b[S + 'f'][4][0]); palm = nz(np.cross(along, across)); palm = palm * (np.sign((P0(b[S + 'f'][0][2]) - hd) @ palm) or 1); s.palm[S] = palm; s.hax[S] = nz(np.cross(along, palm))
+            rot = lambda a, d: (lambda K, r: np.eye(3) + np.sin(r) * K + (1 - np.cos(r)) * K @ K)(np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]]), np.radians(d)); s.rot = rot
             for j, f in enumerate(b[S + 'f']):
-                k = float(cu[min(j, len(cu) - 1)]) * (.45 if j == 0 else 1. + .06 * j)
-                for l, i in enumerate(f): D[i] = rot(ax, -q * k * (.7, 1., .8)[l]) @ (rot(palm, (j - 2.2) * sprd) if l == 0 else np.eye(3))
+                k = max(float(cu[min(j, len(cu) - 1)]), -4.); dr = nz(P0(f[2]) - P0(f[0])); to = palm if j else nz(palm * .5 + nz(P0(b[S + 'f'][2][1]) - P0(f[1])) * .8); fa = nz(np.cross(dr, to)); k *= .55 if j == 0 else 1. + .05 * j
+                for l, i in enumerate(f): D[i] = rot(fa, k * (.75, 1.1, .7)[l]) @ (rot(palm, (2.2 - j) * sprd * (1 if np.cross(palm, along) @ across > 0 else -1)) if l == 0 and j else np.eye(3))
         carry = {}
         def put(i, rot=None, pos=None):
             p = par[i]; M = W[p] @ s.L[i] if p >= 0 else s.G[i].copy(); cr = carry[p] if p >= 0 else np.eye(3); r = cr @ D[i] if i in D else cr
@@ -38,13 +39,13 @@ class Rig:
             put(i)
             if i in limb:
                 S, arm = limb[i]; q = 1 if S == 'R' else -1; j, k = (b[S + 'fa'], b[S + 'hd']) if arm else (b[S + 'cf'], b[S + 'ft']); a0, a1, a2 = [G[n][:3, 3] for n in (i, j, k)]; l1, l2 = np.linalg.norm(a1 - a0), np.linalg.norm(a2 - a1); o = W[i][:3, 3]
-                if arm: h = get(S + 'h', (14, 12, -40)); C = carry[b['s2']]; tg = o + C @ np.array([q * h[0], h[1], h[2]]); e = get(S + 'e', (1, -.6, -.5)); pole = C @ np.array([q * e[0], e[1], e[2]])
+                if arm: h = get(S + 'h', (14, 12, -40)); C = carry[b['s2']]; s.last[S] = (o.copy(), C.copy()); tg = o + C @ np.array([q * h[0], h[1], h[2]]); e = get(S + 'e', (1, -.6, -.5)); pole = C @ np.array([q * e[0], e[1], e[2]])
                 else: f = get(S + 'f', (0, 0, 0, 0, 0)); tg = a2 + np.array([q * f[0], f[1], f[2]]); kn = float(c.get(S + 'k', 8)); pole = np.array([q * np.sin(np.radians(kn + f[4] * .5)), np.cos(np.radians(kn + f[4] * .5)), .1])
                 v = tg - o; L_ = np.linalg.norm(v); m = (l1 + l2) * .995; soft = m * .93; L2 = L_ if L_ < soft else soft + (m - soft) * (1 - np.exp(-(L_ - soft) / (m - soft))); L2 = max(L2, abs(l1 - l2) * 1.05); d = v / max(L_, 1e-6); ca = np.clip((l1 * l1 + L2 * L2 - l2 * l2) / (2 * l1 * L2), -1, 1); pp = nz(pole - d * (pole @ d)); el = o + d * l1 * ca + pp * l1 * np.sqrt(1 - ca * ca); wr = o + d * L2
                 r0 = np.array([q * .3, -1, -.2]) if arm else np.array([0, 1., 0]); d0 = nz(a2 - a0); pr = a1 - (a0 + d0 * ((a1 - a0) @ d0)); pr = nz(pr) if np.linalg.norm(pr) > .5 else nz(r0 - d0 * (r0 @ d0)); hg0 = nz(np.cross(d0, pr)); hg = nz(np.cross(d, pp))
                 fr = lambda x, h: np.stack([x, h, np.cross(x, h)], 1); A = fr(nz(el - o), hg) @ fr(nz(a1 - a0), hg0).T; B = fr(nz(wr - el), hg) @ fr(nz(a2 - a1), hg0).T
                 W[i][:3, :3] = A @ G[i][:3, :3]; carry[i] = A
-                if arm: w_ = get(S + 'w'); tw = float(c.get(S + 't', 0)); ax = nz(a2 - a1); K = np.array([[0, -ax[2], ax[1]], [ax[2], 0, -ax[0]], [-ax[1], ax[0], 0]]); rt = lambda g: np.eye(3) + np.sin(np.radians(g)) * K + (1 - np.cos(np.radians(g))) * K @ K; B2 = B @ rt(q * tw); fixed[j] = B; fixed[k] = B2 @ (lambda a, u, g: (lambda K2: np.eye(3) + np.sin(np.radians(g)) * K2 + (1 - np.cos(np.radians(g))) * K2 @ K2)(np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]])))(nz(np.cross(ax, np.array([0, 0, 1.]))), 0, w_[0]) @ R_('z', q * w_[1]); D[next(n for n, x in enumerate(s.names) if x.startswith(f'NPC {S} ForearmTwist1'))] = rt(q * tw * .6); D[next(n for n, x in enumerate(s.names) if x.startswith(f'NPC {S} ForearmTwist2'))] = rt(q * tw * .25)
+                if arm: w_ = get(S + 'w'); tw = float(c.get(S + 't', 0)); ax = nz(a2 - a1); K = np.array([[0, -ax[2], ax[1]], [ax[2], 0, -ax[0]], [-ax[1], ax[0], 0]]); rt = lambda g: np.eye(3) + np.sin(np.radians(g)) * K + (1 - np.cos(np.radians(g))) * K @ K; B2 = B @ rt(q * tw); fixed[j] = B; fixed[k] = B2 @ s.rot(s.hax[S], w_[0]) @ s.rot(s.palm[S], w_[1]); D[next(n for n, x in enumerate(s.names) if x.startswith(f'NPC {S} ForearmTwist1'))] = rt(q * tw * .6); D[next(n for n, x in enumerate(s.names) if x.startswith(f'NPC {S} ForearmTwist2'))] = rt(q * tw * .25)
                 else: fixed[j] = B; fixed[k] = R_('z', -q * f[4]) @ R_('x', f[3]); D[b[S + 'toe']] = R_('x', max(-f[3], 0) * .8)
         return np.array(W)
 TAU = 2 * np.pi; S = lambda f, o=0.: np.sin(TAU * (f + o)); ease = lambda x: x * x * (3 - 2 * x)
@@ -86,6 +87,64 @@ rake = keyed(dict(p=[(.34, (3.5, -9, -8)), (.52, (-1, 8, -9)), (.66, (-4, 17, -1
 seize = keyed(dict(p=[(.30, (0, -10, -11)), (.56, (0, 24, -10)), (.80, (0, 27, -12)), (1.06, (0, 24, -11)), (1.35, (0, 8, -7))], pr=[(.30, (-2, 0, 0)), (.54, (23, 0, -4)), (.80, (18, 2, 6)), (1.1, (18, -2, -4))], sp=[(.32, (2, 0, 0)), (.58, (30, 0, 0)), (.76, (20, 4, 6)), (.90, (37, 7, 4)), (1.05, (27, -4, -8)), (1.2, (36, -5, -6))], nk=[(.32, (-6, 0, 0)), (.76, (-12, 2, 0)), (.90, (13, 6, 0)), (1.05, (-2, 0, 0)), (1.2, (12, -4, 0))], hd=[(.32, (-16, 6, 0)), (.58, (-30, 6, 0)), (.76, (-40, 14, 6)), (.90, (-24, 18, 6)), (1.05, (-40, 0, -10)), (1.18, (-25, -14, -8)), (1.4, (-18, 6, 0))], jaw=[(.32, 24), (.60, 32), (.80, 42), (.91, 5), (1.04, 40), (1.18, 6), (1.4, 14)],
     Rh=[(.32, (30, 6, 6)), (.46, (26, 30, 6)), (.60, (2, 44, -3)), (.78, (0, 26, -10)), (1.18, (1, 24, -12)), (1.42, (6, 24, -24))], Lh=[(.32, (30, 4, 2)), (.46, (26, 28, 4)), (.61, (2, 44, -5)), (.78, (0, 27, -12)), (1.18, (1, 25, -13)), (1.42, (7, 22, -28))], Re=[(.32, (.9, -.8, -.3)), (.6, (1, -.1, -.4)), (.8, (1, -.3, -.6))], Le=[(.32, (.9, -.8, -.3)), (.6, (1, -.1, -.4)), (.8, (1, -.3, -.6))], Rc=[(.34, 12), (.56, 8), (.68, 46), (1.2, 50), (1.4, 28)], Lc=[(.34, 12), (.56, 8), (.69, 46), (1.2, 50), (1.4, 28)], Rsp=[(.4, 9), (.7, 3)], Lsp=[(.4, 9), (.7, 3)], Rw=[(.32, (-14, 0)), (.6, (8, 0)), (.78, (40, 0)), (1.2, (40, 0))], Lw=[(.32, (-14, 0)), (.6, (8, 0)), (.78, (40, 0)), (1.2, (40, 0))], Rcl=[(.32, (10, -14)), (.6, (6, 20)), (1.2, (8, 10))], Lcl=[(.32, (10, -14)), (.6, (6, 20)), (1.2, (8, 10))],
     Lf=[(.26, (2, 6, 0, 0, 10)), (.40, (2, 22, 9, -16, 8)), (.54, (2, 38, 1, 8, 8)), (.59, (2, 39, 0, 0, 8)), (1.22, (2, 39, 0, 0, 8)), (1.38, (2, 22, 7, -8, 9))], Rf=[(.45, (3, -10, 0, -3, 18)), (.62, (3, -7, 6.5, -38, 18)), (1.2, (3, -7, 6, -36, 18))]), 1.65, dict(Rw=.02, Lw=.03, Lh=.02))
+# ---- the living weight: every move is run through springs in the world, so the arms, head and jaw drag behind the body, swing past and settle
+class Spring:
+    def __init__(s, w, z, follow=.35): s.w, s.z, s.f, s.x = TAU * w, z, follow, None
+    def __call__(s, g, dt, push=0.):
+        g = np.atleast_1d(np.asarray(g, float))
+        if s.x is None: s.x, s.v, s.g = g.copy(), np.zeros_like(g), g.copy()
+        gv = (g - s.g) / dt; s.g = g.copy(); s.v = s.v + dt * (s.w ** 2 * (g - s.x) - 2 * s.z * s.w * (s.v - s.f * gv) + push); s.x = s.x + dt * s.v; return s.x.copy()
+class Motion:
+    """fn(t) -> channels, lived in: loops settle over three rounds and join themselves"""
+    def __init__(s, rig, fn, T, loop=True, hand=(2.6, .42), head=(3., .38), seed=1, lead=None, v=0.):
+        s.T, s.loop, s.v = T, loop, v; dt = 1 / 120.; N = int(round(T / dt)); s.N = N; g = np.random.default_rng(seed); ph = g.uniform(0, TAU, (2, 5)); sp = {k: Spring(*a) for k, a in dict(L=(*hand, .5), R=(*hand, .5), hd=(*head, .45), jaw=(4.5, .3), nk=(3.6, .5), pz=(5.5, .55, .8)).items()}; s.C = []; pv = None; pa = np.zeros(3)
+        for i in range(-2 * N if loop else -36, N + (0 if loop else 1)):
+            t = i * dt; e = (lambda q: fn(q % T)) if loop else (lambda q: fn(max(q, 0.))); c = dict(e(t)); c['spl'] = [e(t - d)['sp'] for d in (0., .03, .06)]; p = np.asarray(c['p'], float); p[2] = sp['pz'](p[2], dt)[0]; c['p'] = p
+            for S in 'LR':       # the shoulder goes with the reach
+                h = np.asarray(c[S + 'h'], float) / 70; cl = np.asarray(c.get(S + 'cl', (0, 0)), float); c[S + 'cl'] = (cl[0] + 20 * np.clip(h[2] + .30, 0, 1.1) - 4, cl[1] + 22 * np.clip(h[1] - .12, -.4, .7))
+            W = rig.pose(c); ch = W[rig.b['s2']][:3, 3]; vel = np.zeros(3) if pv is None else (ch - pv[0]) / dt; acc = np.zeros(3) if pv is None else (vel - pv[1]) / dt; pv = (ch, vel); pa = pa * .85 + np.clip(acc, -9000, 9000) * .15
+            for q, S in ((-1, 'L'), (1, 'R')):
+                o, C = rig.last[S]; w = sp[S](W[rig.b[S + 'hd']][:3, 3], dt, np.array([0, 0, -float(c.get(S + 'g', 0.))]) - pa * .25); h = C.T @ (w - o); lim = 53.; h *= min(1, lim / max(np.linalg.norm(h), 1)); c[S + 'h'] = (q * h[0], h[1], h[2]); u = i / 120 / T if loop else t; cu = np.resize(np.atleast_1d(np.asarray(c.get(S + 'c', 26.), float)), 5) if np.size(c.get(S + 'c', 26.)) in (1, 5) else np.interp(np.arange(5), np.linspace(0, 4, np.size(c[S + 'c'])), c[S + 'c']); c[S + 'c'] = cu + np.array([0, -3, 1, 5, 9]) + 4.5 * np.sin(TAU * u * (2 if loop else 1.3) + ph[0 if q < 0 else 1])
+            c['hd'] = sp['hd'](c['hd'], dt, np.array([-pa[2] * 1.1 + pa[1] * .35, pa[0] * .7, -pa[0] * .3])); c['nk'] = sp['nk'](c['nk'], dt); c['jaw'] = float(np.clip(sp['jaw'](c['jaw'], dt, pa[2] * 1.2)[0], 0, 46))
+            if i >= 0: s.C.append(c)
+    def __call__(s, t):
+        k = t * 120; n = s.N; a = int(np.floor(k)); f = k - a; g = (lambda i: s.C[i % n]) if s.loop else (lambda i: s.C[min(max(i, 0), n)]); A_, B_ = g(a), g(a + 1); return {q: (np.asarray(A_[q], float) * (1 - f) + np.asarray(B_[q], float) * f if q != 'jaw' else A_[q] * (1 - f) + B_[q] * f) for q in A_}
+def thud(f, at, k=7.): u = (f - at) % 1.; return np.exp(-u * k) * np.sin(min(u * 2.4, 1) * np.pi)   # the body dropping onto a landed foot
+def shamble(t, T=3.1, v=54., seed=0, up=0, lean=0., drag=1.):
+    """two strides to a round, no two steps the same. up: 0 both arms hang before him, 1 the right one reaches, 2 both half raised"""
+    g = np.random.default_rng(100 + seed); a_ = g.uniform(-1, 1, 12); F = t / T; f = (F * 2) % 1.; f0 = f; f = f + .03 * S(f, .1); odd = .5 + .5 * np.cos(TAU * F); st = .66; a = v * (T / 2) * st / 2
+    L = step(f, a, st, 6.5 + 2.5 * odd, 26, 9, .1, 11, 1.); R = step(f + .55, a * .94, st, 2.6 + 1.2 * odd, 20 + 6 * odd, 2, drag, 21, 3.); w = S(f, .02); d = thud(f, .02) * 2.8 + thud(f, .47) * 3.6
+    sway = S(F, .1 + a_[0] * .1); b = dict(p=(-4.6 * w + 1.2 * sway, 1.8 * S(f * 2, .1), -7.4 - d + 1.0 * S(f * 2, -.12)), pr=(6 + lean * .3 + 2 * S(f * 2, .02), 6.5 * S(f, .05) + 1.5 * sway, 9 * S(f, .27)), sp=(24 + lean + 4 * S(f * 2, -.2) + 3 * sway, -10 * S(f, -.03) - 4 + 3 * sway, -13 * S(f, .20) + 5 * a_[1]), nk=(9, 5 * a_[2] + 3 * S(f, -.1), 0),
+        hd=(-13 - lean * .5 + 5 * S(F, .3), 15 * np.sign(a_[3]) + 6 * S(f, -.12), 9 * S(F, a_[4] * .3)), jaw=17 + 5 * S(F, .2) + 3 * S(f, .4), Lf=L, Rf=R, Lk=10, Rk=16)
+    hang = lambda q, o: dict(h=(6 + 3 * S(f, o) + 1.5 * a_[5 + q], 17 - 9 * S(f, o + .22) + 3 * sway, -40 + 2.5 * S(f * 2, o)), e=(.75, -1, -.15), c=(16, 30, 34, 37, 40), w=(34 + 8 * S(f, o + .1), 0), t=25, g=260., cl=(-3, 4))
+    reach = lambda q, o: dict(h=(2 + 3 * S(f, o), 40 + 3 * S(f, o + .2), -9 + 6 * S(f, o) + 3 * sway), e=(1, -.1, -.8), c=(14, 24, 30, 36, 40), w=(38 + 9 * S(f, o + .15), 4), t=30, g=140., cl=(2, 2))
+    half = lambda q, o: dict(h=(6 + 3 * S(f, o), 31 + 5 * S(f, o + .2), -24 + 6 * S(f, o)), e=(1, -.4, -.5), c=(16, 28, 33, 37, 40), w=(36, 0), t=28, g=200., cl=(0, 3))
+    for S_, q, o, m in (('L', 0, .5, half if up == 2 else hang), ('R', 1, .0, (hang, reach, half)[up])): b.update({S_ + k: x for k, x in m(q, o).items()})
+    return b
+def sprint(t, T=1.16, v=285., seed=0):
+    """thrown forward, always about to fall: the arms claw at you in turn"""
+    F = t / T; f = (F * 2) % 1.; st = .34; a = v * (T / 2) * st / 2; odd = S(F, .1); L = step(f, a, st, 22 + 2 * odd, 52, 3, 0, 4, -2.); R = step(f + .5 + .015 * odd, a, st, 20, 50, 3, .1, 8, -1.5); d = thud(f, .02, 8) * 3.2 + thud(f, .52, 8) * 3.2; b2 = S(f * 2, -.27)
+    b = dict(p=(-2. * S(f, .06), 1.8 * S(f * 2), -9.2 + 3.4 * b2 - d * .5), pr=(20 + 3 * S(f * 2, .08), 5 * S(f, .1), 15 * S(f, .27)), sp=(27 + 5 * S(f * 2, -.1), -7 * S(f, .08) + 2 * odd, -25 * S(f, .23)), nk=(1, 3 * odd, 0), hd=(-36 + 4 * S(f * 2, -.2), 8 + 4 * odd, 10 * S(f, .22)), jaw=30 + 5 * S(f * 2, .3), Lf=L, Rf=R, Lk=5, Rk=6)
+    for S_, q in (('L', 0.), ('R', .5)): x = S(f, .27 + q); u = S(f, .16 + q); b.update({S_ + 'h': (7 + 4 * u, 25 - 21 * x, -17 - 12 * x + 7 * u), S_ + 'e': (1, -.7 + .2 * x, -.35), S_ + 'c': np.array([14, 22, 28, 33, 37]) - 8 * u, S_ + 'w': (22 - 24 * u, 0), S_ + 't': 26, S_ + 'g': 60., S_ + 'sp': 5, S_ + 'cl': (3, 0)})
+    return b
+STAND = dict(STANCE, p=(0, 0, -7), sp=(26, -4, 4), hd=(-16, 11, -2), Lh=(6, 24, -34), Rh=(6, 27, -30), Lc=(16, 28, 33, 37, 40), Rc=(16, 28, 33, 37, 40), Lw=(34, 0), Rw=(34, 0), Lt=26., Rt=26., Lf=(2, 12, 0, 0, 10), Rf=(3, -14, 1.5, -8, 20))
+def keyed2(K, T):
+    global STANCE; o = STANCE; STANCE = STAND
+    try: return keyed(K, T)
+    finally: STANCE = o
+CL = lambda k: (12 + k * .2, 14 + k, 17 + k, 20 + k, 23 + k)
+# BO3's swipe: short, over the top, the whole back in it; hits at .30 s
+swipe = keyed2(dict(p=[(.16, (3, -3, -7)), (.30, (-3, 13, -11)), (.46, (-4, 15, -12)), (.72, (-1, 6, -8))], pr=[(.16, (2, 5, -20)), (.29, (18, -4, 16)), (.42, (21, -6, 24)), (.72, (12, -1, 8))], sp=[(.17, (8, 9, -26)), (.31, (36, -7, 17)), (.44, (44, -9, 25)), (.74, (29, -4, 8))], hd=[(.17, (-20, -4, 22)), (.33, (-34, 10, -14)), (.5, (-34, 12, -18)), (.8, (-18, 11, -4))], jaw=[(.16, 24), (.30, 42), (.5, 30), (.8, 18)],
+    Rh=[(.17, (13, -4, 30)), (.24, (11, 24, 28)), (.31, (-1, 44, -2)), (.40, (-17, 36, -28)), (.52, (-17, 28, -36)), (.80, (4, 26, -31))], Re=[(.17, (1, -.4, .1)), (.31, (1, .1, .1)), (.42, (1, 0, -.2)), (.75, (1, -.4, -.5))], Rc=[(.17, CL(20)), (.27, CL(4)), (.36, CL(22)), (.5, CL(34)), (.8, (16, 28, 33, 37, 40))], Rw=[(.17, (-30, 0)), (.29, (0, 0)), (.40, (40, 0)), (.8, (34, 0))], Rsp=[(.2, 8), (.5, 3)], Rt=[(.17, 4), (.33, 34), (.8, 26)], Lh=[(.17, (10, 34, -18)), (.32, (17, 6, -30)), (.5, (18, -4, -34)), (.8, (7, 22, -34))],
+    Rf=[(.12, (3, -14, 1.5, -10, 20)), (.21, (3, 4, 8, -16, 16)), (.30, (3, 25, 0, 0, 12)), (.62, (3, 25, 0, 0, 12)), (.78, (3, 2, 5, -12, 18))], Lf=[(.28, (2, 12, 0, 0, 10)), (.40, (2, 12, 4.5, -26, 12)), (.62, (2, 12, 3, -18, 12)), (.74, (2, 12, 0, 0, 10))]), .95)
+# right, then left on the rebound
+mir = lambda K: {('L' + k[1:] if k[0] == 'R' and len(k) < 4 else 'R' + k[1:] if k[0] == 'L' else k): v for k, v in K.items()}
+flurry = keyed2(dict(p=[(.16, (3, -3, -7)), (.30, (-3, 12, -10)), (.52, (-4, 15, -9)), (.70, (3, 25, -12)), (.88, (3, 24, -12)), (1.15, (0, 10, -8))], pr=[(.16, (2, 5, -20)), (.29, (17, -4, 16)), (.50, (8, -6, 24)), (.68, (20, 5, -16)), (.84, (22, 6, -22)), (1.15, (12, 0, -4))], sp=[(.17, (8, 9, -26)), (.31, (34, -7, 17)), (.52, (16, -9, 26)), (.70, (40, 8, -18)), (.84, (45, 9, -25)), (1.18, (29, 0, -4))], hd=[(.17, (-20, -4, 22)), (.33, (-34, 10, -14)), (.52, (-26, 4, -22)), (.72, (-38, -10, 14)), (.9, (-36, -10, 18)), (1.2, (-18, 9, 0))], jaw=[(.16, 24), (.30, 40), (.5, 28), (.69, 44), (.9, 30), (1.2, 18)],
+    Rh=[(.17, (13, -4, 30)), (.24, (11, 24, 28)), (.31, (-1, 44, -2)), (.40, (-16, 36, -26)), (.56, (2, 14, -34)), (.72, (18, 2, -32)), (1.1, (6, 24, -31))], Lh=[(.17, (10, 34, -18)), (.34, (16, 4, -14)), (.54, (13, -5, 30)), (.62, (11, 24, 28)), (.70, (-1, 44, -3)), (.80, (-17, 36, -28)), (.92, (-16, 28, -36)), (1.2, (5, 25, -34))], Re=[(.17, (1, -.4, .1)), (.31, (1, .1, .1)), (.42, (1, 0, -.2)), (.75, (1, -.4, -.5))], Le=[(.54, (1, -.4, .1)), (.70, (1, .1, .1)), (.82, (1, 0, -.2)), (1.15, (1, -.4, -.5))], Rc=[(.17, CL(20)), (.27, CL(4)), (.38, CL(26)), (.6, CL(20))], Lc=[(.54, CL(20)), (.66, CL(4)), (.77, CL(24)), (.95, CL(32))], Rw=[(.17, (-30, 0)), (.29, (0, 0)), (.40, (40, 0))], Lw=[(.54, (-30, 0)), (.68, (0, 0)), (.79, (40, 0))],
+    Rf=[(.12, (3, -14, 1.5, -10, 20)), (.21, (3, 4, 8, -16, 16)), (.30, (3, 25, 0, 0, 12)), (.92, (3, 25, 0, 0, 12)), (1.08, (3, 4, 5, -12, 18))], Lf=[(.46, (2, 12, 0, -6, 10)), (.57, (2, 24, 8, -16, 9)), (.68, (2, 38, 0, 0, 9)), (.98, (2, 38, 0, 0, 9)), (1.16, (2, 22, 6, -10, 10))]), 1.4)
+def ember(t, T=3.8, v=34.):
+    """the burning one: slow, heavy, arms held off his own burning body"""
+    f = t / T * 2 % 1.; c = shamble(t, T, v, 5, 2, -8, .4); c['Lh'], c['Rh'] = (17 + 2 * S(f, .5), 12 + 4 * S(f, .7), -33), (17 + 2 * S(f), 14 + 4 * S(f, .2), -31); c['Le'] = c['Re'] = (1, -.6, -.1); c['jaw'] = 27 + 7 * S(t / T, .3); c['hd'] = np.asarray(c['hd']) * [.8, .5, 1.]; c['Lg'] = c['Rg'] = 60.; return c
 class Skin:
     """the dressed body and its hair, moved: put(W) writes this frame's shapes"""
     def __init__(s, parts, rig, shapes):
