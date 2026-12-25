@@ -1,4 +1,6 @@
-# The Curse of Alduin - requirements (draft for release, Dec 16)
+# The Curse of Alduin - requirements
+
+**Now (Dec 25):** the target is SKSE64, Address Library, Experience, Inventory Interface Information Injector, Open Animation Replacer and SkyUI, **plus the creature mods**, which he chose to keep on Dec 25 (Mihail's zombie pack, Bone Colossus, Skyrim Immersive Creatures, Diverse Dragons and the others the nights use). Ours replace the rest: throws done; cloth done, waiting on his Keep; casting animations waiting on his Keep; movement, combat animations, weapon movesets and gliding still to make. The tables below are the Dec 16 to 24 working lists: right about what each mod does, older about what stays.
 
 Checked against Noah's load order (Plugins.txt), his SKSE\Plugins, OAR folders and the archives in his Downloads (the Nexus ids
 come from their file names). His rule (CLAUDE.md 6): as few other mods required as possible - only the very hard to replace.

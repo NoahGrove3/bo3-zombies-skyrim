@@ -1,3 +1,5 @@
+**STOPPED Dec 25, 9:48 AM** ("keep the current mod for our enemies"). Kept for later; nothing here is in the game.
+
 # The enemy roster (draft, Dec 25, 2026) - waiting on Noah's marks
 All our own bodies, skins, wounds, movement. Replaces mihailzombies, Bone Colossus, high fantasy pack, Skyrim Immersive Creatures, Rogues 'n Raiders, Thriceborn, Diverse Dragons.
 Skeletons: people on the draugr's; hounds on the wolf's; giants on the giant's; dragons on the dragon's (so no new physics).

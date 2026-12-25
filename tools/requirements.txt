@@ -1,0 +1,23 @@
+# the art tools' Python packages (Python 3.13), as they ran on Dec 25, 2026
+bpy==5.2.6
+fonttools==4.67.0
+lz4==4.4.5
+matplotlib==3.11.2
+moderngl==5.13.0
+networkx==3.7
+numba==0.68.1
+numpy==2.5.3
+onnxruntime==1.29.0
+opencv-contrib-python-headless
+pillow
+rembg==2.0.92
+scikit-image==0.26.0
+scikit-learn==1.9.1
+scipy==1.18.1
+shapely==2.2.0
+spandrel==0.4.2
+timm==0.6.13
+torch==2.15.0
+torchvision==0.29.2
+trimesh==5.2.6
+fast-simplification
