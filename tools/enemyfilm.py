@@ -10,7 +10,7 @@ def load(who='farmer'):
     q = pickle.load(open(W / f'{who}.pkl', 'rb')); o, names, par, G = q['parts'], q['names'], q['par'], q['G']
     for a in o: a['tex'], a['nrm'], a['glow'] = dec(a['tex']), dec(a['nrm']), dec(a.get('glow'))
     for a in o:
-        if who == 'guard' and a['name'] in ('head', 'limbs'): a['tex'][..., :3] = (a['tex'][..., :3] * np.array([.60, .62, .60])).astype(np.uint8)
+        if who == 'guard' and a['name'] in ('head', 'limbs'): a['tex'][..., :3] = (a['tex'][..., :3] * np.array([.78, .78, .76])).astype(np.uint8)
     rig = M.Rig(names, par, G); S = []
     from PIL import Image
     for a in o:

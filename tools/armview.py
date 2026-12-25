@@ -1,7 +1,7 @@
 """a plain lit look at armour as it is worn (mannequin turntables for Noah's approval): textured, normal-mapped, shadowed shapes on the CPU's OpenGL.
 Each shape: dict(V, F, UV, tex HxWx3/4 uint8, nrm HxWx3 uint8 or None, glow HxWx3 or None, rough 0-1, tint). `view(shapes, yaw, ...)` -> BGR uint8."""
 import numpy as np, cv2, moderngl
-C = moderngl.create_standalone_context(backend='egl')
+C = moderngl.create_standalone_context(backend='egl'); C.gc_mode = 'auto'
 VS = '''#version 330
 uniform mat4 VP; in vec3 p, n; in vec2 uv; out vec3 w, m; out vec2 t; void main(){ w=p; m=n; t=uv; gl_Position=VP*vec4(p,1); }'''
 FS = '''#version 330

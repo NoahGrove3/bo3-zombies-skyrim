@@ -11,20 +11,22 @@ vec4 cell(float f){ f=mod(floor(f),grid.x*grid.y); vec2 u=clamp(t,.006,.994); u.
 void main(){ vec4 s=mix(cell(F),cell(F+1.),fract(F)); vec2 e=t*2.-1.; float g=smoothstep(-3.,12.,z);
  if(mode==0) o=vec4(s.rgb*s.rgb*k.rgb*k.a*g*1.6+s.rgb*k.rgb*k.a*g*.25,0);
  else if(mode==1){ float a=s.a*k.a*smoothstep(1.,.6,length(e))*g; o=vec4(k.rgb*(.35+1.1*s.r)*a,a); }
+ else if(mode==3){ float v=s.r*s.a; vec3 h=vec3(1.,.30,.045)*smoothstep(.02,.45,v)*.75+vec3(1.,.58,.16)*smoothstep(.35,.95,v)*.9; o=vec4(h*k.rgb*k.a*g,0); }
  else { float r=dot(e,e); if(r>1.) discard; o=vec4(k.rgb*k.a*(pow(1.-r,2.)*.8+pow(1.-r,8.)),0); } }''')
 def sheet(p): a = cv2.cvtColor(cv2.imread(str(p), -1), cv2.COLOR_BGRA2RGBA); t = C.texture(a.shape[1::-1], 4, np.ascontiguousarray(a).tobytes()); t.build_mipmaps(); t.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); return t
+TONGUE = sheet(ROOT / 'build/blendfx/fire_sheet.png')
 FIRE, SMOKE = sheet(ROOT / 'build/magefire/mage_billow.png'), sheet(ROOT / 'build/blendfx/smoke_sheet.png')
 Q = C.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], 'f4').tobytes())
 def lights(L):
     L = L[:6]; A.P['nl'] = len(L); A.P['lp'] = [tuple(map(float, x[0])) for x in L] + [(0, 0, 0)] * (6 - len(L)); A.P['lc'] = [tuple(map(float, x[1])) for x in L] + [(0, 0, 0)] * (6 - len(L))
 def pulse(k): A.P['gcol'] = (k, k, k)
 _f = {}
-def frame(S, cam, res, bg, expo=.86, smoke=None, fire=None, motes=None, bloom=.0):
+def frame(S, cam, res, bg, expo=.86, smoke=None, fire=None, motes=None, bloom=.0, tongues=None):
     """bodies, then smoke, flame and sparks; arrays of x y z, r g b, size, alpha, frame, turn, tall"""
     im = A.view(S, res=res, bg=bg, expo=expo, **cam); y, q = np.radians(cam.get('yaw', 0)), np.radians(cam.get('pitch', 0)); at = np.array(cam['at'], float); e = at + cam['dist'] * np.array([np.sin(y) * np.cos(q), np.cos(y) * np.cos(q), np.sin(q)]); VP = A.persp(cam['fov'], res[0] / res[1]) @ A.look(e, at)
-    if all(x is None or not len(x) for x in (smoke, fire, motes)): return im
+    if all(x is None or not len(x) for x in (smoke, fire, motes, tongues)): return im
     F, R = A.fbo(*res); F.use(); F.depth_mask = False; C.enable(moderngl.BLEND); FL['VP'].write(VP.T.astype('f4').tobytes()); FL['eye'] = tuple(e); FL['tex'] = 0
-    for arr, mode, tx, gr, bl in ((smoke, 1, SMOKE, (4, 4), (moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA)), (fire, 0, FIRE, (8, 4), (moderngl.ONE, moderngl.ONE)), (motes, 2, FIRE, (8, 4), (moderngl.ONE, moderngl.ONE))):
+    for arr, mode, tx, gr, bl in ((smoke, 1, SMOKE, (4, 4), (moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA)), (tongues, 3, TONGUE, (8, 4), (moderngl.ONE, moderngl.ONE_MINUS_SRC_COLOR)), (fire, 0, FIRE, (8, 4), (moderngl.ONE, moderngl.ONE_MINUS_SRC_COLOR)), (motes, 2, FIRE, (8, 4), (moderngl.ONE, moderngl.ONE))):
         if arr is None or not len(arr): continue
         arr = np.asarray(arr, 'f4'); arr = arr[np.argsort(-np.linalg.norm(arr[:, :3] - e, axis=1))]; C.blend_func = bl; tx.use(0); FL['mode'] = mode; FL['grid'] = gr; b = C.buffer(arr.tobytes()); va = C.vertex_array(FL, [(Q, '2f', 'q'), (b, '3f 3f 1f 1f 1f 1f 1f /i', 'a', 'c', 's', 'al', 'fr', 'ro', 'tall')]); va.render(moderngl.TRIANGLE_STRIP, instances=len(arr)); va.release(); b.release()
     C.disable(moderngl.BLEND); F.depth_mask = True; C.copy_framebuffer(R, F); im = np.frombuffer(R.read(components=3), np.uint8).reshape(res[1], res[0], 3)[::-1, :, ::-1]
@@ -63,7 +65,7 @@ class Floor:
     """the ground, near ground sharper; what bleeds, burns and lies on it stays"""
     def __init__(s, R=620, n=2048):
         import enemyfilm as FF
-        s.S = FF.floor(R, n); s.y = 0.; s.D = 170.; s.n = 2048; s.a = np.zeros((s.n, s.n), 'f4'); s.c = np.zeros((s.n, s.n), 'f4'); D = s.D; V = np.array([[-D, -D, .06], [D, -D, .06], [D, D, .06], [-D, D, .06]], float); s.V = V; s.tex = C.texture((s.n, s.n), 4, np.zeros((s.n, s.n, 4), np.uint8).tobytes()); s.dirty = False; s.r = np.random.default_rng(4); s.T = None
+        s.S = FF.floor(R, n); s.y = 0.; s.D = 170.; s.n = 1536; s.a = np.zeros((s.n, s.n), 'f4'); s.c = np.zeros((s.n, s.n), 'f4'); D = s.D; V = np.array([[-D, -D, .06], [D, -D, .06], [D, D, .06], [-D, D, .06]], float); s.V = V; s.tex = C.texture((s.n, s.n), 4, np.zeros((s.n, s.n, 4), np.uint8).tobytes()); s.dirty = False; s.r = np.random.default_rng(4); s.T = None
     def splat(s, x, y, r, v=(0, 0)):
         k = s.n / 2 / s.D; q = np.hypot(*v); a = np.degrees(np.arctan2(v[1], v[0])); e = 1 + min(q / 160, 1.6); c = (int((x + s.D) * k * 16), int((y + s.D) * k * 16)); cv2.ellipse(s.a, c, (int(r * k * e * 16), int(r * k * 16)), a, 0, 360, 1., -1, cv2.LINE_AA, 4); s.dirty = True
     def pool(s, x, y, r):
@@ -72,7 +74,9 @@ class Floor:
     def shapes(s):
         if s.dirty:
             a = np.clip(cv2.GaussianBlur(s.a, (0, 0), .8), 0, 1); rgb = np.empty((s.n, s.n, 4), np.uint8); base = s.base(); k = a[..., None]; c = np.clip(s.c, 0, 1)[..., None] * .86; o = base * (1 - c) + np.array([13, 12, 12]) * c; o = o * (1 - .90 * k) + np.array([38, 6, 5]) * (.90 * k); rgb[..., :3] = np.clip(o, 0, 255); rgb[..., 3] = np.where(a > .4, 150, np.where((a > .02) | (s.c > .02), 255, 0))
-            s.T = A.Shape(s.V, np.array([[0, 1, 2], [0, 2, 3]]), np.array([[0, 0], [1, 0], [1, 1], [0, 1.]]), rgb, rough=.05); A._t.clear(); s.dirty = False
+            if s.T is None: s.T = A.Shape(s.V, np.array([[0, 1, 2], [0, 2, 3]]), np.array([[0, 0], [1, 0], [1, 1], [0, 1.]]), rgb.copy(), rough=.05)
+            else: s.T.t.write(rgb.tobytes()); s.T.t.build_mipmaps()
+            s.dirty = False
         return [s.S] + ([s.T] if s.T else [])
     def base(s):
         if not hasattr(s, '_b'): g = s.S.gtex; k = 620 / 130.; n = g.shape[0]; u = ((np.linspace(-s.D, s.D, s.n) / 620 * k) % 1 * n).astype('f4'); s._b = cv2.remap(g, *np.meshgrid(u, u), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP).astype('f4')

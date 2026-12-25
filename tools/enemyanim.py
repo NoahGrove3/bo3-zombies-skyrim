@@ -104,7 +104,7 @@ class Motion:
                 h = np.asarray(c[S + 'h'], float) / 70; cl = np.asarray(c.get(S + 'cl', (0, 0)), float); c[S + 'cl'] = (cl[0] + 20 * np.clip(h[2] + .30, 0, 1.1) - 4, cl[1] + 22 * np.clip(h[1] - .12, -.4, .7))
             W = rig.pose(c); ch = W[rig.b['s2']][:3, 3]; vel = np.zeros(3) if pv is None else (ch - pv[0]) / dt; acc = np.zeros(3) if pv is None else (vel - pv[1]) / dt; pv = (ch, vel); pa = pa * .85 + np.clip(acc, -9000, 9000) * .15
             for q, S in ((-1, 'L'), (1, 'R')):
-                o, C = rig.last[S]; w = sp[S](W[rig.b[S + 'hd']][:3, 3], dt, np.array([0, 0, -float(c.get(S + 'g', 0.))]) - pa * .25); h = C.T @ (w - o); lim = 53.; h *= min(1, lim / max(np.linalg.norm(h), 1)); c[S + 'h'] = (q * h[0], h[1], h[2]); u = i / 120 / T if loop else t; cu = np.resize(np.atleast_1d(np.asarray(c.get(S + 'c', 26.), float)), 5) if np.size(c.get(S + 'c', 26.)) in (1, 5) else np.interp(np.arange(5), np.linspace(0, 4, np.size(c[S + 'c'])), c[S + 'c']); c[S + 'c'] = cu + np.array([0, -3, 1, 5, 9]) + 4.5 * np.sin(TAU * u * (2 if loop else 1.3) + ph[0 if q < 0 else 1])
+                o, C = rig.last[S]; w = sp[S](W[rig.b[S + 'hd']][:3, 3], dt, np.array([0, 0, -float(c.get(S + 'g', 0.))]) - pa * .25); h = C.T @ (w - o); lim = 53.; h *= min(1, lim / max(np.linalg.norm(h), 1)); c[S + 'h'] = (q * h[0], h[1], h[2]); u = i / 120 / T if loop else t; cu = np.resize(np.atleast_1d(np.asarray(c.get(S + 'c', 26.), float)), 5) if np.size(c.get(S + 'c', 26.)) in (1, 5) else np.interp(np.arange(5), np.linspace(0, 4, np.size(c[S + 'c'])), c[S + 'c']); c[S + 'c'] = cu + np.array([-5, -3, 1, 5, 9]) + np.array([.4, 1, 1, 1, 1]) * 4.5 * np.sin(TAU * u * (2 if loop else 1.3) + ph[0 if q < 0 else 1])
             c['hd'] = sp['hd'](c['hd'], dt, np.array([-pa[2] * 1.1 + pa[1] * .35, pa[0] * .7, -pa[0] * .3])); c['nk'] = sp['nk'](c['nk'], dt); c['jaw'] = float(np.clip(sp['jaw'](c['jaw'], dt, pa[2] * 1.2)[0], 0, 46))
             if i >= 0: s.C.append(c)
     def __call__(s, t):
@@ -116,23 +116,23 @@ def shamble(t, T=3.1, v=54., seed=0, up=0, lean=0., drag=1.):
     L = step(f, a, st, 6.5 + 2.5 * odd, 26, 9, .1, 11, 1.); R = step(f + .55, a * .94, st, 2.6 + 1.2 * odd, 20 + 6 * odd, 2, drag, 21, 3.); w = S(f, .02); d = thud(f, .02) * 2.8 + thud(f, .47) * 3.6
     sway = S(F, .1 + a_[0] * .1); b = dict(p=(-4.6 * w + 1.2 * sway, 1.8 * S(f * 2, .1), -7.4 - d + 1.0 * S(f * 2, -.12)), pr=(6 + lean * .3 + 2 * S(f * 2, .02), 6.5 * S(f, .05) + 1.5 * sway, 9 * S(f, .27)), sp=(24 + lean + 4 * S(f * 2, -.2) + 3 * sway, -10 * S(f, -.03) - 4 + 3 * sway, -13 * S(f, .20) + 5 * a_[1]), nk=(9, 5 * a_[2] + 3 * S(f, -.1), 0),
         hd=(-13 - lean * .5 + 5 * S(F, .3), 15 * np.sign(a_[3]) + 6 * S(f, -.12), 9 * S(F, a_[4] * .3)), jaw=17 + 5 * S(F, .2) + 3 * S(f, .4), Lf=L, Rf=R, Lk=10, Rk=16)
-    hang = lambda q, o: dict(h=(6 + 3 * S(f, o) + 1.5 * a_[5 + q], 17 - 9 * S(f, o + .22) + 3 * sway, -40 + 2.5 * S(f * 2, o)), e=(.75, -1, -.15), c=(16, 30, 34, 37, 40), w=(34 + 8 * S(f, o + .1), 0), t=25, g=260., cl=(-3, 4))
-    reach = lambda q, o: dict(h=(2 + 3 * S(f, o), 40 + 3 * S(f, o + .2), -9 + 6 * S(f, o) + 3 * sway), e=(1, -.1, -.8), c=(14, 24, 30, 36, 40), w=(38 + 9 * S(f, o + .15), 4), t=30, g=140., cl=(2, 2))
-    half = lambda q, o: dict(h=(6 + 3 * S(f, o), 31 + 5 * S(f, o + .2), -24 + 6 * S(f, o)), e=(1, -.4, -.5), c=(16, 28, 33, 37, 40), w=(36, 0), t=28, g=200., cl=(0, 3))
+    hang = lambda q, o: dict(h=(6 + 3 * S(f, o) + 1.5 * a_[5 + q], 33 - 8 * S(f, o + .22) + 3 * sway, -33 + 2.5 * S(f * 2, o)), e=(.8, -1, -.35), c=(4, 22, 26, 29, 32), w=(27 + 8 * S(f, o + .1), 0), t=25, g=260., cl=(-3, 4))
+    reach = lambda q, o: dict(h=(2 + 3 * S(f, o), 40 + 3 * S(f, o + .2), -9 + 6 * S(f, o) + 3 * sway), e=(1, -.1, -.8), c=(6, 20, 25, 30, 34), w=(33 + 9 * S(f, o + .15), 4), t=30, g=140., cl=(2, 2))
+    half = lambda q, o: dict(h=(6 + 3 * S(f, o), 38 + 5 * S(f, o + .2), -24 + 6 * S(f, o)), e=(1, -.4, -.5), c=(4, 22, 26, 30, 33), w=(30, 0), t=28, g=200., cl=(0, 3))
     for S_, q, o, m in (('L', 0, .5, half if up == 2 else hang), ('R', 1, .0, (hang, reach, half)[up])): b.update({S_ + k: x for k, x in m(q, o).items()})
     return b
 def sprint(t, T=1.16, v=285., seed=0):
     """thrown forward, always about to fall: the arms claw at you in turn"""
     F = t / T; f = (F * 2) % 1.; st = .34; a = v * (T / 2) * st / 2; odd = S(F, .1); L = step(f, a, st, 22 + 2 * odd, 52, 3, 0, 4, -2.); R = step(f + .5 + .015 * odd, a, st, 20, 50, 3, .1, 8, -1.5); d = thud(f, .02, 8) * 3.2 + thud(f, .52, 8) * 3.2; b2 = S(f * 2, -.27)
     b = dict(p=(-2. * S(f, .06), 1.8 * S(f * 2), -9.2 + 3.4 * b2 - d * .5), pr=(20 + 3 * S(f * 2, .08), 5 * S(f, .1), 15 * S(f, .27)), sp=(27 + 5 * S(f * 2, -.1), -7 * S(f, .08) + 2 * odd, -25 * S(f, .23)), nk=(1, 3 * odd, 0), hd=(-36 + 4 * S(f * 2, -.2), 8 + 4 * odd, 10 * S(f, .22)), jaw=30 + 5 * S(f * 2, .3), Lf=L, Rf=R, Lk=5, Rk=6)
-    for S_, q in (('L', 0.), ('R', .5)): x = S(f, .27 + q); u = S(f, .16 + q); b.update({S_ + 'h': (4 + 3 * u, 29 - 23 * x, -13 - 13 * x + 9 * u), S_ + 'e': (.5 - .1 * x, -1, -.55), S_ + 'c': np.array([14, 22, 28, 33, 37]) - 8 * u, S_ + 'w': (22 - 24 * u, 0), S_ + 't': 26, S_ + 'g': 60., S_ + 'sp': 5, S_ + 'cl': (3, 0)})
+    for S_, q in (('L', 0.), ('R', .5)): x = S(f, .27 + q); u = S(f, .16 + q); b.update({S_ + 'h': (4 + 3 * u, 29 - 23 * x, -13 - 13 * x + 9 * u), S_ + 'e': (.5 - .1 * x, -1, -.55), S_ + 'c': np.array([7, 22, 28, 33, 37]) - 8 * u, S_ + 'w': (22 - 24 * u, 0), S_ + 't': 26, S_ + 'g': 60., S_ + 'sp': 5, S_ + 'cl': (3, 0)})
     return b
-STAND = dict(STANCE, p=(0, 0, -7), sp=(26, -4, 4), hd=(-16, 11, -2), Lh=(6, 24, -34), Rh=(6, 27, -30), Lc=(16, 28, 33, 37, 40), Rc=(16, 28, 33, 37, 40), Lw=(34, 0), Rw=(34, 0), Lt=26., Rt=26., Lf=(2, 12, 0, 0, 10), Rf=(3, -14, 1.5, -8, 20))
+STAND = dict(STANCE, p=(0, 0, -7), sp=(26, -4, 4), hd=(-16, 11, -2), Lh=(7, 33, -29), Rh=(7, 35, -25), Lc=(4, 22, 26, 30, 33), Rc=(4, 22, 26, 30, 33), Lw=(28, 0), Rw=(28, 0), Lt=26., Rt=26., Lf=(2, 12, 0, 0, 10), Rf=(3, -14, 1.5, -8, 20))
 def keyed2(K, T):
     global STANCE; o = STANCE; STANCE = STAND
     try: return keyed(K, T)
     finally: STANCE = o
-CL = lambda k: (12 + k * .2, 14 + k, 17 + k, 20 + k, 23 + k)
+CL = lambda k: (7 + k * .15, 14 + k, 17 + k, 20 + k, 23 + k)
 # BO3's swipe: short, over the top, the whole back in it; hits at .30 s
 swipe = keyed2(dict(p=[(.16, (3, -3, -7)), (.30, (-3, 13, -11)), (.46, (-4, 15, -12)), (.72, (-1, 6, -8))], pr=[(.16, (2, 5, -20)), (.29, (18, -4, 16)), (.42, (21, -6, 24)), (.72, (12, -1, 8))], sp=[(.17, (8, 9, -26)), (.31, (36, -7, 17)), (.44, (44, -9, 25)), (.74, (29, -4, 8))], hd=[(.17, (-20, -4, 22)), (.33, (-34, 10, -14)), (.5, (-34, 12, -18)), (.8, (-18, 11, -4))], jaw=[(.16, 24), (.30, 42), (.5, 30), (.8, 18)],
     Rh=[(.17, (13, -4, 30)), (.24, (11, 24, 28)), (.31, (-1, 44, -2)), (.40, (-13, 41, -20)), (.52, (-12, 37, -27)), (.80, (4, 28, -31))], Re=[(.17, (1, -.4, .1)), (.31, (1, .1, .1)), (.42, (1, 0, -.2)), (.75, (1, -.4, -.5))], Rc=[(.17, CL(20)), (.27, CL(4)), (.36, CL(22)), (.5, CL(34)), (.8, (16, 28, 33, 37, 40))], Rw=[(.17, (-30, 0)), (.29, (0, 0)), (.40, (40, 0)), (.8, (34, 0))], Rsp=[(.2, 8), (.5, 3)], Rt=[(.17, 4), (.33, 34), (.8, 26)], Lh=[(.17, (10, 34, -18)), (.32, (17, 6, -30)), (.5, (18, -4, -34)), (.8, (7, 22, -34))],
@@ -144,7 +144,7 @@ flurry = keyed2(dict(p=[(.16, (3, -3, -7)), (.30, (-3, 12, -10)), (.52, (-4, 15,
     Rf=[(.12, (3, -14, 1.5, -10, 20)), (.21, (3, 4, 8, -16, 16)), (.30, (3, 25, 0, 0, 12)), (.92, (3, 25, 0, 0, 12)), (1.08, (3, 4, 5, -12, 18))], Lf=[(.46, (2, 12, 0, -6, 10)), (.57, (2, 24, 8, -16, 9)), (.68, (2, 38, 0, 0, 9)), (.98, (2, 38, 0, 0, 9)), (1.16, (2, 22, 6, -10, 10))]), 1.4)
 def ember(t, T=3.8, v=34.):
     """the burning one: slow, heavy, arms held off his own burning body"""
-    f = t / T * 2 % 1.; c = shamble(t, T, v, 5, 2, -8, .4); c['Lh'], c['Rh'] = (17 + 2 * S(f, .5), 12 + 4 * S(f, .7), -33), (17 + 2 * S(f), 14 + 4 * S(f, .2), -31); c['Le'] = c['Re'] = (1, -.6, -.1); c['jaw'] = 27 + 7 * S(t / T, .3); c['hd'] = np.asarray(c['hd']) * [.8, .5, 1.]; c['Lg'] = c['Rg'] = 60.; return c
+    f = t / T * 2 % 1.; c = shamble(t, T, v, 5, 2, -8, .4); c['Lh'], c['Rh'] = (17 + 2 * S(f, .5), 24 + 4 * S(f, .7), -29), (17 + 2 * S(f), 26 + 4 * S(f, .2), -27); c['Le'] = c['Re'] = (1, -.6, -.1); c['jaw'] = 27 + 7 * S(t / T, .3); c['hd'] = np.asarray(c['hd']) * [.8, .5, 1.]; c['Lg'] = c['Rg'] = 60.; return c
 class Skin:
     """the dressed body and its hair, moved: put(W) writes this frame's shapes"""
     def __init__(s, parts, rig, shapes):
