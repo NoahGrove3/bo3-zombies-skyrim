@@ -33,10 +33,10 @@ def views(path, S, shapes):
     return out
 def paint(P, N, ok, VW, pw=5.):
     """each texel from the views that see it, the squarest first"""
-    p, n = P[ok], N[ok]; tot = np.zeros((len(p), 3)); W_ = np.zeros(len(p)); h = np.c_[p + n * .12, np.ones(len(p))]
+    p, n = P[ok], N[ok]; tot = np.zeros((len(p), 3), 'f4'); W_ = np.zeros(len(p), 'f4'); h = np.c_[p + n * .12, np.ones(len(p), 'f4')].astype('f4')
     for im, d, VP, yaw in VW:
         d_ = cv2.erode(d, np.ones((25, 25))) if abs(yaw) == 90 and pw == 5. else d
-        y = np.radians(yaw); f = np.clip(n @ [np.sin(y), np.cos(y), 0], 0, 1); q = h @ VP.T; m = d.shape[0]; u, v = (q[:, 0] * .5 + .5), (q[:, 1] * .5 + .5); z = q[:, 2] * .5 + .5; inn = (u > 0) & (u < 1) & (v > 0) & (v < 1)
+        y = np.radians(yaw); f = np.clip(n @ np.array([np.sin(y), np.cos(y), 0], 'f4'), 0, 1); q = h @ VP.T.astype('f4'); m = d.shape[0]; u, v = (q[:, 0] * .5 + .5), (q[:, 1] * .5 + .5); z = q[:, 2] * .5 + .5; inn = (u > 0) & (u < 1) & (v > 0) & (v < 1)
         see = inn * (d[np.clip((v * m).astype(int), 0, m - 1), np.clip((u * m).astype(int), 0, m - 1)] > z - .0009); see &= (d_[np.clip((v * m).astype(int), 0, m - 1), np.clip((u * m).astype(int), 0, m - 1)] > z - .0022) | (np.abs(n[:, 0]) < .3); w = f ** pw * (see + 1e-5 * inn) + 1e-9 * inn * (f + .01)
         H, Wd = im.shape[:2]; c = cv2.remap(im, (u * Wd - .5).astype('f4').reshape(-1, 1)[:, :1].reshape(1, -1) if 0 else rs(u * Wd - .5), rs((1 - v) * H - .5), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).reshape(-1, 3)[:len(u)]
         tot += w[:, None] * c; W_ += w
@@ -97,13 +97,15 @@ def ball(c, r, n=28):
     t, p = np.meshgrid(np.linspace(0, np.pi, n + 1), np.linspace(0, 2 * np.pi, 2 * n + 1)); V = np.stack([np.cos(p) * np.sin(t), np.cos(t), np.sin(p) * np.sin(t)], -1).reshape(-1, 3) * r + c; k = n + 1; i = (np.arange(2 * n)[:, None] * k + np.arange(n)).ravel(); F = np.vstack([np.c_[i, i + 1, i + k], np.c_[i + 1, i + k + 1, i + k]]); s = np.einsum('ij,ij->i', np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]), V[F].mean(1) - c); F[s < 0] = F[s < 0][:, ::-1]; return V, F[np.abs(s) > 1e-9]
 def mouth(m):
     s = E.dump('build/enemy/h/meshes/actors/character/character assets/mouth/mouthhuman.nif')['shapes'][0]; ix = {n: i for i, n in enumerate(m['names'])}; b = s['bones'][0]; n = next(q for q in m['names'] if q.startswith('NPC Head')); V = np.c_[np.array(s['v'], float), np.ones(len(s['v']))] @ (m['G'][ix[n]] @ E.m4(b['m'])).T; return V[:, :3], np.array(s['t']), np.array(s['uv'], float)
-if __name__ == '__main__':
-    m, t, p = pickle.load(open(W / 'base.pkl', 'rb')); ix = {n: i for i, n in enumerate(m['names'])}; hd, jw = [next(i for n, i in ix.items() if k in n) for k in ('NPC Head [Head]', 'Jaw')]
+def bake(person='risen', look='none', bald=False, out_=None):
+    import enemygore as X
+    enc = lambda x, e='.png': None if x is None else cv2.imencode(e, x, [cv2.IMWRITE_PNG_COMPRESSION, 1] if e == '.png' else [cv2.IMWRITE_JPEG_QUALITY, 96])[1]
+    m, t, p = pickle.load(open(W / 'base.pkl', 'rb')); whole = m['V'].copy(); m['V'] = X.dig(m['V'], U.calm(U.normals(m['V'], m['F']), m['F'], 6), look); ix = {n: i for i, n in enumerate(m['names'])}; hd, jw = [next(i for n, i in ix.items() if k in n) for k in ('NPC Head [Head]', 'Jaw')]
     w = jaw(m); m['Q'] = m['Q'] * (1 - w[:, None]); m['Q'][:, jw] += w; print('jaw', (w > .5).sum())
     V, F = m['V'], m['F']; c = V[F].mean(1); r = np.hypot(c[:, 0], c[:, 1]); ax = np.abs(c[:, 0]); head = c[:, 2] > 116.5
-    hidden = ((c[:, 2] > 20.5) & (c[:, 2] < 112.5) & (ax < 14.5)) | ((ax >= 14.2) & (c[:, 2] > 100)); occ = [(o['V'], o['F']) for o in (m, t, p)]
+    hidden = ~X.near(c, look) & (look != 'ember') & (((c[:, 2] > 20.5) & (c[:, 2] < 112.5) & (ax < 14.5)) | ((ax >= 14.2) & (c[:, 2] > 100))); hidden |= np.zeros(len(c), bool); occ = [(o['V'], o['F']) for o in (m, t, p)]
     eyes = [ball(np.array([s_ * 2.42, 4.85, 137.72]), 1.27) for s_ in (-1, 1)]; occ += eyes
-    VH, VB = views(R / 'risen_head.jpg', HEAD, occ), views(R / 'risen_sheet.jpg', BODY, occ); T = weave(); out = []
+    VH, VB = views(R / f'{person}_head.jpg', HEAD, occ), views(R / f'{person}_sheet.jpg', BODY, occ); T = weave(); out = []
     E_ = dict(V=np.vstack([e[0] for e in eyes]), F=np.vstack([eyes[0][1], eyes[1][1] + len(eyes[0][0])])); E_['Q'] = np.zeros((len(E_['V']), V.shape[0] and len(m['names']))); E_['Q'][:, hd] = 1
     n0 = len(V); hm = dict(V=V, F=F[head & ~hidden], Q=m['Q']); hm = sub(dict(V=V, F=F, Q=m['Q']), head & ~hidden)
     for name, o, VW, n, cloth in (('head', hm, VH, 4096, 0), ('limbs', sub(m, ~head & ~hidden), VB, 2048, 0), ('eyes', E_, VH, 1024, 0), ('tunic', t, VB, 4096, 1), ('trousers', sub(p, p['V'][p['F']].mean(1)[:, 2] < 69.), VB, 4096, .8)):
@@ -113,12 +115,29 @@ if __name__ == '__main__':
         good = ok & (seen > .012); conf = np.where(ok, np.clip((np.log10(np.maximum(seen, 1e-9)) + 3.) / 1.6, 0, 1), 1).astype('f4'); conf = np.clip(mblur(conf[..., None].repeat(3, 2), ok, 5)[..., 0], 0, 1); conf = conf * conf * (3 - 2 * conf); full = spread(col, good if good.any() else ok).astype('f4'); need = ok & (conf < .995); print(name, len(a['F']), 'filled', round(float(need.sum() / ok.sum()), 3))
         if need.any():
             from scipy.spatial import cKDTree
-            sm = blur(full, 1.2)[good][::41]; up = np.array([1, 1, 4.5 if name == 'tunic' else 1]); q3 = np.c_[P[good][::41] * up, 2.5 * N[good][::41]]; d3, i3 = cKDTree(q3).query(np.c_[P[need] * up, 2.5 * N[need]], 10, workers=2); w3 = 1 / (d3 ** 2 + .15); fl = (sm[i3] * w3[..., None]).sum(1) / w3.sum(1)[:, None]; r_ = np.random.default_rng(2); nz_ = sum(blur(r_.normal(0, 1, ok.shape).astype('f4'), s_) * s_ * 1.6 for s_ in (1.5, 5, 14)); fl *= (1 + .055 * nz_[need])[:, None]; k3 = conf[need][:, None]; full[need] = col[need] * k3 + fl * (1 - k3)
+            sm = blur(full, 1.2)[good][::41]; up = np.array([1, 1, 4.5 if name == 'tunic' else 1]); q3 = np.c_[P[good][::41] * up, 2.5 * N[good][::41]]; d3, i3 = cKDTree(q3).query(np.c_[P[need] * up, 2.5 * N[need]], 10, workers=2); w3 = 1 / (d3 ** 2 + .15); fl = (sm[i3] * w3[..., None]).sum(1) / w3.sum(1)[:, None]; r_ = np.random.default_rng(2); nz_ = sum(blur(r_.normal(0, 1, ok.shape).astype('f4'), s_) * s_ * 1.6 for s_ in (1.5, 5, 14)); fl *= (1 + .055 * nz_[need])[:, None]; 
+            if name in ('tunic', 'head'):      # over the shoulders and crown, where no picture looked: the weave, rings or skin of the slope just before it, turned over the top
+                pn = P[need]; hi = np.clip((pn[:, 2] - (112 if name == 'tunic' else 140)) / 4, 0, 1) * np.clip(N[need][:, 2] * 3 - .3, 0, 1); im, d_, VP, yaw = VW[0 if name == 'tunic' else 1]; y0 = -5.2 if name == 'tunic' else -3.; hs = np.c_[pn[:, 0], pn[:, 1], pn[:, 2] - 2.2 - 1.05 * np.abs(pn[:, 1] - y0) * (1 if name == 'tunic' else .8), np.ones(len(pn))] @ VP.T; g_im = im.astype('f4'); lowp = blur(g_im, 14); hh, ww = im.shape[:2]; sm_ = lambda q_: cv2.remap(q_, rs((hs[:, 0] * .5 + .5) * ww - .5), rs((.5 - hs[:, 1] * .5) * hh - .5), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).reshape(-1, 3)[:len(pn)]; src = sm_(g_im); fl = fl * (1 - hi[:, None]) + hi[:, None] * src * np.clip(fl.mean(1) / np.maximum(sm_(lowp).mean(1), 8), .6, 1.5)[:, None]
+            k3 = conf[need][:, None]; full[need] = col[need] * k3 + fl * (1 - k3)
         thr = None
-        if cloth: d = threads(P, N, ok, T) * cloth; full = full * (1 + .9 * np.clip(d, -.6, .6))[..., None]; thr = d * .55
+        if cloth and person == 'risen': d = threads(P, N, ok, T) * cloth; full = full * (1 + .9 * np.clip(d, -.6, .6))[..., None]; thr = d * .55
+        g_, k_ = np.zeros(ok.shape, 'f4'), np.ones(ok.shape, 'f4'); glow = None; add = np.zeros(ok.shape, 'f4'); idx = np.where(ok.ravel())[0]
+        for a0 in range(0, len(idx), 1500000):
+            j_ = idx[a0:a0 + 1500000]; c_, h_, gg, kk = X.dress(P.reshape(-1, 3)[j_].astype('f4'), N.reshape(-1, 3)[j_], full.reshape(-1, 3)[j_].astype('f4').copy(), look, name); full.reshape(-1, 3)[j_] = c_; add.ravel()[j_] = h_; g_.ravel()[j_] = gg; k_.ravel()[j_] = kk
+            if look == 'ember' and name not in ('eyes',):
+                if glow is None: glow = np.zeros((*ok.shape, 3), 'f4')
+                glow.reshape(-1, 3)[j_] = X.heatcol(X.LAST_HEAT)
+        if look == 'ember' and name == 'eyes': glow = np.repeat(np.array([[[.10, .45, 1.]]], 'f4'), ok.shape[0], 0).repeat(ok.shape[1], 1) * .9; full = full * .25
+        if look != 'none': thr = spread(add, ok) * .5 + (0 if thr is None else thr * (.35 if look == 'ember' else 1))
         full = np.clip(full, 0, 255).astype(np.uint8); nrm = relief(full, ok, {'head': 9., 'limbs': 6., 'eyes': 1., 'tunic': 5., 'trousers': 4.5}[name], extra=thr); al = np.full(ok.shape, 255, np.uint8)
         if cloth: al = spread(np.where(ok, fray(P, name), 0).astype(np.uint8), ok)
         if name == 'head': skull = a
-        out.append(dict(name=name, V=a['V'], F=a['F'], UV=a['UV'], Q=a['Q'], tex=np.dstack([full, al]), nrm=nrm)); cv2.imwrite(str(W / f'r_{name}.jpg'), full)
-    out.append(hair(skull, hd, len(m['names'])))
-    mv = mouth(m); q = np.zeros((len(mv[0]), len(m['names']))); low = mv[0][:, 2] < 0; q[:, hd] = 1; out.append(dict(name='mouth', V=mv[0], F=mv[1], UV=mv[2], Q=q, tex=None, nrm=None)); pickle.dump((out, m['names'], m['par'], m['G']), open(W / 'risen.pkl', 'wb'))
+        al = np.where(k_ < .5, 0, np.where(al > 0, 255 - (g_ * 110).astype(np.uint8), 0)).astype(np.uint8); al = spread(al, ok)
+        import gc, ctypes; gc.collect(); ctypes.CDLL('libc.so.6').malloc_trim(0)
+        out.append(dict(name=name, V=a['V'], F=a['F'], UV=a['UV'], Q=a['Q'], tex=enc(np.dstack([full, al])), nrm=enc(nrm, '.jpg'), glow=None if glow is None else enc((np.clip(spread(glow, ok), 0, 1) * 255).astype(np.uint8), '.jpg'))); print(name, 'done', flush=True)
+    if not bald: out.append(hair(skull, hd, len(m['names'])))
+    mv = mouth(m); q = np.zeros((len(mv[0]), len(m['names']))); low = mv[0][:, 2] < 0; q[:, hd] = 1; out.append(dict(name='mouth', V=mv[0], F=mv[1], UV=mv[2], Q=q, tex=None, nrm=None)); 
+    for a in out:
+        for k in ('tex', 'nrm', 'glow'): a[k] = a.get(k) if a.get(k) is None or a[k].ndim == 1 or a[k].shape[1] == 1 else enc(a[k])
+    pickle.dump(dict(parts=out, names=m['names'], par=m['par'], G=m['G'], body=(whole, m['F'], m['Q'])), open(W / f'{out_ or person}.pkl', 'wb')); print('baked', out_ or person)
+if __name__ == '__main__': bake(*sys.argv[1:3], bald='bald' in sys.argv, out_=sys.argv[4] if len(sys.argv) > 4 else None)

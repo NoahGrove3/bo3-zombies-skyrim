@@ -1923,3 +1923,4 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   miner, noble, old Nord warrior) plus **special ones like BO3's**: a fire zombie "that walks slow and explodes on death". **Cutting the dead apart:** "model dismembering like in the Witcher 3 Remastered where on a killing blow the sword cuts
   through the enemy model in the direction the blade took ... add it for every weapon in my mod including spells so weapons feel like they do damage to the physical enemy" (this brings dismembering back, done properly; Dec 8's removal was of the
   old effect). **Our own cloth movement** for capes, robes and any hanging cloth (FSMP goes once ours exists). **SkyUI stays** a requirement (seven in all). Next: a new run of the Risen with these changes.
+  (Dec 24, 23:58) ElevenLabs is out of credits until about Jan 21: his pick **D** - every new enemy's pictures made here by me, and he judges the first new person before the rest are made. No credits bought.

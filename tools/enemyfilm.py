@@ -2,23 +2,31 @@
 import sys, pickle, numpy as np, cv2, armview as A, enemyanim as M
 from enemy import W, ROOT
 BG = (30, 33, 36)
-def load():
-    o, names, par, G = pickle.load(open(W / 'risen.pkl', 'rb')); rig = M.Rig(names, par, G); S = []
+import os
+def dec(x):
+    if x is None: return None
+    h = int(os.environ.get('TEX', 0)); a = cv2.imdecode(x, cv2.IMREAD_UNCHANGED); return cv2.resize(a, (h, h), interpolation=cv2.INTER_AREA) if h and a.shape[0] > h else a
+def load(who='farmer'):
+    q = pickle.load(open(W / f'{who}.pkl', 'rb')); o, names, par, G = q['parts'], q['names'], q['par'], q['G']
+    for a in o: a['tex'], a['nrm'], a['glow'] = dec(a['tex']), dec(a['nrm']), dec(a.get('glow'))
+    for a in o:
+        if who == 'guard' and a['name'] in ('head', 'limbs'): a['tex'][..., :3] = (a['tex'][..., :3] * np.array([.60, .62, .60])).astype(np.uint8)
+    rig = M.Rig(names, par, G); S = []
     from PIL import Image
     for a in o:
         if a['tex'] is None: t = np.array(Image.open(next((W / 'h').rglob('mouthhuman.dds'))).convert('RGB')).astype(float); a['tex'] = np.dstack([np.clip(t * [.62, .55, .42], 0, 255).astype(np.uint8)[..., ::-1], np.full(t.shape[:2], 255, np.uint8)])
-        S.append(A.Shape(a['V'], a['F'], a['UV'], a['tex'][..., [2, 1, 0, 3]], a['nrm'], rough={'eyes': 1.6, 'head': .45, 'limbs': .3, 'hair': 1., 'mouth': 1.2}.get(a['name'], .08)))
+        S.append(A.Shape(a['V'], a['F'], a['UV'], a['tex'][..., [2, 1, 0, 3]], a['nrm'], None if a['glow'] is None else a['glow'][..., ::-1], rough={'eyes': 1.6, 'head': .45, 'limbs': .3, 'hair': 1., 'mouth': 1.2}.get(a['name'], .08)))
     # the lower teeth and tongue go with the jaw
     for a in o:
         if a['name'] == 'mouth': hd, jw = rig.b['head'], rig.b['jaw']; import scipy.sparse as sp; from scipy.sparse.csgraph import connected_components; V, F = a['V'], a['F']; _, r = np.unique(V.round(3), axis=0, return_inverse=True); r = r.ravel(); n = r.max() + 1; c = connected_components(sp.coo_matrix((np.ones(2 * len(F)), (r[np.r_[F[:, 0], F[:, 1]]], r[np.r_[F[:, 1], F[:, 2]]])), (n, n)), False)[1][r]; zc = np.array([V[c == k][:, 2].mean() for k in range(c.max() + 1)]); print('mouth pieces', zc.round(2)); low = np.clip((133.0 - V[:, 2]) / .5 + .5, 0, 1) if len(zc) < 2 else (zc[c] < 133.0).astype(float); a['Q'][:, hd] = 1 - low; a['Q'][:, jw] = low
-    return rig, S, M.Skin(o, rig, S)
+    sk = M.Skin(o, rig, S); sk.parts = o; sk.body = q['body']; return rig, S, sk
 def floor(R=620, n=2048):
     g = np.random.default_rng(5); f = np.hypot(*np.meshgrid(np.fft.fftfreq(n) * n, np.fft.rfftfreq(n) * n, indexing='ij')); z = np.fft.rfft2(g.normal(size=(n, n))); h = np.fft.irfft2(z * np.where(f > 1.5, 1 / np.maximum(f, 1) ** 1.55, 0), (n, n)).astype('f4'); h /= h.std() * 5; h = np.clip(h + .5, 0, 1)
     st = np.zeros((n, n), 'f4')
     for _ in range(900): x, y, r = g.integers(0, n, 2).tolist() + [int(g.integers(3, 13))]; cv2.ellipse(st, (x, y), (r, int(r * g.uniform(.5, .9))), float(g.uniform(0, 180)), 0, 360, float(g.uniform(.5, 1)), -1, cv2.LINE_AA)
     hh = h * 1.2 + cv2.GaussianBlur(st, (0, 0), 2) * .5; c = np.array([50, 58, 60]) * (.55 + .75 * h[..., None]) + st[..., None] * np.array([26, 25, 22]); c *= (.94 + .12 * g.random((n, n, 1)))
     dx, dy = cv2.Sobel(hh, cv2.CV_32F, 1, 0) * 5, cv2.Sobel(hh, cv2.CV_32F, 0, 1) * 5; N = np.dstack([-dx, dy, np.ones_like(h)]); N /= np.linalg.norm(N, axis=2, keepdims=True); k = R / 130.
-    V = np.array([[-R, -R, 0], [R, -R, 0], [R, R, 0], [-R, R, 0]], float); s = A.Shape(V, np.array([[0, 1, 2], [0, 2, 3]]), np.array([[-k, -k], [k, -k], [k, k], [-k, k]]), np.clip(c, 0, 255).astype(np.uint8)[..., ::-1], ((N * .5 + .5) * 255).astype(np.uint8), rough=.05); s.V = V; s.uv = np.array([[-k, -k], [k, -k], [k, k], [-k, k]]); return s
+    V = np.array([[-R, -R, 0], [R, -R, 0], [R, R, 0], [-R, R, 0]], float); gt_ = np.clip(c, 0, 255).astype(np.uint8)[..., ::-1].copy(); s = A.Shape(V, np.array([[0, 1, 2], [0, 2, 3]]), np.array([[-k, -k], [k, -k], [k, k], [-k, k]]), gt_, ((N * .5 + .5) * 255).astype(np.uint8), rough=.05); s.V = V; s.gtex = gt_; s.uv = np.array([[-k, -k], [k, -k], [k, k], [-k, k]]); return s
 def roll(fl, y): fl.b.write(np.hstack([fl.V, np.tile([0, 0, 1.], (4, 1)), fl.uv + [0, y / 260.]]).astype('f4').tobytes())
 A.P['fog'] = (*[c / 255 for c in BG], 560.)
 SEG = dict(
