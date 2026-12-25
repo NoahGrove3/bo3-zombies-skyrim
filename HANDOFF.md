@@ -9,16 +9,16 @@ Written Dec 25, 2026, brought up to date about 1:45 PM Eastern. **All work conti
 ## 1. In one minute
 - **The mod:** Black Ops 3 night rounds in Skyrim. Each night the dead walk out of green cursed portals. You earn Cursed Essence, upgrade at ten Echo Altars, free ten cities (3 trials, then a Dragon Priest), win four wonders through Easter eggs, and end Alduin's curse in a main story quest.
 - **Four classes:** Necromancer, Battle-mage, Alchemist, Doomcaller. Each has a class weapon, six powers, an armour set, a signature and a wonder. All 8 perks a class sees, the altar, the menus and the armour are approved.
-- **Installed in his game now:** plugin build **a6d9847** (Dec 25, 12:12 PM) and all art. Compared file by file today: everything the mod uses in `Data` matches the repo. 62 pieces were behind (the Easter egg pieces' particle fix, the Doomcaller's gauntlets) and were brought up to date.
+- **Installed in his game now:** plugin build **3d5c277** (Dec 25, 3:16 PM: the nine casts, our own cloth only; the one before is in `D:\un_tmp\backup_casts_dec25`) and all art. Compared file by file today: everything the mod uses in `Data` matches the repo. 62 pieces were behind (the Easter egg pieces' particle fix, the Doomcaller's gauntlets) and were brought up to date.
 - **Not seen in the game yet:** nearly everything since Dec 23. That is his rule: one complete test at the end (section 5).
 - **Release target:** about January 6, 2027.
 
 ## 2. Noah's latest answers (Dec 25, 1:34 PM): build these first
 **Where these stand (Dec 25, 3:10 PM):**
 - **A:** redone and sent to him (`build/clips/wand_dec25.mp4`). **Waits for his Keep.** Its movement is already baked as `kWand` in `src/CastAnims.h`; nothing in the game plays it yet, and the swivel in `src/WonderProps.inl` is still there until he says Keep.
-- **B:** written (`tools/castbake.py` makes `src/CastAnims.h`; `src/CastPlay.inl` plays it; each spell leaves the hand on its clip's beat). Building, not installed, not seen in the game. The old casting mods are still in his game: tell him before taking them out.
-- **C:** done in the code, and FSMP is moved to `Data\_to_delete\fsmp_dec25`. Only our own meshes used it. Building, not seen in the game.
-- **D:** the two sizes are being previewed (`python3 tools/heavies.py reel fus`). **Goes in only after his Keep.**
+- **B:** written (`tools/castbake.py` makes `src/CastAnims.h`; `src/CastPlay.inl` plays it; each spell leaves the hand on its clip's beat). Installed, not seen in the game. The old casting mods are still in his game: tell him before taking them out.
+- **C:** done in the code, and FSMP is moved to `Data\_to_delete\fsmp_dec25`. Only our own meshes used it. Installed, not seen in the game.
+- **D:** both sizes previewed and sent (`python3 tools/heavies.py reel fus`, `build/clips/voice_of_the_mountain_dec25.mp4`). **Waits for his Keep**, then a sized `DoomYell` with the clip's dust goes into `src/Tablet.cpp` in place of `shoutarea`.
 
 | # | What | His words | Do |
 |---|---|---|---|
