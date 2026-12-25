@@ -5,7 +5,7 @@ C = moderngl.create_standalone_context(backend='egl')
 VS = '''#version 330
 uniform mat4 VP; in vec3 p, n; in vec2 uv; out vec3 w, m; out vec2 t; void main(){ w=p; m=n; t=uv; gl_Position=VP*vec4(p,1); }'''
 FS = '''#version 330
-uniform sampler2D tex, nt, gt; uniform sampler2DShadow sm; uniform mat4 LP; uniform int un, ug; uniform vec3 eye, tint, gcol; uniform float rough, expo; in vec3 w, m; in vec2 t; out vec4 o;
+uniform sampler2D tex, nt, gt; uniform sampler2DShadow sm; uniform mat4 LP; uniform int un, ug; uniform vec3 eye, tint, gcol; uniform float rough, expo; uniform vec4 fog; in vec3 w, m; in vec2 t; out vec4 o;
 float shade(){ vec4 q=LP*vec4(w+normalize(m)*.35,1); vec3 s=q.xyz/q.w*.5+.5; float a=0.; for(int i=-2;i<=2;i++) for(int j=-2;j<=2;j++) a+=texture(sm,vec3(s.xy+vec2(i,j)*.0007,s.z-.0012)); return a/25.; }
 void main(){ vec4 c=texture(tex,t); if(c.a<.5) discard; vec3 n=normalize(m), v=normalize(eye-w); if(!gl_FrontFacing) n=-n;
  if(un==1){ vec3 q=texture(nt,t).rgb*2.-1.; vec3 a=dFdx(w), b=dFdy(w); vec2 d=dFdx(t), e=dFdy(t); vec3 T=a*e.y-b*d.y; if(dot(T,T)>1e-14){ T=normalize(T-n*dot(n,T)); if(d.x*e.y-d.y*e.x<0.) T=-T; vec3 B=cross(n,T); n=normalize(T*q.x-B*q.y+n*max(q.z,.2)); } }
@@ -13,7 +13,7 @@ void main(){ vec4 c=texture(tex,t); if(c.a<.5) discard; vec3 n=normalize(m), v=n
  vec3 L1=normalize(vec3(-.55,.75,.75)), L2=normalize(vec3(.9,.2,.25)), L3=normalize(vec3(.1,-.9,.5));
  r+=d*1.7*max(dot(n,L1),0.)*sh+d*.45*max(dot(n,L2),0.)*vec3(.75,.85,1.)+d*.7*max(dot(n,L3),0.)*vec3(.8,.88,1.);
  float sp=rough; r+=sp*(pow(max(dot(n,normalize(L1+v)),0.),28.)*.30*sh+pow(max(dot(n,normalize(L2+v)),0.),22.)*.12+pow(max(dot(n,normalize(L3+v)),0.),22.)*.12)*(.25+3.*d);
- if(ug==1) r+=texture(gt,t).rgb*gcol; r*=expo; o=vec4(pow(r/(1.+.35*r),vec3(1./2.2)),1); }'''
+ if(ug==1) r+=texture(gt,t).rgb*gcol; r*=expo; vec3 z=pow(r/(1.+.35*r),vec3(1./2.2)); if(fog.a>0.) z=mix(z,fog.rgb,smoothstep(.25,1.,length(w.xy)/fog.a)); o=vec4(z,1); }'''
 P = C.program(vertex_shader=VS, fragment_shader=FS)
 SP = C.program(vertex_shader='#version 330\nuniform mat4 VP; in vec3 p; in vec2 uv; out vec2 t; void main(){ t=uv; gl_Position=VP*vec4(p,1); }', fragment_shader='#version 330\nuniform sampler2D tex; in vec2 t; void main(){ if(texture(tex,t).a<.5) discard; }')
 SMT = C.depth_texture((2048, 2048)); SMT.compare_func = '<='; SFB = C.framebuffer(depth_attachment=SMT)

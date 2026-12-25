@@ -53,3 +53,8 @@ override (his game has loose texture packs and USSEP over 83 of those paths, but
 - Optional and missing above: FSMP (cape and robe physics), Rogues 'n Raiders (extra enemies).
 - Leftovers to clean out: references to Apocalypse, Mysticism, Spellsword.esp, Fulcimentum, Thunderchild, Elemental Mastery, mihailoldgod.esp; old bow, robe and staff records.
 - Rights to settle before Nexus: other people's models only on his PC (the custom enemies and bosses, the old elemental bows, Elemental Mastery effects, the Black Mage robe copies, Epidemic Sound files).
+
+## The target (Dec 24, 21:36, his words): only these
+SKSE64, Address Library for SKSE Plugins, Experience, Inventory Interface Information Injector, Open Animation Replacer, Skyrim SE. Everything else is made by us, and each mod comes off his PC as ours replaces it.
+Still on his PC until then: the zombie/creature mods (mihailzombies, Bone Colossus, high fantasy pack, Skyrim Immersive Creatures, Diverse Dragons) - ours: tools/enemy*.py; the movement, combat and casting animation mods (they go together, once ours exist); weapon-moveset mods; Paragliding; SkyUI (the Inventory Injector works inside it); FSMP (the capes' cloth); RaceMenu; Skyrim Together (co-op, later); Engine Fixes, Crash Logger (tools, never required).
+Moved Dec 24 to D:\Skyrim mods to delete (Dec 24): 62 GB, 39,292 files, with "Put everything back.bat".
