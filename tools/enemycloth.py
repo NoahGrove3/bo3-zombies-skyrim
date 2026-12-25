@@ -25,11 +25,11 @@ def cut(o, keep):
     k = keep(o['V']); F = o['F'][k[o['F']].all(1)]; u = np.unique(F); ren = np.full(len(k), -1); ren[u] = np.arange(len(u)); return dict(V=o['V'][u], F=ren[F], Q=o['Q'][u])
 def tunic(m):
     arm = bone(m, 'Forearm', 'Hand', 'Finger'); head = bone(m, 'Head'); leg = lambda P: P[:, 2] > 60
-    o = shell(m, lambda P, m_: (P[:, 2] > 62) & (P[:, 2] < 123.5) & ~((np.abs(P[:, 0]) > 14) & (P[:, 2] < 92)), lambda P: 1.15 + .9 * np.clip((92 - P[:, 2]) / 22, 0, 1) + .5 * np.clip((np.abs(P[:, 0]) - 15) / 8, 0, 1))
-    return cut(o, lambda V: (V[:, 2] > 66 + 0 * V[:, 0]) & ~((V[:, 2] > 121.2 - .10 * (V[:, 1] + 6)) & (np.hypot(V[:, 0], V[:, 1] + 1.) < 7.6)) & ~((np.abs(V[:, 0]) > 14) & (V[:, 2] < 96.5)))
-def trousers(m): return cut(shell(m, lambda P, m_: (P[:, 2] > 14) & (P[:, 2] < 92) & (np.abs(P[:, 0]) < 13.5 + 1.0 * (P[:, 2] < 70)) & (P[:, 1] < 13), lambda P: .75 + .75 * np.clip((60 - P[:, 2]) / 30, 0, 1)), lambda V: (V[:, 2] > 17.5) & (V[:, 2] < 90))
+    o = shell(m, lambda P, m_: (P[:, 2] > 60) & (P[:, 2] < 123.5) & ~((np.abs(P[:, 0]) > 15.5) & (P[:, 2] < 92)), lambda P: 1.15 + .9 * np.clip((92 - P[:, 2]) / 22, 0, 1) + .5 * np.clip((np.abs(P[:, 0]) - 15) / 8, 0, 1))
+    return cut(o, lambda V: (V[:, 2] > 64.6) & ~((V[:, 2] > 121.2 - .10 * (V[:, 1] + 6)) & (np.hypot(V[:, 0], V[:, 1] + 1.) < 7.6)) & ~((np.abs(V[:, 0]) > 18.5) & (V[:, 2] < 95.5)))
+def trousers(m): return cut(shell(m, lambda P, m_: (P[:, 2] > 12) & (P[:, 2] < 92) & (np.abs(P[:, 0]) < 13.5 + 1.0 * (P[:, 2] < 70)) & (P[:, 1] < 13), lambda P: .75 + .75 * np.clip((60 - P[:, 2]) / 30, 0, 1)), lambda V: (V[:, 2] > 16.4) & (V[:, 2] < 90))
 if __name__ == '__main__':
     import armview as A, cv2, enemyfit as E, pickle
-    m = E.smooth(E.fit(), 2); t, p = tunic(m), trousers(m); pickle.dump((m, t, p), open(E.W / 'base.pkl', 'wb')); print(len(t['F']), len(p['F'])); z = lambda o: np.zeros((len(o['V']), 2)); g = lambda c: np.full((8, 8, 3), c, np.uint8)
+    import enemysculpt as U; m = U.gaunt(E.smooth(E.fit(), 2)); t, p = tunic(m), trousers(m); pickle.dump((m, t, p), open(E.W / 'base.pkl', 'wb')); print(len(t['F']), len(p['F'])); z = lambda o: np.zeros((len(o['V']), 2)); g = lambda c: np.full((8, 8, 3), c, np.uint8)
     S = [A.Shape(m['V'], m['F'], z(m), g(165), rough=.15), A.Shape(t['V'], t['F'], z(t), g(120), rough=.1), A.Shape(p['V'], p['F'], z(p), g(95), rough=.1)]
     im = np.hstack([A.view(S, y, (1000, 1500), at=(0, 6, 72), orth=77., bg=(120, 120, 120)) for y in (0, 180, 90, -90)]); cv2.imwrite(str(E.W / 'clay_body.png'), im); cv2.imwrite('/tmp/im/c1.jpg', cv2.resize(im, None, fx=.45, fy=.45))
