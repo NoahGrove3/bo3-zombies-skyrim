@@ -9,7 +9,7 @@ import altaropts as A
 from altaropts import C, G, ss, bump, trs, tx, tube, Dust, FLAT, DEP, ROOT, FPS, HZ
 D = ROOT / 'build/wonderbuild'; UP = np.array([0, 0, 1.])
 WP = C.program(vertex_shader=A.VSM.replace('out vec4 s;', 'out vec4 s; out float hy;').replace('l=p;', 'l=p; hy=p.y;'), fragment_shader='''#version 330
-uniform sampler2D td, tn; uniform sampler2DShadow sm; uniform vec3 eye, sun, gcol, hcol; uniform float glow, climb, heat, heaty, metal, fade, flash, glassy; uniform int mask, nl; uniform vec3 lp[8], lc[8]; uniform vec3 tint; uniform float secs;
+uniform sampler2D td, tn, tg; uniform sampler2DShadow sm; uniform vec3 eye, sun, gcol, hcol; uniform float glow, climb, heat, heaty, metal, fade, flash, glassy; uniform int mask, nl; uniform vec3 lp[8], lc[8]; uniform vec3 tint; uniform float secs;
 in vec3 w, m, l; in vec2 t; in vec4 s; in float hy; out vec4 o;
 float h3(vec3 p){ p=fract(p*.3183+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float ns(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
@@ -19,8 +19,8 @@ void main(){ vec3 n=normalize(m), v=normalize(eye-w); if(dot(n,v)<0.) n=-n; vec3
  vec3 r=d*(vec3(1.05,1.12,1.32)*max(dot(n,sun),0.)*sh*1.15+vec3(.13,.15,.21)*(.75+.5*n.z)); vec3 sp=mix(vec3(.05),d*1.6+.03,metal);
  float env=smoothstep(-.25,.9,R.z)*.55+.55*pow(max(dot(R,normalize(vec3(-.6,-.7,.25))),0.),10.)+.10; r+=sp*env*vec3(.75,.88,1.15)*(.25+.8*metal); r+=sp*pow(max(dot(R,sun),0.),40.)*sh*3.5*vec3(1.,1.05,1.2);
  for(int i=0;i<nl;i++){ vec3 z=lp[i]-w; float g=length(z); z/=g; r+=(d+.01)*lc[i]*max(dot(n,z)*.7+.3,0.)/(1.+g*g/5200.)*2.4; r+=sp*lc[i]*pow(max(dot(R,z),0.),22.)*2.5/(1.+g*g/9000.); }
- float k=mask==0?pow(clamp(1.-lum*3.1,0.,1.),1.3)*1.05: mask==1?pow(clamp(1.-lum*3.6,0.,1.),1.4)*1.2+smoothstep(.04,.16,p.b-p.r)*1.1: mask==2?smoothstep(.05,.14,p.r-p.b)*step(17.,hy)*2.2+.02*step(17.,hy): 1.;
- float lit=smoothstep(climb+7.,climb-7.,hy+ns(l*.35)*9.); float edge=exp(-pow((hy+ns(l*.35)*9.-climb)/4.5,2.)); float fl=.8+.35*ns(vec3(l.xy*.12,secs*1.7));
+ float k=mask==0?smoothstep(.15,.02,lum)*smoothstep(9.,14.,hy)*.62: mask==1?pow(clamp(1.-lum*3.6,0.,1.),1.4)*1.2+smoothstep(.04,.16,p.b-p.r)*1.1: mask==4?texture(tg,t).r*1.3: mask==2?texture(tg,t).r*step(17.,hy)*1.5: 1.;
+ float hh=mask==4?l.z:hy; float lit=smoothstep(climb+7.,climb-7.,hh+ns(l*.35)*9.); float edge=exp(-pow((hh+ns(l*.35)*9.-climb)/4.5,2.)); float fl=.8+.35*ns(vec3(l.xy*.12,secs*1.7));
  r+=gcol*k*(glow*lit*fl+edge*2.2*step(.01,glow)); 
  if(heat>0.){ float z=heat*(.75+.5*ns(l*vec3(.5,.22,.5)+secs*.12))*smoothstep(heaty+10.,heaty-10.,hy); r=mix(r,r*.25,clamp(z,0.,1.)); r+=hcol*z*z*vec3(1.,.42+.30*z,.10+.35*max(z-.8,0.))*2.6*(.55+.6*lum); }
  if(glassy>0.){ float f=pow(1.-abs(dot(n,v)),2.2); float sw=ns(vec3(l.x*.9+sin(l.y*.9+secs*1.3),l.y*.8-secs*.5,l.z*.9+cos(l.y*.7-secs))); sw=smoothstep(.25,.8,sw); r=mix(d*.10,gcol*(.25+1.5*sw),glassy*(1.-f*.6))+vec3(.55,.68,.85)*(f*.6+pow(max(dot(R,sun),0.),60.)*4.+.4*pow(max(dot(R,normalize(vec3(-.6,-.7,.25))),0.),30.)); }
@@ -28,12 +28,12 @@ void main(){ vec3 n=normalize(m), v=normalize(eye-w); if(dot(n,v)<0.) n=-n; vec3
 GH = C.program(vertex_shader='#version 330\nuniform mat4 M, VP; in vec3 p; in vec3 n; out vec3 m, w; out float y; void main(){ vec4 q=M*vec4(p,1); w=q.xyz; y=p.y; m=mat3(M)*n; gl_Position=VP*q; }', fragment_shader='''#version 330
 uniform vec3 eye, col; uniform float k, secs; in vec3 m, w; in float y; out vec4 o; void main(){ float f=1.-abs(dot(normalize(m),normalize(eye-w))); o=vec4(col*k*(.10+pow(f,1.7))*(.7+.4*sin(y*.35-secs*5.)),0); }''')
 
-GRN, BLU, GLD, ORG = np.array([.20, 1., .42]), np.array([.22, .55, 1.]), np.array([1., .66, .20]), np.array([1., .45, .12])
+VIO, BLU, GLD, ORG = np.array([.58, .24, 1.]), np.array([.22, .55, 1.]), np.array([1., .66, .20]), np.array([1., .45, .12])
 VEN = [np.array(c) for c in ([.35, .95, .10], [.95, .30, .08], [.25, .65, 1.], [.70, .25, 1.], [.95, .85, .25], [.10, .85, .60])]
 def cut(n): return lambda p, name, mt: n(p[:, 1], name)
 # each wonder: model, how big, where it is cut, how many shards each part comes in, its colours, its five steps
 K = dict(
- soul=dict(sc=1.3, mask=0, metal=.12, col=GRN, title="THE OSSUARY", won="THE BONELORD'S GREATBLADE", part=lambda y, nm: 0 if y < 6 else 1 if y < 30 else 2 if y < 58 else 3, n=[7, 11, 6, 5], step=[0, 1, 2, None, 3],
+ soul=dict(sc=1.3, mask=0, metal=.12, col=VIO, title="THE OSSUARY", won="THE BONELORD'S GREATBLADE", part=lambda y, nm: 0 if y < 6 else 1 if y < 30 else 2 if y < 58 else 3, n=[7, 11, 6, 5], step=[0, 1, 2, None, 3],
    say=['The Marked Bones', 'The Vigil', 'The Bone Pillars', 'The Soul Harvest', 'The Old Bone Colossus'], dust=(.42, .38, .30)),
  spear=dict(sc=1.4, mask=1, metal=.75, col=BLU, title='REBUILD THE SPEAR', won='THE SPECTRAL JAVELIN', part=lambda y, nm: 0 if y < 18 else 2 if y < 34 else 1, n=[3, 4, 7], step=[0, 1, 2, None, None],
    say=['The Haft', 'The Spearhead', 'The Binding', 'The Awakening', "The Spear's Ghost"], dust=(.27, .245, .22)),
@@ -51,6 +51,13 @@ def ease(u): u = min(max(u, 0), 1); return u * u * u * (u * (6 * u - 15) + 10)
 class Shard:
     def __init__(s, p, u, n, tex, name, part, c): s.va, s.dv = A.vao(p, u, n, WP); b = C.buffer(np.c_[p, n].astype('f4').tobytes()); s.gh = C.vertex_array(GH, [(b, '3f 3f', 'p', 'n')]); s.tex, s.name, s.part, s.c, s.q = tex, name, part, c, p[::97]
 
+def runes(c={}):
+    """the runes of the Dragon Slayer's blade as a mask: their gold strokes on its own sheet, filled to their full width"""
+    if not c:
+        p = D / 'dragonslayer4k_r.png'
+        if not p.exists(): I = cv2.imread(str(D / 'dragonslayer4k_d.png')).astype(np.float32) / 255; n, m = I.shape[1], len(I); g = np.clip((I[..., 2] - I[..., 0] - .07) / .10, 0, 1); K = lambda q: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (q, q)); u = n / 4096; g[:, :int(.14 * n)] = 0; g[:, int(.606 * n):] = 0; g[:int(.465 * m)] = 0; g[int(.555 * m):] = 0; g = cv2.morphologyEx(g, cv2.MORPH_CLOSE, K(int(13 * u) | 1)); g = cv2.GaussianBlur(cv2.dilate(g, K(int(5 * u) | 1)), (0, 0), 1.6 * u); Image.fromarray((np.clip(g * 1.3, 0, 1) * 255).astype(np.uint8)).convert('RGB').save(p)
+        c[0] = tx(p, 4096)
+    return c[0]
 class Wonder:
     def __init__(s, kind):
         s.k = K[kind]; s.kind = kind; s.S = []; k = s.k; r = rnd(4); P = {}; lo, hi = 1e9, -1e9
@@ -148,7 +155,7 @@ def run(kind):
             u = (t - T0[3]) / (LOCK[3] - T0[3]); gl = .22 * done(0) + 1.7 * float(ss(.35, .8, u)) + .6 * done(4); cl = W.lo - 12 + (58 - W.lo + 24) * float(ss(.45, 1.0, u)) if t < T0[4] else 62 + 60 * done(4); gl = gl if t > T0[3] else 0
             for j in range(20):   # (twenty souls stream in: each a thread of light with its own head)
                 s0 = T0[3] - .25 + j * .058; q = np.clip((t - s0 - np.linspace(0, .30, 22)) / .95, 0, 1); a0 = AZ[3] + (j * 2.399) % 6.283; R0 = 330 * (1 - q) ** 1.1 + 4; aa = a0 + q * 2.6; Z = 30 + 90 * (j % 5) / 4 * (1 - q) + (cen[2] - 40 + 9 * (j % 9) - 30) * ss(0, 1, q); P = np.c_[np.cos(aa) * R0, np.sin(aa) * R0, Z]; g = np.linspace(1, 0, 22) * (q < 1) * (q > 0)
-                if g.max() > 0 and np.ptp(P, 0).max() > 1: glo.append(tube(P, .55 * g ** 1.5 + .02, (GRN * .9 + .25)[None] * g[:, None], 6)); stream(du, r, P[::-1], [GRN * 1.8, GRN * 1.2, np.array([.9, 1.6, 1.1])], 5, 150, .8, .4, 1.6)
+                if g.max() > 0 and np.ptp(P, 0).max() > 1: glo.append(tube(P, .55 * g ** 1.5 + .02, (VIO * .9 + .25)[None] * g[:, None], 6)); stream(du, r, P[::-1], [VIO * 1.8, VIO * 1.2, np.array([1.2, .95, 1.6])], 5, 150, .8, .4, 1.6)
         if kind == 'spear':
             u = (t - T0[3]) / (LOCK[3] - T0[3]); gl = 1.5 * float(ss(.05, .3, u)) + .7 * done(4); cl = W.lo - 14 + (W.hi - W.lo + 30) * float(ss(.10, 1.0, u)); ec = [ORG, BLU, np.array([.65, .45, 1.]), np.array([.65, .9, 1.])]
             if 0 < u < 1.25:   # (four elements wind up the haft, each its own thread)
@@ -160,6 +167,9 @@ def run(kind):
             if 0 < g5 < 1.2: Mg = M.copy(); e = ease(min(g5, 1)); Mg[:3, 3] += np.array([math.cos(AZ[4]) * 260 * (1 - e), math.sin(AZ[4]) * 260 * (1 - e), 60 * (1 - e)]) ; Mg[:3, :3] = Mg[:3, :3] @ axis([0, 1, 0], (1 - e) * 5); GHO.append((Mg, BLU, 1.5 * float(ss(0, .25, g5)) * float(1 - ss(1.0, 1.2, g5))))
         if kind == 'wand':
             u = (t - T0[3]) / (LOCK[3] - T0[3]); gl = .9 * done(2) + .7 * done(4); j = max(0, (t - T0[2]) / .55) if t < T0[3] else 9 + max(0, (t - T0[3]) / .30) if t < LOCK[3] else 9 + (LOCK[3] - T0[3]) / .30 + (t - LOCK[3]) / 1.5; a, b = VEN[int(j) % 6], VEN[(int(j) + 1) % 6]; gc = a + (b - a) * ease(j % 1); col = gc if t > LOCK[2] else k['col']
+            m5 = (t - T0[4]) / (LOCK[4] - T0[4])
+            if 0 < m5 < 1.02:   # (the Matriarch's six venoms wound into the ball, the six colours one after another)
+                for j2 in range(6): s_ = np.linspace(max(0, m5 * 1.3 - .45), min(1, m5 * 1.3), 30); a = AZ[4] + j2 * 1.047 + s_ * 5; ball = on(14.8); P = ball + np.c_[np.cos(a) * 150 * (1 - s_) ** 1.3, np.sin(a) * 150 * (1 - s_) ** 1.3, 60 * np.sin(s_ * 3.1 + j2) * (1 - s_)]; stream(du, r, P, [VEN[j2] * 1.4, VEN[j2]], 12 if s_[-1] < 1 or m5 < .95 else 0, 210, 1.1, .3, 2.4)
             if -.1 < u < 1.05:   # (the four cauldrons' brews pour up into the ball)
                 for j2 in range(4): s_ = np.linspace(0, 1, 40); z = float(ss(0, .45, u)); z2 = float(ss(.65, 1.05, u)); s_ = z2 + (z - z2) * s_; a = AZ[3] + j2 * 1.571; ball = on(14.8); P = np.c_[np.cos(a + s_ * 1.6) * 230 * (1 - s_) ** 1.2, np.sin(a + s_ * 1.6) * 230 * (1 - s_) ** 1.2, 20 + (ball[2] - 20) * s_ ** .7 + np.sin(s_ * 14 + t * 6) * 3] + np.outer(s_ ** 3, [ball[0], ball[1], 0]); w = 1.9 * np.sin(np.pi * np.linspace(.04, .96, 40)) ** .5 * (1 - .5 * s_); vc = VEN[(j2 + 1) % 6]; ok = z > z2 + .01; stream(du, r, P, [vc * 1.5, vc * 1.0, vc * 1.6 + .25], 16 if ok else 0, 190, 1.25, .30, 2.6); glo += [tube(P, w * .28, np.repeat(vc[None] * .55, 40, 0), 6)] if ok else []
         if kind == 'slayer':
@@ -181,7 +191,7 @@ def run(kind):
             if q < .42: stream(du, r, np.c_[np.zeros((12, 2)), np.linspace(HZ + 60, max(HZ + 80, top_), 12)], [k['col'] * 1.5, k['col'] * .9], 24, 420, 1.0, .7, 5)
             if .05 < q < .55 and top_ > HZ + 140: glo.append(A.bolt((0, 0, HZ + 40), (0, 0, top_), 40 + int(q * 18), .05, 6, 2.6, k['col'] * 1.2 + .08, 5, g))
             if q < dt: A.burst(du, [0, 0, HZ + 130], 420, 460, k['col'] * 1.8 + .2, (.6, 1.8), 1.1, -120); A.ringdust(du, 150, 26, 170, 20, 34, .30)
-        li = (.35 * have0 + .9 * flash + .55 * gl * have0) + (1.4 * heat if kind == 'slayer' else 0); lc = (gc if kind == 'wand' else np.array([1.4, .55, .15]) if heat > .2 else col); L.append((cen + [0, -34, 0], lc * li * 1.0)); w = .95 + .1 * math.sin(t * 1.25)
+        li = (.35 * have0 + .9 * flash + .55 * gl * have0) + (1.4 * heat if kind == 'slayer' else 0); lc = (gc if kind == 'wand' else np.array([1.4, .55, .15]) if heat > .2 else col); L.append((cen + [0, -34, 0], lc * li * (.35 if kind == 'soul' else 1.0))); w = .95 + .1 * math.sin(t * 1.25)
         def solid(s, VP, shadow):
             if shadow:
                 for x, m in DR: DEP['M'].write(m.T.astype('f4').tobytes()); x.dv.render()
@@ -189,7 +199,7 @@ def run(kind):
             U = WP; U['VP'].write(VP.T.astype('f4').tobytes()); U['SVP'].write(s.SVP.T.astype('f4').tobytes()); U['eye'], U['sun'] = tuple(s.eye), tuple(A.SUN); A.ST.use(3); U['sm'], U['td'], U['tn'] = 3, 0, 1; LL = (A.centre(A.B_, .8) + [(p_, c_ * .22) for p_, c_ in L] + X)[:8]; U['nl'] = len(LL); U['lp'] = [tuple(map(float, l[0])) for l in LL] + [(0, 0, 0)] * (8 - len(LL)); U['lc'] = [tuple(map(float, l[1])) for l in LL] + [(0, 0, 0)] * (8 - len(LL))
             U['mask'], U['secs'], U['heat'], U['heaty'], U['hcol'], U['fade'], U['climb'] = k['mask'], t, float(heat), float(hy), tuple(hc), 1., float(cl)
             for x, m in DR:
-                U['M'].write(m.T.astype('f4').tobytes()); x.tex[0].use(0); x.tex[1].use(1); gls = x.name == 'RM_x2'; U['glassy'] = (.12 + .88 * done(2)) if gls else 0.; U['gcol'] = tuple(map(float, gc)); U['glow'] = float(gl) if kind != 'wand' else 0.; U['metal'] = k['metal'] if not (kind == 'wand' and x.part == 0) else .25; U['tint'] = (1.,) * 3; U['flash'] = float(.10 * flash) if t > LOCK[W.st[x.part]] else 0.; x.va.render()
+                U['M'].write(m.T.astype('f4').tobytes()); x.tex[0].use(0); x.tex[1].use(1); U['tg'] = 2; kind == 'slayer' and runes().use(2); gls = x.name == 'RM_x2'; U['glassy'] = (.12 + .88 * done(2)) if gls else 0.; U['gcol'] = tuple(map(float, gc)); U['glow'] = float(gl) if kind != 'wand' else 0.; U['metal'] = k['metal'] if not (kind == 'wand' and x.part == 0) else .25; U['tint'] = (.46,) * 3 if kind == 'slayer' and x.part == 0 else (.74,) * 3 if kind == 'soul' else (1.,) * 3; U['flash'] = float(.10 * flash) if t > LOCK[W.st[x.part]] else 0.; x.va.render()
         F = dict(M=A.rest(t), light=lambda p: dict(gain=w + .5 * flash, blue=1), lights=A.centre(A.B_, 1.05 * w) + L, glo=glo, dust=du, solid=solid, shake=.0016 * sum(math.exp(-(t - l) * 9) for l in LOCK if t > l)); du.step(dt)
         if GHO: F['fxm'] = []; F['ghost'] = GHO
         if f and f % 200 == 0 and pp: print(f, flush=True)
