@@ -295,8 +295,8 @@ def geometry(sex='m', wt=1., light=True):
         if p['mir']: o.append(dict(o[-1], name=p['name'] + '_r', V=V * [-1, 1, 1], N=N * [-1, 1, 1], F=F[:, ::-1]))
     return o
 def skin_shapes(nif, names=None):
-    import subprocess, armview
-    subprocess.run(['/home/claude/tools/shapeobj', str(nif), str(W / 'x.obj')], check=True, capture_output=True); return {k: v for k, v in armview.obj(W / 'x.obj').items() if names is None or k in names}
+    import os, subprocess, armview
+    subprocess.run(['/home/claude/tools/shapeobj', str(nif), str(W / f'x{os.getpid()}.obj')], check=True, capture_output=True); return {k: v for k, v in armview.obj(W / f'x{os.getpid()}.obj').items() if names is None or k in names}
 def hands(sex='m', wt=1, fp=False):
     """Skyrim's own hands made gloves: a little fuller, painted from the pictures' - the back of the hand off the side picture, the rest plain leather"""
     g = '' if sex == 'm' else 'fe'; f = f"{'1stperson' if fp else ''}{g}malehands_{wt}.nif"; A_ = 'build/vanilla/meshes/actors/character/character assets/'; (V, F, _), = skin_shapes(ROOT / (A_ + f)).values(); (V1, F, _), = skin_shapes(ROOT / (A_ + f.replace('_0.nif', '_1.nif'))).values()     # (both weights cut alike, point for point)

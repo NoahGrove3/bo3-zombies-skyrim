@@ -14,11 +14,11 @@ Written Dec 25, 2026, brought up to date about 1:45 PM Eastern. **All work conti
 - **Release target:** about January 6, 2027.
 
 ## 2. Noah's latest answers (Dec 25, 1:34 PM): build these first
-**Where these stand (Dec 25, 3:10 PM):**
-- **A:** redone and sent to him (`build/clips/wand_dec25.mp4`). **Waits for his Keep.** Its movement is already baked as `kWand` in `src/CastAnims.h`; nothing in the game plays it yet, and the swivel in `src/WonderProps.inl` is still there until he says Keep.
-- **B:** written (`tools/castbake.py` makes `src/CastAnims.h`; `src/CastPlay.inl` plays it; each spell leaves the hand on its clip's beat). Installed, not seen in the game. The old casting mods are still in his game: tell him before taking them out.
-- **C:** done in the code, and FSMP is moved to `Data\_to_delete\fsmp_dec25`. Only our own meshes used it. Installed, not seen in the game.
-- **D:** both sizes previewed and sent (`python3 tools/heavies.py reel fus`, `build/clips/voice_of_the_mountain_dec25.mp4`). **Waits for his Keep**, then a sized `DoomYell` with the clip's dust goes into `src/Tablet.cpp` in place of `shoutarea`.
+**Where these stand (Dec 25, 7:05 PM): all four approved and in the code.**
+- **A:** he said Keep (6:24 PM). The wand is fixed in the hand and the hand does the pointing (`9b422e9b`). Not installed, not seen in the game.
+- **B:** the nine casts are installed, not seen in the game. The old casting mods are still in his game: tell him before taking them out.
+- **C:** installed, FSMP is moved to `Data\_to_delete\fsmp_dec25`. Not seen in the game.
+- **D:** he said Keep. Both blasts are in at a true 5 m and 12 m (`9b422e9b`). Not installed, not seen in the game.
 
 | # | What | His words | Do |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Its heavy (`src/Tablet.cpp`, `fushammer`) uses the old `shoutarea` blast. The ap
 | Ten Tablet and Dragon Priest heavies and the Bone Burst remade (`src/HeavyFx.inl`) | approved, installed |
 | **Killing blows cut enemies apart**, or crush, shatter, burst or melt them, by weapon. 50% chance, 80% with heavy weapons. Every night enemy. Setting: Gameplay, "Dismemberment" (`src/Sever.cpp`) | look approved, installed |
 | Our own cloth for capes and robes (`src/ClothWear.cpp`) | **approved Dec 25**; the only one now, FSMP is out of the game (2C) |
-| Our own casting animations, first and third person (`tools/castmove.py`) | nine **approved Dec 25** and written into the plugin, not seen in the game; the wand redone, waits for his Keep (2A, 2B) |
+| Our own casting animations, first and third person (`tools/castmove.py`) | all ten **approved Dec 25** and written into the plugin, not seen in the game (2A, 2B) |
 | **Our own enemies: STOPPED** (Dec 25, 9:48 AM: "keep the current mod for our enemies"). The Risen, Ironbound, Bloated One, the woman and `notes/enemy_roster.md` are kept but not in the game. Don't continue them unless he asks | stopped |
 
 Windcutter's heavy now hits only the width of its wind blades (it was a very wide cone), and the Keyhammer chains the six nearest. He has been told both.
@@ -69,7 +69,8 @@ Windcutter's heavy now hits only the width of its wind blades (it was a very wid
 ## 4. What to do next, in order
 1. **Section 2: A, B, C and D.**
 2. **Item texts: done Dec 25**, installed Dec 25 as `build-658d3c2` with the nearer models (old files in `D:/un_tmp/backup_items_dec25`), not yet seen in the game. Every card says what the code does, and none is longer than 170 letters: the card holds four lines, and a longer one once hung the game. `tools/gen_esp.py` stops if a card is too long; a Tablet weapon's short `card` text is beside its `power` in `sheets/tablet.json`.
-3. **Every item's own model:** measured with `tools/invsheet.py` (Skyrim fits a model by the sphere round all of it, then its inventory marker brings it nearer: ours are 1.5). The Catalyst Wand and the Echo Shards were small and are fixed. **Waiting on Noah's picks:** the Dragon Harness (A the dragon nearer, or B the harness itself: `build/inv/items_now_fixed.jpg`, `tools/modelconv/itemshape.cpp` lifts it off the dragon; its paint is only 512, redo it sharper), the Dragonborn Cloak (its card still shows the old orb of light), and the 16 books that all share one plain Skyrim book. Previews of the recommended looks were sent Dec 25 (`tools/itempreviews.py`, `build/inv/preview_*_dec25.jpg`); nothing of them is in the game. The cloak's clasp was mended after that (`preview_cloak_clasp_dec25.jpg`). The `hipblades` models are only what the records name: the game puts the class weapons' real models on them (`Classes.cpp` OurLook).
+3. **Every item's own model: approved Dec 25, 6:24 PM, and made** (`tools/itembake.py` bakes the approved pictures into models, `items/`): the harness itself, six book covers, ten altar pages, the Dragonborn Cloak. **The cloak is real cloth over whatever is worn** (`tools/cloakgame.py`, `src/ClothFit.h`, `CapeTick` in `src/ClothWear.cpp`): cut to the armour as it is put on; its back can't fall through the body; with a weapon or spell out its front is thrown back behind the arms; what is drawn is lifted clear of the armour (`Sim::Clear`). Tested over bare skin, ebony and Daedric only in our own viewer; small spots of armour can still show for a moment in a hard crouched turn. A class set's own cloak hides while it is worn. Not seen in the game.
+   **New, his words:** "I also want the dragon glider to be refined as well for its looks and hyper realistic movement animations through the air." Preview first.
 4. **The four Easter eggs, the bosses, the High Hrothgar room, the Pillar of Time:** he wants each gone over again. Offer ideas, ask, preview. **Dec 25, 6:23 PM: he answered all 15 questions** (`notes/decisions.md`, last entry; the doc: https://claude.ai/artifact/KezZkc7wtqLfqc5Fnbfg36). The five small faults are fixed in the code (not yet installed or seen in the game). Next, one section at a time, previews first: the eggs, then the bosses, the hall, the Pillar.
 5. **The mods still to replace:** movement, combat and casting animations, weapon movesets, gliding. Targets and the full list: `notes/requirements.md`.
 6. **The whole-mod pass:** 4K, 60 fps, sound quality and levels, "no stone unturned".

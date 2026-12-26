@@ -1,6 +1,6 @@
 # The Curse of Alduin: everything in the mod
 
-Written by `tools/bible.py` from the mod's own data at commit bf98ff9b Dec 25 2026. **Don't edit this file by hand:** change the sheet, then run the script again. For what is waiting, unfinished or unseen, read `HANDOFF.md`.
+Written by `tools/bible.py` from the mod's own data at commit 9b422e9b Dec 25 2026. **Don't edit this file by hand:** change the sheet, then run the script again. For what is waiting, unfinished or unseen, read `HANDOFF.md`.
 
 ## 1. The story
 
@@ -801,7 +801,7 @@ ALCH    000820 COA_PerkCola_trollshide                Troll's Hide              
 ALCH    0007BE COA_PerkCola_twincast                  Twin Cast                          x1  vanilla? Clutter\Potions\PotionFortifyStaminaGreat.nif         36 15% chance that a spell casts twice.
 ALCH    000EAF COA_PerkCola_volatile                  Volatile Acid                      x2  vanilla? Clutter\Potions\MeadHonningBrew01.nif                 67 Acid Ball, Acid Shockwave and every poison's heavy reach 25% wider.
 AMMO    000EC9 COA_TabletArrow                        Donated Arrow                      x1  vanilla? Weapons\Iron\IronArrow.nif                             0 
-ARMO    000D20 COA_BeltLantern                        Dragonborn Cloak                   x1  vanilla? CurseOfAlduin\fx\lightorb_inv.nif                    139 A cloak of fire-embers drifting up round you, faint enough to see thro
+ARMO    000D20 COA_BeltLantern                        Dragonborn Cloak                   x1  ours     CurseOfAlduin\items\cloak.nif                        149 Charred wool clasped with a bronze dragon, its torn hem still burning.
 ARMO    000E3C COA_CA_alchemist_boots                 Alchemist's Verdant Boots          x4  vanilla? BlackMage\BlackMage_Male_ArchBoots_gnd.nif             0 
 ARMO    000E3A COA_CA_alchemist_hood                  Alchemist's Verdant Hood           x4  vanilla? blackmage\BlackMage_Both_HoodScarf_gnd.nif             0 
 ARMO    000E39 COA_CA_alchemist_robes                 Alchemist's Verdant Robes          x4  vanilla? blackmage\BlackMage_Male_JMRobes_gnd.nif               0 

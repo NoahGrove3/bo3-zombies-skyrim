@@ -3757,6 +3757,7 @@ namespace coa
 			if (g_orb.light && g_orb.lightFade > 0.0f) g_orb.light->GetLightRuntimeData().fade = g_orb.lightFade * (0.85f + 0.15f * std::sin(t * 13.0f) * std::sin(t * 7.3f));
 		}
 		void  SetLightOrb(bool a_on) { g_orb.want = a_on; }
+		bool  CloakWorn() { return g_orb.want; }
 
 		// (testing) a model hung still in front of you for 30 s, under the scene root (w), the cell (c) or the player (p)
 		struct DevFxItem { Spellcraft::Fx fx; float left = 30.0f; };

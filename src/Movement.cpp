@@ -2283,8 +2283,8 @@ namespace coa
 				return;
 			}
 			{
-				// (Noah) the glider in your pack is the dragon's harness: its name says your bond, its picture is your dragon
-				// (by its bond's look) - and the paraglider's own contrails (drawn under the glider's wingtips, so under the
+				// (Noah) the glider in your pack is the dragon's harness: its name says your bond, its picture the harness itself
+				// (tools/itembake.py) - and the paraglider's own contrails (drawn under the glider's wingtips, so under the
 				// dragon's wings) are swapped for nothing: the dragon draws its own wingtip trails
 				static int named = -1;
 				const int  b = Look();
@@ -2293,7 +2293,7 @@ namespace coa
 					static constexpr const char* kBond[5] = { "Unbonded", "Bond I", "Bond II", "Bond III", "Bone-Wyrm" };
 					// (Noah: "cannot equip this item") it is never equipped - it is called in the air: the name says how
 					if (auto* fn = item->As<RE::TESFullName>()) fn->fullName = fmt::format("Dragon Harness ({}) - jump, then Activate", kBond[std::clamp(b, 0, 4)]);
-					if (auto* md = item->As<RE::TESModel>()) md->SetModel(fmt::format("CurseOfAlduin\\fx\\dragon_away{}.nif", b > 0 ? fmt::format("_b{}", std::clamp(b, 1, 4)) : std::string()).c_str());
+					if (auto* md = item->As<RE::TESModel>()) md->SetModel("CurseOfAlduin\\items\\harness.nif");  // (Dec 25, his Keep: the harness itself, not the dragon)
 					logger::info("glider: the harness in your pack - {}", kBond[std::clamp(b, 0, 4)]);
 				}
 				static bool trailsOff = false;

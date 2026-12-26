@@ -5,7 +5,7 @@ import math, os, pathlib, subprocess, sys
 import numpy as np, cv2, bpy
 from mathutils import Vector
 ROOT = pathlib.Path(__file__).resolve().parent.parent; W = ROOT / 'build/inv/pv'; W.mkdir(parents=True, exist_ok=True)
-SPP = int(sys.argv[2]) if len(sys.argv) > 2 else 64
+SPP = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 64
 RNG = np.random.default_rng(7)
 
 def fresh(res=(1100, 1100), bg=(.030, .032, .036)):
@@ -87,7 +87,7 @@ def metal(name, col, scale, rough=.34):
     k = N(name); w = k.noise(scale, 8, .7); k.set('Metallic', 1.); k.set('Base Color', k.mix(k.ramp(w, (.35, 1.), (.62, 0.)), col, tuple(v * .22 for v in col)))
     k.set('Roughness', k.ramp(w, (.3, min(1., rough + .35)), (.7, rough))); k.set('Normal', k.bump(w, .25, .3 / scale)); return k
 
-def harness():
+def harness(bake=False):
     sc = fresh((1200, 1300)); obj = ROOT / 'build/harness/harness.obj'
     L = [x for x in open(obj).read().splitlines() if not x.startswith(('usemtl', '# node'))]; (W / 'h.obj').write_text('\n'.join(L))
     bpy.ops.wm.obj_import(filepath=str(W / 'h.obj'), forward_axis='Y', up_axis='Z'); o = [q for q in sc.objects if q.type == 'MESH'][0]
@@ -102,6 +102,7 @@ def harness():
     m.set('Base Color', m.mix(iron, m.mix(1., old, m.mix(.6, (1., 1., 1.), m.mix(1., tx, (4.2, 4.6, 5.), 'MULTIPLY')), 'MULTIPLY'), steel)); m.set('Metallic', m.math('MULTIPLY', iron, .85))
     o.data.materials.clear(); o.data.materials.append(m.m); o.data.shade_smooth()
     b = o.modifiers.new('b', 'BEVEL'); b.width = .7; b.segments = 2; b.limit_method = 'ANGLE'; b.angle_limit = .7
+    if bake: return o
     area((-420, -520, 420), (0, 0, 0), 260, 2.0e7, (1, .95, .88)); area((460, 260, 260), (0, 0, 0), 200, 1.5e7, (.75, .86, 1)); area((300, -500, -120), (0, 0, 0), 300, 7e6)
     for n, a in (('front', 20), ('back', 200)):
         o.rotation_euler = (0, 0, math.radians(a)); camera((0, -900, 40), (0, 0, 0), 90); render(f'harness_{n}.png')
@@ -120,7 +121,7 @@ def dragon_mask(size=1600):
     return dm, b, up
 def silhouette(rel):
     """a class weapon's own outline, from its game model"""
-    f = W / 's.obj'; subprocess.run(['/home/claude/tools/nifobj', str(ROOT / 'assets/fx/Meshes/CurseOfAlduin' / rel), str(f)], check=True, capture_output=True)
+    f = W / f's{__import__("os").getpid()}.obj'; subprocess.run(['/home/claude/tools/nifobj', str(ROOT / 'assets/fx/Meshes/CurseOfAlduin' / rel), str(f)], check=True, capture_output=True)
     V, F = [], []
     for ln in open(f):
         if ln.startswith('v '): V.append([float(a) for a in ln.split()[1:4]])
@@ -209,7 +210,7 @@ def books():
     area((-40, -60, 55), (-5, 0, 0), 30, 60000, (1, .95, .88)); area((50, 30, 40), (0, 0, 0), 26, 42000, (.75, .86, 1)); area((30, -70, 5), (0, 0, 0), 40, 20000)
     camera((-3, -150, 18), (-3, 0, 0), 62); render('books_classes.png')
 
-def cloak():
+def cloak(bake=False):
     """a full cloak hung from the shoulders by a real cloth simulation; charred wool, its torn hem and holes smouldering"""
     dm, _, _ = dragon_mask(); sc = fresh((1100, 1500)); sc.frame_start, sc.frame_end = 1, 90
     nx, ny = 230, 260; U = np.linspace(-1, 1, nx); T = np.linspace(0, 1, ny); V = []
@@ -236,7 +237,10 @@ def cloak():
     c.collision_settings.distance_min = .5; c.collision_settings.use_self_collision = False; c.point_cache.frame_start, c.point_cache.frame_end = 1, 90
     for f in range(1, 91): sc.frame_set(f)
     dg = bpy.context.evaluated_depsgraph_get(); em_ = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear(); o.data = em_
-    su = o.modifiers.new('s', 'SUBSURF'); su.levels = su.render_levels = 1; so = o.modifiers.new('t', 'SOLIDIFY'); so.thickness = .35; o.data.shade_smooth(); P = np.array([v.co[:] for v in em_.vertices]); print('hung', P.min(0), P.max(0), flush=True)
+    if bake: o.data.shade_smooth()
+    else: su = o.modifiers.new('s', 'SUBSURF'); su.levels = su.render_levels = 1; so = o.modifiers.new('t', 'SOLIDIFY'); so.thickness = .35; o.data.shade_smooth(); P = np.array([v.co[:] for v in em_.vertices])
+    if bake: P = np.array([v.co[:] for v in em_.vertices])
+    print('hung', P.min(0), P.max(0), flush=True)
     # the clasp: our dragon in old bronze, on a disc at the throat, chained to both edges
     br = metal('bronze', (.42, .26, .12), .9); hi = metal('dragon', (.95, .66, .30), .5, .20); lo = metal('field', (.050, .036, .024), .9, .55); n = 900; pad = 80; ph = max(pad, pad + (dm.shape[0] - dm.shape[1]) // 2)
     q = cv2.resize(cv2.copyMakeBorder(dm, pad, pad, ph, ph, cv2.BORDER_CONSTANT), (n, n)); q = cv2.GaussianBlur(q, (0, 0), 2.2); yy, xx = np.mgrid[0:n, 0:n] / (n - 1.) * 2 - 1; r = np.hypot(xx, yy); yy = yy * 1.12; xx = xx * 1.12; R_ = np.hypot(xx, yy)
@@ -255,6 +259,7 @@ def cloak():
     for sd, e in ((-1, ed[0]), (1, ed[1])):
         a = np.array([sd * S_ * 1.12, y0 - .6, zc]); b = np.array(e) + [sd * .9, -.45, 0]; ln = float(np.linalg.norm(b - a)); m = max(2, math.ceil(ln / 1.12)); pt = lambda t: a + (b - a) * t - np.array([0, 0, .16 * ln * 4 * t * (1 - t)]); print('chain', sd, round(ln, 2), m, flush=True)
         for j in range(m + 1): t = j / m; link(pt(t), pt(min(1, t + .02)) - pt(max(0, t - .02)), math.pi / 2 * (j % 2))
+    if bake: return o, P, i
     # sparks coming off the burning edges
     sk = N('spark'); sk.set('Base Color', (0., 0., 0.)); sk.set('Emission Color', (1., .30, .05)); sk.set('Emission Strength', 6.); low = P[P[:, 2] < P[:, 2].min() + 26]
     for j in range(70):
@@ -264,4 +269,4 @@ def cloak():
     for nme, a in (('front', -14), ('back', 158)):
         a = math.radians(a); D = float(P[:, 2].max() - P[:, 2].min()) * 2.75; camera((math.sin(a) * D, -math.cos(a) * D, mid[2] + 26), mid, 82); render(f'cloak_{nme}.png')
     a = math.radians(-20); camera((math.sin(a) * 125, -math.cos(a) * 125, P[:, 2].min() + 20), (-14, -8, P[:, 2].min() + 14), 70); render('cloak_hem.png'); camera((-14, -100, zc + 12), (0, y0, zc), 130); render('cloak_clasp.png')
-globals()[sys.argv[1]]()
+if __name__ == '__main__': globals()[sys.argv[1]]()

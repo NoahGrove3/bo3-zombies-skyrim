@@ -3179,6 +3179,22 @@
   "SNDR:sx_pz_riot": "0x7de",
   "SNDR:sx_pz_riot_pop": "0x7df",
   "SNDR:sx_yell_roar": "0x7e0",
-  "SNDR:sx_yell_howl": "0x7e1"
+  "SNDR:sx_yell_howl": "0x7e1",
+  "STAT:inv_dirge": "0x7e2",
+  "STAT:inv_guide": "0x7e3",
+  "STAT:inv_guide_summoner": "0x7e4",
+  "STAT:inv_guide_destruction": "0x7e5",
+  "STAT:inv_guide_ranger": "0x7e6",
+  "STAT:inv_guide_spellsword": "0x7e7",
+  "STAT:inv_page_Riverwood": "0x7e8",
+  "STAT:inv_page_Whiterun": "0x7e9",
+  "STAT:inv_page_Solitude": "0x7ea",
+  "STAT:inv_page_Windhelm": "0x7eb",
+  "STAT:inv_page_Markarth": "0x7ec",
+  "STAT:inv_page_Riften": "0x7ed",
+  "STAT:inv_page_Falkreath": "0x7ee",
+  "STAT:inv_page_Morthal": "0x7ef",
+  "STAT:inv_page_Dawnstar": "0x7f0",
+  "STAT:inv_page_Winterhold": "0x7f1"
  }
 }

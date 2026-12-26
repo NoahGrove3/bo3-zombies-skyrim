@@ -1249,6 +1249,7 @@ namespace coa
 		void                  ElemBurst(int a_elem, const RE::NiPoint3& a_at, float a_scale, float a_delay, float a_life);  // an element's impact burst (0 fire 1 frost 2 shock 3 wind 4 sun 5 blood 6 void), 11 crimson (red), here a moment  // the Horn's dragon's violet flame, here a moment  // the night's dead round a point lose a share of a whole zombie's health
 		void                  Puddle(int a_elem, const RE::NiPoint3& a_at, float a_scale, float a_life);  // a pool of an element on the ground (0 fire 1 frost 2 shock 3 acid 4 sun 5 blood)
 		void                  SetLightOrb(bool a_on);
+		bool                  CloakWorn();   // (the Dragonborn Cloak is on: ClothWear.cpp hangs it)
 		void                  DevFx(const std::string& a_path, const std::string& a_root, float a_side);
 		void                  DevNodes();
 		void                  DevLook(const std::string& a_model, const std::string& a_mode, float a_scale, const std::string& a_pal, float a_secs);

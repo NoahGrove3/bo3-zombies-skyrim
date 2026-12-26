@@ -1888,13 +1888,18 @@ def guide_text():
            p("Good luck. Stay out of the barrows after dark."), "</font>"]
     return '\n'.join(out)
 
+def inv_model(key, nif):
+    """(Dec 25, his Keep: the books and altar pages) what the inventory stands over a book's card: its own model. MODL stays Skyrim's book: the reading menu opens that one's covers"""
+    recs.setdefault('STAT', []).append(record('STAT', fid('STAT', key), [sub('EDID', z('COA_' + ''.join(w.capitalize() for w in key.split('_')))), sub('OBND', struct.pack('<6h', -10, -4, -12, 10, 4, 12)),
+        sub('MODL', z(f'CurseOfAlduin\\items\\{nif}.nif')), sub('DNAM', struct.pack('<fI', 90.0, 0))]))
+    return fid('STAT', key)
 for key, edid, name, text, model in (('dirge', 'COA_UndyingDirgeBook', 'The Curse of Alduin', __import__('re').sub(r'\{freed>=\d+\}', '', lore_text()), 'Clutter\\Books\\Book02LowPoly02.nif'),
                                      ('guide', 'COA_SurvivorsGuide', "A Survivor's Guide to the Long Night", guide_text(), 'Clutter\\Books\\Book02LowPoly02.nif')):
     recs.setdefault('BOOK', []).append(record('BOOK', fid('BOOK', key), [
         sub('EDID', z(edid)), sub('OBND', bytes.fromhex('f5fff1fffdff0b000f000300')), sub('FULL', z(name)),
         sub('MODL', z(model)), sub('DESC', z(text)),
         sub('KSIZ', struct.pack('<I', 1)), sub('KWDA', struct.pack('<I', 0x000937A2)),
-        sub('DATA', struct.pack('<BBHIIf', 0, 0, 0, 0, 25, 1.0)), sub('INAM', struct.pack('<I', 0x0008ADAE)), sub('CNAM', struct.pack('<I', 0))]))
+        sub('DATA', struct.pack('<BBHIIf', 0, 0, 0, 0, 25, 1.0)), sub('INAM', struct.pack('<I', inv_model('inv_' + key, {'dirge': 'book_curse', 'guide': 'book_survivor'}[key]))), sub('CNAM', struct.pack('<I', 0))]))
 
 # ---- (Noah: "a guide book for each class that tracks progression") the four class guides (sheet: guides), given when the
 # class is chosen; read in the Codex (src/Hud.cpp), which adds the live 'Your Progress' page. The book's own text is the
@@ -1985,7 +1990,7 @@ def page_text(town):
     out += [f"<p align='right'><i>- {pg['by']}</i></p>", "</font>"]
     return '\n'.join(out)
 
-for c in S['curse']['cities']:
+for _pg, c in enumerate(S['curse']['cities']):   # (each city's page torn its own way: page_0..9)
     t = c['town']
     recs.setdefault('BOOK', []).append(record('BOOK', fid('BOOK', 'page_' + t), [
         # (Noah: the game crashed opening a page) a two-page note crashes the note menu: the pages are small books now,
@@ -1993,7 +1998,7 @@ for c in S['curse']['cities']:
         sub('EDID', z('COA_EchoPage_' + t)), sub('OBND', bytes.fromhex('f5fff1fffdff0b000f000300')), sub('FULL', z('The Broken Words: ' + t)),
         sub('MODL', z('Clutter\\Books\\Book02LowPoly02.nif')), sub('DESC', z(page_text(t))),
         sub('KSIZ', struct.pack('<I', 1)), sub('KWDA', struct.pack('<I', 0x000937A2)),
-        sub('DATA', struct.pack('<BBHIIf', 0, 0, 0, 0, 0, 0.5)), sub('INAM', struct.pack('<I', 0x0008ADAE)), sub('CNAM', struct.pack('<I', 0))]))
+        sub('DATA', struct.pack('<BBHIIf', 0, 0, 0, 0, 0, 0.5)), sub('INAM', struct.pack('<I', inv_model('inv_page_' + t, f'page_{_pg}'))), sub('CNAM', struct.pack('<I', 0))]))
 
 RQ = 'CurseOfAlduin\\reliquary\\'
 def rel_acti(key, name, verb, model, r):
@@ -2082,9 +2087,9 @@ recs['ARMA'].append(record('ARMA', fid('ARMA', 'lantern'), [sub('EDID', z('COA_B
     sub('DNAM', bytes.fromhex('0a0a00000000000000000000'))] +   # (Noah: the Light Orb - nothing worn on the body: the orb floats over your head, src/Gun.cpp)
     [sub('MODL', bytes.fromhex(h)) for h in '40370100 3a880800 41370100 3c880800 3d7a0900 42370100 3d880800 d87c0600 ba820a00 43370100 40880800 44370100 44880800 45370100 45880800 0a761000 46370100 94870800 47370100 b9820a00 48370100 46880800 49370100 84880800'.split()]))
 recs['ARMO'].append(record('ARMO', fid('ARMO', 'lantern'), [sub('EDID', z('COA_BeltLantern')), sub('OBND', struct.pack('<6h', -6, -6, 0, 6, 6, 18)), sub('FULL', z('Dragonborn Cloak')),
-    sub('MOD2', z('CurseOfAlduin\\fx\\lightorb_inv.nif')), sub('BOD2', struct.pack('<II', 1 << 30, 2)), sub('RNAM', struct.pack('<I', 0x19)),
+    sub('MOD2', z('CurseOfAlduin\\items\\cloak.nif')), sub('BOD2', struct.pack('<II', 1 << 30, 2)), sub('RNAM', struct.pack('<I', 0x19)),
     sub('KSIZ', struct.pack('<I', 1)), sub('KWDA', struct.pack('<I', 0x08F95B)),   # (ArmorClothing)
-    sub('DESC', z('A cloak of fire-embers drifting up round you, faint enough to see through. Worn, it lights everything within 15 m; taken off, it goes dark.')),
+    sub('DESC', z('Charred wool clasped with a bronze dragon, its torn hem still burning. Worn over anything, it lights everything within 15 m; taken off, it goes dark.')),
     sub('MODL', struct.pack('<I', fid('ARMA', 'lantern'))), sub('DATA', struct.pack('<If', 25, 1.0)), sub('DNAM', struct.pack('<I', 0))]))
 
 # (Noah: the creature overhaul - "combine both zombie mods") the Thriceborn: Mihail's CC Zombies' bodies (its plugin needs
@@ -2280,7 +2285,7 @@ for cls in G['rows']:
         sub('EDID', z('COA_ClassGuide_' + cls['id'])), sub('OBND', bytes.fromhex('f5fff1fffdff0b000f000300')), sub('FULL', z(cls['book'])),
         sub('MODL', z('Clutter\\Books\\Book02LowPoly02.nif')), sub('DESC', z(class_book_text(cls, GUIDE_EXTRA))),
         sub('KSIZ', struct.pack('<I', 1)), sub('KWDA', struct.pack('<I', 0x000937A2)),
-        sub('DATA', struct.pack('<BBHIIf', 0, 0, 0, 0, 25, 1.0)), sub('INAM', struct.pack('<I', 0x0008ADAE)), sub('CNAM', struct.pack('<I', 0))]))
+        sub('DATA', struct.pack('<BBHIIf', 0, 0, 0, 0, 25, 1.0)), sub('INAM', struct.pack('<I', inv_model('inv_guide_' + cls['id'], 'book_' + {'summoner': 'necromancer', 'destruction': 'battlemage', 'ranger': 'alchemist', 'spellsword': 'doomcaller'}[cls['id']]))), sub('CNAM', struct.pack('<I', 0))]))
 
 count = sum(len(v) for v in recs.values())
 hdr = [sub('HEDR', struct.pack('<fiI', 1.71, count, NEXT)), sub('CNAM', z('Noah Grove')), sub('SNAM', z('The Curse of Alduin: round-based undead survival for Skyrim'))]

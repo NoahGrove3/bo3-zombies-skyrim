@@ -11,7 +11,7 @@ GAMET = pathlib.Path('/mnt/d/SteamLibrary/steamapps/common/Skyrim Special Editio
 ITEMS = {   # key: name, before nif, after nif, upright (a weapon: its length stood up), turn to face us (degrees)
  'catalystwand': ('Catalyst Wand', None, 'alchemist/catalystwand.nif', 1, 0), 'echoshard': ('Echo Shard', None, 'trial/echoshard.nif', 0, 0),
  'dragon_big': ('Dragon Harness, choice A: your dragon, nearer', None, '../../../../build/inv/dragon_big.nif', 0, 35),
- 'harness': ('Dragon Harness, choice B: the harness itself', None, '../../../../build/inv/harness_item.nif', 0, 35),
+ 'harness': ('Dragon Harness, choice B: the harness itself', None, 'items/harness.nif', 0, 20),
 }
 _old = BT.tex_png
 def tex(rel, kind, work):
@@ -27,7 +27,13 @@ def tex(rel, kind, work):
         q = q.with_name(f'{b}_{kind}.dds')
         if not q.exists(): return None
     d = work / (q.stem + '.png'); im = Image.open(q).convert('RGBA' if kind == 'n' else 'RGB'); im.save(d); return d
-BT.tex_png = tex
+def upright_green(rel, kind, work):
+    """Skyrim's relief maps run green downward, Blender's upward: turned over, or every carving is lit from the wrong side"""
+    p = tex(rel, kind, work)
+    if p and kind == 'n':
+        im = np.asarray(Image.open(p).convert('RGBA')).copy(); im[..., 1] = 255 - im[..., 1]; p = pathlib.Path(p); p = p.with_name(p.stem + '_up.png'); Image.fromarray(im).save(p)
+    return p
+BT.tex_png = upright_green
 def shot(nif, up, turn, out, px=620):
     import bpy
     f = subprocess.run([str(BT.TOOLS / 'invcheck'), str(nif)], capture_output=True, text=True).stdout.rstrip().split('\t')

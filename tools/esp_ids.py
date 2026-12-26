@@ -177,6 +177,8 @@ def assign(S=None, write=False):
     # Apocrypha's book in Green Mist, and that mist on the casting hand)
     wanted += [('STAT', f"sm_{r['ladder']}_{r['rung']}") for r in S['coffer_spells']['rows']] + [('STAT', 'sm_apocrypha'), ('STAT', 'sm_testerkit'), ('ARTO', 'apoc_hand')]
     wanted += [('STAT', 'inv_loreshard')]   # (Dec 24: what the inventory shows for a lore shard - the shard, not a book)
+    # (Dec 25, his Keep: "I like it approved") each book and altar page as itself over its card (tools/itembake.py)
+    wanted += [('STAT', 'inv_dirge'), ('STAT', 'inv_guide')] + [('STAT', 'inv_guide_' + r['id']) for r in S['guides']['rows']] + [('STAT', 'inv_page_' + c['town']) for c in S['curse']['cities']]
     for kind, key in wanted:
         k = f'{kind}:{key}'
         if k not in frozen:

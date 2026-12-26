@@ -1,5 +1,7 @@
 #include "CurseOfAlduin.h"
 
+#include "CapeSet.h"
+#include "ClothFit.h"
 #include "ClothSets.h"
 
 // (Noah, Dec 24: "Build our own cloth movement like the capes robes and any hanging clothing parts" - FSMP goes) the class sets' capes, robes, shrouds and
@@ -136,9 +138,230 @@ namespace coa::ClothWear
 		}
 	}
 
+	namespace
+	{
+		// ---- the Dragonborn Cloak (Dec 25, 6:24 PM: "just make sure in game it has real physics over any armor the player has on or no armor it just needs to look real and high quality") ----
+		// one mesh for everyone (tools/cloakgame.py), hung on the body itself and not on any armour: as it is put on, and again whenever what is worn under it changes, the points of what
+		// is worn are read in the standing pose and the cloth is cut to stand clear of them (ClothFit.h); then it is our own cloth like the sets' capes.
+		struct Cape
+		{
+			RE::NiPointer<RE::NiAVObject>              root, ours;
+			std::vector<RE::NiPointer<RE::NiAVObject>> shapes;
+			std::vector<RE::NiPointer<RE::NiNode>>     node;
+			std::vector<V>                             off;       // how far each point was let out
+			std::vector<RE::NiAVObject*>               kin;
+			std::vector<RE::NiTransform>               kinRest;   // (each carrying bone in the standing pose)
+			std::vector<M>                             kinM;
+			Cloth::Sim                                 sim;
+			RE::NiPoint3                               origin{};
+			std::size_t                                worn = 0;  // what was under it when it was cut
+			bool                                       first = true;
+		};
+		Cape        g_c;
+		std::size_t g_cNext = 0;
+		float       g_cWait = 0, g_cRest = 0;
+		constexpr int kPins = Cloth::kCapeCols;                   // (the collar's row)
+
+		void CapeDown()
+		{
+			for (auto& s : g_c.shapes) if (s && s->parent) s->parent->DetachChild2(s.get());
+			g_c = Cape{};
+		}
+		// a set's own cloak gives way to this one while it is worn (two cannot lie on the same shoulders)
+		void SetCloak(bool a_show) { for (auto& s : g_w.shapes) if (s && std::string_view(s->name.c_str()).starts_with("Cloak") && s->GetFlags().any(RE::NiAVObject::Flag::kHidden) == a_show) s->SetAppCulled(!a_show); }
+
+		std::size_t WornNow(RE::Actor* a_a)
+		{
+			std::size_t h = 17;
+			if (auto& bip = a_a->GetBiped(false)) for (int i = 0; i < 32; ++i) h = h * 1000003u ^ reinterpret_cast<std::size_t>(bip->objects[i].partClone.get());
+			return h;
+		}
+		float HalfOf(std::uint16_t h)
+		{
+			const int e = (h >> 10) & 31; const float m = float(h & 1023), v = e ? std::ldexp(1024.0f + m, e - 25) : std::ldexp(m, -24);
+			return h & 0x8000 ? -v : v;
+		}
+		RE::NiPoint3 Pt(const V& v) { return { v.x, v.y, v.z }; }
+
+		// every few points of whatever is worn and of the skin, in the standing pose
+		std::vector<Cloth::Skin> Under(RE::NiAVObject* a_root)
+		{
+			std::vector<Cloth::Skin> out;
+			int                      read = 0, left = 0;
+			RE::BSVisit::TraverseScenegraphGeometries(a_root, [&](RE::BSGeometry* g) {
+				auto on = RE::BSVisit::BSVisitControl::kContinue;
+				auto* sk = SkinOf(g);
+				if (!sk || !sk->skinData || !sk->skinPartition || !sk->bones || g->AsDynamicTriShape() || g->GetFlags().any(RE::NiAVObject::Flag::kHidden)) return on;
+				for (auto& s : g_w.shapes) if (s.get() == g) return on;                                 // (a set's own cloth moves by itself)
+				auto* sp = sk->skinPartition.get();
+				using Vx = RE::BSGraphics::Vertex;
+				if (!sp->numPartitions || sp->numPartitions > 64 || !sp->partitions.data()) return on;
+				auto* b0 = sp->partitions[0].buffData;
+				if (!b0 || !b0->rawVertexData || !b0->vertexBuffer || !b0->vertexDesc.HasFlag(Vx::VF_SKINNED)) return on;
+				const std::uint32_t n = sp->vertexCount, bones = sk->skinData->GetBoneCount(), at = b0->vertexDesc.GetAttributeOffset(Vx::VA_SKINNING);
+				if (!n || n > 65535 || !bones || bones > 255) return on;
+				D3D11_BUFFER_DESC bd{};
+				reinterpret_cast<ID3D11Buffer*>(b0->vertexBuffer)->GetDesc(&bd);
+				const std::uint32_t stride = bd.ByteWidth / n;
+				if (bd.ByteWidth % n || stride < at + 12 || stride > 128) { ++left; return on; }
+				// which of the bones that carry the cloak each of its bones is; what the head carries (hair, a helmet) is above it
+				std::vector<int> as(bones, -1);
+				RE::NiTransform  to;                    // (the mesh's own space to the standing pose: the bare body's lies 120 units lower than any armour's)
+				bool             known = false;
+				for (std::uint32_t i = 0; i < bones; ++i) {
+					if (!sk->bones[i]) return on;
+					const std::string_view nm = sk->bones[i]->name.c_str();
+					if (nm.find("Head") != std::string_view::npos) { as[i] = -2; continue; }
+					for (std::size_t k = 0; k < g_c.kin.size(); ++k) {
+						if (g_c.kin[k] == sk->bones[i]) { as[i] = int(k); if (!known) to = g_c.kinRest[k] * sk->skinData->GetBoneDataSkinToBone(i), known = true; }
+						// (an arm's skin is mostly carried by its twist bones)
+						else if (const std::string_view kn = Cloth::kCape.kin[k]; nm.size() > 6 && kn.size() > 6 && nm.substr(0, 6) == kn.substr(0, 6) && ((nm.find("UpperarmTwist") != nm.npos && kn.find("UpperArm") != kn.npos) || (nm.find("ForearmTwist") != nm.npos && kn.find("Forearm") != kn.npos))) as[i] = int(k);
+					}
+				}
+				if (!known) return on;                  // (hair, a tail, a thing hung on one other bone)
+				std::vector<Cloth::Skin> here;
+				const std::uint32_t step = std::max(1u, n / 1500u);
+				for (std::uint32_t v = 0; v < n; v += step) {
+					const auto* p = b0->rawVertexData + v * stride;
+					const auto* q = reinterpret_cast<const float*>(p);
+					const auto* w = reinterpret_cast<const std::uint16_t*>(p + at);
+					int lead = 0; float best = -1;
+					for (int k = 0; k < 4; ++k) if (const float x = HalfOf(w[k]); x > best) best = x, lead = (p + at)[8 + k];
+					if (lead >= int(bones) || !(best > 0.05f && best < 1.5f)) { ++left; return on; }
+					if (as[lead] == -2) continue;
+					const RE::NiPoint3 r = to * RE::NiPoint3{ q[0], q[1], q[2] };
+					if (!std::isfinite(r.x + r.y + r.z) || std::abs(r.x) > 90 || std::abs(r.y) > 90 || r.z < -30 || r.z > 170) { ++left; return on; }   // (read wrongly: none of it)
+					here.push_back({ { r.x, r.y, r.z }, as[lead] });
+				}
+				out.insert(out.end(), here.begin(), here.end()), ++read;
+				return on;
+			});
+			logger::info("cloak: {} pieces under it measured ({} points), {} left out", read, out.size(), left);
+			return out;
+		}
+
+		bool CapeUp(RE::NiAVObject* a_root)
+		{
+			auto* under = a_root->AsNode();
+			if (!under) return false;
+			RE::NiPointer<RE::NiNode> c;
+			RE::BSModelDB::DBTraits::ArgsType args{};
+			if (RE::BSModelDB::Demand("CurseOfAlduin\\items\\cloak_worn.nif", c, args) != RE::BSResource::ErrorCode::kNone || !c) { logger::info("cloak: no mesh"); return false; }
+			auto* copy = c->Clone();
+			if (!copy) return false;
+			auto&       w = g_c;
+			const auto& set = Cloth::kCape;
+			w.ours.reset(static_cast<RE::NiAVObject*>(copy));
+			for (std::size_t k = 0; k < set.kin.size(); ++k) {
+				auto* b = a_root->GetObjectByName(set.kin[k]);
+				if (!b) { logger::info("cloak: no bone {}", set.kin[k]); return false; }
+				RE::NiTransform t; const auto* q = Cloth::kCapeKin[k];
+				for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) t.rotate.entry[i][j] = q[i * 3 + j];
+				t.translate = { q[9], q[10], q[11] }, t.scale = 1.0f;
+				w.kin.push_back(b), w.kinRest.push_back(t);
+			}
+			w.kinM.resize(w.kin.size());
+			std::vector<RE::BSGeometry*> hang;
+			RE::NiAVObject*              skinRoot = a_root;
+			RE::BSVisit::TraverseScenegraphGeometries(a_root, [&](RE::BSGeometry* g) { if (auto* sk = SkinOf(g); sk && sk->rootParent) { skinRoot = sk->rootParent; return RE::BSVisit::BSVisitControl::kStop; } return RE::BSVisit::BSVisitControl::kContinue; });
+			RE::BSVisit::TraverseScenegraphGeometries(w.ours.get(), [&](RE::BSGeometry* g) { if (auto* sk = SkinOf(g); sk && sk->skinData && sk->bones) hang.push_back(g); return RE::BSVisit::BSVisitControl::kContinue; });
+			if (hang.empty()) return false;
+			for (const auto& n : set.names) {
+				auto* b = w.ours->GetObjectByName(n);
+				RE::NiPointer<RE::NiNode> held(b ? b->AsNode() : nullptr);
+				if (!held) { logger::info("cloak: its mesh has no {}", n); return false; }
+				w.node.push_back(held);
+			}
+			for (auto& b : w.node) if (b->parent) b->parent->DetachChild2(b.get());
+			for (auto* g : hang) {
+				auto* sk = SkinOf(g);
+				for (std::uint32_t i = 0; i < sk->skinData->GetBoneCount(); ++i) if (sk->bones[i] && sk->boneWorldTransforms) sk->boneWorldTransforms[i] = &sk->bones[i]->world;
+				sk->rootParent = skinRoot;
+				RE::NiPointer<RE::NiAVObject> keep(g);
+				if (g->parent) g->parent->DetachChild2(g);
+				w.shapes.push_back(keep);
+			}
+			// cut to what is worn
+			auto       ball = set.ball;
+			const auto under_it = Under(a_root);
+			w.off = Cloth::Fit(Cloth::kCapeAt, kPins, under_it, ball, Cloth::kCapeBare);
+			w.off.push_back((w.off[0] + w.off[kPins - 1]) * 0.5f);     // (the clasp comes out with the two edges it holds)
+			w.sim.bone = set.bone, w.sim.link = set.link, w.sim.ball = ball;
+			for (std::size_t i = 0; i < w.sim.bone.size(); ++i) w.sim.bone[i].rest = w.sim.bone[i].rest + w.off[i + kPins];
+			for (auto& b : w.sim.ball) b.r += 0.0f;
+			w.sim.Build(int(w.kin.size()));
+			w.sim.Guard(Cloth::kCapeTrunk);
+			std::vector<char> arm;
+			for (const auto& k : set.kin) arm.push_back(std::string_view(k).find("Forearm") != std::string_view::npos || std::string_view(k).find("Hand") != std::string_view::npos);
+			w.sim.worn = Cloth::Outer(under_it, ball, arm);
+			for (auto& s : w.shapes) under->AttachChild(s.get(), true);
+			w.root.reset(a_root);
+			float most = 0; for (auto& o : w.off) most = std::max(most, Cloth::len(o));
+			logger::info("cloak: hung on the body, let out up to {:.1f} units", most);
+			return true;
+		}
+
+		void CapeTick(RE::Actor* a_a, float a_dt)
+		{
+			auto* root = Gun::CloakWorn() ? a_a->Get3D(false) : nullptr;
+			if (!root) { if (g_c.root) SetCloak(true), CapeDown(); g_cWait = 0; return; }
+			// (put on, or something under it changed: cut afresh once the change has settled)
+			if (const auto now = WornNow(a_a); !g_c.root || g_c.root.get() != root || now != g_c.worn) {
+				if (g_c.root && g_c.root.get() != root) CapeDown();
+				if (now != g_cNext) g_cNext = now, g_cWait = 0;
+				if ((g_cWait += a_dt) >= 0.35f && (g_cRest -= a_dt) <= 0) {
+					CapeDown();
+					if (!CapeUp(root)) { CapeDown(); g_cRest = 10.0f; return; }   // (its mesh missing: not asked for every frame)
+					g_c.worn = now;
+				}
+			}
+			auto& w = g_c;
+			if (!w.root) return;
+			SetCloak(false);
+			if (a_a->IsPlayerRef() && RE::PlayerCamera::GetSingleton() && RE::PlayerCamera::GetSingleton()->IsInFirstPerson()) { w.first = true; return; }
+			const float k = std::clamp(root->world.scale, 0.2f, 5.0f);
+			const auto  at = root->world.translate;
+			if (w.first) w.origin = at, w.sim.Reset();
+			if (at.GetDistance(w.origin) > 3000.0f) { const auto d = w.origin - at; w.sim.Shift({ d.x / k, d.y / k, d.z / k }); w.origin = at; }
+			for (std::size_t i = 0; i < w.kin.size(); ++i) w.kinM[i] = Move(w.kin[i]->world * w.kinRest[i].Invert(), w.origin, k);
+			V wind{};
+			if (auto* sky = RE::Sky::GetSingleton(); sky && a_a->GetParentCell() && !a_a->GetParentCell()->IsInteriorCell()) {
+				const float s = std::clamp(sky->windSpeed, 0.0f, 1.0f) * 55.0f;
+				wind = { std::sin(sky->windAngle) * s, std::cos(sky->windAngle) * s, 0.0f };
+			}
+			w.sim.floor = (a_a->GetPositionZ() - w.origin.z) / k;
+			// (weapons or spells out: its open front is thrown back behind the arms)
+			const bool drawn = a_a->AsActorState()->IsWeaponDrawn();
+			w.sim.sweep = std::clamp(w.sim.sweep + (drawn ? a_dt : -a_dt) / 0.5f, 0.0f, 1.0f);
+			if (w.first) for (int i = 0; i < 40; ++i) w.sim.Step(1 / 60.0f, w.kinM.data(), wind);
+			w.first = false;
+			w.sim.Step(a_dt, w.kinM.data(), wind);
+			for (std::size_t i = 0; i < w.node.size(); ++i) {
+				const bool  held = i < kPins || i + 1 == w.node.size();
+				const auto& m = held ? w.kinM[0] : w.sim.out[i - kPins];      // (the first carrying bone is the upper back)
+				const V     rest = i + 1 == w.node.size() ? V{ Cloth::kCapeClasp[0], Cloth::kCapeClasp[1], Cloth::kCapeClasp[2] } : Cloth::kCapeAt[i];
+				if (!std::isfinite(m.t.x + m.t.y + m.t.z + m.a.x + m.b.y + m.c.z)) { w.first = true; continue; }
+				RE::NiTransform t;
+				const V*        row[3] = { &m.a, &m.b, &m.c };
+				for (int r = 0; r < 3; ++r) t.rotate.entry[r][0] = row[r]->x, t.rotate.entry[r][1] = row[r]->y, t.rotate.entry[r][2] = row[r]->z;
+				t.translate = Pt(m.at(rest + w.off[i])) * k + w.origin;
+				t.scale = k;
+				w.node[i]->previousWorld = w.node[i]->world;
+				w.node[i]->world = t;
+			}
+		}
+	}
+
+	void TickWorn(RE::Actor* a_a, float a_dt);
 	void Tick(RE::Actor* a_a, float a_dt)
 	{
 		if (!a_a) return;
+		TickWorn(a_a, a_dt);
+		CapeTick(a_a, a_dt);
+	}
+
+	void TickWorn(RE::Actor* a_a, float a_dt)
+	{
 		auto* root = a_a->Get3D(false);
 		auto& bip = a_a->GetBiped(false);
 		RE::BIPOBJECT* o = root && bip ? &bip->objects[RE::BIPED_OBJECTS::kBody] : nullptr;
@@ -190,5 +413,5 @@ namespace coa::ClothWear
 	}
 
 	// a load or a new body: nothing held over
-	void Clear() { Drop(); }
+	void Clear() { Drop(); CapeDown(); g_cWait = 0; }
 }

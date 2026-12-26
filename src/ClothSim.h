@@ -25,6 +25,8 @@ namespace Cloth
 	struct Bone { V rest; int parent; int group; };      // parent < 0: the body's bone (-1 - parent)
 	struct Link { int a, b; float lo, hi; };
 	struct Ball { int bone; V at; float r; int group; };
+	struct Skin { V at; int bone; };                      // a point of the body or its armour in the standing pose; which carrying bone moves it most (-1: another)
+	struct Under : Skin { bool arm = false; };            // (arm: a lower arm or hand, that may rightly be out in front of the cloth)
 	struct Feel
 	{
 		float gravity = 686.f, air = .0042f, skin = .55f, inner = 9.f, memory = 60.f, flutter = .10f, side = .35f; int substeps = 4, rounds = 7;
@@ -33,6 +35,7 @@ namespace Cloth
 	{
 	public:
 		std::vector<Bone> bone; std::vector<Link> link; std::vector<Ball> ball; Feel feel; float floor = -1e9f;   // (the ground under the feet, in the world)
+		int trunk = 0; float sweep = 0;                    // (a cloak open in front, see Guard; how far its front is swept back behind the arms, 0 to 1)
 		std::vector<M> out;                               // each cloth bone's move from the rest pose
 		void Build(int a_kin)
 		{
@@ -61,6 +64,7 @@ namespace Cloth
 					{   // its cut: each piece leans back toward where it was sewn to hang from the one above, the nearer the seam the firmer, and settles without ringing
 						const int q_ = bone[i].parent; const float k = feel.memory * (depth[i] == 1 ? 6.f : depth[i] == 2 ? 2.5f : 1.f), c_ = 1.1f * std::sqrt(k); const V want = x[q_] + kinS[root[i]].turn(bone[i].rest - bone[q_].rest); f = f + (want - x[i]) * k + (v[q_] - v[i]) * c_;
 					}
+					if (sweep > 0 && trunk) f = f + kinS[root[i]].turn(V{ bone[i].rest.x > 0 ? .5f : -.5f, -1.f, 0 }) * (900.f * sweep * front[i]);
 					f.z -= feel.gravity; v[i] = v[i] + f * h; x[i] = x[i] + v[i] * h;
 				}
 				for (int i = 0; i < n; ++i) if (depth[i] == 0) { const V w = kinS[root[i]].at(bone[i].rest); v[i] = (w - x[i]) * (1 / h); x[i] = w; }
@@ -72,27 +76,50 @@ namespace Cloth
 				for (int i = 0; i < n; ++i) if (depth[i] > 0) { v[i] = (x[i] - p[i]) * (1 / h); const float s_ = len(v[i]); if (s_ > 1500.f) v[i] = v[i] * (1500.f / s_); }
 			}
 			for (int k = 0; k < nk; ++k) kin0[k] = a_kin[k];
-			for (int i = 0; i < n; ++i) { const M f = Frame(i, [&](int j) { return x[j]; }); const M& r = R0[i]; M o; auto col = [&](V fa, V fb, V fc) { return V{ fa.x, fb.x, fc.x }; }; (void)col;
+			Clear(a_kin, a_dt);
+			for (int i = 0; i < n; ++i) { const M f = Frame(i, [&](int j) { return shown[j]; }); const M& r = R0[i]; M o; auto col = [&](V fa, V fb, V fc) { return V{ fa.x, fb.x, fc.x }; }; (void)col;
 				// o = f^T r : the rest frame's axes laid on the frame now
-				const V ax[3] = { { r.a.x, r.b.x, r.c.x }, { r.a.y, r.b.y, r.c.y }, { r.a.z, r.b.z, r.c.z } }; auto g = [&](V e) { return f.a * e.x + f.b * e.y + f.c * e.z; }; const V cx = g(ax[0]), cy = g(ax[1]), cz = g(ax[2]); o.a = { cx.x, cy.x, cz.x }, o.b = { cx.y, cy.y, cz.y }, o.c = { cx.z, cy.z, cz.z }; o.t = {}; const V q = o.at(bone[i].rest); o.t = x[i] - q; out[i] = o; }
+				const V ax[3] = { { r.a.x, r.b.x, r.c.x }, { r.a.y, r.b.y, r.c.y }, { r.a.z, r.b.z, r.c.z } }; auto g = [&](V e) { return f.a * e.x + f.b * e.y + f.c * e.z; }; const V cx = g(ax[0]), cy = g(ax[1]), cz = g(ax[2]); o.a = { cx.x, cy.x, cz.x }, o.b = { cx.y, cy.y, cz.y }, o.c = { cx.z, cy.z, cz.z }; o.t = {}; const V q = o.at(bone[i].rest); o.t = shown[i] - q; out[i] = o; }
 		}
+		// a whole cloak round the body: against the first a_trunk round shapes (the trunk's own) no point ever comes out on the far side from where it hangs, however hard an arm drags it
+		void Guard(int a_trunk) { trunk = a_trunk; side.clear(); front.clear(); cell.clear(); for (int i = 0; i < int(bone.size()); ++i) if (const int q = child[i], g = right[i]; q >= 0 && g >= 0 && child[g] >= 0) cell.push_back({ i, q, g, child[g] }); for (auto& b : bone) side.push_back(unit(V{ b.rest.x, (b.rest.y + 4.f) * 1.35f, 0 })), front.push_back(std::clamp((b.rest.y + 8.f) / 14.f, 0.f, 1.f)); }
+		std::vector<Under> worn;                           // (the outermost points of what is worn under a whole cloak: ClothFit.h's Outer)
 		void Reset() { fresh = true; }                    // (it hangs from the body again, at rest)
 		void Shift(V a_by) { for (auto& q : x) q = q + a_by; for (auto& m : kin0) m.t = m.t + a_by; floor += a_by.z; }    // (the numbers' own origin moved)
 	private:
-		struct Seg { int a, b; };
-		std::vector<V> x, v, p, nrm, acc; std::vector<int> child, left, right, depth, root; std::vector<float> L, rest; std::vector<M> kin0, kinS, R0; std::vector<Seg> seg; bool fresh = true; float time = 0;
+		struct Seg { int a, b; }; struct Cell { int q[4]; };
+		std::vector<V> x, v, p, nrm, acc, side, shown; std::vector<float> lift; std::vector<float> front; std::vector<int> child, left, right, depth, root; std::vector<float> L, rest; std::vector<M> kin0, kinS, R0; std::vector<Seg> seg; std::vector<Cell> cell; bool fresh = true; float time = 0;
 		template <class P> M Frame(int i, P at) const
 		{
 			const int q = bone[i].parent, c = child[i]; V d = c >= 0 && q >= 0 ? at(c) - at(q) : c >= 0 ? at(c) - at(i) : q >= 0 ? at(i) - at(q) : V{ 0, 0, -1 }; const int l = left[i], r = right[i]; V a = l >= 0 && r >= 0 ? at(r) - at(l) : r >= 0 ? at(r) - at(i) : l >= 0 ? at(i) - at(l) : V{ 1, 0, 0 };
 			M m; m.b = unit(d); a = a - m.b * dot(a, m.b); m.a = unit(a); m.c = cross(m.a, m.b); return m;       // (a: across, b: down, c: the face)
 		}
+		// what is drawn is held clear of the armour's own points, plate by plate; the cloth that moves never feels it, so nothing can catch on it
+		void Clear(const M* a_kin, float a_dt)
+		{
+			const int n = int(x.size()); shown = x; if (worn.empty() || cell.empty()) return; lift.resize(n, 0.f); std::vector<float> want(n, 0.f); std::vector<V> face(n);
+			for (int i = 0; i < n; ++i) { const float s = dot(R0[i].c, side[i]) < 0 ? -1.f : 1.f; face[i] = Frame(i, [&](int j) { return x[j]; }).c * s; }
+			std::vector<V> at(worn.size()); for (std::size_t k = 0; k < worn.size(); ++k) at[k] = a_kin[worn[k].bone].at(worn[k].at);
+			for (const auto& s : cell) {
+				const V a = x[s.q[0]], b = x[s.q[1]], c = x[s.q[2]], d = x[s.q[3]], m = (a + b + c + d) * .25f, dn = (b - a + d - c) * .5f, ac = (c - a + d - b) * .5f; const V f = unit(face[s.q[0]] + face[s.q[1]] + face[s.q[2]] + face[s.q[3]]);
+				const float dd = dot(dn, dn), aa = dot(ac, ac), da = dot(dn, ac), det = dd * aa - da * da, reach = dd + aa + 36.f; if (det < 1.f) continue;
+				for (std::size_t j = 0; j < at.size(); ++j) {
+					const V& p_ = at[j]; if (worn[j].arm && sweep > .2f) continue; const V e = p_ - m; if (dot(e, e) > reach) continue; const float ed = dot(e, dn), ea = dot(e, ac), v_ = (ed * aa - ea * da) / det + .5f, u_ = (ea * dd - ed * da) / det + .5f; if (u_ < -.05f || u_ > 1.05f || v_ < -.05f || v_ > 1.05f) continue;
+					const float w[4] = { (1 - u_) * (1 - v_), (1 - u_) * v_, u_ * (1 - v_), u_ * v_ }; const float over = dot(p_ - (a * w[0] + b * w[1] + c * w[2] + d * w[3]), f) + 1.3f; if (over <= 0 || over > (worn[j].arm ? 5.f : 7.f)) continue;
+					const float ww = w[0] * w[0] + w[1] * w[1] + w[2] * w[2] + w[3] * w[3]; for (int k = 0; k < 4; ++k) want[s.q[k]] = std::max(want[s.q[k]], std::min(over * w[k] / ww, 7.f));
+				}
+			}
+			for (int i = 0; i < n; ++i) { lift[i] = want[i] > lift[i] ? std::min(want[i], lift[i] + 90.f * a_dt) : std::max(want[i], lift[i] - 25.f * a_dt); shown[i] = x[i] + face[i] * lift[i]; }
+		}
 		void Touch(bool a_last)
 		{
 			for (std::size_t i = 0; i < x.size(); ++i) if (depth[i] && x[i].z < floor + 1.2f) x[i].z = floor + 1.2f;
+			int nth = 0;
 			for (const auto& b : ball) {
-				const V c = kinS[b.bone].at(b.at);
-				for (std::size_t i = 0; i < x.size(); ++i) { if (depth[i] == 0 || bone[i].group != b.group) continue; V d = x[i] - c; const float l = len(d); if (l < b.r) { x[i] = c + d * (b.r / std::max(l, 1e-3f)); if (a_last) p[i] = p[i] + (x[i] - p[i]) * .15f; } }
-				for (const auto& s : seg) { if (bone[s.a].group != b.group) continue; const V m = (x[s.a] + x[s.b]) * .5f; V d = m - c; const float l = len(d); if (l < b.r) { d = d * ((b.r - l) / std::max(l, 1e-3f)); const float wa = depth[s.a] ? 1.f : 0.f, wb = depth[s.b] ? 1.f : 0.f; x[s.a] = x[s.a] + d * wa, x[s.b] = x[s.b] + d * wb; } }
+				const bool own = nth++ < trunk; const V c = kinS[b.bone].at(b.at);
+				auto right_way = [&](V d, V s) { const V o = kinS[b.bone].turn(s); const float k = dot(d, o), least = b.r * .35f; return k < least ? d + o * (least - k) : d; };
+				for (std::size_t i = 0; i < x.size(); ++i) { if (depth[i] == 0 || bone[i].group != b.group) continue; V d = x[i] - c; float l = len(d); if (l < b.r) { if (own) d = right_way(d, side[i]), l = len(d); x[i] = c + d * (std::max(b.r, l) / std::max(l, 1e-3f)); if (a_last) p[i] = p[i] + (x[i] - p[i]) * .15f; } }
+				for (const auto& s : seg) { if (bone[s.a].group != b.group) continue; const V m = (x[s.a] + x[s.b]) * .5f; V d = m - c; float l = len(d); if (l < b.r) { if (own) { const V g = right_way(d, side[s.a]), t = g - d; if (dot(t, t) > 0) { if (depth[s.a]) x[s.a] = x[s.a] + t; if (depth[s.b]) x[s.b] = x[s.b] + t; d = g, l = len(d); } if (l >= b.r) continue; } d = d * ((b.r - l) / std::max(l, 1e-3f)); const float wa = depth[s.a] ? 1.f : 0.f, wb = depth[s.b] ? 1.f : 0.f; x[s.a] = x[s.a] + d * wa, x[s.b] = x[s.b] + d * wb; } }
 			}
 		}
 	};
