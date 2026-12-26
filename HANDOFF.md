@@ -16,8 +16,8 @@ Written Dec 25, 2026, brought up to date about 1:45 PM Eastern. **All work conti
 ## 1b. The newest direction (Dec 25, 7:35 PM): read this before anything below
 - **He is thinking of making this its own game** (Unreal or Source, not decided; worked out in another thread). Until he decides: looks, movement and previews that carry over; **no new plugin code, no Skyrim-only fixes**. Skyrim's own meshes and textures (its dragon, its dead, its armour) can't go into a game of its own.
 - **The Dragonborn Cloak becomes a subtle aura of light**, no cloth, nothing to clip. The cloth cloak is still what is installed. Preview: `tools/aura.py`, three ways, waiting on his pick.
-- **Previews waiting on his Keep or change:** the wonders over the altar (`tools/wonderbuild.py`), the bone urn, six braziers and the Temper (`tools/eggsteps.py`), the dragon glider's look and flight (`tools/dragonskin.py`, `tools/dragonfly.py`; its `Flyer` is written to be moved into a game), the aura.
-- **Not started:** the bosses' moves, the wonders' shrines, the Pillar of Time (his picks: end of `notes/decisions.md`, 6:23 PM).
+- **Previews waiting on his Keep or change:** the wonders over the altar (`tools/wonderbuild.py`), the bone urn, six braziers and the Temper (`tools/eggsteps.py`), the dragon glider's look and flight (`tools/dragonskin.py`, `tools/dragonfly.py`; its `Flyer` is written to be moved into a game), the aura, the Pillar of Time as a carving of our own (`tools/timepillar.py`).
+- **Not started:** the bosses' moves, the wonders' shrines (his picks: end of `notes/decisions.md`, 6:23 PM).
 
 ## 2. Noah's latest answers (Dec 25, 1:34 PM): build these first
 **Where these stand (Dec 25, 7:12 PM): all four approved and installed. Nothing here is left to build.**
