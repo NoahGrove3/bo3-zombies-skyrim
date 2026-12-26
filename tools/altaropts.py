@@ -34,7 +34,7 @@ def tx(path, size=2048):
     if k not in tx.c:
         q = W / (pathlib.Path(path).stem + f'_{size}.png')
         if pathlib.Path(path).suffix == '.dds':
-            if not q.exists() or q.stat().st_mtime < pathlib.Path(path).stat().st_mtime: subprocess.run(['convert', f'{path}[0]', '-alpha', 'off', '-resize', f'{size}x{size}>', str(q)], check=True)
+            if not q.exists() or q.stat().st_mtime < pathlib.Path(path).stat().st_mtime: im = Image.open(path).convert('RGB'); im.thumbnail((size, size)); im.save(q, compress_level=1)
             path = q
         a = np.ascontiguousarray(np.array(Image.open(path).convert('RGB'))); t = C.texture(a.shape[1::-1], 3, a.tobytes(), alignment=1); t.build_mipmaps(); t.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); t.anisotropy = 8; tx.c[k] = t
     return tx.c[k]
@@ -119,7 +119,7 @@ class Dust:
 class Stage:
     def __init__(s):
         s.P = build(); g = 130; r = np.random.default_rng(2); X, Y = np.meshgrid(np.linspace(-2600, 2600, g), np.linspace(-1400, 3800, g)); Z = cv2.GaussianBlur(r.normal(0, 60, (g, g)), (0, 0), 4) * 1.6; Z *= np.clip((np.hypot(X, Y) - 420) / 900, 0, 1); gy, gx = np.gradient(Z, 40.); N = np.dstack([-gx, -gy, np.ones_like(Z)]); i = np.arange(g * g).reshape(g, g); I = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[:-1, :-1], i[1:, 1:], i[1:, :-1]], -1).reshape(-1)
-        s.gr = vao(np.dstack([X, Y, Z]).reshape(-1, 3)[I], np.dstack([X, Y]).reshape(-1, 2)[I] / 230., N.reshape(-1, 3)[I]); PV = ROOT / 'build/pvtex'; s.gt, s.gn = tx(PV / 'gr_d.jpg'), tx(PV / 'gr_n.jpg'); s.rk = [rock(k) for k in range(6)]; cv2.imwrite(str(W / 'rkdark.png'), (cv2.imread(str(PV / 'rk_d.jpg')) * .42).astype(np.uint8)); s.rt = tx(W / 'rkdark.png')
+        s.gr = vao(np.dstack([X, Y, Z]).reshape(-1, 3)[I], np.dstack([X, Y]).reshape(-1, 2)[I] / 230., N.reshape(-1, 3)[I]); PV = ROOT / 'build/pvtex'; s.gt, s.gn = tx(PV / 'gr_d.jpg'), tx(PV / 'gr_n.jpg'); s.rk = [rock(k) for k in range(6)]; (W / 'rkdark.png').exists() or cv2.imwrite(str(W / 'rkdark.png'), (cv2.imread(str(PV / 'rk_d.jpg')) * .42).astype(np.uint8)); s.rt = tx(W / 'rkdark.png')
         f = -SUN; R = G.facing(f); V = np.eye(4); V[0, :3], V[1, :3], V[2, :3] = R[:, 0], R[:, 2], -R[:, 1]; V[:3, 3] = -V[:3, :3] @ (SUN * 900 + [0, 0, 100]); O = np.diag([1 / 460., 1 / 460., -1 / 900., 1]); O[2, 3] = -1.; s.SVP = O @ V
         s.cam((120, -600, 235), (0, 0, 128), 44)
     def cam(s, eye, at, fov, near=6.):
@@ -130,6 +130,7 @@ class Stage:
         SF.use(); C.viewport = (0, 0, 2048, 2048); SF.clear(depth=1); C.enable(moderngl.DEPTH_TEST); C.disable(moderngl.BLEND); DEP['SVP'].write(s.SVP.T.astype('f4').tobytes())
         for p, m in D: DEP['M'].write(m.T.astype('f4').tobytes()); p.dv.render()
         for q, m in R: DEP['M'].write(m.T.astype('f4').tobytes()); s.rk[q % 6][1].render()
+        if F.get('solid'): F['solid'](s, VP, True)   # (another tool's own solid things: their shadow, then themselves)
         G.FB.use(); C.viewport = (0, 0, WD, HT); C.clear(0, 0, 0, 0, depth=1); G.FB.depth_mask = False; SKY['hz'] = float(s.hz); skyv.render(moderngl.TRIANGLE_STRIP); G.FB.depth_mask = True
         U = MESH; U['VP'].write(VP.T.astype('f4').tobytes()); U['SVP'].write(s.SVP.T.astype('f4').tobytes()); U['eye'], U['sun'], U['c0'], U['c1'] = tuple(s.eye), tuple(SUN), tuple(G_), tuple(B_); L = F.get('lights', [])[:8]; U['nl'] = len(L); U['lp'] = [tuple(map(float, l[0])) for l in L] + [(0, 0, 0)] * (8 - len(L)); U['lc'] = [tuple(map(float, l[1])) for l in L] + [(0, 0, 0)] * (8 - len(L)); U['td'], U['tn'], U['tg'], U['sm'] = 0, 1, 2, 3; ST.use(3)
         U['M'].write(np.eye(4, dtype='f4').tobytes()); U['glows'], U['rough'], U['tile'] = 2, 0., 1.; s.gt.use(0); s.gn.use(1); s.gr[0].render(); U['tile'] = 1.
@@ -139,12 +140,14 @@ class Stage:
             p.va.render()
         s.rt.use(0); FLAT.use(1); U['glows'] = 0
         for q, m in R: U['M'].write(m.T.astype('f4').tobytes()); s.rk[q % 6][0].render()
+        if F.get('solid'): F['solid'](s, VP, False)
         C.enable(moderngl.BLEND); G.FB.depth_mask = False; du = F.get('dust'); 
         for p in (PT, SM): p['VP'].write(VP.T.astype('f4').tobytes()); p['eye'] = tuple(s.eye)
         SM['nl'], SM['lp'], SM['lc'] = U['nl'].value, U['lp'].value, U['lc'].value
         if du is not None and len(du.D): q = du.smoke(s.eye); C.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA; SMT.use(0); va = C.vertex_array(SM, [(QUAD, '2f', 'q'), (C.buffer(q.tobytes()), '3f 3f 1f 1f 1f 1f/i', 'a', 'c', 's', 'al', 'fr', 'ro')]); va.render(moderngl.TRIANGLE_STRIP, instances=len(q)); va.release()
         C.blend_func = moderngl.ONE, moderngl.ONE; g = F.get('glo') or []
         if g: a = np.concatenate(g).astype('f4'); GLO['VP'].write(VP.T.astype('f4').tobytes()); GLO['eye'] = tuple(s.eye); va = C.vertex_array(GLO, [(C.buffer(a.tobytes()), '3f 3f 3f', 'p', 'n', 'c')]); va.render(); va.release()
+        if F.get('ghostdraw'): F['ghostdraw'](s, VP)
         for m, M, off, li, col in F.get('fxm') or []:   # (the game's own effect models: a model, where, how far its threads have slid, its light, its colour)
             G.FX['VP'].write(VP.T.astype('f4').tobytes()); G.FX['eye'] = tuple(s.eye); G.FX['M'].write(M.T.astype('f4').tobytes())
             for h in m.sh: G.FX['off'] = (off, 0.); G.FX['col'] = (*col, 1.) if h['name'] != 'Heart' else (*(np.array(col) * .45 + .55), 1.); G.FX['scale'], G.FX['em'], G.FX['fall'], G.FX['opq'] = h['scale'] * li, 1., int('falloff' in h['o']), 0; h['tex'].use(0); h['va'].render()
